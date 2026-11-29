@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie&#x27;s crash-dump and debugger-wait options are separate from Trace Log monitoring. Minidump settings create files after qualifying unhandled crashes, while debugger-wait settings pause matching processes early during Sandboxie DLL initialization so that a debugger can attach.">
+        <meta name="description" content="Sandboxie 的崩溃转储与调试器等待选项独立于 Sandboxie 跟踪。小型转储（minidump）设置在符合条件且未处理的崩溃之后创建文件，而调试器等待设置会在 Sandboxie DLL 初始化早期暂停匹配的进程，以便调试器可以附加。">
       
       
       
@@ -33,7 +33,7 @@
     
     
       
-        <title>Crash and Debugger Diagnostics - Sandboxie 文档</title>
+        <title>崩溃与调试器诊断 - Sandboxie 文档</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#crash-and-debugger-diagnostics" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Crash and Debugger Diagnostics
+              崩溃与调试器诊断
             
           </span>
         </div>
@@ -1760,7 +1760,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Deletion and Removal Lifecycle
+    沙盒删除与移除生命周期
   
 
     
@@ -2244,7 +2244,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Roots and Volume Layout
+    沙盒根与卷布局
   
 
     
@@ -2788,7 +2788,7 @@
   <span class="md-ellipsis">
     
   
-    Crash and Debugger Diagnostics
+    崩溃与调试器诊断
   
 
     
@@ -2806,7 +2806,7 @@
   <span class="md-ellipsis">
     
   
-    Crash and Debugger Diagnostics
+    崩溃与调试器诊断
   
 
     
@@ -2832,15 +2832,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#minidump-crash-diagnostics" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Minidump crash diagnostics
+        小型转储崩溃诊断
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Minidump crash diagnostics">
+    <nav class="md-nav" aria-label="小型转储崩溃诊断">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2871,15 +2871,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#waiting-for-a-debugger" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Waiting for a debugger
+        等待调试器
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Waiting for a debugger">
+    <nav class="md-nav" aria-label="等待调试器">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2932,10 +2932,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sandman-configuration" class="md-nav__link">
+  <a href="#sandman" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SandMan configuration
+        SandMan 配置
       
     </span>
   </a>
@@ -2943,10 +2943,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#applying-changes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applying changes
+        应用更改
       
     </span>
   </a>
@@ -2954,10 +2954,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-pages" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related pages
+        相关页面
       
     </span>
   </a>
@@ -8135,62 +8135,74 @@
   
 
 
-<h1 id="crash-and-debugger-diagnostics">Crash and Debugger Diagnostics<a class="headerlink" href="#crash-and-debugger-diagnostics" title="Permanent link"></a></h1>
-<p>Sandboxie's crash-dump and debugger-wait options are separate from <a href="../SandboxieTrace/">Trace Log monitoring</a>. Minidump settings create files after qualifying unhandled crashes, while debugger-wait settings pause matching processes early during Sandboxie DLL initialization so that a debugger can attach.</p>
-<h2 id="minidump-crash-diagnostics">Minidump crash diagnostics<a class="headerlink" href="#minidump-crash-diagnostics" title="Permanent link"></a></h2>
+<h1 id="_1">崩溃与调试器诊断<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="crash-and-debugger-diagnostics"></div>
+
+<p>Sandboxie 的崩溃转储与调试器等待选项独立于 <a href="../SandboxieTrace/">Sandboxie 跟踪</a>。小型转储（minidump）设置在符合条件且未处理的崩溃之后创建文件，而调试器等待设置会在 Sandboxie DLL 初始化早期暂停匹配的进程，以便调试器可以附加。</p>
+<div id="minidump-crash-diagnostics"></div>
+
+<h2 id="_2">小型转储崩溃诊断<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <h3 id="enableminidump">EnableMiniDump<a class="headerlink" href="#enableminidump" title="Permanent link"></a></h3>
-<p><code>EnableMiniDump</code> is image-aware and disabled by default:</p>
+<p><code>EnableMiniDump</code> 是映像感知的，默认禁用：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">program.exe,y</span>
 </span></code></pre></div>
-<p>For matching sandboxed processes, Sandboxie installs a process-local unhandled-exception dump handler that uses Windows DbgHelp <code>MiniDumpWriteDump</code> support. A dump is produced only for crashes that reach this top-level unhandled-exception path. The setting does not guarantee a dump for every crash or termination method, and it does not automatically cover unboxed SandMan, SbieSvc, SbieDrv, or every Sandboxie component.</p>
-<p>Dump files are written inside the sandbox as:</p>
+<p>对于匹配的沙盒化进程，Sandboxie 会安装一个进程内未处理异常转储处理程序，它使用 Windows DbgHelp 的 <code>MiniDumpWriteDump</code> 支持。只有到达此顶层未处理异常路径的崩溃才会生成转储。该设置不保证为每种崩溃或终止方式都生成转储，也不会自动覆盖非沙盒化的 SandMan、SbieSvc、SbieDrv 或每一个 Sandboxie 组件。</p>
+<p>转储文件会写入沙盒内，位置如下：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;sandbox root&gt;\&lt;image-name&gt;.&lt;unique counter&gt;.dmp
 </span></code></pre></div>
-<p>The suffix is a runtime-generated unique value. The crashing sandboxed process writes the file using its current permissions.</p>
-<p>Restart matching processes after changing <code>EnableMiniDump</code>. <code>EnableMiniDump</code> and <code>MiniDumpFlags</code> were introduced in Sandboxie Plus 1.0.5 and Sandboxie Classic 5.55.5.</p>
+<p>后缀是运行时生成的唯一值。发生崩溃的沙盒化进程使用其当前权限写入该文件。</p>
+<p>更改 <code>EnableMiniDump</code> 之后请重启匹配的进程。<code>EnableMiniDump</code> 与 <code>MiniDumpFlags</code> 在 Sandboxie Plus 1.0.5 与 Sandboxie Classic 5.55.5 中引入。</p>
 <h3 id="minidumpflags">MiniDumpFlags<a class="headerlink" href="#minidumpflags" title="Permanent link"></a></h3>
-<p><code>MiniDumpFlags</code> controls the type of dump requested:</p>
+<p><code>MiniDumpFlags</code> 控制请求的转储类型：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">Extended</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">0xAABBCCDD</span>
 </span></code></pre></div>
-<p>If the setting is absent, or contains unrecognized ordinary text, Sandboxie uses its built-in default flags. <code>Extended</code> requests a much more comprehensive dump. Advanced users can supply a hexadecimal Windows <code>MINIDUMP_TYPE</code> bitmask.</p>
-<p>Extended or full-memory-style dumps can be large and may contain sensitive memory, including application data, document contents, credentials, or other secrets resident in the process. Review dumps before sharing them and do not use <code>Extended</code> as a routine default without a troubleshooting need.</p>
-<h2 id="waiting-for-a-debugger">Waiting for a debugger<a class="headerlink" href="#waiting-for-a-debugger" title="Permanent link"></a></h2>
+<p>如果该设置缺失，或包含无法识别的普通文本，Sandboxie 会使用其内置的默认标志。<code>Extended</code> 请求全面得多的转储。高级用户可以提供一个十六进制的 Windows <code>MINIDUMP_TYPE</code> 位掩码。</p>
+<p>扩展或全内存式转储可能很大，并且可能包含敏感内存，包括应用程序数据、文档内容、凭据或进程内驻留的其他机密。分享转储之前请先检查，如果没有故障排查需求，不要将 <code>Extended</code> 用作常规默认值。</p>
+<div id="waiting-for-a-debugger"></div>
+
+<h2 id="_3">等待调试器<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <h3 id="waitfordebugger">WaitForDebugger<a class="headerlink" href="#waitfordebugger" title="Permanent link"></a></h3>
-<p>Use <code>WaitForDebugger</code> to select an executable by exact image name:</p>
+<p>使用 <code>WaitForDebugger</code> 按确切的映像名称选择可执行文件：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">WaitForDebugger</span><span class="o">=</span><span class="s">program.exe</span>
 </span></code></pre></div>
-<p>Multiple entries are supported. Matching is case-insensitive and does not use wildcard syntax. A matching process pauses very early during Sandboxie DLL initialization until a debugger attaches.</p>
-<p>There is no timeout. If no debugger attaches, the process can remain paused indefinitely.</p>
+<p>支持多个条目。匹配不区分大小写，且不使用通配符语法。匹配的进程会在 Sandboxie DLL 初始化期间很早就暂停，直到调试器附加。</p>
+<p>没有超时。如果没有调试器附加，该进程可能无限期保持暂停。</p>
 <h3 id="waitfordebuggerall">WaitForDebuggerAll<a class="headerlink" href="#waitfordebuggerall" title="Permanent link"></a></h3>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">WaitForDebuggerAll</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>This makes every affected sandboxed process wait for a debugger. It is disabled by default and should be used only for deliberate developer or troubleshooting work: accidental enablement can prevent sandboxed applications from starting normally.</p>
+<p>这会让每个受影响的沙盒化进程都等待调试器。它默认禁用，只应在有意的开发者或故障排查工作中使用：意外启用可能使沙盒化应用程序无法正常启动。</p>
 <h3 id="waitfordebuggercmdline">WaitForDebuggerCmdLine<a class="headerlink" href="#waitfordebuggercmdline" title="Permanent link"></a></h3>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">WaitForDebuggerCmdLine</span><span class="o">=</span><span class="s">some argument</span>
 </span></code></pre></div>
-<p>Multiple entries are supported. Each entry is matched as a case-insensitive substring of the process command line. Despite historical metadata describing this value as a pattern, it does not implement wildcard or regular-expression syntax.</p>
-<p><code>WaitForDebugger</code>, <code>WaitForDebuggerAll</code>, and <code>WaitForDebuggerCmdLine</code> are alternative selectors. A match from any one of them can trigger the wait.</p>
+<p>支持多个条目。每个条目都作为进程命令行的不区分大小写子串进行匹配。尽管历史元数据把该值描述为模式，它并不实现通配符或正则表达式语法。</p>
+<p><code>WaitForDebugger</code>、<code>WaitForDebuggerAll</code> 与 <code>WaitForDebuggerCmdLine</code> 是互相替代的选择器。其中任意一个匹配都可能触发等待。</p>
 <h3 id="waitfordebuggersilent">WaitForDebuggerSilent<a class="headerlink" href="#waitfordebuggersilent" title="Permanent link"></a></h3>
-<p>After a debugger attaches, current behavior depends on <code>WaitForDebuggerSilent</code>:</p>
+<p>调试器附加之后，当前行为取决于 <code>WaitForDebuggerSilent</code>：</p>
 <ul>
-<li>When silent mode is enabled, the process continues without Sandboxie deliberately raising a breakpoint.</li>
-<li>When silent mode is disabled, Sandboxie raises a debug breakpoint so the attached debugger stops there.</li>
+<li>启用静默模式时，进程会继续运行，Sandboxie 不会特意引发断点。</li>
+<li>禁用静默模式时，Sandboxie 会引发调试断点，使已附加的调试器停在那里。</li>
 </ul>
-<p>If <code>WaitForDebuggerSilent</code> is absent, the current runtime uses silent continuation. To request a breakpoint after attachment, configure:</p>
+<p>如果 <code>WaitForDebuggerSilent</code> 缺失，当前运行时会采用静默继续。要在附加后请求断点，请配置：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">WaitForDebuggerSilent</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>There is no SandMan <strong>Resume</strong> action. Attaching a debugger releases the initial wait; when breakpoint mode is used, continue execution from the debugger.</p>
-<h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
-<p>SandMan's <strong>Sandbox Options &gt; Advanced Options &gt; Debug &gt; Debug Options</strong> generic settings editor exposes at least <code>EnableMiniDump</code> and <code>WaitForDebugger</code>. It does not provide dedicated checkboxes for <code>MiniDumpFlags</code>, <code>WaitForDebuggerAll</code>, <code>WaitForDebuggerCmdLine</code>, or <code>WaitForDebuggerSilent</code>.</p>
-<p>No equivalent dedicated Sandboxie Control Classic settings panel was identified for these options. The compatible manual INI settings are consumed by the shared runtime.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>These options are evaluated during process initialization. Restart matching sandboxed processes after changing them; recreating the affected sandbox process tree is the most reliable approach. A SandMan, service, or driver restart is not normally required.</p>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<p>SandMan 没有 <strong>恢复</strong> 操作。附加调试器即解除初始等待；使用断点模式时，请从调试器继续执行。</p>
+<div id="sandman-configuration"></div>
+
+<h2 id="sandman">SandMan 配置<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>SandMan 的 <strong>沙盒选项 &gt; 高级选项 &gt; 调试 &gt; 调试选项</strong> 通用设置编辑器至少公开 <code>EnableMiniDump</code> 与 <code>WaitForDebugger</code>。它不为 <code>MiniDumpFlags</code>、<code>WaitForDebuggerAll</code>、<code>WaitForDebuggerCmdLine</code> 或 <code>WaitForDebuggerSilent</code> 提供专用复选框。</p>
+<p>未发现这些选项在 Sandboxie Control Classic 中有对应的专用设置面板。兼容的手动 INI 设置由共享运行库读取。</p>
+<div id="applying-changes"></div>
+
+<h2 id="_4">应用更改<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>这些选项在进程初始化期间求值。更改之后请重启匹配的沙盒化进程；重新创建受影响的沙盒进程树是最可靠的做法。通常不需要重启 SandMan、服务或驱动程序。</p>
+<div id="related-pages"></div>
+
+<h2 id="_5">相关页面<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../HowToUseWinDbg/">How To Use WinDbg</a></li>
-<li><a href="../SandboxieTrace/">Sandboxie Trace</a></li>
+<li><a href="../HowToUseWinDbg/">如何使用 WinDbg</a></li>
+<li><a href="../SandboxieTrace/">Sandboxie 跟踪</a></li>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 </ul>
 

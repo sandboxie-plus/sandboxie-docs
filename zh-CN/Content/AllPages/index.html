@@ -2095,7 +2095,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Deletion and Removal Lifecycle
+    沙盒删除与移除生命周期
   
 
     
@@ -2577,7 +2577,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Roots and Volume Layout
+    沙盒根与卷布局
   
 
     
@@ -3110,7 +3110,7 @@
   <span class="md-ellipsis">
     
   
-    Crash and Debugger Diagnostics
+    崩溃与调试器诊断
   
 
     
@@ -8311,9 +8311,11 @@
 <p><a href="../ApproveWinNtSysCall/">NT 系统调用审批</a></p>
 <p><a href="../ApproveWin32SysCall/">Win32 系统调用审批</a></p>
 <p><a href="../AutoDelete/">自动删除</a></p>
+<p><a href="../AutoDeleteSnapshotTarget/">自动删除快照目标</a></p>
 <p><a href="../AutoExec/">自动执行</a></p>
 <p><a href="../AutoRecover/">自动恢复</a></p>
 <p><a href="../AutoRecoverIgnore/">自动恢复忽略</a></p>
+<p><a href="../AutoRemove/">自动移除</a></p>
 <h3 id="b">B<a class="headerlink" href="#b" title="Permanent link"></a></h3>
 <p><a href="../BindAdapter/">绑定适配器</a></p>
 <p><a href="../BindAdapterIP/">绑定适配器 IP</a></p>
@@ -8364,6 +8366,7 @@
 <p><a href="../CopyNewer/">复制较新文件</a></p>
 <p><a href="../CopyTokenAttributes/">复制令牌属性</a></p>
 <p><a href="../CoverBoxedWindows/">覆盖沙盒窗口</a></p>
+<p><a href="../CrashAndDebuggerDiagnostics/">崩溃与调试器诊断</a></p>
 <p><a href="../CpuAffinityMask/">CPU 亲和性掩码</a></p>
 <p><a href="../CpuRateLimit/">CPU 速率限制</a></p>
 <p><a href="../CustomChromiumFlags/">自定义 Chromium 启动参数</a></p>
@@ -8394,6 +8397,8 @@
 <p><a href="../EditAdminOnly/">仅管理员可编辑</a></p>
 <p><a href="../EditPassword/">编辑密码</a></p>
 <p><a href="../EmailProtection/">邮件防护</a></p>
+<p><a href="../EnableMiniDump/">启用小型转储</a></p>
+<p><a href="../EnableVerboseChecks/">启用详细的卷检查</a></p>
 <p><a href="../EnableWin32kHooks/">EnableWin32kHooks</a></p>
 <p><a href="../Enabled/">启用</a></p>
 <p><a href="../EnableEFS/">启用 EFS</a></p>
@@ -8481,6 +8486,7 @@
 <h3 id="m">M<a class="headerlink" href="#m" title="Permanent link"></a></h3>
 <p><a href="../MarkOfTheWebBox/">网络标记沙盒</a></p>
 <p><a href="../MessagesFromSandboxie/">来自 Sandboxie 的消息</a></p>
+<p><a href="../MiniDumpFlags/">小型转储标志</a></p>
 <p><a href="../MonitorAdminOnly/">仅限管理员监视</a></p>
 <p><a href="../MsiInstallerExemptions/">MSI 安装程序豁免</a></p>
 <h3 id="n">N<a class="headerlink" href="#n" title="Permanent link"></a></h3>
@@ -8490,6 +8496,7 @@
 <p><a href="../NetworkEnableWFP/">启用 WFP</a></p>
 <p><a href="../NeutralizeLowBoxToken/">NeutralizeLowBoxToken</a></p>
 <p><a href="../NeverDelete/">从不删除</a></p>
+<p><a href="../NeverRemove/">从不移除</a></p>
 <p><a href="../NoAddProcessToJob/">NoAddProcessToJob</a></p>
 <p><a href="../NoRenameWinClass/">不重命名窗口类</a></p>
 <p><a href="../NoSandboxieConsole/">无 Sandboxie 控制台</a></p>
@@ -8593,8 +8600,10 @@
 <p><a href="../RunServiceAsSystem/">以 SYSTEM 身份运行服务</a></p>
 <p><a href="../RunServicesAsSystem/">以 SYSTEM 身份运行全部服务</a></p>
 <h3 id="s">S<a class="headerlink" href="#s" title="Permanent link"></a></h3>
+<p><a href="../SandboxRemoval/">沙盒删除与移除生命周期</a></p>
 <p><a href="../SandboxHierarchy/">沙盒层级</a></p>
 <p><a href="../SandboxMenu/">沙盒菜单</a></p>
+<p><a href="../SandboxRootsVolumeLayout/">沙盒根与卷布局</a></p>
 <p><a href="../SandboxService/">沙盒服务</a></p>
 <p><a href="../SandboxSettings/">沙盒设置</a></p>
 <p><a href="../SandboxedServices/">沙盒化服务</a></p>
@@ -8817,11 +8826,16 @@
 <p><a href="../UseSandboxieUAC/">使用 Sandboxie UAC</a></p>
 <p><a href="../UseSbieDeskHack/">使用 SbieDesk Hack</a></p>
 <p><a href="../UseSecurityMode/">使用安全模式</a></p>
+<p><a href="../UseVolumeGuidWhenNoLetter/">无驱动器号时使用卷 GUID</a></p>
+<p><a href="../UseVolumeSerialNumbers/">使用卷序列号</a></p>
 <p><a href="../UserAccountsSettings/">用户帐户设置</a></p>
 <h3 id="v">V<a class="headerlink" href="#v" title="Permanent link"></a></h3>
 <p><a href="../ViewMenu/">视图菜单</a></p>
-<p><a href="../WaitForDebuggerSilent/">WaitForDebuggerSilent</a></p>
 <h3 id="w">W<a class="headerlink" href="#w" title="Permanent link"></a></h3>
+<p><a href="../WaitForDebugger/">等待调试器</a></p>
+<p><a href="../WaitForDebuggerAll/">对所有程序等待调试器</a></p>
+<p><a href="../WaitForDebuggerCmdLine/">按命令行等待调试器</a></p>
+<p><a href="../WaitForDebuggerSilent/">静默等待调试器</a></p>
 <p><a href="../../PlusContent/WFPSupport/">WFP（Windows 过滤平台）支持</a></p>
 <p><a href="../Win32kHooks/">Win32k 钩子</a></p>
 <p><a href="../Windows8/">Windows 8</a></p>
