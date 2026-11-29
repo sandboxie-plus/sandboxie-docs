@@ -7,6 +7,10 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
 另外，还有部分功能（**）向 [Sandboxie Plus 内测计划](../PlusContent/Sandboxie-Insider.md) 计划的参与者开放。
 
 
+#### [AI Agent 连接（MCP）](ai-agent-connection.md)
+
+把本机的 AI 客户端接到 SandMan 上，排查问题时就能查看沙盒设置、正在运行的程序和诊断消息。
+
 #### [规则特异性](../PlusContent/RuleSpecificity.md) *
  - 启用此选项后，规则会根据其特异性优先排序（详细内容请参考更新日志/文档）。这样可以允许子路径具有可读写权限，而父路径依然受到保护
 

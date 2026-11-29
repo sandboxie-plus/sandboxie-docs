@@ -16,6 +16,12 @@
 
 [高级令牌设置](AdvancedTokenSettings.md)
 
+[AI Agent 管理](../PlusContent/ai-agent-administration.md)
+
+[AI Agent 连接（MCP）](../PlusContent/ai-agent-connection.md)
+
+[AI Agent 故障排除](../PlusContent/ai-agent-troubleshooting.md)
+
 [启动前警报](AlertBeforeStart.md)
 
 [警报文件夹](AlertFolder.md)
