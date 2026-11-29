@@ -20,6 +20,12 @@
 
 [AI Agent 连接（MCP）](../PlusContent/ai-agent-connection.md)
 
+[AI Agent 端点](AiAgentEndpoint.md)
+
+[AI Agent 要求确认](AiAgentRequireConfirmation.md)
+
+[AI Agent 要求配对](AiAgentRequirePairing.md)
+
 [AI Agent 故障排除](../PlusContent/ai-agent-troubleshooting.md)
 
 [启动前警报](AlertBeforeStart.md)
@@ -30,7 +36,11 @@
 
 [启动/运行访问被拒绝时警报](AlertStartRunAccessDenied.md)
 
+[允许 AI Agent](AllowAiAgent.md)
+
 [允许嵌套作业对象](AllowBoxedJobs.md)
+
+[AllowCoverTaskbar](AllowCoverTaskbar.md)
 
 [允许强制系统身份](AllowForceSystem.md)
 
@@ -40,11 +50,17 @@
 
 [允许后台打印程序打印到文件](AllowSpoolerPrintToFile.md)
 
+[AlwaysShowReminder](AlwaysShowReminder.md)
+
+[AlwaysUseWin32kHooks](AlwaysUseWin32kHooks.md)
+
 [AppContainer 令牌兼容性](AppContainerTokens.md)
 
 [外观设置](AppearanceSettings.md)
 
 [应用程序设置](ApplicationsSettings.md)
+
+[应用 ElevateCreateProcess 修复](ApplyElevateCreateProcessFix.md)
 
 [使用现代沙盒管理器界面申请支持者证书](../PlusContent/applying-supporter-certificate.md)
 
@@ -52,13 +68,19 @@
 
 [Win32 系统调用审批](ApproveWin32SysCall.md)
 
+[ARM64 与 CHPE 兼容性](Arm64ChpeCompatibility.md)
+
 [自动删除](AutoDelete.md)
+
+[AutoDeleteSnapshotTarget](AutoDeleteSnapshotTarget.md)
 
 [自动执行](AutoExec.md)
 
 [自动恢复](AutoRecover.md)
 
 [自动恢复忽略](AutoRecoverIgnore.md)
+
+[AutoRemove](AutoRemove.md)
 
 ### B
 
@@ -71,6 +93,10 @@
 ~~[阻止伪造输入](BlockFakeInput.md)~~（自 Sandboxie v4.xx 起移除）
 
 [阻止 IE 嵌入](BlockIEEmbedding.md)
+
+[BlockInterferePower](BlockInterferePower.md)
+
+[BlockInterferenceControl](BlockInterferenceControl.md)
 
 [阻止本地回环](BlockLocalLoop.md)
 
@@ -95,6 +121,12 @@
 [阻止 WinRM](BlockWinRM.md)
 
 [边框颜色](BorderColor.md)
+
+[BorderExcludeTaskbar](BorderExcludeTaskbar.md)
+
+[边框标签字体](BorderLabelFont.md)
+
+[边框标签位置](BorderLabelPosition.md)
 
 [沙盒别名](BoxAlias.md)
 
@@ -160,6 +192,8 @@
 
 [覆盖沙盒窗口](CoverBoxedWindows.md)
 
+[崩溃与调试器诊断](CrashAndDebuggerDiagnostics.md)
+
 [CPU 亲和性掩码](CpuAffinityMask.md)
 
 [CPU 速率限制](CpuRateLimit.md)
@@ -168,9 +202,13 @@
 
 [自定义区域设置/语言 ID](CustomLCID.md)
 
+[自定义进程命令行](CustomProcessCommandLine.md)
+
 ### D
 
 [默认文件夹](DefaultFolder.md)
+
+[DelayLoadDll](DelayLoadDll.md)
 
 [删除命令](DeleteCommand.md)
 
@@ -188,6 +226,12 @@
 
 [检测键盘记录器](DetectingKeyLoggers.md)
 
+[DisableBoxedWinSxS](DisableBoxedWinSxS.md)
+
+[DisableCHPE](DisableCHPE.md)
+
+[禁用自定义标题优化](DisableCustomTitleOpt.md)
+
 [禁用文件过滤器](DisableFileFilter.md)
 
 [禁用强制规则](DisableForceRules.md)
@@ -198,9 +242,15 @@
 
 [禁用 RT 黑名单](DisableRTBlacklist.md)
 
+[禁用 SbieDll](DisableSbieDll.md)
+
 [禁用 WinNt 钩子](DisableWinNtHook.md)
 
+[DisableWin32Hook](DisableWin32Hook.md)
+
 [磁盘序列号](DiskSerialNumber.md)
+
+[DllSkipHook](DllSkipHook.md)
 
 [DNS 过滤器](../PlusContent/DNSFilter.md)
 
@@ -220,6 +270,12 @@
 
 [邮件防护](EmailProtection.md)
 
+[EnableMiniDump](EnableMiniDump.md)
+
+[EnableVerboseChecks](EnableVerboseChecks.md)
+
+[EnableWin32Hook](EnableWin32Hook.md)
+
 [EnableWin32kHooks](EnableWin32kHooks.md)
 
 [启用](Enabled.md)
@@ -230,6 +286,8 @@
 
 [可展开变量](ExpandableVariables.md)
 
+[ExternalManifestHack](ExternalManifestHack.md)
+
 [外部教程](ExternalTutorials.md)
 
 ### F
@@ -237,6 +295,8 @@
 [模拟管理员权限](FakeAdminRights.md)
 
 [FakeAppContainerToken](FakeAppContainerToken.md)
+
+[伪造进程缓解策略](FakeProcessMitigations.md)
 
 [常见问题-电子邮件](FAQEmail.md)
 
@@ -302,6 +362,8 @@
 
 [帮助主题](HelpTopics.md)
 
+[HideBordersFromCapture](HideBordersFromCapture.md)
+
 [隐藏磁盘序列号](HideDiskSerialNumber.md)
 
 [隐藏固件信息](HideFirmwareInfo.md)
@@ -336,6 +398,10 @@
 
 [如何使用 WinDbg](HowToUseWinDbg.md)
 
+[IContextMenu CLSID](IContextMenuClsid.md)
+
+[IgnoreWin32HookBlacklist](IgnoreWin32HookBlacklist.md)
+
 ### I
 
 [ImDisk](../PlusContent/imdisk.md)
@@ -344,6 +410,8 @@
 
 [导入沙盒](ImportBox.md)
 
+[INI 位置](IniLocation.md)
+
 [注入 Dll](InjectDll.md)
 
 [注入 Dll64](InjectDll64.md)
@@ -351,6 +419,10 @@
 [Internet Explorer 使用技巧](InternetExplorerTips.md)
 
 [IPC 根目录](IpcRootPath.md)
+
+[Is Shadow](IsShadow.md)
+
+[Is Virtual](IsVirtual.md)
 
 [隔离机制](IsolationMechanism.md)
 
@@ -394,6 +466,8 @@
 
 [来自 Sandboxie 的消息](MessagesFromSandboxie.md)
 
+[MiniDumpFlags](MiniDumpFlags.md)
+
 [仅限管理员监视](MonitorAdminOnly.md)
 
 [MSI 安装程序豁免](MsiInstallerExemptions.md)
@@ -412,11 +486,19 @@
 
 [从不删除](NeverDelete.md)
 
+[NeverRemove](NeverRemove.md)
+
 [NoAddProcessToJob](NoAddProcessToJob.md)
+
+[不自动退出资源管理器](NoAutoExitExplorer.md)
+
+[NoParallelLoading](NoParallelLoading.md)
 
 [不重命名窗口类](NoRenameWinClass.md)
 
 [无 Sandboxie 控制台](NoSandboxieConsole.md)
+
+[NoSandboxieDesktop](NoSandboxieDesktop.md)
 
 [不启动沙盒化 RpcSs](NoSandboxieRpcSs.md)
 
@@ -466,6 +548,12 @@
 
 [对象名称查找兼容性](ObjectLookupCompatibility.md)
 
+[OnBoxDelete](OnBoxDelete.md)
+
+[OnBoxTerminate](OnBoxTerminate.md)
+
+[OnFileRecovery](OnFileRecovery.md)
+
 [开放所有系统调用](OpenAllSysCalls.md)
 
 [开放剪贴板](OpenClipboard.md)
@@ -496,6 +584,8 @@
 
 [开放窗口类](OpenWinClass.md)
 
+[OpenWndStation](OpenWndStation.md)
+
 [开放 WPAD 端点](OpenWPADEndpoint.md)
 
 [原始令牌](OriginalToken.md)
@@ -509,6 +599,8 @@
 [弹出消息日志](PopupMessageLog.md)
 
 [便携式沙盒](PortableSandbox.md)
+
+[PreferExternalManifest](PreferExternalManifest.md)
 
 [隐私问题](PrivacyConcerns.md)
 
@@ -616,11 +708,17 @@
 
 [以 SYSTEM 身份运行全部服务](RunServicesAsSystem.md)
 
+[沙盒删除与移除的生命周期](SandboxRemoval.md)
+
+[沙盒桌面与 Window Station](SandboxDesktop.md)
+
 ### S
 
 [沙盒层级](SandboxHierarchy.md)
 
 [沙盒菜单](SandboxMenu.md)
+
+[沙盒根目录与卷布局](SandboxRootsVolumeLayout.md)
 
 [沙盒服务](SandboxService.md)
 
@@ -647,6 +745,8 @@
 [Sandboxie 便携版](../PlusContent/sandboxie-portable.md)
 
 [Sandboxie 跟踪](SandboxieTrace.md)
+
+[SandMan 触发器](SandManTriggers.md)
 
 [SandboxieDrv 使用未公开的内核导出函数实现其令牌魔法](TokenMagic.md)
 
@@ -940,6 +1040,8 @@
 
 [服务程序](ServicePrograms.md)
 
+[设置隔间模式](SetCompartmentMode.md)
+
 [个人文件夹](ShellFolders.md)
 
 [运行时显示在候选沙盒列表中](ShowForRunIn.md)
@@ -971,6 +1073,12 @@
 [系统端点](SystemEndpoints.md)
 
 [系统事件日志](SystemEventLog.md)
+
+[任务栏名称](TaskbarName.md)
+
+[任务栏程序](TaskbarProgram.md)
+
+[任务栏唯一标识](TaskbarUnique.md)
 
 ### T
 
@@ -1042,7 +1150,15 @@
 
 [使用速度更改](UseChangeSpeed.md)
 
+[使用 Chrome 安全首选项变通方案](UseChromeSecurePreferencesHack.md)
+
+[使用拖放变通方案](UseDragDropHack.md)
+
 [使用驱动程序对象查找](UseDriverObjLookup.md)
+
+[使用 Electron 检测](UseElectronDetection.md)
+
+[使用伪 Shell Dispatch](UseFakeShellDispatch.md)
 
 [使用文件映像](UseFileImage.md)
 
@@ -1064,13 +1180,31 @@
 
 [使用 SbieDesk Hack](UseSbieDeskHack.md)
 
+[UseSbieWndStation](UseSbieWndStation.md)
+
 [使用安全模式](UseSecurityMode.md)
+
+[使用 Shell 通知图标代理](UseShellNotifyIconProxy.md)
+
+[UseVolumeGuidWhenNoLetter](UseVolumeGuidWhenNoLetter.md)
+
+[UseVolumeSerialNumbers](UseVolumeSerialNumbers.md)
+
+[UseWin32kFilterTable](UseWin32kFilterTable.md)
+
+[UseWin32kHooks](UseWin32kHooks.md)
 
 [用户帐户设置](UserAccountsSettings.md)
 
 ### V
 
 [视图菜单](ViewMenu.md)
+
+[WaitForDebugger](WaitForDebugger.md)
+
+[WaitForDebuggerAll](WaitForDebuggerAll.md)
+
+[WaitForDebuggerCmdLine](WaitForDebuggerCmdLine.md)
 
 [WaitForDebuggerSilent](WaitForDebuggerSilent.md)
 
