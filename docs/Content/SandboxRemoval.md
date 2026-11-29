@@ -12,11 +12,11 @@ Deleting sandbox contents and removing a sandbox definition are different operat
 
 [`AutoDelete=y`](AutoDelete.md) asks SandMan to clean the contents when it observes a previously active box reach zero running processes. The setting is off when absent. It does **not** itself remove the sandbox definition. On the normal box-close path, SandMan runs [`OnBoxTerminate`](SandManTriggers.md#onboxterminate) first, then checks `NeverDelete` and `AutoDelete`. If cleanup is eligible, [recovery](QuickRecovery.md) may offer recoverable files before deletion; cancelling that workflow stops this cleanup, while no visible recoverable files can allow it to continue silently. Recovery is not a guarantee that every valuable file will be found.
 
-If cleanup proceeds, SandMan runs [`OnBoxDelete`](SandManTriggers.md#onboxdelete) before the normal content-cleanup operation. The trigger is host-side automation, not the command that performs deletion. SandMan can run cleanup through a waiting non-queued path or through a queued job. A startup cleanup option can also invoke box-closed handling for an already empty box.
+If cleanup proceeds, SandMan runs [`OnBoxDelete`](SandManTriggers.md#onboxdelete) before the normal content-cleanup operation. The trigger is host-side automation, not the command that performs deletion. SandMan can run cleanup through a waiting non-queued path or through a queued job. The startup cleanup option can also invoke box-closed handling for a box with no running processes, even if it still contains files.
 
 ## Snapshots and cleanup results
 
-Automatic cleanup can discard only live changes and return the box to a retained active or default snapshot state. [`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md) selects that target for automatic cleanup; it does not turn on `AutoDelete`. Manual **Delete Contents** has its own snapshot choices, including whether to delete all snapshots. See [Box Snapshots](../PlusContent/BoxSnapshots.md).
+When a box has retained snapshots, automatic cleanup can discard live changes and return the box to its active or default snapshot state. Without snapshots, SandMan performs ordinary content cleanup. [`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md) selects that target for automatic cleanup; it does not turn on `AutoDelete`. Manual **Delete Contents** has its own snapshot choices, including whether to delete all snapshots. See [Box Snapshots](../PlusContent/BoxSnapshots.md).
 
 Cleanup can fail after some content has changed; it is not a transaction with guaranteed rollback. The underlying folder deletion waits for access and retries failures, but can still return an error. A snapshot restore can fail separately.
 

@@ -1,4 +1,6 @@
-# 崩溃与调试器诊断 {#crash-and-debugger-diagnostics}
+# 崩溃与调试器诊断
+
+<div id="crash-and-debugger-diagnostics"></div>
 
 Sandboxie 的崩溃转储与调试器等待选项独立于 [Sandboxie 跟踪](SandboxieTrace.md)。小型转储（minidump）设置在符合条件且未处理的崩溃之后创建文件，而调试器等待设置会在 Sandboxie DLL 初始化早期暂停匹配的进程，以便调试器可以附加。
 

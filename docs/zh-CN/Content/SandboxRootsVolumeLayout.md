@@ -1,4 +1,6 @@
-# 沙盒根与卷布局 {#sandbox-roots-and-volume-layout}
+# 沙盒根与卷布局
+
+<div id="sandbox-roots-and-volume-layout"></div>
 
 Sandboxie 为沙盒的文件容器、已挂载的注册表配置单元和命名对象命名空间分别使用独立的根。这些设置选择位置与布局；它们本身并不授予对宿主文件、注册表项或 IPC 对象的访问权。下面的路径是默认值，而不是对每个已配置沙盒的不变描述。
 

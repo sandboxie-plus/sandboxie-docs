@@ -1,4 +1,6 @@
-# 沙盒删除与移除生命周期 {#sandbox-deletion-and-removal-lifecycle}
+# 沙盒删除与移除生命周期
+
+<div id="sandbox-deletion-and-removal-lifecycle"></div>
 
 删除沙盒内容与移除沙盒定义是不同的操作。SandMan 在沙盒化应用程序之外执行这两项操作；两者都不受 Delete V1/V2 文件或注册表虚拟化设置的控制。
 
@@ -15,13 +17,13 @@
 
 [`AutoDelete=y`](AutoDelete.md) 要求 SandMan 在观察到先前活动的沙盒运行进程数归零时清理其内容。该设置缺失时处于关闭状态。它本身**不会**移除沙盒定义。在正常的沙盒关闭路径上，SandMan 先运行 [`OnBoxTerminate`](SandManTriggers.md#onboxterminate)，然后检查 `NeverDelete` 与 `AutoDelete`。如果清理符合条件，[恢复](QuickRecovery.md) 可能在删除前提供可恢复文件；取消该工作流会停止本次清理，而没有可见的可恢复文件则可能让它静默继续。恢复并不保证能找到每一个有价值的文件。
 
-如果清理继续，SandMan 会在常规内容清理操作之前运行 [`OnBoxDelete`](SandManTriggers.md#onboxdelete)。该触发器是宿主侧的自动化，而不是执行删除的命令。SandMan 可以通过等待式非队列路径或队列作业执行清理。启动清理选项也可以对已是空的沙盒调用沙盒关闭处理。
+如果清理继续，SandMan 会在常规内容清理操作之前运行 [`OnBoxDelete`](SandManTriggers.md#onboxdelete)。该触发器是宿主侧的自动化，而不是执行删除的命令。SandMan 可以通过等待式非队列路径或队列作业执行清理。启动清理选项也可以对没有正在运行的进程的沙盒执行关闭处理，即使其中仍有文件。
 
 <div id="snapshots-and-cleanup-results"></div>
 
 ## 快照与清理结果
 
-自动清理只能丢弃实时更改，并把沙盒返回到保留的活动或默认快照状态。[`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md) 为自动清理选择该目标；它不会开启 `AutoDelete`。手动的 **删除内容** 有其自身的快照选项，包括是否删除所有快照。参见 [沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)。
+如果沙盒保留了快照，自动清理可以丢弃当前未保存到快照的更改，并将沙盒恢复到活动或默认快照状态。没有快照时，SandMan 会按常规方式清理沙盒内容。[`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md) 为自动清理选择该目标；它不会开启 `AutoDelete`。手动的 **删除内容** 有其自身的快照选项，包括是否删除所有快照。参见 [沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)。
 
 清理可能在部分内容已经改变之后失败；它不是带保证回滚的事务。底层文件夹删除会等待访问权限并重试失败，但仍可能返回错误。快照还原也可能单独失败。
 
