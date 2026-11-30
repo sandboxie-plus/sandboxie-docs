@@ -1,3 +1,3 @@
 # MiniDumpFlags
 
-参见 [MiniDumpFlags](CrashAndDebuggerDiagnostics.md#minidumpflags)
+参见 [MiniDumpFlags](CrashAndDebuggerDiagnostics.md#minidumpflags)。

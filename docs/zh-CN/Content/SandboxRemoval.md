@@ -1,69 +1,85 @@
-# 沙盒删除与移除的生命周期 {#sandbox-deletion-and-removal-lifecycle}
+# 沙盒删除与移除生命周期
 
-删除沙盒内容与移除沙盒定义是两件不同的事。SandMan 都在沙盒化应用之外执行这两种操作；它们也都不受 Delete V1/V2 文件虚拟化或注册表虚拟化设置控制。
+<div id="sandbox-deletion-and-removal-lifecycle"></div>
+
+删除沙盒内容与移除沙盒定义是不同的操作。SandMan 在沙盒化应用程序之外执行这两项操作；两者都不受 Delete V1/V2 文件或注册表虚拟化设置的控制。
 
 | 操作 | 结果 |
 | --- | --- |
-| **删除内容**（清空沙盒） | 丢弃或重置沙盒中存储的改动，但保留沙盒定义。若保留了快照，最终状态可能是某个已保存的快照，而不是空目录。 |
-| **移除沙盒** | 移除沙盒定义。普通的手动移除会先处理它存储的内容；存储非空时移除可能失败。 |
+| **删除内容**（清理沙盒） | 丢弃或重置已存储的沙盒更改，同时保留沙盒定义。若保留了快照，结果状态可能是已保存的快照，而不是空目录。 |
+| **移除沙盒** | 移除沙盒定义。普通的手动移除会先处理其已存储的内容；如果存储不为空，移除可能失败。 |
 
-**文件根目录范围：** 对普通沙盒而言，**删除内容** 和 **移除沙盒** 都作用于当前解析出的文件根目录。改动 [FileRootPath](FileRootPath.md) 并不会把数据从旧根目录搬过来，所以留在那里的文件不会被这些操作清理。快速恢复扫描的是当前根目录，不是旧根目录。换根目录之前请另行处理旧根目录中的数据。
+**文件根范围：** 对于普通沙盒，**删除内容** 与 **移除沙盒** 作用于当前解析出的文件根。更改 [文件根路径](FileRootPath.md) 不会把数据从先前的根移走，因此留在那里的文件不会被这些操作清理。快速恢复扫描的是当前根，而不是先前的根。更改根之前，请单独处理旧根中的数据。
 
-## 自动清理内容
+<div id="automatic-content-cleanup"></div>
 
-[`AutoDelete=y`](AutoDelete.md) 的意思是：当 SandMan 观察到原本有活动进程的沙盒降到零个运行中进程时，就去清理其内容。不写该设置即为关闭。它本身**不会**移除沙盒定义。在正常的沙盒关闭路径上，SandMan 先运行 [`OnBoxTerminate`](SandManTriggers.md#onboxterminate)，然后检查 `NeverDelete` 和 `AutoDelete`。如果符合清理条件，[恢复](QuickRecovery.md)流程可能在删除前提供可恢复文件；取消该流程就会中止这次清理，而如果没有可见的可恢复文件，清理也可能悄悄继续下去。恢复流程并不保证一定能找出所有有价值的文件。
+## 自动内容清理
 
-如果清理照常进行，SandMan 会在常规的清理内容操作之前运行 [`OnBoxDelete`](SandManTriggers.md#onboxdelete)。该触发器是宿主侧的自动化，不是执行删除的命令。SandMan 既可以通过会等待的非排队路径执行清理，也可以通过排队任务执行。启动清理选项也可能对一个本来就空的沙盒执行“沙盒已关闭”的处理。
+[`AutoDelete=y`](AutoDelete.md) 要求 SandMan 在观察到先前活动的沙盒运行进程数归零时清理其内容。该设置缺失时处于关闭状态。它本身**不会**移除沙盒定义。在正常的沙盒关闭路径上，SandMan 先运行 [`OnBoxTerminate`](SandManTriggers.md#onboxterminate)，然后检查 `NeverDelete` 与 `AutoDelete`。如果清理符合条件，[恢复](QuickRecovery.md) 可能在删除前提供可恢复文件；取消该工作流会停止本次清理，而没有可见的可恢复文件则可能让它静默继续。恢复并不保证能找到每一个有价值的文件。
+
+如果清理继续，SandMan 会在常规内容清理操作之前运行 [`OnBoxDelete`](SandManTriggers.md#onboxdelete)。该触发器是宿主侧的自动化，而不是执行删除的命令。SandMan 可以通过等待式非队列路径或队列作业执行清理。启动清理选项也可以对没有正在运行的进程的沙盒执行关闭处理，即使其中仍有文件。
+
+<div id="snapshots-and-cleanup-results"></div>
 
 ## 快照与清理结果
 
-自动清理可以只丢弃实时改动，让沙盒回到某个保留下来的活动快照或默认快照状态。[`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md)为自动清理选择这个目标状态；它并不会打开 `AutoDelete`。手动 **删除内容** 有自己的快照选项，包括是否删除所有快照。参见[沙盒快照](../PlusContent/BoxSnapshots.md)。
+如果沙盒保留了快照，自动清理可以丢弃当前未保存到快照的更改，并将沙盒恢复到活动或默认快照状态。没有快照时，SandMan 会按常规方式清理沙盒内容。[`AutoDeleteSnapshotTarget`](AutoDeleteSnapshotTarget.md) 为自动清理选择该目标；它不会开启 `AutoDelete`。手动的 **删除内容** 有其自身的快照选项，包括是否删除所有快照。参见 [沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)。
 
-清理可能在一部分内容已经改动之后失败；它不是带保证回滚的事务。底层的文件夹删除会等待访问机会并重试失败，但仍可能返回错误。快照还原也可能单独失败。
+清理可能在部分内容已经改变之后失败；它不是带保证回滚的事务。底层文件夹删除会等待访问权限并重试失败，但仍可能返回错误。快照还原也可能单独失败。
 
 <div id="automatic-definition-removal"></div>
 
 ## 自动移除定义
 
-`AutoRemove=y` 是另一个独立的沙盒设置。SandMan 在内容清理完成后的处理阶段会参考它，随后尝试移除定义。它本身不会在沙盒关闭时启动清理：如果 `AutoDelete=n`，仅关闭最后一个进程并不会移除沙盒。不过之后手动执行的一次 SandMan 清理，也可能走到同一处移除环节。
+`AutoRemove=y` 是一项独立的沙盒设置。SandMan 在处理内容清理完成时查询它，然后尝试移除定义。它本身不会在沙盒关闭时启动清理：在 `AutoDelete=n` 时，仅关闭最后一个进程不会移除沙盒。不过，之后的手动 SandMan 清理仍可到达同一移除转换点。
 
-新建沙盒向导中的 **使用后移除** 选项会**同时**写入 `AutoDelete=y` 和 `AutoRemove=y`。在清理后存储变空的常规情形下，这等于把内容清理与定义移除配成一对。保留快照的清理可能让存储仍然存在，此时底层的移除操作会拒绝移除定义。
+新建沙盒向导的 **使用后删除** 选项会**同时**写入 `AutoDelete=y` 与 `AutoRemove=y`。在普通清理使存储清空的情况下，这会把内容清理与定义移除配对。保留快照的清理可能使存储仍然存在，此时底层移除操作会拒绝移除定义。
 
-不要把清理和移除当成“全有或全无”的事务。排队清理任务失败时不会走到 `BoxCleaned` 完成环节；而非排队的等待路径即使清理进度报告了错误，仍可能尝试 `AutoRemove` 环节。底层的普通移除仍然会拒绝存储非空的沙盒。在断定定义或数据已经消失之前，请先核对实际结果。
+不要把清理与移除当作全有或全无的事务。失败的队列清理作业不会到达 `BoxCleaned` 完成转换点；非队列的等待路径即使其清理进度报告错误，也可能尝试 `AutoRemove` 转换。底层普通移除仍会拒绝存储非空的沙盒。在假定定义或数据已消失之前，请检查实际结果。
 
 <div id="protection-settings"></div>
 
 ## 保护设置
 
-`NeverDelete=y` 会阻止自动清理内容，普通的完整清理路径和排队清理路径都会检查它。`NeverRemove=y` 守护的是 SandMan 常规的手动 **移除沙盒** 操作。两者保护的是不同操作，也都不是文件系统访问控制。
+`NeverDelete=y` 阻止自动内容清理，并会被普通完整清理与队列清理路径检查。`NeverRemove=y` 保护正常的手动 SandMan **移除沙盒** 操作。它们保护不同的操作，且都不是文件系统访问控制。
 
-在 **沙盒选项 > 文件选项 > 沙盒删除选项** 中，三态的 **保护此沙盒不被删除或清空** 复选框对应关系如下：
+在 **沙盒选项 > 文件选项 > 沙盒删除选项** 中，三态的 **保护此沙盒免受删除或清空** 复选框映射如下：
 
 | 复选框 | 保存的设置 | 含义 |
 | --- | --- | --- |
-| 勾选 | `NeverDelete=y`、`NeverRemove=y` | 通过各自的常规路径保护内容与定义。 |
-| 半选 | `NeverRemove=y`；`NeverDelete` 关闭 | 通过手动移除保护定义，但允许常规的内容清理。 |
-| 不勾选 | 两者都关闭 | 两项保护都未选中。 |
+| 已勾选 | `NeverDelete=y`, `NeverRemove=y` | 通过各自的正常路径保护内容与定义。 |
+| 部分勾选 | `NeverRemove=y`；`NeverDelete` 关闭 | 通过手动移除保护定义，但允许普通内容清理。 |
+| 未勾选 | 两者均关闭 | 未选择任何保护。 |
 
-这些保护都有路径上的局限。对普通沙盒来说，`NeverDelete` 可能挡掉手动移除所需的清理。在非排队的手动清理路径中，`OnBoxDelete` 命令可能在常规完整清理的守卫拒绝受保护沙盒之前就先执行。该路径也可能不经过那道 `NeverDelete` 守卫而选中一个保留下来的快照；移除未挂载的映像型沙盒还有另一条特殊路径。所以不要把 `NeverDelete` 当作万能的数据保全承诺。反过来说，清理之后当前的 `AutoRemove` 环节**不会**查询 `NeverRemove`，尽管常规的手动移除会查询它。因此手工把 `AutoRemove=y` 与 `NeverRemove=y` 配在一起，在自动和手动两条路径上的结果并不相同。
+这些保护有路径特定的限制。对于普通沙盒，`NeverDelete` 可能阻止手动移除所需的清理。在非队列的手动清理路径中，`OnBoxDelete` 命令可能在普通完整清理守卫拒绝受保护沙盒之前运行。该路径还可以在不经过该 `NeverDelete` 守卫的情况下选择保留的快照；对未挂载的映像支持型沙盒的移除还有另一条特殊路径。不要把 `NeverDelete` 当作通用的数据保全保证。反过来，当前清理之后的 `AutoRemove` 转换**不会**查询 `NeverRemove`，尽管正常的手动移除会。因此，手写组合 `AutoRemove=y` 与 `NeverRemove=y` 在自动与手动路径上的结果不同。
+
+<div id="manual-actions"></div>
 
 ## 手动操作
 
-执行 **删除内容** 时，SandMan 会按自己的偏好请求确认或给出恢复窗口，终止正在运行的沙盒化进程，然后启动常规的或能识别快照的内容清理。适用时，`OnBoxDelete` 会在这次清理之前运行。定义通常会保留，但如果 `AutoRemove=y`，清理之后可能接着发起一次移除尝试。
+对于 **删除内容**，SandMan 会根据其偏好请求确认或提供恢复窗口，终止正在运行的沙盒化进程，并启动普通或感知快照的内容清理。`OnBoxDelete` 在适用时先于该清理运行。定义通常会保留，但 `AutoRemove=y` 可以在清理之后发起后续的移除尝试。
 
-执行 **移除沙盒** 时，SandMan 会请求确认，处理已挂载的映像存储，对普通沙盒检查 `NeverRemove`，然后以移除模式请求清理，最后再移除定义。这种直接移除模式不会运行 `OnBoxDelete`。普通移除要求存储为空；清理失败或仍有映像残留都可能导致定义无法移除。内部的临时／影子对象走另一条路径，不是普通用户能接触的配置选项。
+对于 **移除沙盒**，SandMan 会请求确认、处理已挂载的映像存储、对普通沙盒检查 `NeverRemove`，并在移除定义之前以移除模式请求清理。此直接移除模式不运行 `OnBoxDelete`。普通移除要求存储为空；清理失败或残留映像可能阻止定义移除。内部临时/影子对象有单独的路径，不是普通的面向用户配置选项。
+
+<div id="configuration-and-applying-changes"></div>
 
 ## 配置与应用更改
 
-这些都是沙盒生命周期设置，不是按映像或程序限定的资源规则。目前 `AutoDelete`、`AutoRemove`、`NeverDelete` 和 `NeverRemove` 在 SandMan 中的布尔读取方直接读沙盒的值，缺失时按 `n` 处理；它们的调用不会请求 `GlobalSettings` 或模板回退。`AutoDeleteSnapshotTarget` 则在自动清理开始时从有效配置（包括适用的全局值和模板值）中读取。这些生命周期开关在对应的沙盒关闭、清理或手动移除事件发生时才会评估，因此改动它们通常不需要重启沙盒化进程、服务或 Windows。
+这些是沙盒生命周期设置，不是映像限定或进程限定的资源规则。当前 SandMan 中 `AutoDelete`、`AutoRemove`、`NeverDelete` 与 `NeverRemove` 的布尔值使用方直接读取沙盒值，缺失时使用 `n`；它们的调用不请求 `GlobalSettings` 或模板回退。`AutoDeleteSnapshotTarget` 在自动清理开始时从有效配置读取，包括适用的全局/模板值。生命周期开关在其对应的沙盒关闭、清理或手动移除事件中求值，因此更改它们通常不需要重启沙盒化进程、服务或 Windows。
+
+<div id="sandboxie-plus-and-classic"></div>
 
 ## Sandboxie Plus 与 Classic
 
-本页描述的是 SandMan 当前的行为。较早的[删除设置](DeleteSettings.md)页面保留了 Sandboxie Control / Classic 的界面说明。Classic 的 [`DeleteCommand`](DeleteCommand.md)选定的是它旧式的删除命令，与 SandMan 清理前的 `OnBoxDelete` 触发器仍然是两回事。
+本页描述当前 SandMan 的行为。较早的 [删除设置](DeleteSettings.md) 页面保留了 Sandboxie Control / Classic 界面。Classic 的 [`DeleteCommand`](DeleteCommand.md) 选择其旧有的删除命令，与 SandMan 清理前的 `OnBoxDelete` 触发器仍然是两回事。
+
+<div id="version-history"></div>
 
 ## 版本历史
 
-较早的 `AutoDelete` 和 `NeverDelete` 在当前设置元数据中并没有确立的引入版本。`AutoRemove` 在 Sandboxie Plus 1.7.1 中加入；`NeverRemove` 在 1.10.1 中加入；`AutoDeleteSnapshotTarget` 在 1.18.2 中加入。这些版本号并不意味着完整的生命周期或 Classic 界面是从那些版本才开始的。
+较早的 `AutoDelete` 与 `NeverDelete` 设置在当前的设置元数据中没有确定的引入版本。`AutoRemove` 在 Sandboxie Plus 1.7.1 中加入；`NeverRemove` 在 1.10.1 中加入；`AutoDeleteSnapshotTarget` 在 1.18.2 中加入。这些版本并不意味着完整的生命周期或 Classic 界面始于这些发行版。
+
+<div id="related-pages"></div>
 
 ## 相关页面
 
@@ -73,5 +89,5 @@
 - [删除设置](DeleteSettings.md)
 - [删除沙盒](DeleteSandbox.md)
 - [快速恢复](QuickRecovery.md)
-- [SandMan 触发器](SandManTriggers.md)
-- [沙盒快照](../PlusContent/BoxSnapshots.md)
+- [SandMan Triggers](SandManTriggers.md)
+- [沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)

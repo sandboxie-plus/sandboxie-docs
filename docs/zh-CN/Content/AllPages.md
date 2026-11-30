@@ -72,7 +72,7 @@
 
 [自动删除](AutoDelete.md)
 
-[AutoDeleteSnapshotTarget](AutoDeleteSnapshotTarget.md)
+[自动删除快照目标](AutoDeleteSnapshotTarget.md)
 
 [自动执行](AutoExec.md)
 
@@ -80,7 +80,7 @@
 
 [自动恢复忽略](AutoRecoverIgnore.md)
 
-[AutoRemove](AutoRemove.md)
+[自动移除](AutoRemove.md)
 
 ### B
 
@@ -270,11 +270,9 @@
 
 [邮件防护](EmailProtection.md)
 
-[EnableMiniDump](EnableMiniDump.md)
+[启用小型转储](EnableMiniDump.md)
 
-[EnableVerboseChecks](EnableVerboseChecks.md)
-
-[EnableWin32Hook](EnableWin32Hook.md)
+[启用详细的卷检查](EnableVerboseChecks.md)
 
 [EnableWin32kHooks](EnableWin32kHooks.md)
 
@@ -466,7 +464,7 @@
 
 [来自 Sandboxie 的消息](MessagesFromSandboxie.md)
 
-[MiniDumpFlags](MiniDumpFlags.md)
+[小型转储标志](MiniDumpFlags.md)
 
 [仅限管理员监视](MonitorAdminOnly.md)
 
@@ -486,7 +484,7 @@
 
 [从不删除](NeverDelete.md)
 
-[NeverRemove](NeverRemove.md)
+[从不移除](NeverRemove.md)
 
 [NoAddProcessToJob](NoAddProcessToJob.md)
 
@@ -714,11 +712,13 @@
 
 ### S
 
+[沙盒删除与移除生命周期](SandboxRemoval.md)
+
 [沙盒层级](SandboxHierarchy.md)
 
 [沙盒菜单](SandboxMenu.md)
 
-[沙盒根目录与卷布局](SandboxRootsVolumeLayout.md)
+[沙盒根与卷布局](SandboxRootsVolumeLayout.md)
 
 [沙盒服务](SandboxService.md)
 
@@ -1184,15 +1184,9 @@
 
 [使用安全模式](UseSecurityMode.md)
 
-[使用 Shell 通知图标代理](UseShellNotifyIconProxy.md)
+[无驱动器号时使用卷 GUID](UseVolumeGuidWhenNoLetter.md)
 
-[UseVolumeGuidWhenNoLetter](UseVolumeGuidWhenNoLetter.md)
-
-[UseVolumeSerialNumbers](UseVolumeSerialNumbers.md)
-
-[UseWin32kFilterTable](UseWin32kFilterTable.md)
-
-[UseWin32kHooks](UseWin32kHooks.md)
+[使用卷序列号](UseVolumeSerialNumbers.md)
 
 [用户帐户设置](UserAccountsSettings.md)
 
@@ -1200,15 +1194,15 @@
 
 [视图菜单](ViewMenu.md)
 
-[WaitForDebugger](WaitForDebugger.md)
-
-[WaitForDebuggerAll](WaitForDebuggerAll.md)
-
-[WaitForDebuggerCmdLine](WaitForDebuggerCmdLine.md)
-
-[WaitForDebuggerSilent](WaitForDebuggerSilent.md)
-
 ### W
+
+[等待调试器](WaitForDebugger.md)
+
+[对所有程序等待调试器](WaitForDebuggerAll.md)
+
+[按命令行等待调试器](WaitForDebuggerCmdLine.md)
+
+[静默等待调试器](WaitForDebuggerSilent.md)
 
 [WFP（Windows 过滤平台）支持](../PlusContent/WFPSupport.md)
 

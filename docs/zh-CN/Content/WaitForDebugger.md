@@ -1,3 +1,3 @@
 # WaitForDebugger
 
-参见 [WaitForDebugger](CrashAndDebuggerDiagnostics.md#waitfordebugger)
+参见 [WaitForDebugger](CrashAndDebuggerDiagnostics.md#waitfordebugger)。

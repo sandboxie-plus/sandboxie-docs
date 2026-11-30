@@ -1,3 +1,3 @@
 # EnableMiniDump
 
-参见 [EnableMiniDump](CrashAndDebuggerDiagnostics.md#enableminidump)
+参见 [EnableMiniDump](CrashAndDebuggerDiagnostics.md#enableminidump)。
