@@ -29,6 +29,32 @@ Content examples, not mandatory layouts: `docs/Content/AlertBeforeStart.md`
 `docs/Content/SBIE1301.md` (message), and `docs/Content/KnownConflicts.md`
 (troubleshooting). Follow the existing reference for CLI/API pages.
 
+## Promoting forwarding placeholders
+
+When authorized to convert a forwarding placeholder into a substantive standalone
+reference, inspect the placeholder, its target grouped page, citations, and incoming
+links. Reuse or adapt accurate explanations, examples, warnings, media, and evidence
+under [Page structure](#page-structure) and the applicable authoring/source-verification
+requirements.
+
+Treat the standalone page as the primary reference for detailed subject-specific
+behavior and, where applicable, syntax, accepted values, usage, defaults, availability,
+limitations, GUI mapping, and version history. Keep the grouped page authoritative
+for architectural context, comparisons, interactions, and material needed to
+understand the grouped topic.
+
+Where appropriate, replace redundant subject-specific details in the grouped page
+with a concise explanation and a link to the standalone reference. Retain overlapping
+information when needed for the grouped topic to remain understandable independently;
+do not require elimination of all duplication.
+
+Preserve published paths, headings, and fragments, including the original grouped-page
+target. Inspect affected incoming links, indexes, navigation, redirects, and localized
+references. Do not expand unrelated placeholders or restructure unrelated sections.
+
+Report significant content moved, retained, or removed, and explain deliberate
+duplication.
+
 ## Callouts, related pages and evidence
 
 Use ordinary prose unless a callout changes what the reader should notice or
