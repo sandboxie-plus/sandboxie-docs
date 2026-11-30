@@ -26,4 +26,16 @@ _BorderColor_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置。�
 
 当 [沙盒管理器](SandboxieControl.md) 未运行时，不会绘制边框。
 
+<div id="sandman-interface"></div>
+
+## SandMan 界面
+
+当前控件位于：
+
+**沙盒选项 > 常规选项 > 沙盒边框（Box Border）**
+
+这一页提供边框模式、颜色、宽度、不透明度、标签位置、仅显示标签选项与标签大小控件。对位于窗口外侧的模式，**最大化或贴靠时显示在窗口内侧** 启用 _BorderInsideMaximized_。它的工具提示说明：会被显示器边缘裁掉的外侧边框，改而在最大化或贴靠的窗口内侧绘制。
+
+Sandboxie Plus 1.19.1 把这些控件从 **沙盒选项** 移到了独立的 **沙盒边框** 页。沙盒图标与自定义颜色控件仍在 **沙盒选项** 的 **外观** 分组下。
+
 相关 [沙盒管理器](SandboxieControl.md) 设置：[沙盒设置 > 外观](AppearanceSettings.md)

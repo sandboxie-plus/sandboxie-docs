@@ -87,7 +87,7 @@ AlertBeforeStart=y
 
 ## 沙盒选项
 
-在 Sandboxie Plus 中，打开 **沙盒选项 > 程序控制 > 启动限制** 并使用：
+在 Sandboxie Plus 中，打开 **沙盒选项 > 启动限制** 并使用：
 
 **在从外部源启动沙盒中的进程之前显示弹出警告**
 
