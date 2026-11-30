@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseSbieDeskHack 自 1.1.2 / 5.56.2 起可供更多进程使用，用于解决 Sandboxie 受限令牌下部分窗口对象安全信息查询和桌面创建操作的兼容性问题。它是 Sandboxie Ini 中的一项设置，默认启用，支持整个沙盒和按程序映像配置。12">
       
       
       
@@ -7948,25 +7948,110 @@
 
 
 <h1 id="sbiedesk-hack">使用 SbieDesk Hack<a class="headerlink" href="#sbiedesk-hack" title="Permanent link"></a></h1>
-<p><em>UseSbieDeskHack</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置。</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">y</span>
+<p><code>UseSbieDeskHack</code> 自 1.1.2 / 5.56.2 起可供更多进程使用，用于解决 Sandboxie 受限令牌下部分窗口对象安全信息查询和桌面创建操作的兼容性问题。它是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项设置，默认启用，支持整个沙盒和按程序映像配置。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p><code>UseSbieDeskHack=(y|n)</code></p>
+<p><code>UseSbieDeskHack=&lt;program&gt;,(y|n)</code></p>
+<ul>
+<li><code>y</code> 启用由此设置控制的兼容性处理。没有匹配的配置覆盖时，这是默认值。</li>
+<li><code>n</code> 对相应程序禁用这些处理，但下文所述的内置例外仍可能生效。</li>
+<li><code>&lt;program&gt;</code> 指定可执行程序映像，例如 <code>program.exe</code>。映像匹配还支持进程组、通配符和否定选择器。匹配的正向映像或进程组规则优先于否定规则，后者优先于匹配所有程序的 <code>*</code> 选择器或不带选择器的值；优先级相同时，以配置枚举顺序中较后的条目为准。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+</ul>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在一个沙盒中禁用通用兼容性处理：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>一个现在默认对所有进程启用的桌面对象解决方案。</p>
-<p><strong>技术细节</strong></p>
-<p>这是一个用于所有进程的桌面对象解决方案。</p>
-<p>它最初是为了解决延迟加载导致的无尽回调问题（无限递归问题已在 0.4.0 / 5.43 版本中解决）。</p>
-<p>现在默认启用。这使 Electron 应用程序无需设置"SpecialImage=chrome,program.exe"选项即可运行。</p>
-<p>相关 Sandboxie Plus 设置：沙盒选项 &gt; 各种选项 &gt; 兼容性 &gt; 对所有进程使用桌面对象变通方案</p>
+<p>或者保留默认启用的行为，仅对一个可执行程序禁用：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">program.exe,n</span>
+</span></code></pre></div>
+<p>修改后，重新启动受影响的应用程序或其沙盒进程树。此设置既影响钩子的安装，也影响运行时重试。</p>
+<div id="security-information-queries"></div>
+
+<h2 id="_3">安全信息查询<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>对于部分失败的窗口对象 DACL 查询，Sandboxie 可以使用其虚拟窗口站重试。这仅涉及特定的 <code>GetSecurityInfo</code> 和相关 NTMARTA 兼容性路径，并非重定向所有安全描述符请求。对于内部识别为特定浏览器映像类型的进程，还存在范围有限的 <code>SetSecurityInfo</code> 兼容性处理；它不会让所有操作都返回成功。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="desktop-creation"></div>
+
+<h2 id="_4">桌面创建<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p><code>CreateDesktopA/W</code> 包装函数按以下顺序处理：<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<ol>
+<li>调用原生 Windows API，成功后立即返回。</li>
+<li>如果虚拟窗口站可用，临时切换到该窗口站并使用原始参数重试。此重试不受 <code>UseSbieDeskHack</code> 控制。</li>
+<li>如果仍然失败，且此设置或内置映像例外允许，则将设备、显示模式和安全属性参数设为 null 后重试。</li>
+<li>如果此前保存了原窗口站，则恢复它。返回成功创建的桌面句柄，或进入 Sandboxie 的最终兼容性回退路径。</li>
+</ol>
+<p>最终回退路径会记录失败并返回事件句柄，而不是真正的桌面句柄。应用程序不得将其视为成功创建了可用的 Windows 桌面。禁用此设置不会移除该最终回退路径。<sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>此钩子组没有安装对应的 <code>CreateDesktopEx</code> 钩子。对于通常的 <code>Default</code> 路径，独立的 <code>OpenDesktop</code> 包装函数可以返回真实交互式桌面的复制句柄；该行为不受此设置控制。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>对于内部识别为 Chrome、Firefox 或 Acrobat Reader 映像类型的进程，<code>UseSbieDeskHack=n</code> 不会禁用所有相关兼容性处理。这些内置例外独立于配置值。<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+</div>
+<p>启用 <a href="OpenWndStation.html">OpenWndStation</a> 时，不会安装通常的桌面钩子组及相关安全信息钩子。应用程序隔离舱模式也会绕过通常的桌面钩子组。此选项不会恢复这些路径。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div id="sandbox-options"></div>
+
+<h2 id="_5">沙盒选项<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>在 SandMan 中，打开<strong>沙盒选项 &gt; 各种选项 &gt; 兼容性</strong>，使用：</p>
+<p><strong>对所有进程应用桌面对象解决方案</strong>（英文：<strong>Use desktop object workaround for all processes</strong>）<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<p>该复选框默认选中。取消选中会写入 <code>UseSbieDeskHack=n</code>；选中则移除沙盒中不带程序选择器的值，而不是写入 <code>y</code>。按映像配置的条目会保留，继承的配置值可能因此生效。SandMan 也支持对此选项按程序映像编辑。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<p>运行时支持位于 Sandboxie 的共享组件中；存在此 SandMan 控件不代表 Sandboxie Control 经典界面中也有对应控件。</p>
+<div id="version-history"></div>
+
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<ul>
+<li><strong>在 1.8.2 / 5.63.2 中变更：</strong> 默认启用。<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
+</ul>
+<div id="related-pages"></div>
+
+<h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<ul>
+<li><a href="SandboxDesktop.html">沙盒桌面与窗口站</a></li>
+<li><a href="OpenWndStation.html">OpenWndStation</a></li>
+<li><a href="UseSbieWndStation.html">Use Sbie Window Station</a></li>
+<li><a href="SpecialImage.html">Special Image</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L2761-L2772">1.1.2 / 5.56.2 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L508-L547">ADVAPI security-information wrappers</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L733-L769">NTMARTA security-information wrappers</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253">ADVAPI hook initialization</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688">NTMARTA hook initialization</a>, 1.19.1 / 5.74.1.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L257-L315">Image-selector matching and priority</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L418-L450">effective-value selection</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L657-L750">CreateDesktopA/W retries and final fallback</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L280">Hook selection</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L755-L850">OpenDesktop handling</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>界面译文来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/e68df2f9564c396c749dbaf122b6fb3735a439c1/SandboxiePlus/SandMan/sandman_zh_CN.ts">当前上游简体中文 Qt 目录</a>，<code>OptionsWindow</code> 上下文中的已完成译文。这一目录修订用于核对界面用语，不改变本文依据的英文内容及运行时版本。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L74-L75">SandMan image-aware option</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L204-L205">loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L450-L451">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>来源： <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L2034-L2048">1.8.2 / 5.63.2 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

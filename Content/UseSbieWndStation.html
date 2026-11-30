@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseSbieWndStation, available since 0.7.3 / 5.49.5, lets Sandboxie return its dummy Window Station when an application&#x27;s CreateWindowStationA/W call fails. It is a compatibility setting in Sandboxie Ini, enabled by default, with box-wide and per-image forms.12">
       
       
       
@@ -7948,13 +7948,89 @@
 
 
 <h1 id="usesbiewndstation">UseSbieWndStation<a class="headerlink" href="#usesbiewndstation" title="Permanent link"></a></h1>
-<p>See <a href="SandboxDesktop.html#usesbiewndstation"><code>UseSbieWndStation</code></a></p>
+<p><code>UseSbieWndStation</code>, available since 0.7.3 / 5.49.5, lets Sandboxie return its dummy Window Station when an application's <code>CreateWindowStationA/W</code> call fails. It is a compatibility setting in <a href="SandboxieIni.html">Sandboxie Ini</a>, enabled by default, with box-wide and per-image forms.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>UseSbieWndStation=(y|n)</code></p>
+<p><code>UseSbieWndStation=&lt;program&gt;,(y|n)</code></p>
+<ul>
+<li><code>y</code> allows the dummy-station fallback. This is the default when no matching configuration overrides it.</li>
+<li><code>n</code> disables the setting-controlled fallback for the affected programs, subject to the built-in exceptions below.</li>
+<li><code>&lt;program&gt;</code> selects an executable image, for example <code>program.exe</code>. The image-aware reader also supports process groups, wildcards, and negated selectors. A matching positive image/group rule takes priority over a negated rule, which takes priority over an all-program <code>*</code> selector or unqualified value; later entries of equal priority in the configuration enumeration win.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+</ul>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>Disable the general fallback in one sandbox:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseSbieWndStation</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>Or keep the enabled default and disable it only for one executable:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseSbieWndStation</span><span class="o">=</span><span class="s">program.exe,n</span>
+</span></code></pre></div>
+<p>Restart affected applications after changing the setting so the dummy objects and hooks have a predictable initialization state.</p>
+<h2 id="compatibility-behavior-and-limits">Compatibility behavior and limits<a class="headerlink" href="#compatibility-behavior-and-limits" title="Permanent link"></a></h2>
+<p>The <code>CreateWindowStationA/W</code> wrappers first call the real Windows API. If it succeeds, they return the newly created Window Station unchanged. Only after failure do they return the dummy Window Station, and only if that handle is available and the setting or a built-in exception permits it. Otherwise the wrapper logs the failure and returns a null handle.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>The dummy station is a real, non-interactive Windows object. This setting does not:</p>
+<ul>
+<li>force every process onto that station;</li>
+<li>create a permanent Window Station unique to each sandbox;</li>
+<li>control the <code>CreateDesktop</code> retry path;</li>
+<li>change the process token or Job Object UI limits.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>UseSbieWndStation=n</code> does not disable this fallback for processes internally classified as Chrome or Firefox image types. Those exceptions are separate from the setting.<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+</div>
+<p>With <a href="OpenWndStation.html">OpenWndStation</a> enabled, the normal Desktop and Window Station hook group is not installed, so this setting does not restore that wrapper path. Application Compartment mode also skips that group.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>See <a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a> for how the dummy objects relate to normal GUI initialization. <a href="UseSbieDeskHack.html">UseSbieDeskHack</a> controls different compatibility workarounds.</p>
+<h2 id="sandbox-options">Sandbox Options<a class="headerlink" href="#sandbox-options" title="Permanent link"></a></h2>
+<p>In SandMan, open <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> and use:</p>
+<p><strong>Emulate sandboxed window station for all processes</strong></p>
+<p>The label is broader than the implemented behavior: the setting primarily controls the fallback after <code>CreateWindowStation</code> failure, not the normal Window Station of every process.</p>
+<p>The checkbox is checked by default. Clearing it writes <code>UseSbieWndStation=n</code>; checking it removes the unqualified box value instead of writing <code>y</code>. Image-specific entries remain, and inherited values can become effective. SandMan also supports image-aware editing for this option.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>The runtime support is shared by Sandboxie components; this SandMan control does not establish UI parity with Sandboxie Control Classic.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.0.6 / 5.55.6:</strong> Enabled by default.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></li>
+</ul>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<ul>
+<li><a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a></li>
+<li><a href="OpenWndStation.html">OpenWndStation</a></li>
+<li><a href="UseSbieDeskHack.html">Use Sbie Desk Hack</a></li>
+<li><a href="SpecialImage.html">Special Image</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L3925-L3928">0.7.3 / 5.49.5 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L614-L649">CreateWindowStationA/W wrappers and enabled fallback default</a>, 1.19.1 / 5.74.1.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L257-L315">Image-selector matching and priority</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L418-L450">effective-value selection</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L250">Desktop and Window Station hook initialization</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L74-L75">SandMan image-aware option</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L204-L205">loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L450-L451">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L3173-L3184">1.0.6 / 5.55.6 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

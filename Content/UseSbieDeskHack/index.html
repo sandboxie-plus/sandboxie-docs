@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseSbieDeskHack remains a supported Sandboxie compatibility setting, but its current behavior is documented together with Sandboxie&#x27;s Desktop and Window Station architecture.">
+        <meta name="description" content="UseSbieDeskHack, available for broader process use since 1.1.2 / 5.56.2, enables compatibility workarounds for selected Window-object security queries and Desktop creation under Sandboxie&#x27;s restricted token. It is a setting in Sandboxie Ini, enabled by default, with box-wide and per-image forms.12">
       
       
       
@@ -7948,12 +7948,84 @@
 
 
 <h1 id="use-sbiedesk-hack">Use SbieDesk Hack<a class="headerlink" href="#use-sbiedesk-hack" title="Permanent link"></a></h1>
-<p><code>UseSbieDeskHack</code> remains a supported Sandboxie compatibility setting, but its current behavior is documented together with Sandboxie's Desktop and Window Station architecture.</p>
-<p><a href="../SandboxDesktop/">See Sandbox Desktop and Window Station</a>.</p>
-<p>The setting is enabled by default and can also be configured for individual executable images:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">n</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">program.exe,n</span>
+<p><code>UseSbieDeskHack</code>, available for broader process use since 1.1.2 / 5.56.2, enables compatibility workarounds for selected Window-object security queries and Desktop creation under Sandboxie's restricted token. It is a setting in <a href="../SandboxieIni/">Sandboxie Ini</a>, enabled by default, with box-wide and per-image forms.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>UseSbieDeskHack=(y|n)</code></p>
+<p><code>UseSbieDeskHack=&lt;program&gt;,(y|n)</code></p>
+<ul>
+<li><code>y</code> enables the setting-controlled workarounds. This is the default when no matching configuration overrides it.</li>
+<li><code>n</code> disables those workarounds for the affected programs, subject to built-in exceptions below.</li>
+<li><code>&lt;program&gt;</code> selects an executable image, for example <code>program.exe</code>. The image-aware reader also supports process groups, wildcards, and negated selectors. Positive image/group rules take priority over negated rules, then all-program <code>*</code> selectors or unqualified values; later entries of equal priority in the configuration enumeration win.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+</ul>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>Disable the general workaround in one sandbox:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
+<p>Or keep the enabled default and disable it only for one executable:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">program.exe,n</span>
+</span></code></pre></div>
+<p>Restart affected applications or their sandboxed process tree after changing this setting. It affects hook installation as well as runtime retries.</p>
+<h2 id="security-information-queries">Security-information queries<a class="headerlink" href="#security-information-queries" title="Permanent link"></a></h2>
+<p>Sandboxie can retry selected failed Window-object DACL queries against its dummy Window Station. This covers specific <code>GetSecurityInfo</code> and related NTMARTA compatibility paths, not every security-descriptor request. Narrow <code>SetSecurityInfo</code> handling also exists for selected internally classified browser images; it is not universal fake-success behavior.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="desktop-creation">Desktop creation<a class="headerlink" href="#desktop-creation" title="Permanent link"></a></h2>
+<p>The <code>CreateDesktopA/W</code> wrappers follow this sequence:<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<ol>
+<li>Call the normal Windows API and return immediately if it succeeds.</li>
+<li>If a dummy Window Station is available, temporarily switch to it and retry the original call. This retry does not depend on <code>UseSbieDeskHack</code>.</li>
+<li>If the call still fails and the setting or a built-in image exception applies, retry with null device, display-mode, and security-attribute parameters.</li>
+<li>Restore the previous Window Station when one was saved. Return a successful Desktop handle or use Sandboxie's final compatibility fallback.</li>
+</ol>
+<p>The final fallback logs the failure and returns an event handle rather than a real Desktop handle. Applications must not interpret it as successful creation of a usable Windows Desktop. Disabling this setting does not remove that final fallback.<sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>Sandboxie does not install an equivalent <code>CreateDesktopEx</code> hook in this hook group. The separate <code>OpenDesktop</code> wrapper can return a duplicated handle to the real interactive Desktop for the normal <code>Default</code> path; it is not controlled by this setting.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>UseSbieDeskHack=n</code> does not disable every related workaround for processes internally classified as Chrome, Firefox, or Acrobat Reader image types. Those built-in exceptions are independent of the configured value.<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+</div>
+<p>With <a href="../OpenWndStation/">OpenWndStation</a> enabled, the normal Desktop hook group and the relevant security-information hooks are not installed. Application Compartment mode also bypasses the normal Desktop hook group. This option does not restore either path.<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="sandbox-options">Sandbox Options<a class="headerlink" href="#sandbox-options" title="Permanent link"></a></h2>
+<p>In SandMan, open <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> and use:</p>
+<p><strong>Use desktop object workaround for all processes</strong></p>
+<p>The checkbox is checked by default. Clearing it writes <code>UseSbieDeskHack=n</code>; checking it removes the unqualified box value instead of writing <code>y</code>. Image-specific entries remain, and inherited values can become effective. SandMan also supports image-aware editing for this option.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<p>The runtime support is shared by Sandboxie components; this SandMan control does not establish an equivalent control in Sandboxie Control Classic.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.8.2 / 5.63.2:</strong> Enabled by default.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></li>
+</ul>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../SandboxDesktop/">Sandbox Desktop and Window Station</a></li>
+<li><a href="../OpenWndStation/">OpenWndStation</a></li>
+<li><a href="../UseSbieWndStation/">Use Sbie Window Station</a></li>
+<li><a href="../SpecialImage/">Special Image</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L2761-L2772">1.1.2 / 5.56.2 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L508-L547">ADVAPI security-information wrappers</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L733-L769">NTMARTA security-information wrappers</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253">ADVAPI hook initialization</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688">NTMARTA hook initialization</a>, 1.19.1 / 5.74.1.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L257-L315">Image-selector matching and priority</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/config.c#L418-L450">effective-value selection</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L657-L750">CreateDesktopA/W retries and final fallback</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L280">Hook selection</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L755-L850">OpenDesktop handling</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L74-L75">SandMan image-aware option</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L204-L205">loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L450-L451">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L2034-L2048">1.8.2 / 5.63.2 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 

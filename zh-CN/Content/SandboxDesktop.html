@@ -8327,19 +8327,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>OpenWndStation</code></td>
+<td><a href="OpenWndStation.html">OpenWndStation</a></td>
 <td><code>n</code></td>
 <td>Box-wide</td>
 <td>Broad compatibility relaxation of the Desktop/Window Station isolation path</td>
 </tr>
 <tr>
-<td><code>UseSbieWndStation</code></td>
+<td><a href="UseSbieWndStation.html">UseSbieWndStation</a></td>
 <td><code>y</code></td>
 <td>Box-wide or image-aware</td>
 <td>Dummy Window Station fallback after <code>CreateWindowStation</code> fails</td>
 </tr>
 <tr>
-<td><code>UseSbieDeskHack</code></td>
+<td><a href="UseSbieDeskHack.html">UseSbieDeskHack</a></td>
 <td><code>y</code></td>
 <td>Box-wide or image-aware</td>
 <td>Window-object security and <code>CreateDesktop</code> compatibility workarounds</td>
@@ -8392,102 +8392,23 @@
 <p>Sandboxie's dummy Window Station is a real, non-interactive Win32 Window Station object, not an invented pseudo-handle. It contains a real Desktop and is accessible to the restricted process during GUI bootstrap and compatibility fallbacks.</p>
 <p>The dummy station is not a permanent, unique Window Station assigned to each sandbox, and its Desktop is not the application's final interactive desktop. Sandboxie can reuse the dummy object when an application cannot create or query a GUI object normally under its restricted token.</p>
 <h2 id="openwndstation"><code>OpenWndStation</code><a class="headerlink" href="#openwndstation" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">OpenWndStation</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>OpenWndStation</code> is a box-wide Boolean setting. Its default is <code>n</code>.</p>
-<p>Enabling it changes the normal GUI-isolation and bootstrap path so Windows can connect the process more directly to the interactive Window Station and Desktop. Current effects include:</p>
-<ul>
-<li>skipping the normal temporary <code>DesktopName</code> and dummy-object bootstrap behavior;</li>
-<li>bypassing a subset of Sandboxie's Desktop and Window Station emulation hooks;</li>
-<li>using Low integrity instead of the normal Untrusted integrity level for the relevant token path;</li>
-<li>preserving the token group marked with <code>SE_GROUP_LOGON_ID</code> rather than applying the normal group restriction to it;</li>
-<li>omitting a set of Job Object UI restrictions normally applied through this path.</li>
-</ul>
-<p>This is the broad compatibility relaxation among the three settings. It does not give the process an unchanged host token or unrestricted access to every GUI object.</p>
+<p><a href="OpenWndStation.html">OpenWndStation</a> is the broad compatibility relaxation among these settings. It is box-wide and disabled by default. Enabling it skips the normal dummy-object bootstrap, changes selected hooks, and relaxes token and Job Object restrictions; it does not give the process an unchanged host token or unrestricted access to GUI objects.</p>
 <h3 id="token-and-integrity-behavior">Token and integrity behavior<a class="headerlink" href="#token-and-integrity-behavior" title="Permanent link"></a></h3>
-<p>The normal token path for this GUI model uses Untrusted integrity. With <code>OpenWndStation=y</code>, it uses Low integrity and preserves the logon-SID group.</p>
-<p>Two related token settings affect this distinction:</p>
-<ul>
-<li><code>NoUntrustedToken=y</code> independently selects Low rather than Untrusted integrity.</li>
-<li><code>KeepTokenIntegrity=y</code> preserves the source integrity level, superseding the Low-versus-Untrusted choice for that aspect.</li>
-</ul>
-<p>These effects do not automatically preserve administrator groups, privileges, or every other property of the source token. Token filtering outside these specific changes remains independent.</p>
+<p>In the normal restricted-token path, enabling <code>OpenWndStation</code> selects Low instead of Untrusted integrity and preserves the logon-SID group. <code>NoUntrustedToken</code> and <code>KeepTokenIntegrity</code> can independently affect the integrity outcome. See <a href="OpenWndStation.html#token-and-integrity-behavior">token and integrity behavior</a> for the details and limits.</p>
 <h3 id="job-object-ui-restrictions">Job Object UI restrictions<a class="headerlink" href="#job-object-ui-restrictions" title="Permanent link"></a></h3>
-<p>With <code>OpenWndStation=y</code>, Sandboxie does not apply its normal basic Job Object UI-limit set through this path. The omitted limits currently cover:</p>
-<ul>
-<li><code>JOB_OBJECT_UILIMIT_EXITWINDOWS</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_HANDLES</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_READCLIPBOARD</code>.</li>
-</ul>
-<p>The process may still be placed in a Sandboxie Job Object; this setting changes the GUI-related limits applied through that path.</p>
+<p>Enabling <code>OpenWndStation</code> omits the normal basic Job Object UI-limit set through this path, not Job Object membership itself. See <a href="OpenWndStation.html#job-object-ui-restrictions">Job Object UI restrictions</a> for the affected limits.</p>
 <h3 id="gui-hook-boundary">GUI-hook boundary<a class="headerlink" href="#gui-hook-boundary" title="Permanent link"></a></h3>
-<p>Under normal isolation, Sandboxie installs compatibility hooks for selected Desktop and Window Station APIs. With <code>OpenWndStation=y</code>, the <code>Gui_InitEnum</code> group of Desktop and Window Station hooks is not installed. Other GUI hooks and window-policy mechanisms remain independent.</p>
-<p>In particular, <code>OpenWndStation</code> does not directly disable:</p>
-<ul>
-<li>filesystem or registry isolation;</li>
-<li>IPC isolation;</li>
-<li>network restrictions;</li>
-<li>all Sandboxie GUI hooks;</li>
-<li>window-class policy;</li>
-<li>all clipboard handling;</li>
-<li>all token restrictions.</li>
-</ul>
-<p>It is a targeted compatibility relaxation, not a general sandbox bypass.</p>
+<p>With <code>OpenWndStation=y</code>, the normal Desktop and Window Station hook group is not installed, so the two <code>UseSbie*</code> settings do not restore those wrappers. Other GUI hooks, window-class policies, clipboard handling, and non-GUI isolation remain independent. See <a href="OpenWndStation.html#gui-initialization-and-hooks">GUI initialization and hooks</a>.</p>
 <h2 id="usesbiewndstation"><code>UseSbieWndStation</code><a class="headerlink" href="#usesbiewndstation" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">UseSbieWndStation</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>The setting is enabled by default. It supports both box-wide configuration and image-aware overrides, for example:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">UseSbieWndStation</span><span class="o">=</span><span class="s">program.exe,n</span>
-</span></code></pre></div>
-<p>The current runtime uses <code>UseSbieWndStation</code> in Sandboxie's wrappers for <code>CreateWindowStationA</code> and <code>CreateWindowStationW</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>application calls CreateWindowStation
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>        |
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        v
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Sandboxie calls the real API
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        |
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        +-- succeeds -&gt; return the newly created Window Station
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        |
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        v
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>creation failed
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        |
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>        v
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>if UseSbieWndStation is effective and the dummy station is available
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        |
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        v
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>return the dummy Window Station handle
-</span></code></pre></div>
-<p><code>UseSbieWndStation</code> therefore allows Sandboxie to use its dummy Window Station as a compatibility fallback when an application's attempt to create a Window Station fails. It does not force every process onto the dummy station, create a station unique to each sandbox, control the main <code>CreateDesktop</code> retry path, alter the process token, or change Job Object UI limits.</p>
-<p>The SandMan label and some historical descriptions are broader than this current behavior. The setting originated in older Desktop and Window Station compatibility work, but the current executable path uses it primarily after <code>CreateWindowStation</code> failure.</p>
-<p>Even with <code>UseSbieWndStation=n</code>, current built-in compatibility handling can retain the dummy-station fallback for processes classified internally as Chrome or Firefox image types. Disabling the setting therefore does not remove every special-image fallback.</p>
+<p><a href="UseSbieWndStation.html">UseSbieWndStation</a> is enabled by default and supports box-wide and image-aware configuration. After an application's <code>CreateWindowStationA/W</code> call fails, the wrapper can return the dummy Window Station when it is available.</p>
+<p>This is a compatibility fallback, not a separate persistent station for each sandbox. It does not control Desktop creation, token construction, or Job Object UI limits. Chrome and Firefox image types retain a built-in fallback even when the configured value is <code>n</code>. See the standalone reference for syntax, examples, GUI controls, and version history.</p>
 <h2 id="usesbiedeskhack"><code>UseSbieDeskHack</code><a class="headerlink" href="#usesbiedeskhack" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>The setting is enabled by default and supports image-aware overrides:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="na">UseSbieDeskHack</span><span class="o">=</span><span class="s">program.exe,n</span>
-</span></code></pre></div>
-<p><code>UseSbieDeskHack</code> provides compatibility retries for Window-object security queries and Desktop creation when restricted-token behavior prevents an application from completing those operations normally.</p>
+<p><a href="UseSbieDeskHack.html">UseSbieDeskHack</a> is enabled by default and supports box-wide and image-aware configuration. It provides selected Window-object security-query workarounds and an additional Desktop-creation retry. Chrome, Firefox, and Acrobat Reader image types retain related built-in exceptions even when the configured value is <code>n</code>.</p>
 <h3 id="security-information-queries">Security-information queries<a class="headerlink" href="#security-information-queries" title="Permanent link"></a></h3>
-<p>Sandboxie can retry selected failed Window-object DACL security queries against the dummy Window Station. This applies to specific <code>GetSecurityInfo</code> and related NTMARTA compatibility paths; it does not redirect every security-descriptor request.</p>
-<p>There is also narrow <code>SetSecurityInfo</code> compatibility handling for some internally classified browser images. This is not a universal fake-success behavior.</p>
+<p>Selected failed Window-object DACL queries can be retried against the dummy Window Station. This is not redirection of every security-descriptor request or universal fake-success behavior. See <a href="UseSbieDeskHack.html#security-information-queries">security-information queries</a>.</p>
 <h3 id="createdesktop-compatibility"><code>CreateDesktop</code> compatibility<a class="headerlink" href="#createdesktop-compatibility" title="Permanent link"></a></h3>
-<p>The high-level <code>CreateDesktopA/W</code> flow is:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>try the normal Windows CreateDesktop operation
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>        |
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>        v
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>if needed, retry using Sandboxie's dummy Window Station
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        |
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        v
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>if UseSbieDeskHack applies, retry with simplified
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>device and security parameters
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        |
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        v
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>return the result or apply Sandboxie's compatibility fallback
-</span></code></pre></div>
-<p>Sandboxie does not currently install an equivalent hook for <code>CreateDesktopEx</code>.</p>
-<p>For <code>OpenDesktop</code>, the normal <code>Default</code> desktop path can return a duplicated handle to the real interactive Desktop. Other failures use Sandboxie's compatibility path.</p>
-<p>With <code>OpenWndStation=y</code>, the normal <code>Gui_InitEnum</code> <code>CreateDesktop</code> and <code>OpenDesktop</code> hooks are not installed. The application observes native Windows API behavior for that part of the path, subject to its token and available Window Station rights. Other desktop-related GUI hooks can still remain active.</p>
-<p>Even with <code>UseSbieDeskHack=n</code>, current source retains built-in compatibility behavior for processes classified internally as Chrome, Firefox, or Acrobat Reader image types. A per-box or per-image <code>n</code> value does not disable every related fallback for those image types.</p>
+<p>Desktop creation first tries the normal API, then retries with the dummy Window Station when available. <code>UseSbieDeskHack</code> controls an additional simplified-parameter retry, not every retry or final fallback. The normal hook group does not include <code>CreateDesktopEx</code>.</p>
+<p>With <code>OpenWndStation=y</code>, the normal <code>CreateDesktop</code> and <code>OpenDesktop</code> wrappers are not installed. See <a href="UseSbieDeskHack.html#desktop-creation">Desktop creation</a> for the sequence, return-handle limitations, and separate <code>OpenDesktop</code> behavior.</p>
 <h2 id="interactions-and-boundaries">Interactions and boundaries<a class="headerlink" href="#interactions-and-boundaries" title="Permanent link"></a></h2>
 <h3 id="nosecurityisolation"><code>NoSecurityIsolation</code><a class="headerlink" href="#nosecurityisolation" title="Permanent link"></a></h3>
 <p>With <code>NoSecurityIsolation=y</code>, important normal paths are already bypassed, including primary-token replacement, the normal Sandboxie GUI bootstrap, the relevant Desktop and Window Station hook set, and the same Job UI-restriction path. <code>OpenWndStation</code> is therefore largely redundant for those particular mechanisms.</p>
@@ -8502,18 +8423,12 @@
 <p>Secure-desktop and UAC behavior use a separate flow. See <a href="PromptOnSecureDesktop.html">Prompt On Secure Desktop</a> and <a href="UseSandboxieUAC.html">Use Sandboxie UAC</a>.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
 <h3 id="openwndstation_1"><code>OpenWndStation</code><a class="headerlink" href="#openwndstation_1" title="Permanent link"></a></h3>
-<p>Path: <strong>Sandbox Options &gt; Security Options &gt; Security Isolation &gt; Desktop Isolation</strong></p>
-<p>Label: <strong>Open Window Station (improves compatibility by reducing desktop isolation)</strong></p>
-<p>The checkbox is unchecked by default. Checking it writes <code>OpenWndStation=y</code>; clearing it removes the explicit value and uses the disabled default. The reduction in desktop isolation is the combined change to bootstrap behavior, selected hooks, token integrity and logon-SID handling, and Job Object UI limits described above.</p>
+<p>The control is under <strong>Sandbox Options &gt; Security Options &gt; Security Isolation &gt; Desktop Isolation</strong>. See <a href="OpenWndStation.html#sandbox-options">OpenWndStation Sandbox Options</a> for the label and write/reset behavior.</p>
 <h3 id="usesbiewndstation_1"><code>UseSbieWndStation</code><a class="headerlink" href="#usesbiewndstation_1" title="Permanent link"></a></h3>
-<p>Path: <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong></p>
-<p>Label: <strong>Emulate sandboxed window station for all processes</strong></p>
-<p>The checkbox is checked by default. The default state normally requires no explicit key; clearing it writes <code>UseSbieWndStation=n</code>. The label is broader than the current executable behavior, which primarily uses the setting as a fallback after <code>CreateWindowStation</code> failure.</p>
+<p>The control is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>. Its label describes emulation for all processes, but its current role is the failed-creation fallback described above. See <a href="UseSbieWndStation.html#sandbox-options">UseSbieWndStation Sandbox Options</a>.</p>
 <h3 id="usesbiedeskhack_1"><code>UseSbieDeskHack</code><a class="headerlink" href="#usesbiedeskhack_1" title="Permanent link"></a></h3>
-<p>Path: <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong></p>
-<p>Label: <strong>Use desktop object workaround for all processes</strong></p>
-<p>The checkbox is checked by default. The default state normally requires no explicit key; clearing it writes <code>UseSbieDeskHack=n</code>.</p>
-<p>No dedicated New Box Wizard controls or certificate restrictions were identified for these three settings. SandMan also supports image-aware editing for the two <code>UseSbie*</code> options even though their current setting metadata describes them more simply.</p>
+<p>The control is also under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>. See <a href="UseSbieDeskHack.html#sandbox-options">UseSbieDeskHack Sandbox Options</a>.</p>
+<p>Selecting a checkbox's default state can remove an explicit box value and expose inherited configuration; it does not necessarily force the runtime default. The standalone pages explain the individual mappings and image-aware controls.</p>
 <h2 id="applying-configuration-changes">Applying configuration changes<a class="headerlink" href="#applying-configuration-changes" title="Permanent link"></a></h2>
 <p><code>OpenWndStation</code> affects token construction, GUI initialization, hook installation, and Job Object setup. Recreate or restart the affected sandboxed process tree after changing it; an existing process will not have its token, Job Object, or Desktop bootstrap rebuilt.</p>
 <p><code>UseSbieWndStation</code> is consulted during <code>CreateWindowStation</code> compatibility handling, but restarting affected applications is recommended so the dummy objects and hooks have a predictable initialization state. <code>UseSbieDeskHack</code> affects both hook installation and runtime compatibility retries, so affected applications or process trees should also be restarted after it changes.</p>
@@ -8524,20 +8439,18 @@
 <h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
 <p>Runtime support for these settings is implemented in shared Sandboxie components. SandMan provides the current controls, and compatible INI settings can be consumed by the shared runtime. No equivalent current controls were confirmed in the Sandboxie Control Classic interface, so UI parity should not be assumed.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<p>The individual references own the verified setting-specific history:</p>
 <ul>
-<li>Before Sandboxie Plus 0.7.3 / Classic 5.49.5, Chrome and Firefox image types already received specific compatibility behavior.</li>
-<li>Sandboxie Plus 0.7.3 / Classic 5.49.5 introduced <code>UseSbieWndStation</code>.</li>
-<li>Sandboxie Plus 1.0.6 / Classic 5.55.6 made <code>UseSbieWndStation=y</code> the default.</li>
-<li>Sandboxie Plus 1.1.2 / Classic 5.56.2 added <code>UseSbieDeskHack</code> for broader process use.</li>
-<li>Sandboxie Plus 1.8.2 / Classic 5.63.2 made <code>UseSbieDeskHack</code> enabled by default.</li>
-<li><code>OpenWndStation</code> metadata was introduced in Sandboxie Plus 1.14.9 / Classic 5.69.9, while the principal current GUI bootstrap behavior appeared in the 1.15.0 / 5.70.0 development.</li>
-<li>Sandboxie Plus 1.15.6 / Classic 5.70.6 fixed a Windows 10 BSoD scenario involving <code>OpenWndStation=y</code> and applications calling <code>CreateDesktopA/W</code>. The current implementation avoids the relevant condition by omitting the normal Job Object UI limits in this mode; this is historical, not a current reproducible limitation.</li>
-<li>Sandboxie Plus 1.16.7 / Classic 5.71.7 fixed the interaction between <code>OpenWndStation=y</code> and <code>SandboxieAllGroup=y</code>. Current token handling preserves the logon SID before adding the Sandboxie group.</li>
+<li><a href="OpenWndStation.html#version-history">OpenWndStation fixes and compatibility changes</a></li>
+<li><a href="UseSbieWndStation.html">UseSbieWndStation</a>, introduced in 0.7.3 / 5.49.5; <a href="UseSbieWndStation.html#version-history">later default change</a></li>
+<li><a href="UseSbieDeskHack.html">UseSbieDeskHack</a>, available for broader process use since 1.1.2 / 5.56.2; <a href="UseSbieDeskHack.html#version-history">later default change</a></li>
 </ul>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
-<li><a href="UseSbieDeskHack.html">Use SbieDesk Hack</a></li>
+<li><a href="OpenWndStation.html">OpenWndStation</a></li>
+<li><a href="UseSbieWndStation.html">Use Sbie Window Station</a></li>
+<li><a href="UseSbieDeskHack.html">Use Sbie Desk Hack</a></li>
 <li><a href="OpenWinClass.html">Open Win Class</a></li>
 <li><a href="NoRenameWinClass.html">No Rename Win Class</a></li>
 <li><a href="PromptOnSecureDesktop.html">Prompt On Secure Desktop</a></li>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OpenWndStation relaxes Sandboxie&#x27;s normal Desktop and Window Station isolation path for compatibility. It is a box-wide setting in Sandboxie Ini, disabled by default. It changes GUI initialization, selected API hooks, token handling, and Job Object UI limits; it does not create a separate desktop for the sandbox.123">
       
       
       
@@ -7948,13 +7948,99 @@
 
 
 <h1 id="openwndstation">OpenWndStation<a class="headerlink" href="#openwndstation" title="Permanent link"></a></h1>
-<p>See <a href="SandboxDesktop.html#openwndstation"><code>OpenWndStation</code></a></p>
+<p><code>OpenWndStation</code> relaxes Sandboxie's normal Desktop and Window Station isolation path for compatibility. It is a box-wide setting in <a href="SandboxieIni.html">Sandboxie Ini</a>, disabled by default. It changes GUI initialization, selected API hooks, token handling, and Job Object UI limits; it does not create a separate desktop for the sandbox.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>OpenWndStation=(y|n)</code></p>
+<ul>
+<li><code>y</code> enables the compatibility relaxation for the sandbox.</li>
+<li><code>n</code> retains the normal Desktop and Window Station isolation path. This is the default when no effective configuration overrides it.</li>
+</ul>
+<p>This setting does not support the <code>program.exe,value</code> form used by <a href="UseSbieWndStation.html">UseSbieWndStation</a> and <a href="UseSbieDeskHack.html">UseSbieDeskHack</a>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OpenWndStation</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Use this only when an application needs the broader compatibility path. To restore the normal path, use <code>OpenWndStation=n</code> or remove the entry if no global or template value enables it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Enabling this setting reduces desktop isolation, including selected token and Job Object restrictions. It is broader than the two <code>UseSbie*</code> compatibility settings, not an equivalent replacement for them.</p>
+</div>
+<p>Restart the affected sandboxed process tree after changing the setting. Existing processes do not have their tokens, GUI bootstrap, or Job Object setup rebuilt by editing the INI file.</p>
+<h2 id="gui-initialization-and-hooks">GUI initialization and hooks<a class="headerlink" href="#gui-initialization-and-hooks" title="Permanent link"></a></h2>
+<p>Normally, Sandboxie uses temporary dummy GUI objects during initialization before substituting handles for the real interactive Window Station and Desktop. With <code>OpenWndStation=y</code>, it skips that dummy-object bootstrap path so Windows can connect the process more directly to the interactive objects.<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>The <code>Gui_InitEnum</code> group of Desktop and Window Station hooks is not installed. This includes the normal <code>CreateWindowStation</code>, <code>CreateDesktop</code>, and <code>OpenDesktop</code> compatibility wrappers. The related security-information hooks used by <code>UseSbieDeskHack</code> are also gated off.<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>This does not disable all GUI hooks or independent window-class, window-message, or clipboard policies. With <code>NoSecurityIsolation=y</code>, the normal GUI bootstrap, token replacement, and related Job Object UI-limit path are already bypassed, making <code>OpenWndStation</code> largely redundant for those mechanisms. See <a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a> for the shared architecture and interactions.</p>
+<h2 id="token-and-integrity-behavior">Token and integrity behavior<a class="headerlink" href="#token-and-integrity-behavior" title="Permanent link"></a></h2>
+<p>In the normal restricted-token path, Sandboxie uses Untrusted integrity and restricts the logon-SID group. <code>OpenWndStation=y</code> selects Low integrity instead and preserves the group marked with <code>SE_GROUP_LOGON_ID</code>.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Two related token options affect this distinction:</p>
+<ul>
+<li><code>NoUntrustedToken=y</code> independently selects Low rather than Untrusted integrity.</li>
+<li><code>KeepTokenIntegrity=y</code> preserves the source integrity level, superseding that Low-versus-Untrusted choice.</li>
+</ul>
+<p>These changes do not preserve every property of the original token. Administrator groups, privileges, and other token restrictions remain separate.</p>
+<h2 id="job-object-ui-restrictions">Job Object UI restrictions<a class="headerlink" href="#job-object-ui-restrictions" title="Permanent link"></a></h2>
+<p>With <code>OpenWndStation=y</code>, Sandboxie omits the normal basic UI-limit set applied through its Job Object setup:<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<ul>
+<li><code>JOB_OBJECT_UILIMIT_EXITWINDOWS</code>;</li>
+<li><code>JOB_OBJECT_UILIMIT_HANDLES</code>;</li>
+<li><code>JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS</code>;</li>
+<li><code>JOB_OBJECT_UILIMIT_READCLIPBOARD</code>.</li>
+</ul>
+<p>The process may still belong to a Sandboxie Job Object. Omitting these limits does not disable every clipboard hook, remove filesystem, registry, IPC, or network isolation, or grant unrestricted access to GUI objects.</p>
+<h2 id="sandbox-options">Sandbox Options<a class="headerlink" href="#sandbox-options" title="Permanent link"></a></h2>
+<p>In SandMan, open <strong>Sandbox Options &gt; Security Options &gt; Security Isolation &gt; Desktop Isolation</strong> and use:</p>
+<p><strong>Open Window Station (improves compatibility by reducing desktop isolation)</strong></p>
+<p>Checking the box writes <code>OpenWndStation=y</code>. Clearing it removes the explicit box value rather than writing <code>n</code>, so an inherited global or template value can become effective. The unchecked state corresponds to the runtime's disabled default only when no inherited value enables it.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>The runtime behavior is in shared Sandboxie components; this SandMan control does not establish an equivalent control in Sandboxie Control Classic.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.15.6 / 5.70.6:</strong> Fixed a Windows 10 BSoD involving <code>OpenWndStation=y</code> and applications calling <code>CreateDesktopA/W</code>. The current path omits the relevant Job Object UI limits; the old failure is not a current documented limitation.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></li>
+<li><strong>Changed in 1.16.7 / 5.71.7:</strong> Fixed the interaction with <code>SandboxieAllGroup=y</code> by preserving the logon SID before adding the Sandboxie group.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></li>
+</ul>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<ul>
+<li><a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a></li>
+<li><a href="UseSbieWndStation.html">Use Sbie Window Station</a></li>
+<li><a href="UseSbieDeskHack.html">Use Sbie Desk Hack</a></li>
+<li><a href="AdvancedTokenSettings.html">Advanced Token Settings</a></li>
+<li><a href="OpenWinClass.html">Open Win Class</a></li>
+<li><a href="NoRenameWinClass.html">No Rename Win Class</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/gui.c#L963-L977">GUI initialization</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L250">Desktop/Window Station hook initialization</a>, 1.19.1 / 5.74.1.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1320-L1351">Token integrity selection</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L2344-L2359">integrity-preservation override</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1424-L1433">logon-SID preservation</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/svc/GuiServer.cpp#L1070-L1092">GuiServer Job Object UI restrictions</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253">ADVAPI security-information hook gate</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688">NTMARTA hook gate</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L229">SandMan loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L501">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L878-L896">1.15.6 / 5.70.6 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L561-L570">1.16.7 / 5.71.7 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 
