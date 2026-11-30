@@ -94,6 +94,10 @@
 
 [边框颜色](BorderColor.md)
 
+[边框标签字体](BorderLabelFont.md)
+
+[边框标签位置](BorderLabelPosition.md)
+
 [沙盒别名](BoxAlias.md)
 
 [加密沙盒](../PlusContent/BoxEncryption.md)

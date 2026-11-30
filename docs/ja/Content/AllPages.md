@@ -116,6 +116,10 @@
 
 [Border Color](BorderColor.md)
 
+[境界線ラベルのフォント](BorderLabelFont.md)
+
+[境界線ラベルの位置](BorderLabelPosition.md)
+
 [Border Exclude Taskbar](BorderExcludeTaskbar.md)
 
 [Box Alias](BoxAlias.md)
