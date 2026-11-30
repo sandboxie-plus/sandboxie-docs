@@ -13,8 +13,11 @@ BorderLabelPosition=left,50,rotated,adaptive-any
 
 This places the label halfway along the left edge, with text reading from top to
 bottom. The adaptive mode may choose another edge when the selected position
-would be clipped. SandMan exposes these controls under **Sandbox Options >
-General Options > Box Options > Appearance**.
+would be clipped. SandMan exposes these controls in the **Sandbox label** area
+under **Sandbox Options > General Options > Box Border**.
+
+> [!NOTE]
+> In older SandMan layouts, border controls are under **General Options > Box Options > Appearance**. If a label-position control is missing, your build may predate that option. See [Border Color](BorderColor.md#sandman-interface) for the current layout.
 
 ## Syntax
 

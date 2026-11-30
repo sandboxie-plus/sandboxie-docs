@@ -26,7 +26,10 @@ Direct images use Qt image handling; supported formats depend on the image suppo
 
 Custom icons, color-generated icons, box-type icons, and status overlays are separate presentation layers. If a custom icon cannot be loaded, fallback behavior differs by surface. The tray can try the target icon of a non-built-in `DblClickAction` before using the normal color/type icon; the main sandbox tree does not use that same fallback. An icon choice does not change the box type, security preset, or runtime enforcement.
 
-Under **Sandbox Options > General Options > Box Options > Appearance**, open the color button's menu and select **Custom icon**. The icon picker stores a Windows resource selection as `path,index`; it is not a dedicated image-path editor. The color reset control resets the color, not `BoxIcon`.
+Under **Sandbox Options > General Options > Box Border**, open the color button's menu and select **Custom icon**. The icon picker stores a Windows resource selection as `path,index`; it is not a dedicated image-path editor. The color reset control resets the color, not `BoxIcon`.
+
+> [!NOTE]
+> Older SandMan layouts place the color controls under **General Options > Box Options > Appearance**. See [Border Color](BorderColor.md#sandman-interface) for the dedicated tab's layout.
 
 ## Keeping a custom color
 
@@ -39,7 +42,7 @@ CustomColor=y
 
 This setting does not enable the border, contain RGB values, or control border width or opacity. It also does not preserve the old security/isolation preset: changing **Box Type Preset** still changes the applicable preset controls even when the color is retained.
 
-There is no checkbox labelled `CustomColor`. The color controls under **Sandbox Options > General Options > Box Options > Appearance** manage its state. Selecting or adjusting a custom color records `CustomColor=y` when applied; resetting to the preset color removes the flag when applied. With no direct value, the consumer's fallback is disabled.
+There is no checkbox labelled `CustomColor`. The color controls under **Sandbox Options > General Options > Box Border** manage its state. Selecting or adjusting a custom color records `CustomColor=y` when applied; resetting to the preset color removes the flag when applied. With no direct value, the consumer's fallback is disabled.
 
 ## Double-click actions
 
