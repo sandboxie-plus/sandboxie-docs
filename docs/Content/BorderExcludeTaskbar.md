@@ -27,7 +27,18 @@ The setting can be configured per sandbox. A value in the global configuration a
 
 This is SandMan overlay behavior, so changing the setting does not require restarting the sandboxed application. The change is applied when the border region is rebuilt. In focused-window border modes, refocusing, moving, or resizing the target window may be necessary before the changed exclusion becomes visible.
 
-There is currently no dedicated checkbox for _BorderExcludeTaskbar_ in the normal Sandbox Options interface. Configure it through the INI configuration.
+In the current SandMan layout, open **Sandbox Options > General Options > Box Border** and find **Taskbar** under **Visibility**:
+
+| Choice | Configuration when applied |
+| --- | --- |
+| **Use inherited/default setting** | Removes the direct sandbox override when selected instead of an explicit value; follows the global value, or the enabled default if no global value is set. |
+| **Avoid covering the taskbar** | Writes `BorderExcludeTaskbar=y`. |
+| **Allow covering the taskbar** | Writes `BorderExcludeTaskbar=n`. |
+
+The selector is disabled when the border mode is **Border disabled**. Allowing the overlay to cover the taskbar does not change the application-window restrictions controlled by [Allow Cover Taskbar](AllowCoverTaskbar.md).
+
+> [!NOTE]
+> Older SandMan layouts keep border controls under **General Options > Box Options > Appearance** and may not expose this selector. If it is absent, configure `BorderExcludeTaskbar` in the INI file.
 
 ## Version history
 

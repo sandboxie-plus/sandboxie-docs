@@ -31,7 +31,7 @@ BorderColor=#00FFFF,ttl,6,192,in,6
 | `border_mode` | 境界線を表示するタイミングと場所を選択します。[境界線モード](#border-modes)を参照してください。 |
 | `border_width` | 境界線の幅 (ピクセル)。現在の既定は `6` です。 |
 | `border_color_alpha` | `0` から `255` までの境界線の不透明度。現在の既定および無効値のフォールバックは `192` です。 |
-| `label_mode` | `no` はラベルを隠し、`out` は境界線の上に配置し、`in` は境界線の内側に配置します。 |
+| `label_mode` | `no` はラベルを隠し、`out` は選択した辺の境界線の外側に配置し、`in` は境界線の内側に配置します。 |
 | `label_font_size` | ラベルのオプションの参照サイズ。省略または無効な場合、境界線の幅を使用します。 |
 
 ## 境界線モード {#border-modes}
@@ -56,7 +56,7 @@ SandMan は現在、主要なモードを次のように提示します:
 | INI 値 | SandMan ラベル |
 | --- | --- |
 | `no` | **Don't show in border** |
-| `out` | **Show above the border** |
+| `out` | **Show outside the border** |
 | `in` | **Show within the border** |
 
 表示されるテキストは、[Box Alias](BoxAlias.md) で説明されているサンドボックス エイリアスおよびグローバル エイリアス表示設定の影響を受けることがあります。
@@ -76,13 +76,26 @@ BorderInsideMaximized=n
 
 設定メタデータは _BorderInsideMaximized_ をバージョン 1.18.1 で追加されたものとして記載していますが、この機能は Sandboxie Plus 1.18.2 / Classic 5.73.2 のリリース ノートで説明されています。
 
+<div id="sandman-interface"></div>
+
 ## SandMan インターフェイス
 
 現在のコントロールは次にあります:
 
-**Sandbox Options > General Options > Box Options > Appearance**
+**サンドボックスのオプション > 一般オプション > ボックスの境界線（Box Border）**
 
-この領域は、境界線モード、色、幅、不透明度、ラベル配置、ラベルのみのオプション、およびラベル サイズのコントロールを提供します。外側モードの場合、**Inside when maximized or snapped** が _BorderInsideMaximized_ を有効にします。そのツールチップは、モニターの端でクリップされる外側の境界線が、代わりに最大化またはスナップされたウィンドウの内側に描画されることを説明しています。
+> [!NOTE]
+> 旧版の SandMan では、境界線コントロールは **一般オプション > ボックスオプション > 外観** にあります。**ボックスの境界線（Box Border）** タブがない場合は、そちらを確認してください。タブの移動に伴う既存の INI 設定名の変更は不要です。
+
+英語名を併記した項目には、既存の用語に合わせた説明用の訳語を使用しています。実際の画面の表記は、ビルドや翻訳の状況によって異なる場合があります。
+
+| 領域 | コントロール |
+| --- | --- |
+| **フレーム（Frame）** | 境界線モード、色、幅、不透明度、および **最大化またはスナップ時に内側に表示（Inside when maximized or snapped）**。 |
+| **サンドボックスラベル（Sandbox label）** | ラベルの表示と内側・外側の配置、ラベルのみの表示、サイズ、[フォント](BorderLabelFont.md)、[辺と位置、テキストの向き、適応移動](BorderLabelPosition.md)。 |
+| **表示設定（Visibility）** | **タスクバー（Taskbar）** と **画面キャプチャ（Screen capture）**。 |
+
+**最大化またはスナップ時に内側に表示** は _BorderInsideMaximized_ を有効にし、境界線または有効なラベルが外側に配置されている場合に使用できます。フォントと位置のコントロールには、有効なラベルが必要です。タスクバーとキャプチャのセレクターには、ラベルのみの表示を含む、有効な境界線モードが必要です。
 
 現在の Sandboxie Plus の境界線は SandMan のオーバーレイです。外観の変更は通常、サンドボックス化されたアプリケーションの再起動を必要としませんが、そのオーバーレイを表示するには SandMan が実行されている必要があります。
 

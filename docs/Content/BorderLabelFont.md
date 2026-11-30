@@ -12,10 +12,14 @@ existing `BorderColor` label-size reference.
 BorderLabelFont=Arial,bold,pt=12
 ```
 
-The label must be enabled in `BorderColor` to be visible. SandMan also provides
-font and label-size controls under **Sandbox Options > General Options > Box
-Options > Appearance**. The font selector previews supported native fonts; its
-Reset button clears the font override and restores legacy sizing.
+The label must be enabled in `BorderColor` to be visible. SandMan provides
+font and label-size controls in the **Sandbox label** area under
+**Sandbox Options > General Options > Box Border**. The font selector previews
+supported native fonts; its Reset button clears the font override and restores
+legacy sizing.
+
+> [!NOTE]
+> In older SandMan layouts, these controls are under **General Options > Box Options > Appearance**. See [Border Color](BorderColor.md#sandman-interface) for the current layout and the other border controls.
 
 ## Syntax
 

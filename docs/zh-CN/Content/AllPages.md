@@ -122,8 +122,6 @@
 
 [边框颜色](BorderColor.md)
 
-[BorderExcludeTaskbar](BorderExcludeTaskbar.md)
-
 [边框标签字体](BorderLabelFont.md)
 
 [边框标签位置](BorderLabelPosition.md)

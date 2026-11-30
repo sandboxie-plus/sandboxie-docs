@@ -31,7 +31,18 @@ This fallback is specifically to the box-local _CoverBoxedWindows_ value; it doe
 
 Existing SandMan border overlays can have their display-affinity state updated dynamically, and the border subsystem refreshes existing overlays. Restarting the sandboxed application is normally unnecessary.
 
-There is currently no dedicated checkbox for _HideBordersFromCapture_ in the normal Sandbox Options interface. Configure it through the INI configuration.
+In the current SandMan layout, open **Sandbox Options > General Options > Box Border** and find **Screen capture** under **Visibility**:
+
+| Choice | Configuration when applied |
+| --- | --- |
+| **Use inherited/automatic setting** | Removes the direct sandbox override when selected instead of an explicit value; the global value or automatic fallback described above applies. |
+| **Hide border and label from capture** | Writes `HideBordersFromCapture=y`. |
+| **Include border and label in capture** | Writes `HideBordersFromCapture=n`. |
+
+The selector is disabled when the border mode is **Border disabled**. It controls only SandMan's overlay, not capture protection for the application itself.
+
+> [!NOTE]
+> Older SandMan layouts keep border controls under **General Options > Box Options > Appearance** and may not expose this selector. If it is absent, configure `HideBordersFromCapture` in the INI file.
 
 ## Related settings
 

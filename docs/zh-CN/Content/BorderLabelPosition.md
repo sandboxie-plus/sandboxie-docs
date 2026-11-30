@@ -1,6 +1,25 @@
+<div id="border-label-position"></div>
+
 # 边框标签位置
 
-`BorderLabelPosition` 控制 [Sandboxie Plus 边框](BorderColor.md)上沙盒名标签贴在哪条边、处于什么位置。它是逐沙盒设置，自 1.19.1 版起提供。标签必须在 `BorderColor` 中启用。
+`BorderLabelPosition` 用于控制 [Sandboxie Plus 边框](BorderColor.md)上沙盒名称标签所在的边及其位置。这是从版本 1.19.1 开始提供的单个沙盒设置。必须在 `BorderColor` 中启用标签。
+
+<div id="syntax"></div>
+
+## 语法
+
+`BorderLabelPosition=placement,percent[,text_mode[,movement_mode]]`
+
+| 字段 | 值 |
+| --- | --- |
+| `placement` | `top`、`bottom`、`left` 或 `right`。 |
+| `percent` | `0` 到 `100` 之间的整数，按扣除标签大小和边框留白后的可移动范围计算。上边和下边从左向右，左边和右边从上向下。 |
+| `text_mode` | `stacked`、`stacked-compact`、`rotated` 或 `mirrored`；省略时为 `stacked`。 |
+| `movement_mode` | `fixed`、`adaptive`、`adaptive-opposite` 或 `adaptive-any`；省略时为 `adaptive-any`。 |
+
+值缺失或无效时，使用 `top,50,stacked,adaptive-any`。现有的双字段值（如 `bottom,50`）仍然有效。
+
+<div id="usage"></div>
 
 ## 用法
 
@@ -9,45 +28,37 @@
 BorderLabelPosition=left,50,rotated,adaptive-any
 ```
 
-这会把标签放在左边一半处，文字自上而下排列。如果选定位置会把标签裁掉，自适应模式可能改选另一条边。SandMan 在 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 下提供了这些控件。
+这会将标签放在左边的中间位置，文字从上向下阅读。如果所选位置会被裁剪，自适应模式可能改用其他边。这些控件位于 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 的 **沙盒标签（Sandbox label）** 区域。
 
-## 语法
+> [!NOTE]
+> 在旧版 SandMan 布局中，边框控件位于 **常规选项 > 沙盒选项 > 外观**。如果缺少某个标签位置控件，当前版本可能尚未提供该选项。有关当前布局和本文所用译名，请参阅[边框颜色](BorderColor.md#sandman-interface)。
 
-```ini
-BorderLabelPosition=placement,percent[,text_mode[,movement_mode]]
-```
+<div id="side-label-text"></div>
 
-| 字段 | 取值 |
-| --- | --- |
-| `placement` | `top`、`bottom`、`left` 或 `right`。 |
-| `percent` | 整数，`0` 到 `100`，按扣除标签尺寸和边框留白后可用范围内的位置计算。上下两条边从左往右计，左右两条边从上往下计。 |
-| `text_mode` | `stacked`、`stacked-compact`、`rotated` 或 `mirrored`，省略时为 `stacked`。 |
-| `movement_mode` | `fixed`、`adaptive`、`adaptive-opposite` 或 `adaptive-any`，省略时为 `adaptive-any`。 |
+## 两侧标签文字
 
-值缺失或不合法时使用 `top,50,stacked,adaptive-any`。已有的两字段写法（例如 `bottom,50`）依然有效。
-
-## 侧边标签的文字
-
-上下两条边上的文字是水平的。文字模式只影响左右两条边：
+上边和下边的文字为横向显示。文字模式控制左边和右边的显示方式：
 
 | 模式 | 行为 |
 | --- | --- |
-| `stacked` | 字符保持正立，竖向排列。 |
-| `stacked-compact` | 字符保持正立，行间不留额外间隙，上下各留 1 像素内边距；字号不变。 |
-| `rotated` | 文字自上而下阅读；在 SandMan 中显示为 **Rotated down**。 |
-| `mirrored` | 文字自下而上阅读；在 SandMan 中显示为 **Rotated up**。 |
+| `stacked` | 将正立字符纵向排列。 |
+| `stacked-compact` | 将正立字符纵向排列，不增加行间距，上下各留 1 像素空白；字号不变。 |
+| `rotated` | 文字从上向下阅读（向下旋转，Rotated down）。 |
+| `mirrored` | 文字从下向上阅读（向上旋转，Rotated up）。 |
 
-字体支持时，堆叠模式会使用竖排括号。放不下的文字会被裁掉，而不会缩小字号。
+在字体支持时，堆叠模式会使用竖排括号。文字放不下时会被裁剪，不会缩小字体。
+
+<div id="movement-when-clipped"></div>
 
 ## 被裁剪时的移动方式
 
 | 模式 | 行为 |
 | --- | --- |
 | `fixed` | 不自动移动标签。 |
-| `adaptive` | 标签被裁剪时，沿选定的边向内移动。 |
-| `adaptive-opposite` | 先试对边；对边也被裁剪时，回退到选定的边向内移动。 |
-| `adaptive-any` | 依次尝试选定的边、对边，然后是其余各边，都不行时向内回退。重新放得下时会回到选定的边。 |
+| `adaptive` | 沿所选边将被裁剪的标签向内移动。 |
+| `adaptive-opposite` | 先尝试对边；如果仍被裁剪，则在所选边向内移动。 |
+| `adaptive-any` | 依次尝试所选边、对边和其余各边，最后向内移动。所选边再次能够容纳标签时，会移回所选边。 |
 
-在放得下的其余各边中，`adaptive-any` 选择与显示器边界留白更多的那条，留白相同时按固定顺序决定。适用 `BorderExcludeTaskbar` 时，自适应摆放使用显示器工作区，否则使用显示器边界；现有的置顶窗口例外依然适用。窗口完全在屏幕外或可见空间不足时，标签可能无法完整显示。
+对于能够容纳标签的其余各边，`adaptive-any` 会选择距显示器边界余量更大的边；余量相同时按固定顺序选择。应用 `BorderExcludeTaskbar` 时，自适应位置计算使用显示器工作区，否则使用显示器边界；现有的置顶窗口例外仍然适用。窗口完全位于屏幕外或可见空间不足时，可能无法完整显示标签。
 
-`BorderColor` 的标签模式 `in` 和 `out` 以选定边为基准生效。`BorderInsideMaximized` 独立起作用：即使移动方式为 `fixed`，它仍可把外侧边框和标签移到最大化或贴靠的窗口之内。字体选择参见 [边框标签字体](BorderLabelFont.md)。
+`BorderColor` 的标签模式 `in` 和 `out` 相对于所选边生效。`BorderInsideMaximized` 是独立设置，即使移动模式为 `fixed`，仍可将最大化或贴靠窗口外侧的边框和标签移到内侧。有关字体选择，请参阅[边框标签字体](BorderLabelFont.md)。

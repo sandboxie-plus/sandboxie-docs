@@ -31,7 +31,7 @@ The remaining fields have these meanings:
 | `border_mode` | Selects when and where the border is shown. See [Border modes](#border-modes). |
 | `border_width` | Border width in pixels. The current default is `6`. |
 | `border_color_alpha` | Border opacity from `0` to `255`. The current default and invalid-value fallback is `192`. |
-| `label_mode` | `no` hides the label, `out` places it above the border, and `in` places it within the border. |
+| `label_mode` | `no` hides the label, `out` places it outside the border at the selected edge, and `in` places it within the border. |
 | `label_font_size` | Optional reference size for the label. When omitted or invalid, it uses the border width. |
 
 ## Border modes
@@ -56,8 +56,10 @@ The `label_mode` field maps to these SandMan choices:
 | INI value | SandMan label |
 | --- | --- |
 | `no` | **Don't show in border** |
-| `out` | **Show above the border** |
+| `out` | **Show outside the border** |
 | `in` | **Show within the border** |
+
+[Border Label Position](BorderLabelPosition.md) selects the edge, position along that edge, side-text orientation, and movement when clipped. [Border Label Font](BorderLabelFont.md) selects the font and optional explicit point size.
 
 The displayed text can be affected by the sandbox alias and global alias-display settings described in [Box Alias](BoxAlias.md).
 
@@ -80,9 +82,18 @@ The setting metadata lists _BorderInsideMaximized_ as added in version 1.18.1, w
 
 The current controls are available under:
 
-**Sandbox Options > General Options > Box Options > Appearance**
+**Sandbox Options > General Options > Box Border**
 
-This area provides the border mode, color, width, opacity, label placement, label-only option, and label-size controls. For outside modes, **Inside when maximized or snapped** enables _BorderInsideMaximized_. Its tooltip explains that an outside border which would be clipped by the monitor edge is drawn inside maximized or snapped windows instead.
+> [!NOTE]
+> Older SandMan layouts place the border controls under **General Options > Box Options > Appearance** instead. If your version has no **Box Border** tab, look there. The dedicated tab does not require renaming existing INI settings.
+
+| Area | Controls |
+| --- | --- |
+| **Frame** | Border mode, color, width, opacity, and **Inside when maximized or snapped**. |
+| **Sandbox label** | Label visibility and inside/outside placement, label-only display, size, font, edge, position, side-text orientation, and adaptive movement. |
+| **Visibility** | **Taskbar** ([Border Exclude Taskbar](BorderExcludeTaskbar.md)) and **Screen capture** ([Hide Borders From Capture](HideBordersFromCapture.md)). |
+
+**Inside when maximized or snapped** enables _BorderInsideMaximized_ and is available when either the border or an enabled label is placed outside. Font and position controls require an enabled label; the taskbar and capture selectors require an active border mode, including label-only display.
 
 The current Sandboxie Plus border is a SandMan overlay. Appearance changes generally do not require restarting sandboxed applications, although SandMan must be running to display its overlay.
 
