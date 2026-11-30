@@ -8123,6 +8123,7 @@
 </span></code></pre></div>
 <p>Executable paths containing spaces should be quoted. The command inherits SandMan's environment and current working directory; no particular working directory, such as the Sandboxie installation directory, should be assumed.</p>
 <h2 id="onboxdelete">OnBoxDelete<a class="headerlink" href="#onboxdelete" title="Permanent link"></a></h2>
+<p>See the standalone <a href="../OnBoxDelete/">OnBoxDelete</a> reference for syntax, examples, execution timing, and limitations.</p>
 <p><code>OnBoxDelete</code> runs configured host-side commands before SandMan cleans the contents of a sandbox. It applies to:</p>
 <ul>
 <li>manual <strong>Delete Contents</strong> operations;</li>
@@ -8142,6 +8143,7 @@
 <p><code>OnBoxDelete</code> runs before SandMan performs snapshot-aware cleanup. Depending on the cleanup selection and configuration, SandMan may return to the active snapshot state, return to the default snapshot state, or perform full cleanup when snapshots are removed. The trigger does not automatically receive snapshot information. See <a href="../../PlusContent/BoxSnapshots/">Box Snapshots</a> for general snapshot behavior.</p>
 <p><code>OnBoxDelete</code> is available since Sandboxie Plus 1.0.10.</p>
 <h2 id="onboxterminate">OnBoxTerminate<a class="headerlink" href="#onboxterminate" title="Permanent link"></a></h2>
+<p>See the standalone <a href="../OnBoxTerminate/">OnBoxTerminate</a> reference for syntax, examples, event timing, and limitations.</p>
 <p><code>OnBoxTerminate</code> normally runs when SandMan observes that a sandbox which had active processes now has no remaining active processes. It does not run for every individual process exit.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>active process count &gt; 0
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>        ↓
@@ -8160,6 +8162,7 @@
 <p>As an edge case, SandMan's startup cleanup mode can invoke box-closed handling for a box that is already empty, which can also cause <code>OnBoxTerminate</code> to run.</p>
 <p><code>OnBoxTerminate</code> is available since Sandboxie Plus 1.13.1.</p>
 <h2 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h2>
+<p>See the standalone <a href="../OnFileRecovery/">OnFileRecovery</a> reference for syntax, examples, checker results, and limitations.</p>
 <p>For each file, <code>OnFileRecovery</code> runs configured checker commands before SandMan attempts to move that file to its host recovery destination. It is a per-file check, not a callback after the complete recovery operation.</p>
 <p>SandMan expands the configured command and appends the quoted physical path of the file inside sandbox storage. For example:</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">"C:\Tools\scan.exe"</span><span class="w"> </span><span class="na">--check</span>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OnFileRecovery runs configured host-side checker commands before SandMan recovers each file from sandbox storage. It is a setting in Sandboxie.ini, introduced in 1.7.0 / 5.62.0. This is a SandMan feature, not a Sandboxie Control Classic trigger.1">
       
       
       
@@ -7948,13 +7948,97 @@
 
 
 <h1 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h1>
-<p>See <a href="../SandManTriggers/#onfilerecovery">OnFileRecovery</a></p>
+<p><code>OnFileRecovery</code> runs configured host-side checker commands before SandMan recovers each file from sandbox storage. It is a setting in <a href="../SandboxieIni/">Sandboxie.ini</a>, introduced in 1.7.0 / 5.62.0. This is a SandMan feature, not a Sandboxie Control Classic trigger.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>OnFileRecovery=&lt;command line&gt;</code></p>
+<p>Each entry specifies a checker command, not a boolean switch. Repeat the setting for multiple checkers. Entries may come from the sandbox section, enabled templates, or <code>[GlobalSettings]</code>. SandMan expands each command and appends the quoted physical path of the file inside sandbox storage as its final argument.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">"C:\Tools\scan.exe"</span><span class="w"> </span><span class="na">--check --box "%BoxName%"</span>
+</span></code></pre></div>
+<p>The example requires a user-provided checker that accepts these arguments; <code>scan.exe</code> is not a bundled Sandboxie tool. For each file, SandMan invokes it conceptually as:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>"C:\Tools\scan.exe" --check --box "DefaultBox" "&lt;physical sandbox file path&gt;"
+</span></code></pre></div>
+<p>Do not append a file placeholder yourself. SandMan supplies the source file path automatically, not the recovery destination or recovery method. <code>%BoxName%</code> supplies the sandbox name when the checker needs it.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Other useful expansions are <code>%BoxPath%</code> (sandbox file root) and <code>%SbieHome%</code> (Sandboxie installation directory). See <a href="../ExpandableVariables/">Expandable Variables</a>.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>Quote executable paths and arguments containing spaces. Commands launch directly, without an implicit shell, and inherit SandMan's environment and working directory. Use an explicit interpreter for scripts that require one.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<h2 id="recovery-behavior">Recovery behavior<a class="headerlink" href="#recovery-behavior" title="Permanent link"></a></h2>
+<p>The checker runs before the file is moved to its host recovery destination, not after recovery completes. This applies to operations using SandMan's recovery engine, including <a href="../QuickRecovery/">Quick Recovery</a>, recovery prompts, and recovery from its file view. It does not guarantee coverage of external drag-and-drop or other paths that bypass that engine.<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Checkers run sequentially for each file. Their results are handled as follows:<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exit code <code>0</code></td>
+<td>Continue to the next checker, then attempt recovery.</td>
+</tr>
+<tr>
+<td>Nonzero exit code or failure to start</td>
+<td>Ask whether to recover the file anyway.</td>
+</tr>
+<tr>
+<td><strong>Yes</strong> to that question</td>
+<td>Continue to any remaining checkers and, if allowed, recovery.</td>
+</tr>
+<tr>
+<td><strong>No</strong> to that question</td>
+<td>Skip the remaining checkers and recovery of this file.</td>
+</tr>
+</tbody>
+</table>
+<p>The question offers <strong>Do this for all files!</strong>, which reuses the decision for subsequent checker failures in the current operation. Files already recovered are not rolled back. Passing a checker does not guarantee that the later file move will succeed.<sup id="fnref5:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>In the checked 1.19.1 implementation, the checker launcher does not enforce its nominal timeout. A checker that does not finish can therefore stall the recovery operation.<sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>With no effective <code>OnFileRecovery</code> entries, no custom checker from this setting runs. However, an installed <strong>FileChecker</strong> add-on supplies its own checker before the configured commands; removing these entries does not disable that add-on's check.<sup id="fnref6:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="host-side-execution-and-configuration-trust">Host-side execution and configuration trust<a class="headerlink" href="#host-side-execution-and-configuration-trust" title="Permanent link"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Checkers run on the host, outside the originating sandbox, and inspect files from sandbox storage. Use trusted checker programs and review commands in imported configurations, templates, and global settings.</p>
+</div>
+<p>The command inherits SandMan's user and security context, including elevation if SandMan is already elevated; it does not automatically request elevation. The sandbox's restrictions do not contain the checker.<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>This is a user-assisted check, not mandatory enforcement or a guarantee that a file is safe. The user can choose to recover a file despite a failed check.</p>
+<h2 id="sandman-interface">SandMan interface<a class="headerlink" href="#sandman-interface" title="Permanent link"></a></h2>
+<p>Open <strong>Sandbox Options &gt; Advanced Options &gt; Triggers</strong> and add a checker for <strong>On File Recovery</strong>. SandMan accepts a command line and supports multiple entries.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../SandManTriggers/">SandMan Triggers</a>: shared configuration and comparisons with other triggers.</li>
+<li><a href="../QuickRecovery/">Quick Recovery</a>: recovering files from a sandbox.</li>
+<li><a href="../AutoRecover/">AutoRecover</a>: automatic recovery prompts.</li>
+<li><a href="../OnBoxDelete/">OnBoxDelete</a>: the separate pre-cleanup trigger.</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/CHANGELOG.md#L2163-L2166">1.7.0 / 5.62.0 release and OnFileRecovery introduction</a>. This release record takes precedence over the older <code>AddedVersion=1.4.0</code> catalog value; the paired version does not imply Classic support.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L109-L122">Checker collection and expansion</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L167-L259">per-file checking and recovery decisions</a>. The same checker collection is also used by the separate file-check operation.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/Sandboxie/SandBox.cpp#L327-L349">Sandbox command expansion</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/SbieUtils.cpp#L323-L379">Checker process creation, output capture, exit status, and unused timeout parameter</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L315-L338">Trigger loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L633-L645">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L1242-L1249">checker command entry</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

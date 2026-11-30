@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OnBoxDelete runs configured host-side commands before SandMan cleans a sandbox&#x27;s contents. It is a setting in Sandboxie.ini, available since 1.0.10 / 5.55.10, and is consumed by Sandboxie Plus&#x27;s SandMan rather than Sandboxie Control Classic.1">
       
       
       
@@ -7948,13 +7948,93 @@
 
 
 <h1 id="onboxdelete">OnBoxDelete<a class="headerlink" href="#onboxdelete" title="Permanent link"></a></h1>
-<p>See <a href="../SandManTriggers/#onboxdelete">OnBoxDelete</a></p>
+<p><code>OnBoxDelete</code> runs configured host-side commands before SandMan cleans a sandbox's contents. It is a setting in <a href="../SandboxieIni/">Sandboxie.ini</a>, available since 1.0.10 / 5.55.10, and is consumed by Sandboxie Plus's SandMan rather than Sandboxie Control Classic.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>OnBoxDelete=&lt;command line&gt;</code></p>
+<p>Each entry specifies one command line. Repeat the setting to run multiple commands. Entries can be configured for an individual sandbox, inherited from enabled templates, or supplied through <code>[GlobalSettings]</code>. With no effective entries, there is no delete-trigger command to run.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnBoxDelete</span><span class="o">=</span><span class="s">"C:\Tools\box-audit.exe"</span><span class="w"> </span><span class="na">--box "%BoxName%" --path "%BoxPath%"</span>
+</span></code></pre></div>
+<p>This example runs a user-provided audit tool before SandMan cleans <code>DefaultBox</code>. The executable must already exist; <code>box-audit.exe</code> is an example, not a bundled Sandboxie tool.</p>
+<p>Useful configuration expansions include:<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<ul>
+<li><code>%SbieHome%</code>: the Sandboxie installation directory.</li>
+<li><code>%BoxPath%</code>: the sandbox file root.</li>
+<li><code>%BoxName%</code>: the sandbox name.</li>
+</ul>
+<p>Other supported variables use Sandboxie's configuration expansion. See <a href="../ExpandableVariables/">Expandable Variables</a>.</p>
+<p>Quote executable paths and path arguments that contain spaces. SandMan launches the command directly, without an implicit shell. To run a batch script, specify the command interpreter explicitly:<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OnBoxDelete</span><span class="o">=</span><span class="s">cmd.exe /c C:\Scripts\before-delete.cmd</span>
+</span></code></pre></div>
+<p>The command inherits SandMan's environment and current working directory. Use explicit paths instead of assuming that it starts in the Sandboxie installation directory.<sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<h2 id="when-it-runs">When it runs<a class="headerlink" href="#when-it-runs" title="Permanent link"></a></h2>
+<p>The trigger applies to SandMan's content-cleanup path, including manual <strong>Delete Contents</strong>, <a href="../AutoDelete/">AutoDelete</a>, and silent or queued cleanup. Removing the sandbox definition itself follows a separate path and does not normally invoke it. An image-backed sandbox that is not mounted can also return before trigger execution.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>When AutoDelete follows the last active process exiting, the order is:<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<ol>
+<li>SandMan runs <code>OnBoxTerminate</code>.</li>
+<li>Recovery handling may be offered.</li>
+<li>If cleanup proceeds, SandMan runs <code>OnBoxDelete</code>.</li>
+<li>SandMan performs its snapshot-aware content cleanup.</li>
+</ol>
+<p>If recovery is cancelled before cleanup begins, <code>OnBoxDelete</code> does not run, even though <code>OnBoxTerminate</code> may already have run.</p>
+<p>The trigger runs before the resulting snapshot-aware cleanup action. Cleanup may restore a snapshot state rather than remove all stored content; the command is not automatically passed snapshot information. See <a href="../../PlusContent/BoxSnapshots/">Box Snapshots</a>.<sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="completion-and-failure-behavior">Completion and failure behavior<a class="headerlink" href="#completion-and-failure-behavior" title="Permanent link"></a></h2>
+<p>In both normal and queued cleanup, SandMan waits for the tracked command process before advancing. Multiple commands are processed sequentially in the effective configuration order. Do not rely on a particular ordering between entries inherited from different templates and global settings.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>Waiting tracks the original process, not every descendant it may start. A script that launches a detached child and exits can therefore finish before that child does. A command that does not exit can delay cleanup.<sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>A nonzero command exit code is not a cleanup veto: the launcher reports process completion without inspecting that code. Failure to start a command is handled differently in normal and queued cleanup, so it must not be used as a reliable way to prevent deletion. Commands that have already run are not rolled back if cleanup later fails.<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup><sup id="fnref4:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="host-side-execution-and-configuration-trust">Host-side execution and configuration trust<a class="headerlink" href="#host-side-execution-and-configuration-trust" title="Permanent link"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Trigger commands run on the host, outside the sandbox whose contents are being cleaned. Review commands in imported configurations, enabled templates, and global settings before using them.</p>
+</div>
+<p>SandMan launches these commands in its own user and security context, without automatically requesting elevation. If SandMan is already elevated, the command inherits that elevated context. The originating sandbox's restrictions do not contain the host-side command.<sup id="fnref5:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p><code>OnBoxDelete</code> is management automation, not a security boundary, a secure-erasure guarantee, or a replacement for SandMan's deletion engine. The legacy <a href="../DeleteCommand/">DeleteCommand</a> setting instead selects the deletion command used by Sandboxie Control Classic and <code>Start.exe</code>.</p>
+<h2 id="sandman-interface">SandMan interface<a class="headerlink" href="#sandman-interface" title="Permanent link"></a></h2>
+<p>Open <strong>Sandbox Options &gt; Advanced Options &gt; Triggers</strong> and use <strong>On Delete Content &gt; Run Command</strong>. SandMan supports multiple command entries and saves them as <code>OnBoxDelete</code> settings.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../SandManTriggers/">SandMan Triggers</a>: shared trigger configuration and other supported events.</li>
+<li><a href="../SandboxRemoval/">Sandbox Removal</a>: content cleanup versus removing a sandbox definition.</li>
+<li><a href="../AutoDelete/">AutoDelete</a>: automatic cleanup after a sandbox closes.</li>
+<li><a href="../DeleteCommand/">DeleteCommand</a>: the separate legacy deletion mechanism.</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/install/SbieSettings.ini#L3819-L3829">Setting metadata</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/CHANGELOG.md#L3038">1.0.10 / 5.55.10 release heading</a>. The paired version does not imply Classic supports this SandMan trigger.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/Sandboxie/SbieIni.cpp#L134-L152">Configuration list reader</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandMan.cpp#L2595-L2656">trigger consumption</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/Sandboxie/SandBox.cpp#L327-L349">Sandbox command expansion</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/SbieUtils.cpp#L246-L293">Host command launcher and process-completion tracking</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandMan.cpp#L2566-L2656">Normal cleanup path</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SbiePlusAPI.cpp#L913-L1003">queued trigger and cleanup jobs</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandMan.cpp#L2852-L2896">Box-closed and AutoDelete handling</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L315-L338">Trigger loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L620-L645">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L1165-L1182">action labels</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 
