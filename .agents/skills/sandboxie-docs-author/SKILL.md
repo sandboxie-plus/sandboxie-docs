@@ -27,6 +27,7 @@ linked file. Mixed tasks use the union of their routes.
 | Translation/sync | [Baselines], [Localization], [General conventions], [Validation] |
 | Technical documentation review | [Baselines], [Source verification], [General conventions], [Validation] |
 | Navigation/anchor repair | [General conventions], [Validation]; [Localization] if locales are affected |
+| Adding/changing relative links or heading fragments, including English-only edits | [General conventions], [Localization], [Validation] |
 | Formatting-only edit | [General conventions] and applicable [Validation] sections |
 
 Also load [Setting conventions] for setting reviews/translations and [Localization]

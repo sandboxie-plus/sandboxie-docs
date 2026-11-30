@@ -10,9 +10,13 @@ Paths and commands below are relative to the docs checkout root.
 - **Pending Markdown:** Read the changed and new files themselves. Check fences,
   footnotes, relative links, images, incoming fragments, and touched indexes.
   Confirm each new localized page has its corresponding substantive English source.
-  Confirm old targets still resolve in affected locales using the actual localized
-  files and fallback rules, including explicit aliases. A Markdown check is not
-  a rendered check; when rendering is authorized, check both URL layouts below.
+  Resolve new and retained fragment links in each affected locale against its
+  actual localized or fallback target, including links copied from English
+  fallback pages to existing localized pages. Apply [cross-locale fragment repairs](localization.md#cross-locale-fragment-repairs)
+  even for English-only edits. This source-level check is required when rendering
+  is unauthorized; an English-only link check is not cross-locale validation.
+  A Markdown check is not a rendered check; when rendering is authorized, check
+  both URL layouts below.
 - **Simplified Chinese terminology:** `tools/check_zh_terms.py --base <base> --head <head>`
   checks added lines between committed revisions (merge base to
   head), including code blocks and quotations. For pending work, inspect added
