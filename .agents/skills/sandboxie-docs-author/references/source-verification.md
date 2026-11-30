@@ -6,7 +6,8 @@ select the target and evidence locations through [Baselines](baselines.md).
 
 ## Where to look
 
-Paths below are relative to the **Sandboxie source checkout**, not the docs checkout.
+Paths below are relative to the **Sandboxie source checkout**, not the docs checkout;
+see [Repository roots](baselines.md#repository-roots) for its upstream and local location.
 
 | Claim | Start here | Verify against |
 | --- | --- | --- |

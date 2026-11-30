@@ -4,6 +4,19 @@ Choose **what content or behavior is being documented** before choosing **where
 to inspect evidence**. A local checkout and an upstream URL are source locations,
 not interchangeable version targets.
 
+## Repository roots
+
+The selected `sandboxie-docs` checkout is the documentation root. Application
+code, setting metadata, and Qt catalogs live in the separate
+[Sandboxie repository](https://github.com/sandboxie-plus/Sandboxie), whose source
+root contains `Sandboxie/` and `SandboxiePlus/`.
+
+Resolve a user-provided or already-known local source root independently; do not
+assume it is inside or beside the docs checkout. If matching local source is
+unavailable, inspect upstream at the selected baseline instead of silently cloning
+or synchronizing another checkout. Current-upstream TS terminology remains the
+separate exception described below.
+
 ## Select the baseline
 
 1. Follow an explicit user target: a release, commit, patch, or local change set.

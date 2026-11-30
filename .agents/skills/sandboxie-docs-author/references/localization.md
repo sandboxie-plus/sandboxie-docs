@@ -38,8 +38,9 @@ supplies English fallbacks for missing Simplified Chinese pages.
 
 Local Qt `.ts` files can lag behind upstream even when the documentation has been
 updated. For SandMan labels, read the relevant `SandboxiePlus/SandMan/sandman_<locale>.ts`
-from the official upstream repository's current state, or use a local copy verified
-against that current upstream file. Default to read-only upstream inspection;
+from the current state of the [Sandboxie code repository](baselines.md#repository-roots),
+or use a local copy verified against that current upstream file. Default to
+read-only upstream inspection;
 synchronizing local TS files is not required to author docs and must not overwrite
 dirty translations.
 Only sync the requested files when that source-file change is authorized.

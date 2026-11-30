@@ -12,6 +12,9 @@ are read-only; export only to the requested destination. Preserve unrelated work
 Do not build, commit, push, publish, or synchronize source files without explicit
 authorization.
 
+Application code, setting metadata, and Qt catalogs belong to the separate
+[Sandboxie code repository](https://github.com/sandboxie-plus/Sandboxie), not the docs repository.
+
 ## Task routing
 
 Load only the references for the task and their applicable sections, not every
