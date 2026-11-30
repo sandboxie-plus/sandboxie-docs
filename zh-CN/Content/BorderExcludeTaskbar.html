@@ -7962,7 +7962,34 @@
 <h2 id="configuration-and-runtime-behavior">Configuration and runtime behavior<a class="headerlink" href="#configuration-and-runtime-behavior" title="Permanent link"></a></h2>
 <p>The setting can be configured per sandbox. A value in the global configuration acts as a fallback, and the default is enabled. There is no documented per-program syntax.</p>
 <p>This is SandMan overlay behavior, so changing the setting does not require restarting the sandboxed application. The change is applied when the border region is rebuilt. In focused-window border modes, refocusing, moving, or resizing the target window may be necessary before the changed exclusion becomes visible.</p>
-<p>There is currently no dedicated checkbox for <em>BorderExcludeTaskbar</em> in the normal Sandbox Options interface. Configure it through the INI configuration.</p>
+<p>In the current SandMan layout, open <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> and find <strong>Taskbar</strong> under <strong>Visibility</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Configuration when applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use inherited/default setting</strong></td>
+<td>Removes the direct sandbox override when selected instead of an explicit value; follows the global value, or the enabled default if no global value is set.</td>
+</tr>
+<tr>
+<td><strong>Avoid covering the taskbar</strong></td>
+<td>Writes <code>BorderExcludeTaskbar=y</code>.</td>
+</tr>
+<tr>
+<td><strong>Allow covering the taskbar</strong></td>
+<td>Writes <code>BorderExcludeTaskbar=n</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The selector is disabled when the border mode is <strong>Border disabled</strong>. Allowing the overlay to cover the taskbar does not change the application-window restrictions controlled by <a href="AllowCoverTaskbar.html">Allow Cover Taskbar</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Older SandMan layouts keep border controls under <strong>General Options &gt; Box Options &gt; Appearance</strong> and may not expose this selector. If it is absent, configure <code>BorderExcludeTaskbar</code> in the INI file.</p>
+</div>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <p><em>BorderExcludeTaskbar</em> was introduced in Sandboxie Plus 1.17.3. It was initially associated with all-window border behavior, while the current implementation also applies to focused-window border modes. Its default remains enabled.</p>
 <h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>

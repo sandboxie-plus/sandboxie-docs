@@ -7964,7 +7964,34 @@
 <p>This fallback is specifically to the box-local <em>CoverBoxedWindows</em> value; it does not use template or global inheritance of that setting. There is no documented per-program syntax for <em>HideBordersFromCapture</em>.</p>
 <h2 id="runtime-behavior">Runtime behavior<a class="headerlink" href="#runtime-behavior" title="Permanent link"></a></h2>
 <p>Existing SandMan border overlays can have their display-affinity state updated dynamically, and the border subsystem refreshes existing overlays. Restarting the sandboxed application is normally unnecessary.</p>
-<p>There is currently no dedicated checkbox for <em>HideBordersFromCapture</em> in the normal Sandbox Options interface. Configure it through the INI configuration.</p>
+<p>In the current SandMan layout, open <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> and find <strong>Screen capture</strong> under <strong>Visibility</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Configuration when applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use inherited/automatic setting</strong></td>
+<td>Removes the direct sandbox override when selected instead of an explicit value; the global value or automatic fallback described above applies.</td>
+</tr>
+<tr>
+<td><strong>Hide border and label from capture</strong></td>
+<td>Writes <code>HideBordersFromCapture=y</code>.</td>
+</tr>
+<tr>
+<td><strong>Include border and label in capture</strong></td>
+<td>Writes <code>HideBordersFromCapture=n</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The selector is disabled when the border mode is <strong>Border disabled</strong>. It controls only SandMan's overlay, not capture protection for the application itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Older SandMan layouts keep border controls under <strong>General Options &gt; Box Options &gt; Appearance</strong> and may not expose this selector. If it is absent, configure <code>HideBordersFromCapture</code> in the INI file.</p>
+</div>
 <h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>

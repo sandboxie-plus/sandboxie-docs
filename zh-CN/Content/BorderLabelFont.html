@@ -6,10 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BorderLabelFont selects the font used for the sandbox-name label on the
-Sandboxie Plus border. It is a per-sandbox setting available
-since version 1.19.1. An absent or empty value uses Segoe UI Bold and the
-existing BorderColor label-size reference.">
+        <meta name="description" content="BorderLabelFont 用于选择 Sandboxie Plus 边框上沙盒名称标签的字体。这是从版本 1.19.1 开始提供的单个沙盒设置。未设置或值为空时，使用 Segoe UI Bold，并沿用 BorderColor 的标签大小参考值。">
       
       
       
@@ -32,7 +29,7 @@ existing BorderColor label-size reference.">
     
     
       
-        <title>Border Label Font - Sandboxie 文档</title>
+        <title>BorderLabelFont - Sandboxie 文档</title>
       
     
     
@@ -79,7 +76,7 @@ existing BorderColor label-size reference.">
     <div data-md-component="skip">
       
         
-        <a href="#border-label-font" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -114,7 +111,7 @@ existing BorderColor label-size reference.">
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Border Label Font
+              BorderLabelFont
             
           </span>
         </div>
@@ -7950,77 +7947,75 @@ existing BorderColor label-size reference.">
   
 
 
-<h1 id="border-label-font">Border Label Font<a class="headerlink" href="#border-label-font" title="Permanent link"></a></h1>
-<p><code>BorderLabelFont</code> selects the font used for the sandbox-name label on the
-<a href="BorderColor.html">Sandboxie Plus border</a>. It is a per-sandbox setting available
-since version 1.19.1. An absent or empty value uses <strong>Segoe UI Bold</strong> and the
-existing <code>BorderColor</code> label-size reference.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">Arial,bold,pt=12</span>
-</span></code></pre></div>
-<p>The label must be enabled in <code>BorderColor</code> to be visible. SandMan also provides
-font and label-size controls under <strong>Sandbox Options &gt; General Options &gt; Box
-Options &gt; Appearance</strong>. The font selector previews supported native fonts; its
-Reset button clears the font override and restores legacy sizing.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">family[,weight][,italic][,underline][,strikeout][,style=name][,face=name][,native=family][,pt=points][,script=id]</span>
-</span></code></pre></div>
+<div id="border-label-font"></div>
+
+<h1 id="_1">边框标签字体<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>BorderLabelFont</code> 用于选择 <a href="BorderColor.html">Sandboxie Plus 边框</a>上沙盒名称标签的字体。这是从版本 1.19.1 开始提供的单个沙盒设置。未设置或值为空时，使用 <strong>Segoe UI Bold</strong>，并沿用 <code>BorderColor</code> 的标签大小参考值。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><code>BorderLabelFont=family[,weight][,italic][,underline][,strikeout][,style=name][,face=name][,native=family][,pt=points][,script=id]</code></p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Meaning</th>
+<th>字段</th>
+<th>含义</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>family</code></td>
-<td>Font family. If omitted, Segoe UI is used.</td>
+<td>字体族名称。省略时使用 Segoe UI。</td>
 </tr>
 <tr>
 <td><code>weight</code></td>
-<td><code>thin</code>, <code>extralight</code>, <code>light</code>, <code>regular</code>, <code>medium</code>, <code>demibold</code>, <code>bold</code>, <code>extrabold</code>, or <code>black</code>. The default is bold. Use <code>weight=1</code> through <code>weight=1000</code> for other native weights.</td>
+<td><code>thin</code>、<code>extralight</code>、<code>light</code>、<code>regular</code>、<code>medium</code>、<code>demibold</code>、<code>bold</code>、<code>extrabold</code> 或 <code>black</code>。默认为 bold。其他原生字重可使用 <code>weight=1</code> 到 <code>weight=1000</code> 指定。</td>
 </tr>
 <tr>
-<td><code>italic</code>, <code>underline</code>, <code>strikeout</code></td>
-<td>Optional formatting effects.</td>
+<td><code>italic</code>、<code>underline</code>、<code>strikeout</code></td>
+<td>可选的斜体、下划线和删除线效果。</td>
 </tr>
 <tr>
-<td><code>style</code>, <code>face</code></td>
-<td>Native style name and full font face name. Named styles must resolve to the requested native outline face.</td>
+<td><code>style</code>、<code>face</code></td>
+<td>原生样式名称和完整字体名称。命名样式必须能解析为请求的原生轮廓字体。</td>
 </tr>
 <tr>
 <td><code>native</code></td>
-<td>Native GDI family, when it differs from the Qt family.</td>
+<td>原生 GDI 字体族名称，用于其与 Qt 字体族名称不同的情况。</td>
 </tr>
 <tr>
 <td><code>pt</code></td>
-<td>Explicit point size from <code>1</code> to <code>512</code>. Without it, the legacy <code>BorderColor</code> label-size reference is used.</td>
+<td>显式指定 <code>1</code> 到 <code>512</code> 之间的字号，单位为磅。省略时沿用 <code>BorderColor</code> 的旧标签大小参考值。</td>
 </tr>
 <tr>
 <td><code>script</code></td>
-<td>Nonnegative writing-system filter ID remembered by the selector; <code>0</code> means Any. It does not set the label language, direction, or renderer charset.</td>
+<td>字体选择器记住的非负书写系统筛选 ID；<code>0</code> 表示 Any。它不会设置标签的语言、方向或渲染器字符集。</td>
 </tr>
 </tbody>
 </table>
-<p>For example, a selection saved by SandMan may look like:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">Arial,bold,style=Bold,face=Arial Bold,pt=12.50,script=1</span>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">Arial,bold,pt=12</span>
 </span></code></pre></div>
-<p>Native style metadata determines weight and italic for a named face; underline
-and strikeout remain separate effects. If a saved face is unavailable or cannot
-be used, SandMan reports a diagnostic and falls back to Segoe UI Bold.</p>
-<h2 id="font-names-and-compatibility">Font Names and Compatibility<a class="headerlink" href="#font-names-and-compatibility" title="Permanent link"></a></h2>
-<p>Ordinary spaces, Unicode, and safe punctuation can remain readable. For keyed
-name fields, encode percent signs, commas, control characters, and surrounding
-whitespace as UTF-8 percent escapes. When the family needs escaping, use an
-empty first field and the <code>family</code> key, for example:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">,bold,family=Example%2C Font</span>
+<p>必须在 <code>BorderColor</code> 中启用标签，标签才会显示。在英文界面中，字体和标签大小控件位于 <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> 的 <strong>Sandbox label</strong> 区域。字体选择器可预览支持的原生字体；Reset 按钮会清除字体覆盖设置并恢复旧的大小计算方式。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>在旧版 SandMan 布局中，这些控件位于 <strong>General Options &gt; Box Options &gt; Appearance</strong>。有关当前布局和其他边框控件，请参阅<a href="BorderColor.html#sandman-interface">边框颜色</a>。</p>
+</div>
+<p>例如，SandMan 保存的字体选择可能如下：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">Arial,bold,style=Bold,face=Arial Bold,pt=12.50,script=1</span>
 </span></code></pre></div>
-<p>The <code>family</code> key overrides the first field. Older family and formatting-only
-values remain valid; unknown old style tokens are ignored and the last weight
-token wins. Duplicate or malformed recognized keyed fields are invalid.</p>
-<p>See <a href="BorderLabelPosition.html">Border Label Position</a> for label placement.</p>
+<p>命名字体的字重和斜体由原生样式元数据决定；下划线和删除线仍为独立效果。如果保存的字体不存在或无法使用，SandMan 会输出诊断信息并回退到 Segoe UI Bold。</p>
+<div id="font-names-and-compatibility"></div>
+
+<h2 id="_4">字体名称和兼容性<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>普通空格、Unicode 字符和安全标点可以保留为可读文本。对于带键的名称字段，百分号、逗号、控制字符以及首尾空白必须使用 UTF-8 百分号转义。如果字体族名称需要转义，请将第一个字段留空，并使用 <code>family</code> 键，例如：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">BorderLabelFont</span><span class="o">=</span><span class="s">,bold,family=Example%2C Font</span>
+</span></code></pre></div>
+<p><code>family</code> 键优先于第一个字段。旧的字体族和仅含格式的值仍然有效；未知的旧样式标记会被忽略，最后一个字重标记生效。已识别的带键字段如果重复或格式错误，则该值无效。</p>
+<p>有关标签位置，请参阅<a href="BorderLabelPosition.html">边框标签位置</a>。</p>
 
 
 
