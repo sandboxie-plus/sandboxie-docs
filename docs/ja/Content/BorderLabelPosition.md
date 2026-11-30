@@ -28,10 +28,10 @@
 BorderLabelPosition=left,50,rotated,adaptive-any
 ```
 
-左辺の中央に、上から下へ読むラベルを配置します。選択した位置ではクリップされる場合、適応モードが別の辺を選ぶことがあります。英語 UI では、**Sandbox Options > General Options > Box Border** の **Sandbox label** 領域にこれらのコントロールがあります。
+左辺の中央に、上から下へ読むラベルを配置します。選択した位置ではクリップされる場合、適応モードが別の辺を選ぶことがあります。これらのコントロールは、**サンドボックスのオプション > 一般オプション > ボックスの境界線（Box Border）** の **サンドボックスラベル（Sandbox label）** 領域にあります。
 
 > [!NOTE]
-> 旧版の SandMan では、境界線コントロールは **General Options > Box Options > Appearance** にあります。位置のコントロールが見つからない場合、そのビルドではまだ対応していない可能性があります。現在の配置については、[境界線の色](BorderColor.md#sandman-interface)を参照してください。
+> 旧版の SandMan では、境界線コントロールは **一般オプション > ボックスオプション > 外観** にあります。位置のコントロールが見つからない場合、そのビルドではまだ対応していない可能性があります。現在の配置と、本書で使用している訳語については、[境界線の色](BorderColor.md#sandman-interface)を参照してください。
 
 <div id="side-label-text"></div>
 
@@ -43,8 +43,8 @@ BorderLabelPosition=left,50,rotated,adaptive-any
 | --- | --- |
 | `stacked` | 正立した文字を縦に並べます。 |
 | `stacked-compact` | 正立した文字を、追加の行間なしで縦に並べ、上下に 1 ピクセルの余白を設けます。フォントサイズは変わりません。 |
-| `rotated` | 上から下へ読みます。英語 UI では **Rotated down** と表示されます。 |
-| `mirrored` | 下から上へ読みます。英語 UI では **Rotated up** と表示されます。 |
+| `rotated` | 上から下へ読みます（下向き回転、Rotated down）。 |
+| `mirrored` | 下から上へ読みます（上向き回転、Rotated up）。 |
 
 積み重ねモードでは、フォントが対応している場合に縦書き用の括弧を使用します。テキストが収まらない場合は、フォントを縮小せずにクリップします。
 

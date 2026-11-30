@@ -29,10 +29,10 @@
 BorderLabelFont=Arial,bold,pt=12
 ```
 
-必须在 `BorderColor` 中启用标签，标签才会显示。在英文界面中，字体和标签大小控件位于 **Sandbox Options > General Options > Box Border** 的 **Sandbox label** 区域。字体选择器可预览支持的原生字体；Reset 按钮会清除字体覆盖设置并恢复旧的大小计算方式。
+必须在 `BorderColor` 中启用标签，标签才会显示。字体和标签大小控件位于 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 的 **沙盒标签（Sandbox label）** 区域。字体选择器可预览支持的原生字体；重置按钮会清除字体覆盖设置并恢复旧的大小计算方式。
 
 > [!NOTE]
-> 在旧版 SandMan 布局中，这些控件位于 **General Options > Box Options > Appearance**。有关当前布局和其他边框控件，请参阅[边框颜色](BorderColor.md#sandman-interface)。
+> 在旧版 SandMan 布局中，这些控件位于 **常规选项 > 沙盒选项 > 外观**。有关当前布局和本文所用译名，请参阅[边框颜色](BorderColor.md#sandman-interface)。
 
 例如，SandMan 保存的字体选择可能如下：
 

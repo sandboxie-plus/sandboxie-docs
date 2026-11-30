@@ -28,10 +28,10 @@
 BorderLabelPosition=left,50,rotated,adaptive-any
 ```
 
-这会将标签放在左边的中间位置，文字从上向下阅读。如果所选位置会被裁剪，自适应模式可能改用其他边。在英文界面中，这些控件位于 **Sandbox Options > General Options > Box Border** 的 **Sandbox label** 区域。
+这会将标签放在左边的中间位置，文字从上向下阅读。如果所选位置会被裁剪，自适应模式可能改用其他边。这些控件位于 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 的 **沙盒标签（Sandbox label）** 区域。
 
 > [!NOTE]
-> 在旧版 SandMan 布局中，边框控件位于 **General Options > Box Options > Appearance**。如果缺少某个标签位置控件，当前版本可能尚未提供该选项。有关当前布局，请参阅[边框颜色](BorderColor.md#sandman-interface)。
+> 在旧版 SandMan 布局中，边框控件位于 **常规选项 > 沙盒选项 > 外观**。如果缺少某个标签位置控件，当前版本可能尚未提供该选项。有关当前布局和本文所用译名，请参阅[边框颜色](BorderColor.md#sandman-interface)。
 
 <div id="side-label-text"></div>
 
@@ -43,8 +43,8 @@ BorderLabelPosition=left,50,rotated,adaptive-any
 | --- | --- |
 | `stacked` | 将正立字符纵向排列。 |
 | `stacked-compact` | 将正立字符纵向排列，不增加行间距，上下各留 1 像素空白；字号不变。 |
-| `rotated` | 文字从上向下阅读；英文界面中显示为 **Rotated down**。 |
-| `mirrored` | 文字从下向上阅读；英文界面中显示为 **Rotated up**。 |
+| `rotated` | 文字从上向下阅读（向下旋转，Rotated down）。 |
+| `mirrored` | 文字从下向上阅读（向上旋转，Rotated up）。 |
 
 在字体支持时，堆叠模式会使用竖排括号。文字放不下时会被裁剪，不会缩小字体。
 

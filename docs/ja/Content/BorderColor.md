@@ -82,18 +82,20 @@ BorderInsideMaximized=n
 
 現在のコントロールは次にあります:
 
-**Sandbox Options > General Options > Box Border**
+**サンドボックスのオプション > 一般オプション > ボックスの境界線（Box Border）**
 
 > [!NOTE]
-> 旧版の SandMan では、境界線コントロールは **General Options > Box Options > Appearance** にあります。**Box Border** タブがない場合は、そちらを確認してください。タブの移動に伴う既存の INI 設定名の変更は不要です。
+> 旧版の SandMan では、境界線コントロールは **一般オプション > ボックスオプション > 外観** にあります。**ボックスの境界線（Box Border）** タブがない場合は、そちらを確認してください。タブの移動に伴う既存の INI 設定名の変更は不要です。
 
-| 領域 (英語 UI) | コントロール |
+英語名を併記した項目には、既存の用語に合わせた説明用の訳語を使用しています。実際の画面の表記は、ビルドや翻訳の状況によって異なる場合があります。
+
+| 領域 | コントロール |
 | --- | --- |
-| **Frame** | 境界線モード、色、幅、不透明度、および **Inside when maximized or snapped**。 |
-| **Sandbox label** | ラベルの表示と内側・外側の配置、ラベルのみの表示、サイズ、[フォント](BorderLabelFont.md)、[辺と位置、テキストの向き、適応移動](BorderLabelPosition.md)。 |
-| **Visibility** | **Taskbar** と **Screen capture**。 |
+| **フレーム（Frame）** | 境界線モード、色、幅、不透明度、および **最大化またはスナップ時に内側に表示（Inside when maximized or snapped）**。 |
+| **サンドボックスラベル（Sandbox label）** | ラベルの表示と内側・外側の配置、ラベルのみの表示、サイズ、[フォント](BorderLabelFont.md)、[辺と位置、テキストの向き、適応移動](BorderLabelPosition.md)。 |
+| **表示設定（Visibility）** | **タスクバー（Taskbar）** と **画面キャプチャ（Screen capture）**。 |
 
-**Inside when maximized or snapped** は _BorderInsideMaximized_ を有効にし、境界線または有効なラベルが外側に配置されている場合に使用できます。フォントと位置のコントロールには、有効なラベルが必要です。タスクバーとキャプチャのセレクターには、ラベルのみの表示を含む、有効な境界線モードが必要です。
+**最大化またはスナップ時に内側に表示** は _BorderInsideMaximized_ を有効にし、境界線または有効なラベルが外側に配置されている場合に使用できます。フォントと位置のコントロールには、有効なラベルが必要です。タスクバーとキャプチャのセレクターには、ラベルのみの表示を含む、有効な境界線モードが必要です。
 
 現在の Sandboxie Plus の境界線は SandMan のオーバーレイです。外観の変更は通常、サンドボックス化されたアプリケーションの再起動を必要としませんが、そのオーバーレイを表示するには SandMan が実行されている必要があります。
 

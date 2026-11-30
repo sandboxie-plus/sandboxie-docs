@@ -29,10 +29,10 @@
 BorderLabelFont=Arial,bold,pt=12
 ```
 
-ラベルを表示するには、`BorderColor` でラベルを有効にする必要があります。英語 UI では、**Sandbox Options > General Options > Box Border** の **Sandbox label** 領域にフォントとラベルサイズのコントロールがあります。フォント選択画面で対応するネイティブフォントをプレビューできます。Reset ボタンはフォントの上書き設定を消去し、従来のサイズ指定に戻します。
+ラベルを表示するには、`BorderColor` でラベルを有効にする必要があります。**サンドボックスのオプション > 一般オプション > ボックスの境界線（Box Border）** の **サンドボックスラベル（Sandbox label）** 領域に、フォントとラベルサイズのコントロールがあります。フォント選択画面で対応するネイティブフォントをプレビューできます。リセットボタンはフォントの上書き設定を消去し、従来のサイズ指定に戻します。
 
 > [!NOTE]
-> 旧版の SandMan では、これらのコントロールは **General Options > Box Options > Appearance** にあります。現在の配置と他の境界線コントロールについては、[境界線の色](BorderColor.md#sandman-interface)を参照してください。
+> 旧版の SandMan では、これらのコントロールは **一般オプション > ボックスオプション > 外観** にあります。現在の配置と、本書で使用している訳語については、[境界線の色](BorderColor.md#sandman-interface)を参照してください。
 
 たとえば、SandMan で保存した選択内容は次のようになります。
 
