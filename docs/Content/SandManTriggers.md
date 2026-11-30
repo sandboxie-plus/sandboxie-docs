@@ -45,6 +45,8 @@ Executable paths containing spaces should be quoted. The command inherits SandMa
 
 ## OnBoxDelete
 
+See the standalone [OnBoxDelete](OnBoxDelete.md) reference for syntax, examples, execution timing, and limitations.
+
 `OnBoxDelete` runs configured host-side commands before SandMan cleans the contents of a sandbox. It applies to:
 
 * manual **Delete Contents** operations;
@@ -68,6 +70,8 @@ If AutoDelete recovery is cancelled before cleanup begins, `OnBoxTerminate` may 
 `OnBoxDelete` is available since Sandboxie Plus 1.0.10.
 
 ## OnBoxTerminate
+
+See the standalone [OnBoxTerminate](OnBoxTerminate.md) reference for syntax, examples, event timing, and limitations.
 
 `OnBoxTerminate` normally runs when SandMan observes that a sandbox which had active processes now has no remaining active processes. It does not run for every individual process exit.
 
@@ -94,6 +98,8 @@ As an edge case, SandMan's startup cleanup mode can invoke box-closed handling f
 `OnBoxTerminate` is available since Sandboxie Plus 1.13.1.
 
 ## OnFileRecovery
+
+See the standalone [OnFileRecovery](OnFileRecovery.md) reference for syntax, examples, checker results, and limitations.
 
 For each file, `OnFileRecovery` runs configured checker commands before SandMan attempts to move that file to its host recovery destination. It is a per-file check, not a callback after the complete recovery operation.
 
