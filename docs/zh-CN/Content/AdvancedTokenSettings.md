@@ -210,7 +210,7 @@ KeepUserGroup=n
 
 *KeepUserGroup* 默认值为 `n`。这里的“用户组”指 SID 与令牌的 `TokenUser` 相匹配的令牌组条目。它不特指 `BUILTIN\Users`、*SandboxieAll* 组或登录 SID。
 
-在正常的组限制过程中，Sandboxie 可以禁用组或将它们转换为仅拒绝。启用 *KeepUserGroup* 后，与令牌用户 SID 相匹配的组会被保留，而不接受这种正常处理。`TokenUser` 身份本身仍可能在后续被正常的匿名登录（Anonymous Logon）或 Sandboxie SID 路径替换。
+在正常的组限制过程中，Sandboxie 可以禁用组或将它们转换为仅拒绝。启用 *KeepUserGroup* 后，与令牌用户 SID 相匹配的组会被保留，而不接受这种正常处理。`TokenUser` 身份本身仍可能在后续被常规的匿名登录身份或 Sandboxie 专用 SID 路径替换；相关机制参见[沙盒安全标识符（SID）](SandboxieLogon.md)。
 
 ## UnstrippedToken
 

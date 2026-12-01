@@ -64,7 +64,7 @@ _UseFakeShellDispatch_ 与 [使用 Electron 检测](UseElectronDetection.md)是�
 
 Sandboxie 常规的 COM 和 CLSID 限制依然适用。回退本身不会授予 `OpenClsid` 访问权，也不会绕过 `ClosedClsid` 的处理；初始的 COM 激活必须先通过 Sandboxie 的正常路径成功，`IShellWindows` 兼容钩子才会起作用。`BoxedCOM` 是一项范围更广的相关 COM 隔离设置，而不是这个回退的前提条件。
 
-该设置减少了对宿主资源管理器 dispatch 对象的依赖，同时把受支持的 Shell 动作导向 Sandboxie 现有的 shell 执行路径。它是兼容机制，不是独立的安全边界。由此发起的启动仍可能受另行配置的[突破进程](BreakoutProcess.md)或[突破文档](BreakoutDocument.md)规则影响；本设置本身不会产生突破行为。
+该设置减少了对宿主资源管理器 dispatch 对象的依赖，同时把受支持的 Shell 动作导向 Sandboxie 现有的 shell 执行路径。它是兼容机制，不是独立的安全边界。由此发起的启动仍可能受另行配置的[分离沙盒进程](BreakoutProcess.md)或[分离文档](BreakoutDocument.md)规则影响；本设置本身不会产生分离行为。
 
 ## 应用更改
 
@@ -81,8 +81,8 @@ _UseFakeShellDispatch_ 在 Sandboxie Plus 1.17.3 中引入。它默认启用，�
 ## 相关配置
 
 - [Sandboxie Ini](SandboxieIni.md)
-- [突破进程](BreakoutProcess.md)
-- [突破文档](BreakoutDocument.md)
+- [分离沙盒进程](BreakoutProcess.md)
+- [分离文档](BreakoutDocument.md)
 - `OpenClsid`
 - `ClosedClsid`
 - `BoxedCOM`

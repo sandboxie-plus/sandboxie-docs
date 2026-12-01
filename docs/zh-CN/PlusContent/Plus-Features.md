@@ -4,7 +4,7 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
 <!-- https://github.com/sandboxie-plus/Sandboxie/blob/master/CONTRIBUTING.md 贡献者证书文档没有翻译，故没有修改md文件指向。等待后续翻译后，重新指定 -->
 
 
-另外，还有部分功能（**）向 [Sandboxie Plus 内测计划](../PlusContent/Sandboxie-Insider.md) 计划的参与者开放。
+另外，还有部分功能（**）向 [Sandboxie Plus 内测计划](../PlusContent/Sandboxie-Insider.md) 的参与者开放。
 
 
 #### [AI Agent 连接（MCP）](ai-agent-connection.md)
@@ -34,11 +34,11 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
 
 
 #### 增强的网络过滤与重定向 **
- - [代理注入](../PlusContent/ProxySupport.md) 是在内部版本中新增的一项功能，它允许强制任何应用程序使用 Socks5 代理，而非直接连接
- - [DNS 查询日志记录、过滤与重定向](../PlusContent/DNSFilter.md) 功能允许你针对选定域名，阻止或重定向由沙盒程序发起的 DNS 查询
+ - [代理支持](../PlusContent/ProxySupport.md) 让匹配的应用程序把受支持的 Winsock TCP 连接经由 SOCKS5 代理转发。
+ - [DNS 过滤器](../PlusContent/DNSFilter.md) 功能允许你针对选定域名，阻止或重定向由沙盒程序发起的 DNS 查询
 
 
-#### [WFP (Windows Filtering Platform) 支持](../PlusContent/WFPSupport.md)
+#### [WFP（Windows 过滤平台）支持](../PlusContent/WFPSupport.md)
  - 通过此功能，Sandboxie 可以像一个应用防火墙一样，在每个沙盒级别应用规则，从而允许相同的应用程序在某个沙盒中访问互联网，同时在另一个沙盒中阻止其访问
 
 
@@ -62,12 +62,12 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
 - 能够全局阻止选定应用运行，无论沙盒预设如何
 
 
-#### [快照功能](../PlusContent/BoxSnapshots.md)
+#### [沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)
 - Sandboxie-Plus 可以创建沙盒快照，使用户能够轻松将沙盒恢复到指定的先前状态
-- 设置为自动删除的沙盒，在可用时会自动还原到最近一次快照，从而每次都可获得全新干净但带有部分预设配置的沙盒
+- 启用自动删除后，SandMan 既可还原到活动快照状态，也可还原到选定的默认快照。
 
 
-#### [增强的调试/追踪监控器](../PlusContent/TraceLog.md)
+#### [跟踪日志（适用于 Sandboxie Plus）](../PlusContent/TraceLog.md)
 
 
 #### 虚拟管理员权限
@@ -83,16 +83,16 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
 
 
 #### 沙盒 SID 隔离
- - 不再使用匿名登录 SID，而是为每个沙盒（如 Sandboxie/DefaultBox）分配自定义 SID，这样，来自不同沙盒的进程将无法访问彼此的资源
+ - 不再使用匿名登录 SID，而是为每个沙盒（如 Sandboxie/DefaultBox）分配自定义 SID，这样，来自不同沙盒的进程将无法访问彼此的资源。详见[沙盒安全标识符（SID）](../Content/SandboxieLogon.md)
 
 
-#### [分离进程](../Content/BreakoutProcess.md)
+#### [分离沙盒进程](../Content/BreakoutProcess.md)
 - 允许指定哪些应用程序在沙盒内启动时可以以非沙盒模式运行。将此功能与强制进程结合使用，可以实现一个简单的优先级系统
-- [分离文档](../Content/BreakoutDocument.md) 是对已有的分离机制的扩展，允许在沙盒内将已保存到开放文件路径的特定文件类型，通过与其相关联的应用程序，以非沙盒实例打开
+- [分离文档](../Content/BreakoutDocument.md) 是对已有的分离机制的扩展，允许在沙盒内将已保存到开放文件路径的特定文件类型，通过与其相关联的应用程序，以非沙盒实例打开。  **
 
 
-#### [USB 驱动器沙盒化](../PlusContent/USBSandboxing.md)
-- 此功能允许您在将任何 USB 驱动器插入计算机时，自动对其进行沙盒化，从而为您的系统增加一层额外的保护
+#### [USB 沙盒化](../PlusContent/USBSandboxing.md) *
+- 为符合条件的 USB 卷自动维护强制文件夹规则，使从这些位置启动的程序可被强制进入指定的沙盒。
 
 
 #### EFS 支持 **
@@ -103,3 +103,13 @@ Sandboxie Plus 用户界面提供了许多全新的功能，以提升安全性�
  - 原生支持 ARM64
  - 支持 x86 仿真
  - 支持 x64 仿真（ARM64EC）
+
+## 管理与工作流指南
+
+- [沙盒展示与操作](../Content/BoxPresentation.md)
+- [沙盒分组](../Content/BoxGrouping.md)
+- [SandMan 触发器](../Content/SandManTriggers.md)
+- [文件恢复架构](../Content/RecoveryArchitecture.md)
+- [沙盒删除与移除生命周期](../Content/SandboxRemoval.md)
+- [沙盒预设对比](box-preset-comparison.md)
+- [黑色沙盒](black-box.md)

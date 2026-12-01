@@ -23,7 +23,7 @@ Windows API 的语义与限制参见微软的 [`SetWindowDisplayAffinity` 文档
 
 ## 默认值与配置范围
 
-_HideBordersFromCapture_ 的元数据默认值是关闭。显式的逐沙盒值优先，其次是显式的全局值。如果两者都不存在，SandMan 使用沙盒本地的 _CoverBoxedWindows_ 值作为回退。盒中两项设置都未启用时，实际行为就是关闭。
+_HideBordersFromCapture_ 的元数据默认值是关闭。显式的逐沙盒值优先，其次是显式的全局值。如果两者都不存在，SandMan 使用沙盒本地的 _CoverBoxedWindows_ 值作为回退。如果沙盒内两项设置都未启用，实际行为就是关闭。
 
 这个回退专门指向沙盒本地的 _CoverBoxedWindows_ 值，不会使用该设置经由模板或全局继承来的值。_HideBordersFromCapture_ 没有公开的逐程序语法。
 
@@ -31,7 +31,18 @@ _HideBordersFromCapture_ 的元数据默认值是关闭。显式的逐沙盒值�
 
 已有的 SandMan 边框叠加层可以动态更新显示亲和性状态，边框子系统也会刷新已有的叠加层。通常不需要重启沙盒化应用。
 
-在 SandMan 中，该控件是 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 上 **可见性** 分组里的 **屏幕捕获：** 选择器。它提供 **使用继承/自动设置**、**从捕获中隐藏边框与标签**（`y`）和 **在捕获中包含边框与标签**（`n`）。此控件自 Sandboxie Plus 1.19.1 起提供；若要单独设置该值，或在没有该控件的版本上配置，请通过 INI 文件设置。
+在当前 SandMan 布局中，请打开 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）**，在 **可见性（Visibility）** 下找到 **屏幕捕获（Screen capture）**：
+
+| 选项 | 应用后对应的配置 |
+| --- | --- |
+| **使用继承/自动设置（Use inherited/automatic setting）** | 选择该项而非某个显式值时，会移除沙盒上的直接覆盖；此时应用全局值或上文所述的自动回退。 |
+| **从捕获中隐藏边框与标签（Hide border and label from capture）** | 写入 `HideBordersFromCapture=y`。 |
+| **在捕获中包含边框与标签（Include border and label in capture）** | 写入 `HideBordersFromCapture=n`。 |
+
+当边框模式为 **边框已禁用（Border disabled）** 时，该选择器被禁用。它只控制 SandMan 的叠加层，不控制对应用程序自身的截图防护。
+
+> [!NOTE]
+> 旧版 SandMan 布局把边框控件放在 **常规选项 > 沙盒选项 > 外观（Appearance）** 下，可能不提供这个选择器。如果没有，请直接在 INI 文件中配置 `HideBordersFromCapture`。
 
 ## 相关设置
 

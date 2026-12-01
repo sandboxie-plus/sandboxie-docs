@@ -45,6 +45,8 @@ OnBoxDelete=cmd.exe /c "C:\Scripts\cleanup.cmd"
 
 ## OnBoxDelete
 
+语法、示例、执行时机与限制请参阅独立的 [OnBoxDelete](OnBoxDelete.md) 参考页。
+
 `OnBoxDelete` 会在 SandMan 清理沙盒内容之前，执行配置好的宿主侧命令。它适用于：
 
 * 手动执行的 **删除内容** 操作；
@@ -63,11 +65,13 @@ OnBoxDelete=cmd.exe /c "C:\Scripts\cleanup.cmd"
 
 如果自动删除的恢复流程在清理开始前被取消，`OnBoxTerminate` 可能已经执行过，但 `OnBoxDelete` 不会运行。
 
-`OnBoxDelete` 在 SandMan 执行能识别快照的清理之前运行。根据清理选项和配置，SandMan 可能回到当前活动的快照状态、回到默认快照状态，或在移除快照时执行完整清理。触发器不会自动收到快照信息。快照的一般行为参见[沙盒快照](../PlusContent/BoxSnapshots.md)。
+`OnBoxDelete` 在 SandMan 执行能识别快照的清理之前运行。根据清理选项和配置，SandMan 可能回到当前活动的快照状态、回到默认快照状态，或在移除快照时执行完整清理。触发器不会自动收到快照信息。快照的一般行为参见[沙盒快照（适用于 Sandboxie Plus）](../PlusContent/BoxSnapshots.md)。
 
 `OnBoxDelete` 自 Sandboxie Plus 1.0.10 起提供。
 
 ## OnBoxTerminate
+
+语法、示例、事件时机与限制请参阅独立的 [OnBoxTerminate](OnBoxTerminate.md) 参考页。
 
 `OnBoxTerminate` 通常在 SandMan 观察到某个原本有活动进程的沙盒已经没有任何活动进程时运行。它不会因为单个进程退出而每次都触发。
 
@@ -82,7 +86,7 @@ OnBoxTerminate
 以下情况都会让它触发：
 
 * 最后一个进程自然退出；
-* **全部终止**，待所有进程确实消失之后；
+* **终止所有程序（Terminate All）**，待所有进程确实消失之后；
 * 强制终止后沙盒变为空。
 
 如果沙盒随后又启动了进程、再次变空，触发器可以再次运行。`LingerProcess` 和 `LeaderProcess` 不会直接触发它，但会影响沙盒最终何时归零。
@@ -94,6 +98,8 @@ OnBoxTerminate
 `OnBoxTerminate` 自 Sandboxie Plus 1.13.1 起提供。
 
 ## OnFileRecovery
+
+语法、示例、检查器结果与限制请参阅独立的 [OnFileRecovery](OnFileRecovery.md) 参考页。
 
 对每一个文件，`OnFileRecovery` 都会在 SandMan 尝试把它移到宿主的恢复目标位置之前，执行配置好的检查命令。它是逐文件的检查，而不是整次恢复完成后的回调。
 
@@ -135,7 +141,7 @@ OnFileRecovery="C:\Tools\scan.exe" --check
 
 ## 继承、导入与配置信任
 
-触发条目可以来自沙盒节、已启用的模板或 `GlobalSettings`。SandMan 可以禁用直接配置在当前沙盒中的触发条目，但这不会屏蔽从模板或 `GlobalSettings` 继承的条目。已保存的改动一般从下一次对应事件起生效；沙盒化应用不需要仅仅因为触发器定义变了就重启。如果某次操作已经取好了命令清单，之后再改配置也不会影响那次正在进行的操作。
+触发条目可以来自沙盒节、已启用的模板或 `GlobalSettings`。SandMan 也可以禁用继承来的触发条目。已保存的改动一般从下一次对应事件起生效；沙盒化应用不需要仅仅因为触发器定义变了就重启。如果某次操作已经取好了命令清单，之后再改配置也不会影响那次正在进行的操作。
 
 > **从不受信任的来源导入或启用配置时，请检查触发设置，因为这些条目能通过 SandMan 启动宿主侧命令。**
 

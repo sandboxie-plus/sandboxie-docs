@@ -27,7 +27,18 @@ Sandboxie Plus 把彩色边框，以及可选的沙盒名或别名标签，画�
 
 这是 SandMan 的叠加层行为，所以改动设置后不需要重启沙盒化应用。边框区域重建时改动就会生效。在聚焦窗口边框模式下，可能需要重新聚焦、移动或缩放目标窗口，改动后的排除效果才会显现。
 
-在 SandMan 中，该控件是 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 上 **可见性** 分组里的 **任务栏：** 选择器。它提供 **使用继承/默认设置**、**避免覆盖任务栏**（`y`）和 **允许覆盖任务栏**（`n`）。此控件自 Sandboxie Plus 1.19.1 起提供；若要单独设置该值，或在没有该控件的版本上配置，请通过 INI 文件设置。
+在当前 SandMan 布局中，请打开 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）**，在 **可见性（Visibility）** 下找到 **任务栏（Taskbar）**：
+
+| 选项 | 应用后对应的配置 |
+| --- | --- |
+| **使用继承/默认设置（Use inherited/default setting）** | 选择该项而非某个显式值时，会移除沙盒上的直接覆盖；此时跟随全局值，若没有设置全局值则使用默认的开启状态。 |
+| **避免覆盖任务栏（Avoid covering the taskbar）** | 写入 `BorderExcludeTaskbar=y`。 |
+| **允许覆盖任务栏（Allow covering the taskbar）** | 写入 `BorderExcludeTaskbar=n`。 |
+
+当边框模式为 **边框已禁用（Border disabled）** 时，该选择器被禁用。允许叠加层覆盖任务栏不会改变由 [Allow Cover Taskbar](AllowCoverTaskbar.md) 控制的应用窗口限制。
+
+> [!NOTE]
+> 旧版 SandMan 布局把边框控件放在 **常规选项 > 沙盒选项 > 外观（Appearance）** 下，可能不提供这个选择器。如果没有，请直接在 INI 文件中配置 `BorderExcludeTaskbar`。
 
 ## 版本历史
 

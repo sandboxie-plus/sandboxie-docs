@@ -38,7 +38,7 @@ UseSbieDeskHack=program.exe,n
 
 ## 安全信息查询
 
-对于部分失败的窗口对象 DACL 查询，Sandboxie 可以使用其虚拟窗口站重试。这仅涉及特定的 `GetSecurityInfo` 和相关 NTMARTA 兼容性路径，并非重定向所有安全描述符请求。对于内部识别为特定浏览器映像类型的进程，还存在范围有限的 `SetSecurityInfo` 兼容性处理；它不会让所有操作都返回成功。[^2]
+对于部分失败的窗口对象 DACL 查询，Sandboxie 可以使用其占位 Window Station 重试。这仅涉及特定的 `GetSecurityInfo` 和相关 NTMARTA 兼容性路径，并非重定向所有安全描述符请求。对于内部识别为特定浏览器映像类型的进程，还存在范围有限的 `SetSecurityInfo` 兼容性处理；它不会让所有操作都返回成功。[^2]
 
 <div id="desktop-creation"></div>
 
@@ -47,7 +47,7 @@ UseSbieDeskHack=program.exe,n
 `CreateDesktopA/W` 包装函数按以下顺序处理：[^4]
 
 1. 调用原生 Windows API，成功后立即返回。
-2. 如果虚拟窗口站可用，临时切换到该窗口站并使用原始参数重试。此重试不受 `UseSbieDeskHack` 控制。
+2. 如果占位 Window Station 可用，临时切换到该窗口站并使用原始参数重试。此重试不受 `UseSbieDeskHack` 控制。
 3. 如果仍然失败，且此设置或内置映像例外允许，则将设备、显示模式和安全属性参数设为 null 后重试。
 4. 如果此前保存了原窗口站，则恢复它。返回成功创建的桌面句柄，或进入 Sandboxie 的最终兼容性回退路径。
 
@@ -58,7 +58,7 @@ UseSbieDeskHack=program.exe,n
 > [!NOTE]
 > 对于内部识别为 Chrome、Firefox 或 Acrobat Reader 映像类型的进程，`UseSbieDeskHack=n` 不会禁用所有相关兼容性处理。这些内置例外独立于配置值。[^2][^4]
 
-启用 [OpenWndStation](OpenWndStation.md) 时，不会安装通常的桌面钩子组及相关安全信息钩子。应用程序隔离舱模式也会绕过通常的桌面钩子组。此选项不会恢复这些路径。[^2][^5]
+启用 [OpenWndStation](OpenWndStation.md) 时，不会安装通常的桌面钩子组及相关安全信息钩子。应用隔间模式也会绕过通常的桌面钩子组。此选项不会恢复这些路径。[^2][^5]
 
 <div id="sandbox-options"></div>
 
@@ -82,10 +82,10 @@ UseSbieDeskHack=program.exe,n
 
 ## 相关页面
 
-- [沙盒桌面与窗口站](SandboxDesktop.md)
+- [沙盒桌面与 Window Station](SandboxDesktop.md)
 - [OpenWndStation](OpenWndStation.md)
-- [Use Sbie Window Station](UseSbieWndStation.md)
-- [Special Image](SpecialImage.md)
+- [UseSbieWndStation](UseSbieWndStation.md)
+- [特殊图像分类](SpecialImage.md)
 
 [^1]: 来源： [1.1.2 / 5.56.2 changelog](https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L2761-L2772).
 [^2]: 来源： [ADVAPI security-information wrappers](https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L508-L547), [NTMARTA security-information wrappers](https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L733-L769), [ADVAPI hook initialization](https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253) and [NTMARTA hook initialization](https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688), 1.19.1 / 5.74.1.

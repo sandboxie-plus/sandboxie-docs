@@ -1,3 +1,3 @@
 # UseRegDeleteV2
 
-参见 [UseRegDeleteV2 的英文说明](https://sandboxie-plus.github.io/sandboxie-docs/Content/Delete-V2.html#raw-settings-and-sandmans-paired-scheme)。
+参见[原始设置与 SandMan 的成对方案](Delete-V2.md#raw-settings-and-sandmans-paired-scheme)。

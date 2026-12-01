@@ -54,6 +54,15 @@
 
 [AlwaysUseWin32kHooks](AlwaysUseWin32kHooks.md)
 
+
+[ApiSkipTrace](ApiSkipTrace.md)
+
+
+[ApiTrace](ApiTrace.md)
+
+
+[ApiTraceDll](ApiTraceDll.md)
+
 [AppContainer 令牌兼容性](AppContainerTokens.md)
 
 [外观设置](AppearanceSettings.md)
@@ -87,6 +96,9 @@
 [绑定适配器](BindAdapter.md)
 
 [绑定适配器 IP](BindAdapterIP.md)
+
+
+[黑色沙盒](../PlusContent/black-box.md)
 
 ~~[阻止驱动程序](BlockDrivers.md)~~（自 Sandboxie v4.xx 起移除）
 
@@ -122,6 +134,9 @@
 
 [边框颜色](BorderColor.md)
 
+
+[BorderExcludeTaskbar](BorderExcludeTaskbar.md)
+
 [边框标签字体](BorderLabelFont.md)
 
 [边框标签位置](BorderLabelPosition.md)
@@ -156,6 +171,12 @@
 
 ### C
 
+
+[CallTrace](CallTrace.md)
+
+
+[CallTraceEx](CallTraceEx.md)
+
 [封禁打印后台处理服务](ClosePrintSpooler.md)
 
 [关闭 Clsid](ClosedClsid.md)
@@ -168,6 +189,9 @@
 
 [封禁 RT](ClosedRT.md)
 
+
+[ClsidTrace](ClsidTrace.md)
+
 [代码注入](CodeInjection.md)
 
 [隔离模式](../PlusContent/compartment-mode.md)
@@ -179,6 +203,15 @@
 [配置保护](ConfigurationProtection.md)
 
 [配置菜单](ConfigureMenu.md)
+
+
+[始终复制](CopyAlways.md)
+
+
+[不复制时拒绝写入](CopyBlockDenyWrite.md)
+
+
+[复制空的副本](CopyEmpty.md)
 
 [复制限制 Kb](CopyLimitKb.md)
 
@@ -204,6 +237,9 @@
 
 ### D
 
+
+[DebugTrace](DebugTrace.md)
+
 [默认文件夹](DefaultFolder.md)
 
 [DelayLoadDll](DelayLoadDll.md)
@@ -214,7 +250,7 @@
 
 [删除设置](DeleteSettings.md)
 
-[删除 V2](Delete-V2.md)
+[虚拟化方案 V1 与 V2](Delete-V2.md)
 
 [已弃用的令牌变通处理](DeprecatedTokenHacks.md)
 
@@ -238,6 +274,9 @@
 
 [禁用对象过滤器](DisableObjectFilter.md)
 
+
+[DisableResourceMonitor](DisableResourceMonitor.md)
+
 [禁用 RT 黑名单](DisableRTBlacklist.md)
 
 [禁用 SbieDll](DisableSbieDll.md)
@@ -246,11 +285,20 @@
 
 [DisableWin32Hook](DisableWin32Hook.md)
 
+
+[DisabledForceVolume](DisabledForceVolume.md)
+
 [磁盘序列号](DiskSerialNumber.md)
 
 [DllSkipHook](DllSkipHook.md)
 
 [DNS 过滤器](../PlusContent/DNSFilter.md)
+
+
+[DnsTrace](DnsTrace.md)
+
+
+[不要复制](DontCopy.md)
 
 [撤销管理员权限](DropAdminRights.md)
 
@@ -272,6 +320,9 @@
 
 [启用详细的卷检查](EnableVerboseChecks.md)
 
+
+[EnableWin32Hook](EnableWin32Hook.md)
+
 [EnableWin32kHooks](EnableWin32kHooks.md)
 
 [启用](Enabled.md)
@@ -279,6 +330,12 @@
 [启用 EFS](EnableEFS.md)
 
 [启用对象过滤](EnableObjectFiltering.md)
+
+
+[ErrorTrace](ErrorTrace.md)
+
+
+[ExcludeFromTerminateAll](ExcludeFromTerminateAll.md)
 
 [可展开变量](ExpandableVariables.md)
 
@@ -308,6 +365,9 @@
 
 [文件根路径](FileRootPath.md)
 
+
+[FileTrace](FileTrace.md)
+
 [文件虚拟化与标识](FileVirtualization.md)
 
 [文件和文件夹视图](FilesAndFoldersView.md)
@@ -327,6 +387,18 @@
 [强制网络标记](ForceMarkOfTheWeb.md)
 
 [强制进程](ForceProcess.md)
+
+
+[挂载时强制保护](ForceProtectionOnMount.md)
+
+
+[ForceRestart](ForceRestart.md)
+
+
+[ForceRestartAll](ForceRestartAll.md)
+
+
+[ForceUsbDrives](ForceUsbDrives.md)
 
 [忘记密码](ForgetPassword.md)
 
@@ -416,6 +488,9 @@
 
 [IPC 根目录](IpcRootPath.md)
 
+
+[IpcTrace](IpcTrace.md)
+
 [Is Shadow](IsShadow.md)
 
 [Is Virtual](IsVirtual.md)
@@ -436,6 +511,9 @@
 
 [注册表根路径](KeyRootPath.md)
 
+
+[KeyTrace](KeyTrace.md)
+
 [已知冲突](KnownConflicts.md)
 
 ### L
@@ -443,6 +521,9 @@
 [引导进程](LeaderProcess.md)
 
 [窗口驻留豁免](LingerExemptWnds.md)
+
+
+[LingerLeniency](LingerLeniency.md)
 
 [驻留进程](LingerProcess.md)
 
@@ -466,9 +547,15 @@
 
 [仅限管理员监视](MonitorAdminOnly.md)
 
+
+[MonitorStackTrace](MonitorStackTrace.md)
+
 [MSI 安装程序豁免](MsiInstallerExemptions.md)
 
 ### N
+
+
+[NetFwTrace](NetFwTrace.md)
 
 [网络适配器 MAC](NetworkAdapterMAC.md)
 
@@ -477,6 +564,12 @@
 [网络 DNS 过滤](NetworkDnsFilter.md)
 
 [启用 WFP](NetworkEnableWFP.md)
+
+
+[NetworkProxyResolveHostnames](NetworkProxyResolveHostnames.md)
+
+
+[NetworkUseProxy](NetworkUseProxy.md)
 
 [NeutralizeLowBoxToken](NeutralizeLowBoxToken.md)
 
@@ -491,6 +584,9 @@
 [NoParallelLoading](NoParallelLoading.md)
 
 [不重命名窗口类](NoRenameWinClass.md)
+
+
+[NoRestartOnPCA](NoRestartOnPCA.md)
 
 [无 Sandboxie 控制台](NoSandboxieConsole.md)
 
@@ -529,6 +625,9 @@
 [互联网访问被拒绝时通知](NotifyInternetAccessDenied.md)
 
 [MSI 安装程序通知](NotifyMsiInstaller.md)
+
+
+[不复制通知](NotifyNoCopy.md)
 
 [进程访问被拒绝时通知](NotifyProcessAccessDenied.md)
 
@@ -591,6 +690,9 @@
 ### P
 
 [纸张类比](PaperAnalogy.md)
+
+
+[PipeTrace](PipeTrace.md)
 
 [弹出消息日志](PopupMessageLog.md)
 
@@ -704,13 +806,12 @@
 
 [以 SYSTEM 身份运行全部服务](RunServicesAsSystem.md)
 
-[沙盒删除与移除的生命周期](SandboxRemoval.md)
 
-[沙盒桌面与 Window Station](SandboxDesktop.md)
 
 ### S
-
 [沙盒删除与移除生命周期](SandboxRemoval.md)
+
+[沙盒桌面与 Window Station](SandboxDesktop.md)
 
 [沙盒层级](SandboxHierarchy.md)
 
@@ -734,6 +835,9 @@
 
 [Sandboxie Live](../PlusContent/Sandboxie-Live.md)
 
+
+[沙盒安全标识符（SID）](SandboxieLogon.md)
+
 [Sandboxie Plus](../PlusContent/sandboxie-plus.md)
 
 [Sandboxie Plus 迁移指南](PlusMigrationGuide.md)
@@ -745,6 +849,12 @@
 [Sandboxie 跟踪](SandboxieTrace.md)
 
 [SandMan 触发器](SandManTriggers.md)
+
+
+[SbieTrace](SbieTrace.md)
+
+
+[TerminateUsingService](TerminateUsingService.md)
 
 [SandboxieDrv 使用未公开的内核导出函数实现其令牌魔法](TokenMagic.md)
 
@@ -1122,6 +1232,9 @@
 
 [总内存限制](TotalMemoryLimit.md)
 
+
+[TraceBufferPages](TraceBufferPages.md)
+
 [跟踪日志（适用于 Sandboxie Plus）](../PlusContent/TraceLog.md)
 
 [翻译](../PlusContent/translations.md)
@@ -1142,7 +1255,13 @@
 
 [使用技巧](UsageTips.md)
 
+
+[UsbSandbox](UsbSandbox.md)
+
 [USB 沙盒化](../PlusContent/USBSandboxing.md)
+
+
+[UseAlternateIpcNaming](UseAlternateIpcNaming.md)
 
 [对快速恢复使用自动恢复忽略](UseAutoRecoverIgnoreForQuick.md)
 
@@ -1158,6 +1277,9 @@
 
 [使用伪 Shell Dispatch](UseFakeShellDispatch.md)
 
+
+[UseFileDeleteV2](UseFileDeleteV2.md)
+
 [使用文件映像](UseFileImage.md)
 
 [使用非恶意 HWND 修补方案](UseNonRudeHwndHack.md)
@@ -1168,7 +1290,13 @@
 
 [使用隐私模式](UsePrivacyMode.md)
 
+
+[UseProxyThreads](UseProxyThreads.md)
+
 [使用内存虚拟磁盘](UseRamDisk.md)
+
+
+[UseRegDeleteV2](UseRegDeleteV2.md)
 
 [使用 RPC 管理设置 COM 超时](UseRpcMgmtSetComTimeout.md)
 
@@ -1182,9 +1310,18 @@
 
 [使用安全模式](UseSecurityMode.md)
 
+
+[使用 Shell 通知图标代理](UseShellNotifyIconProxy.md)
+
 [无驱动器号时使用卷 GUID](UseVolumeGuidWhenNoLetter.md)
 
 [使用卷序列号](UseVolumeSerialNumbers.md)
+
+
+[UseWin32kFilterTable](UseWin32kFilterTable.md)
+
+
+[UseWin32kHooks](UseWin32kHooks.md)
 
 [用户帐户设置](UserAccountsSettings.md)
 
