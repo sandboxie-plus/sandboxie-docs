@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="NoAutoExitExplorer disables the Sandboxie window monitor that can close sandboxed Windows Explorer and legacy Internet Explorer when their qualifying windows are gone. It does not disable other ways those processes can exit. 1">
+        <meta name="description" content="NoAutoExitExplorer 会关掉 Sandboxie 的窗口监视：当沙盒化的 Windows 资源管理器和旧版 Internet Explorer 的相关窗口都消失后，该监视会把它们关掉。它并不会禁止这些进程以其它方式退出。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>No Auto Exit Explorer - Sandboxie 文档</title>
+        <title>不自动退出资源管理器 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#no-auto-exit-explorer" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              No Auto Exit Explorer
+              不自动退出资源管理器
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,29 +7947,29 @@
   
 
 
-<h1 id="no-auto-exit-explorer">No Auto Exit Explorer<a class="headerlink" href="#no-auto-exit-explorer" title="Permanent link"></a></h1>
-<p><code>NoAutoExitExplorer</code> disables the Sandboxie window monitor that can close sandboxed Windows Explorer and legacy Internet Explorer when their qualifying windows are gone. It does not disable other ways those processes can exit. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">不自动退出资源管理器<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>NoAutoExitExplorer</code> 会关掉 Sandboxie 的窗口监视：当沙盒化的 Windows 资源管理器和旧版 Internet Explorer 的相关窗口都消失后，该监视会把它们关掉。它并不会禁止这些进程以其它方式退出。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>NoAutoExitExplorer=&lt;value&gt;</code></p>
-<p>In <a href="../SandboxieIni/">Sandboxie.ini</a>, use <code>y</code> to suppress the monitor. This is not a Boolean setting: Sandboxie checks whether it can read a nonempty first value. A readable <code>n</code> suppresses the monitor too. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>To suppress the monitor in one sandbox:</p>
+<p>在 <a href="../SandboxieIni/">Sandboxie.ini</a> 中写 <code>y</code> 即可抑制该监视。它不是布尔设置：Sandboxie 只检查能否读到一个非空的首个值。能读到的 <code>n</code> 同样会抑制监视。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>只在一个沙盒中抑制该监视：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">NoAutoExitExplorer</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>Reload the configuration and restart the affected Windows Explorer or Internet Explorer processes. To restore monitoring, remove the entry and check for values inherited from templates or <code>[GlobalSettings]</code>. Reload and restart again. Do not replace the value with an empty assignment: the INI parser rejects it. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>重新加载配置，并重启受影响的 Windows 资源管理器或 Internet Explorer 进程。要恢复监视，先删掉该条目，再检查有没有从模板或 <code>[GlobalSettings]</code> 继承来的值，然后重新加载并再次重启。不要把值改成空赋值：INI 解析器会拒绝这种写法。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../ProgramStopSettings/">Program Stop Settings</a></li>
+<li><a href="../ProgramStopSettings/">程序停止设置</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L1395-L1410">Monitor setup</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L1814-L1871">window monitor behavior</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L1395-L1410">监视的建立</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L1814-L1871">窗口监视的行为</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L694-L702">INI parser handling of empty values</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L694-L702">INI 解析器对空值的处理</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

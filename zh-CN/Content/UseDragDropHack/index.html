@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseDragDropHack controls a Sandboxie compatibility workaround for file drops onto sandboxed application windows that register an OLE drop target. It bridges a window-message file drop to that target; it is not a general permission to access host files or a switch for all drag-and-drop operations.">
+        <meta name="description" content="UseDragDropHack 控制 Sandboxie 的一项兼容变通，用于把文件拖放到注册了 OLE 放置目标的沙盒化应用窗口上。它把一次窗口消息形式的文件放置桥接到该目标；它既不是访问宿主文件的通用许可，也不是所有拖放操作的开关。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Use Drag Drop Hack - Sandboxie 文档</title>
+        <title>使用拖放变通方案 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-drag-drop-hack" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use Drag Drop Hack
+              使用拖放变通方案
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,34 +7947,34 @@
   
 
 
-<h1 id="use-drag-drop-hack">Use Drag Drop Hack<a class="headerlink" href="#use-drag-drop-hack" title="Permanent link"></a></h1>
-<p><em>UseDragDropHack</em> controls a Sandboxie compatibility workaround for file drops onto sandboxed application windows that register an OLE drop target. It bridges a window-message file drop to that target; it is not a general permission to access host files or a switch for all drag-and-drop operations.</p>
-<h2 id="configuration-and-default">Configuration and default<a class="headerlink" href="#configuration-and-default" title="Permanent link"></a></h2>
+<h1 id="_1">使用拖放变通方案<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><em>UseDragDropHack</em> 控制 Sandboxie 的一项兼容变通，用于把文件拖放到注册了 OLE 放置目标的沙盒化应用窗口上。它把一次窗口消息形式的文件放置桥接到该目标；它既不是访问宿主文件的通用许可，也不是所有拖放操作的开关。</p>
+<h2 id="_2">配置与默认值<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseDragDropHack</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The current runtime treats an absent effective value as <code>y</code>: it requests the workaround by default. This differs from the setting metadata, which lists <code>[bN]</code>. An explicit <code>n</code> disables this compatibility path for matching processes; it does not disable drag and drop generally.</p>
-<p>The setting also supports an executable-qualified value:</p>
+<p>当前运行时把缺失的有效值当作 <code>y</code>：默认就会请求这个变通方案。这与设置元数据不一致，元数据里写的是 <code>[bN]</code>。显式写 <code>n</code> 会对匹配的进程关闭这条兼容路径，但不会普遍禁用拖放。</p>
+<p>该设置也支持带可执行文件限定的值：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseDragDropHack</span><span class="o">=</span><span class="s">example.exe,n</span>
 </span></code></pre></div>
-<p>The image-name lookup supports case-insensitive program-name patterns and configured process groups. A positive match for a particular program, pattern, or group outranks a negated match, and both outrank a general value. A <code>*,</code> selector has the same priority as an unqualified value. Among matches at the same priority level, the later enumerated entry replaces the earlier one. Box configuration can also inherit entries from templates or <code>[GlobalSettings]</code>, so inspect the effective configuration when troubleshooting an override.</p>
-<p>For example, the optional <code>OfficeLicensing</code> compatibility template contains <code>UseDragDropHack=excel.exe,n</code>. When that template applies to a box, it can disable the workaround for Excel. The template calls this an Excel compatibility fix but does not explain the precise failure it addresses.</p>
-<h2 id="how-the-workaround-operates">How the workaround operates<a class="headerlink" href="#how-the-workaround-operates" title="Permanent link"></a></h2>
-<p>When the hooks are installed, Sandboxie first calls the real OLE <code>RegisterDragDrop</code>. After a successful registration, if the window is not already accepting <code>WM_DROPFILES</code>, the workaround adds <code>WS_EX_ACCEPTFILES</code>, associates the application's <code>IDropTarget</code> with the window, and installs Sandboxie's window-procedure handling. On a compatible file-drop message, Sandboxie constructs an OLE data object and calls the target's <code>DragEnter</code>, <code>DragOver</code>, and <code>Drop</code> methods. A successful <code>RevokeDragDrop</code> removes the added association and window style.</p>
-<p>This is a compatibility bridge for the covered file-drop path, not a promise that every application or data format will work. Ordinary sandbox file-access and recovery rules remain separate.</p>
-<h2 id="conditions-and-limitations">Conditions and limitations<a class="headerlink" href="#conditions-and-limitations" title="Permanent link"></a></h2>
-<p>The <code>RegisterDragDrop</code> and <code>RevokeDragDrop</code> hooks are installed only when Sandboxie's OLE initialization runs and its COM-proxy path is active. <code>DisableComProxy=y</code> or open-COM mode bypasses that hook-installation branch, even if <code>UseDragDropHack=y</code> is configured.</p>
-<p>With <code>OpenWinClass=*</code>, Sandboxie also does not install this workaround: the property and window-procedure hooks it needs are not available in that mode. A rule opening only particular window classes is not the same all-classes condition. This does not mean that <code>OpenWinClass=*</code> disables every form of drag and drop. See <a href="../OpenWinClass/">Open Win Class</a> for the broader window-access setting.</p>
-<p>Some application types have additional handling after a file-drop message reaches this path. That handling does not make the setting browser-specific or guarantee identical behavior across applications.</p>
-<h2 id="user-interface-and-applying-changes">User interface and applying changes<a class="headerlink" href="#user-interface-and-applying-changes" title="Permanent link"></a></h2>
-<p>SandMan and Sandboxie Control Classic do not currently provide a dedicated checkbox for <code>UseDragDropHack</code>. In SandMan, edit it through <strong>Sandbox Options &gt; Edit ini Section &gt; Edit ini</strong>.</p>
-<p>The option is read when SbieDll initializes its <code>ole32.dll</code> hooks in a sandboxed process, rather than on each drop. Restart affected sandboxed applications after changing it to ensure their OLE hooks use the new value. A SandMan, service, or driver restart is not normally required.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p>The setting metadata lists Sandboxie Plus 1.9.6 as its introduction version. The 1.9.6 source change added the configuration check and the Excel template exception. The underlying drag-and-drop bridge predates that setting.</p>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<p>映像名称的查找支持不区分大小写的程序名模式和已配置的进程组。某个具体程序、模式或组的正匹配优先于否定匹配，两者又都优先于通用值。<code>*,</code> 选择器与未限定值优先级相同。同一优先级内的多个匹配，后列出的条目会覆盖先列出的。沙盒配置还可能从模板或 <code>[GlobalSettings]</code> 继承条目，所以排查覆盖问题时请检查实际生效的配置。</p>
+<p>例如，可选的 <code>OfficeLicensing</code> 兼容模板里含有 <code>UseDragDropHack=excel.exe,n</code>。当该模板应用于某个沙盒时，就能对 Excel 关掉这个变通方案。模板称其为 Excel 兼容性修复，但没有说明它具体解决的是什么故障。</p>
+<h2 id="_3">变通方案的工作方式<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>钩子安装到位后，Sandboxie 先调用真正的 OLE <code>RegisterDragDrop</code>。注册成功后，如果窗口原本不接受 <code>WM_DROPFILES</code>，该变通方案会加上 <code>WS_EX_ACCEPTFILES</code>，把应用的 <code>IDropTarget</code> 与窗口关联起来，并安装 Sandboxie 的窗口过程处理。收到兼容的文件放置消息时，Sandboxie 构造一个 OLE 数据对象，并调用目标的 <code>DragEnter</code>、<code>DragOver</code> 和 <code>Drop</code> 方法。<code>RevokeDragDrop</code> 成功时会移除添加的关联和窗口样式。</p>
+<p>这只是覆盖范围内文件放置路径的兼容桥接，并不保证每个应用或每种数据格式都能用。沙盒常规的文件访问与恢复规则依然独立生效。</p>
+<h2 id="_4">条件与限制<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>只有当 Sandboxie 的 OLE 初始化运行、且其 COM 代理路径处于活动状态时，才会安装 <code>RegisterDragDrop</code> 和 <code>RevokeDragDrop</code> 钩子。即便配置了 <code>UseDragDropHack=y</code>，<code>DisableComProxy=y</code> 或开放 COM 模式也会绕过那个安装钩子的分支。</p>
+<p>启用 <code>OpenWinClass=*</code> 时，Sandboxie 也不会安装这个变通方案：它所需的属性钩子和窗口过程钩子在该模式下不可用。只开放某些窗口类的规则与“开放所有类”不是一回事。这并不意味着 <code>OpenWinClass=*</code> 会禁用所有形式的拖放。更宽泛的窗口访问设置参见<a href="../OpenWinClass/">开放窗口类</a>。</p>
+<p>有些类型的应用在文件放置消息走到这条路径之后还有额外处理。这些处理并不使该设置变成浏览器专用，也不保证各应用表现完全一致。</p>
+<h2 id="_5">用户界面与应用更改<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>SandMan 和 Sandboxie Control Classic 目前都没有为 <code>UseDragDropHack</code> 提供专用复选框。在 SandMan 中，请通过 <strong>沙盒选项 &gt; 编辑 ini 节 &gt; 编辑 ini</strong> 修改。</p>
+<p>该选项是在沙盒化进程里 SbieDll 初始化其 <code>ole32.dll</code> 钩子时读取的，而不是每次放置时读取。改动后要重启受影响的沙盒化应用，好让它们的 OLE 钩子使用新值。通常不需要重启 SandMan、服务或驱动程序。</p>
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>设置元数据把 Sandboxie Plus 1.9.6 列为引入版本。1.9.6 的源码改动加入了配置检查以及 Excel 模板中的例外。底层的拖放桥接本身早于这项设置。</p>
+<h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../OpenWinClass/">Open Win Class</a></li>
+<li><a href="../OpenWinClass/">开放窗口类</a></li>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 </ul>
 

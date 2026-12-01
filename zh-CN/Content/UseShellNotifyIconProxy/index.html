@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseShellNotifyIconProxy is a sandbox setting in Sandboxie Ini. It controls whether supported Shell_NotifyIcon operations are routed through Sandboxie&#x27;s GUI proxy so that notification-area icons can be created or updated through the real desktop shell.">
+        <meta name="description" content="UseShellNotifyIconProxy 是 Sandboxie Ini 中的一项沙盒设置。它决定受支持的 Shell_NotifyIcon 操作是否经由 Sandboxie 的 GUI 代理转发，从而通过真实的桌面 shell 创建或更新通知区域图标。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Use Shell Notify Icon Proxy - Sandboxie 文档</title>
+        <title>使用 Shell 通知图标代理 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-shell-notify-icon-proxy" class="md-skip">
+        <a href="#shell" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use Shell Notify Icon Proxy
+              使用 Shell 通知图标代理
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,42 +7947,42 @@
   
 
 
-<h1 id="use-shell-notify-icon-proxy">Use Shell Notify Icon Proxy<a class="headerlink" href="#use-shell-notify-icon-proxy" title="Permanent link"></a></h1>
-<p><em>UseShellNotifyIconProxy</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>. It controls whether supported <code>Shell_NotifyIcon</code> operations are routed through Sandboxie's GUI proxy so that notification-area icons can be created or updated through the real desktop shell.</p>
+<h1 id="shell">使用 Shell 通知图标代理<a class="headerlink" href="#shell" title="Permanent link"></a></h1>
+<p><em>UseShellNotifyIconProxy</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置。它决定受支持的 <code>Shell_NotifyIcon</code> 操作是否经由 Sandboxie 的 GUI 代理转发，从而通过真实的桌面 shell 创建或更新通知区域图标。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting may also be disabled or limited to a program:</p>
+<p>也可以关闭该设置，或只对某个程序生效：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">program1.exe,y</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">program2.exe,n</span>
 </span></code></pre></div>
-<p>Negated image selectors can be used to apply a rule to every program except one:</p>
+<p>还可以用取反的映像选择器，把规则应用到除某个程序之外的所有程序：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">UseShellNotifyIconProxy</span><span class="o">=</span><span class="s">!program.exe,y</span>
 </span></code></pre></div>
-<h2 id="default-behavior">Default behavior<a class="headerlink" href="#default-behavior" title="Permanent link"></a></h2>
-<p>The default depends on the sandbox's window-access configuration:</p>
+<h2 id="_1">默认行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>默认值取决于沙盒的窗口访问配置：</p>
 <ul>
-<li>When <a href="../OpenWinClass/"><code>OpenWinClass=*</code></a> is active, proxying is enabled by default. An explicit <code>UseShellNotifyIconProxy=n</code> disables it.</li>
-<li>Without <code>OpenWinClass=*</code>, proxying is disabled by default. An explicit <code>UseShellNotifyIconProxy=y</code> enables it.</li>
+<li>生效中的 <a href="../OpenWinClass/"><code>OpenWinClass=*</code></a> 会让代理默认开启。显式写 <code>UseShellNotifyIconProxy=n</code> 可关闭。</li>
+<li>没有 <code>OpenWinClass=*</code> 时代理默认关闭。显式写 <code>UseShellNotifyIconProxy=y</code> 可开启。</li>
 </ul>
-<p>The proxy route also requires Sandboxie's GUI proxy service to be available. Application Compartment mode and <code>NoSandboxieDesktop=y</code> do not use that service, so this setting cannot force the proxy route in those modes.</p>
-<h2 id="compatibility-scope">Compatibility scope<a class="headerlink" href="#compatibility-scope" title="Permanent link"></a></h2>
-<p>This is a notification-area or tray-icon compatibility setting. It can help when a sandboxed program's tray icon does not appear or cannot be updated correctly through the direct path.</p>
-<p>It does not proxy all shell APIs or window messages, grant general access to host windows, or change the configured <code>OpenWinClass</code> rules.</p>
-<p>If the proxy transport cannot be used successfully, Sandboxie can fall back to the direct native notification-icon path. Applications should not rely on one specific Windows error for every failure case.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>Sandboxie checks this setting when notification-icon calls are handled, but the surrounding GUI mode and proxy availability are established when the process initializes. Restart the affected application after changing this setting or related GUI configuration.</p>
-<p>This setting has no dedicated control in SandMan or Sandboxie Control Classic. Configure it manually in <code>Sandboxie.ini</code> or through the INI editor.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<p>代理路径还要求 Sandboxie 的 GUI 代理服务可用。应用隔间模式和 <code>NoSandboxieDesktop=y</code> 都不使用该服务，因此在这些模式下无法靠这项设置强行启用代理。</p>
+<h2 id="_2">兼容范围<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>这是一项通知区域／托盘图标的兼容设置。当沙盒化程序的托盘图标不显示，或无法通过直接路径正确更新时，它可能有所帮助。</p>
+<p>它不会代理所有 shell API 或窗口消息，不会授予对宿主窗口的通用访问权，也不会改变已配置的 <code>OpenWinClass</code> 规则。</p>
+<p>如果代理通道无法成功使用，Sandboxie 可以回退到直接调用原生通知图标路径。应用不应把某一种特定的 Windows 错误当作所有失败情形的标志。</p>
+<h2 id="_3">应用更改<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>Sandboxie 在处理通知图标调用时会检查这项设置，但周围采用的 GUI 模式和代理是否可用是在进程初始化时确定的。改动这项设置或相关 GUI 配置后，要重启受影响的应用。</p>
+<p>SandMan 和 Sandboxie Control Classic 都没有为这项设置提供专门的控件。请手工修改 <code>Sandboxie.ini</code>，或通过 INI 编辑器配置。</p>
+<h2 id="_4">版本历史<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li>Sandboxie Plus 1.17.5 / Classic 5.72.5 introduced the proxy for tray-icon compatibility with <code>OpenWinClass=*</code>.</li>
-<li>Sandboxie Plus 1.18.4 / Classic 5.73.4 added explicit enablement outside <code>OpenWinClass=*</code> while retaining the conditional default.</li>
+<li>Sandboxie Plus 1.17.5 / Classic 5.72.5 引入该代理，用于改善 <code>OpenWinClass=*</code> 下托盘图标的兼容性。</li>
+<li>Sandboxie Plus 1.18.4 / Classic 5.73.4 允许在 <code>OpenWinClass=*</code> 之外显式启用，同时保留按条件决定的默认值。</li>
 </ul>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<h2 id="_5">相关配置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../OpenWinClass/">Open Win Class</a></li>
+<li><a href="../OpenWinClass/">开放窗口类</a></li>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 </ul>
 

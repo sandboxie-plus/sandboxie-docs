@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="IsShadow marks a temporary sandbox or template configuration section that SandMan uses to stage edits. It is managed by SandMan, not a sandbox option. The marker is present in Sandboxie Plus since 1.10.0 / 5.65.0. 1">
+        <meta name="description" content="IsShadow 用来标记 SandMan 暂存改动时使用的临时沙盒或模板配置节。它由 SandMan 自行管理，不是沙盒选项。该标记自 Sandboxie Plus 1.10.0 / 5.65.0 起存在。1">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,13 +7948,13 @@
 
 
 <h1 id="is-shadow">Is Shadow<a class="headerlink" href="#is-shadow" title="Permanent link"></a></h1>
-<p><code>IsShadow</code> marks a temporary sandbox or template configuration section that SandMan uses to stage edits. It is managed by SandMan, not a sandbox option. The marker is present in Sandboxie Plus since 1.10.0 / 5.65.0. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<p>Stored format: <code>IsShadow=y</code>. SandMan writes the marker to identify a staged section. Do not add or remove it by hand. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="how-staging-works">How staging works<a class="headerlink" href="#how-staging-works" title="Permanent link"></a></h2>
-<p>When SandMan merges staged edits into an existing section, it leaves the marker out of the original section. When it keeps a staged section as a new sandbox or template, it removes the marker from that section. Normal cleanup removes temporary sections that are not kept. <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>A shadow of an existing sandbox can point to the same file root as the original. Discarding that shadow discards staged configuration edits, not any file changes made in that root. <sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p><code>IsShadow</code> 用来标记 SandMan 暂存改动时使用的临时沙盒或模板配置节。它由 SandMan 自行管理，不是沙盒选项。该标记自 Sandboxie Plus 1.10.0 / 5.65.0 起存在。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>存储格式为 <code>IsShadow=y</code>。SandMan 写入该标记，用来标识一个暂存的配置节。不要手工添加或删除它。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_2">暂存机制<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>SandMan 把暂存的改动合并进已有配置节时，不会把该标记留在原配置节里。当它把暂存的配置节保留为新沙盒或新模板时，会从该配置节中删掉这个标记。常规清理会删除没有保留下来的临时配置节。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>现有沙盒的影子副本可以指向与原沙盒相同的文件根目录。丢弃这个影子副本，丢弃的只是暂存的配置改动，文件根目录中已经发生的文件变化不受影响。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../IsVirtual/">Is Virtual</a></li>
 </ul>
@@ -7962,10 +7962,10 @@
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.10.0">Release 1.10.0 / 5.65.0</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.10.0/SandboxiePlus/SandMan/SbiePlusAPI.cpp#L561-L580">tagged SandMan staging code</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.10.0">1.10.0 / 5.65.0 版本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.10.0/SandboxiePlus/SandMan/SbiePlusAPI.cpp#L561-L580">该版本的 SandMan 暂存代码</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Boxes/BoxShadows.cpp#L18-L117">Shadow creation, application, and cleanup</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Boxes/BoxShadows.cpp#L18-L117">影子副本的创建、应用与清理</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

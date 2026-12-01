@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="TaskbarName is an inactive setting for changing the bracketed sandbox name in a taskbar relaunch label. It does not rename the sandbox. 1">
+        <meta name="description" content="TaskbarName 是一项当前不生效的设置，用来改写任务栏重新启动标签中方括号里的沙盒名。它不会给沙盒改名。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Taskbar Name - Sandboxie 文档</title>
+        <title>任务栏名称 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#taskbar-name" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Taskbar Name
+              任务栏名称
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,26 +7947,26 @@
   
 
 
-<h1 id="taskbar-name">Taskbar Name<a class="headerlink" href="#taskbar-name" title="Permanent link"></a></h1>
-<p><code>TaskbarName</code> is an inactive setting for changing the bracketed sandbox name in a taskbar relaunch label. It does not rename the sandbox. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">任务栏名称<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>TaskbarName</code> 是一项当前不生效的设置，用来改写任务栏重新启动标签中方括号里的沙盒名。它不会给沙盒改名。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>TaskbarName=&lt;label-prefix&gt;</code></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The reader is guarded by <code>CUSTOM_APPUSERMODELID</code>, which the checked-in standard build does not define. An INI entry has no effect in that build. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>读取该值的代码由 <code>CUSTOM_APPUSERMODELID</code> 宏控制，而仓库中的标准构建并没有定义这个宏。在这类构建里，写进 INI 也不起作用。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
 </div>
-<h2 id="standard-behavior">Standard behavior<a class="headerlink" href="#standard-behavior" title="Permanent link"></a></h2>
-<p>When Sandboxie supplies a relaunch label, it puts the real sandbox name in brackets in front of the application label, for example <code>[DefaultBox] Application</code>. The bracketed name does not come from <code>TaskbarName</code>. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<h2 id="_3">标准行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>Sandboxie 提供重新启动标签时，会把真实的沙盒名放在方括号里，拼在应用名称前面，例如 <code>[DefaultBox] Application</code>。方括号里的名称并不来自 <code>TaskbarName</code>。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../TaskbarProgram/">Taskbar Program</a></li>
-<li><a href="../TaskbarUnique/">Taskbar Unique</a></li>
+<li><a href="../TaskbarProgram/">任务栏程序</a></li>
+<li><a href="../TaskbarUnique/">任务栏唯一标识</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L734-L751">Conditional reader and standard taskbar label</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L734-L751">受条件控制的读取代码与标准任务栏标签</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

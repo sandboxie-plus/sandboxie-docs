@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="DisableCustomTitleOpt is a sandbox setting in Sandboxie Ini. Despite its name, it does not disable an application&#x27;s custom title bar. It disables Sandboxie&#x27;s avoidance optimization for custom or client-drawn title bars.">
+        <meta name="description" content="DisableCustomTitleOpt 是 Sandboxie Ini 中的一项沙盒设置。名字容易引起误解：它并不会关掉应用的自定义标题栏，关掉的是 Sandboxie 针对自定义标题栏或自绘标题栏所做的规避优化。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Disable Custom Title Optimization - Sandboxie 文档</title>
+        <title>禁用自定义标题优化 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#disable-custom-title-optimization" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Disable Custom Title Optimization
+              禁用自定义标题优化
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,40 +7947,40 @@
   
 
 
-<h1 id="disable-custom-title-optimization">Disable Custom Title Optimization<a class="headerlink" href="#disable-custom-title-optimization" title="Permanent link"></a></h1>
-<p><em>DisableCustomTitleOpt</em> is a sandbox setting in <a href="SandboxieIni.html">Sandboxie Ini</a>. Despite its name, it does not disable an application's custom title bar. It disables Sandboxie's avoidance optimization for custom or client-drawn title bars.</p>
-<p>Its practical effect is to let Sandboxie attempt to add the <code>[#]</code> or sandbox-name title marker to windows that would normally be skipped.</p>
+<h1 id="_1">禁用自定义标题优化<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><em>DisableCustomTitleOpt</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置。名字容易引起误解：它并不会关掉应用的自定义标题栏，关掉的是 Sandboxie 针对自定义标题栏或自绘标题栏所做的规避优化。</p>
+<p>实际效果是：那些原本会被跳过的窗口，Sandboxie 现在会尝试给它们加上 <code>[#]</code> 或沙盒名标题标记。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">DisableCustomTitleOpt</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting may also be disabled or limited to a program:</p>
+<p>也可以关闭该设置，或只对某个程序生效：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">DisableCustomTitleOpt</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableCustomTitleOpt</span><span class="o">=</span><span class="s">program.exe,y</span>
 </span></code></pre></div>
-<h2 id="default-behavior">Default behavior<a class="headerlink" href="#default-behavior" title="Permanent link"></a></h2>
-<p>When the setting is absent or set to <code>n</code>, Sandboxie uses a geometry-based heuristic to identify likely custom or client-drawn title bars and avoids modifying their titles. Applications built with frameworks such as Delphi VCL, Qt, or Electron are examples that may use such title bars; Sandboxie does not identify those frameworks by name for this decision.</p>
-<p>With <code>DisableCustomTitleOpt=y</code>, Sandboxie skips that avoidance check and continues normal title-marker processing. A marker is not guaranteed because the window must still pass the other title eligibility checks.</p>
-<h2 id="compatibility-considerations">Compatibility considerations<a class="headerlink" href="#compatibility-considerations" title="Permanent link"></a></h2>
-<p>The avoidance behavior was introduced because changing titles on some custom or client-drawn windows could trigger excessive Desktop Window Manager repaint activity and high CPU usage. Enabling <em>DisableCustomTitleOpt</em> can reintroduce that problem in affected applications, but it does not imply that every VCL, Qt, Electron, or other custom-title application will be affected.</p>
-<p>This setting controls only Sandboxie's title-marker and title-modification path. It does not control:</p>
+<h2 id="_2">默认行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>设置缺失或为 <code>n</code> 时，Sandboxie 用基于几何特征的启发式规则判断窗口是否可能使用了自定义或自绘标题栏，并避免改动这类窗口的标题。用 Delphi VCL、Qt、Electron 等框架构建的应用就可能属于这一类；Sandboxie 在做这个判断时并不按框架名称识别。</p>
+<p>设为 <code>DisableCustomTitleOpt=y</code> 后，Sandboxie 跳过这项规避检查，照常处理标题标记。但这并不保证一定会加上标记，窗口还得通过其它标题资格检查。</p>
+<h2 id="_3">兼容性考虑<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>加入这项规避行为，是因为改动某些自定义或自绘窗口的标题会引发桌面窗口管理器（DWM）大量重绘，导致 CPU 占用偏高。启用 <em>DisableCustomTitleOpt</em> 可能让受此影响的应用重新出现这个问题，但并不意味着所有 VCL、Qt、Electron 或其它自定义标题应用都会受影响。</p>
+<p>这项设置只管 Sandboxie 的标题标记和改标题逻辑。以下内容它都管不到：</p>
 <ul>
-<li>colored sandbox borders or border overlays;</li>
-<li>window-class renaming;</li>
-<li>tray-icon decoration;</li>
-<li>the application's own custom title bar.</li>
+<li>沙盒彩色边框或边框叠加层；</li>
+<li>窗口类重命名；</li>
+<li>托盘图标装饰；</li>
+<li>应用自身的自定义标题栏。</li>
 </ul>
-<p><a href="BoxNameTitle.html"><code>BoxNameTitle</code></a> and other independent title rules continue to apply.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>The setting is read when the process initializes its GUI title handling. Restart the affected application after changing it.</p>
-<p>This setting has no dedicated control in SandMan or Sandboxie Control Classic. Configure it manually in <code>Sandboxie.ini</code> or through the INI editor.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<p><a href="BoxNameTitle.html"><code>BoxNameTitle</code></a> 等彼此独立的标题规则照常生效。</p>
+<h2 id="_4">应用更改<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>该设置在进程初始化其 GUI 标题处理时读取。改动后要重启受影响的应用。</p>
+<p>SandMan 和 Sandboxie Control Classic 都没有为这项设置提供专门的控件。请手工修改 <code>Sandboxie.ini</code>，或通过 INI 编辑器配置。</p>
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li>Sandboxie Plus 1.17.6 / Classic 5.72.6 introduced the custom-title avoidance behavior to address excessive DWM repaint activity.</li>
-<li>Sandboxie Plus 1.17.8 / Classic 5.72.8 added <em>DisableCustomTitleOpt</em> as an opt-out.</li>
+<li>Sandboxie Plus 1.17.6 / Classic 5.72.6 引入自定义标题规避行为，以解决 DWM 重绘过于频繁的问题。</li>
+<li>Sandboxie Plus 1.17.8 / Classic 5.72.8 加入 <em>DisableCustomTitleOpt</em> 作为退出口。</li>
 </ul>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<h2 id="_6">相关配置<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
-<li><a href="BoxNameTitle.html">Box Name Title</a></li>
+<li><a href="BoxNameTitle.html">标题栏中的沙盒名称</a></li>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
 </ul>
 

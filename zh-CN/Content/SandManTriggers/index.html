@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SandMan supports commands that run automatically in response to selected sandbox events. The following settings use this mechanism:">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -33,7 +33,7 @@
     
     
       
-        <title>SandMan Triggers - Sandboxie 文档</title>
+        <title>SandMan 触发器 - Sandboxie 文档</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#sandman-triggers" class="md-skip">
+        <a href="#sandman" class="md-skip">
           跳转至
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SandMan Triggers
+              SandMan 触发器
             
           </span>
         </div>
@@ -1359,7 +1359,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -1377,7 +1377,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -1403,10 +1403,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#configuration" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuration
+        配置
       
     </span>
   </a>
@@ -1447,10 +1447,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#failure-behavior" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Failure behavior
+        失败行为
       
     </span>
   </a>
@@ -1458,10 +1458,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#inheritance-imports-and-configuration-trust" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inheritance, imports, and configuration trust
+        继承、导入与配置信任
       
     </span>
   </a>
@@ -1469,10 +1469,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sandman-interface" class="md-nav__link">
+  <a href="#sandman_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SandMan interface
+        SandMan 界面
       
     </span>
   </a>
@@ -1480,10 +1480,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sandboxie-plus-and-classic" class="md-nav__link">
+  <a href="#sandboxie-plus-classic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sandboxie Plus and Classic
+        Sandboxie Plus 与 Classic
       
     </span>
   </a>
@@ -7823,7 +7823,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7972,7 +7972,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8090,125 +8090,125 @@
   
 
 
-<h1 id="sandman-triggers">SandMan Triggers<a class="headerlink" href="#sandman-triggers" title="Permanent link"></a></h1>
-<p>SandMan supports commands that run automatically in response to selected sandbox events. The following settings use this mechanism:</p>
+<h1 id="sandman">SandMan 触发器<a class="headerlink" href="#sandman" title="Permanent link"></a></h1>
+<p>针对特定的沙盒事件，SandMan 可以自动执行由你配置的命令。下面三个设置用的就是这套机制：</p>
 <ul>
 <li><code>OnBoxDelete</code></li>
 <li><code>OnBoxTerminate</code></li>
 <li><code>OnFileRecovery</code></li>
 </ul>
 <blockquote>
-<p><strong>Security note:</strong> SandMan triggers are trusted management automation configured by the user. <code>SandMan.exe</code> launches their commands on the host, outside the sandbox that caused the event.</p>
+<p><strong>安全提示：</strong> SandMan 触发器是你自行配置的可信管理自动化。<code>SandMan.exe</code> 在宿主上启动这些命令，运行位置在触发事件的那个沙盒之外。</p>
 </blockquote>
-<p>Trigger commands are not callbacks to sandboxed applications. They run in SandMan's current user and security context and are not automatically elevated. If SandMan is already elevated, the command inherits that elevated context. Restrictions applied to the originating sandbox, such as its <code>StartRunAccess</code> rules, do not contain the host-side command.</p>
-<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p>这些触发命令并不是回调到沙盒化应用里执行。它们以 SandMan 当前的用户和安全上下文运行，不会自动提升权限；如果 SandMan 本身已经提权，命令也会继承这个提权上下文。原沙盒上的限制（例如它的 <code>StartRunAccess</code> 规则）管不到这些宿主侧命令。</p>
+<h2 id="_1">配置<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OnBoxDelete</span><span class="o">=</span><span class="s">&lt;command line&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnBoxTerminate</span><span class="o">=</span><span class="s">&lt;command line&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">&lt;command line&gt;</span>
 </span></code></pre></div>
-<p>Each setting may be repeated. Commands are executed sequentially in the effective order returned by the configuration. Do not rely on a particular ordering between entries inherited from several templates and <code>GlobalSettings</code>.</p>
-<p>For example:</p>
+<p>每个设置都可以重复出现多次。命令按配置给出的实际有效顺序依次执行。不要把继承自多个模板和 <code>GlobalSettings</code> 的条目之间的先后次序当成固定约定。</p>
+<p>例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">OnBoxTerminate</span><span class="o">=</span><span class="s">"C:\Tools\box-audit.exe"</span><span class="w"> </span><span class="na">--box "%BoxName%"</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OnBoxTerminate</span><span class="o">=</span><span class="s">"C:\Tools\cleanup-log.exe"</span><span class="w"> </span><span class="na">"%BoxPath%"</span>
 </span></code></pre></div>
-<p>Useful Sandboxie expansions include:</p>
+<p>常用的 Sandboxie 可展开变量包括：</p>
 <ul>
-<li><code>%SbieHome%</code> — the Sandboxie installation directory;</li>
-<li><code>%BoxPath%</code> — the sandbox file root;</li>
-<li><code>%BoxName%</code> — the sandbox name.</li>
+<li><code>%SbieHome%</code> —— Sandboxie 的安装目录；</li>
+<li><code>%BoxPath%</code> —— 沙盒的文件根目录；</li>
+<li><code>%BoxName%</code> —— 沙盒名称。</li>
 </ul>
-<p>Normal Sandboxie configuration expansion also applies to other supported <code>%...%</code> variables. See <a href="../ExpandableVariables/">Expandable Variables</a> for related configuration concepts.</p>
-<p>SandMan launches the configured command line directly. There is no implicit <code>cmd.exe</code> shell, so batch files and shell operators require an explicit command interpreter where applicable:</p>
+<p>其它受支持的 <code>%...%</code> 变量同样适用 Sandboxie 的常规配置展开规则。相关的配置概念参见 <a href="../ExpandableVariables/">可展开变量</a>。</p>
+<p>SandMan 直接启动所配置的命令行，不经过隐式的 <code>cmd.exe</code>。所以批处理文件和 shell 运算符在需要时得显式带上命令解释器：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">OnBoxDelete</span><span class="o">=</span><span class="s">cmd.exe /c "C:\Scripts\cleanup.cmd"</span>
 </span></code></pre></div>
-<p>Executable paths containing spaces should be quoted. The command inherits SandMan's environment and current working directory; no particular working directory, such as the Sandboxie installation directory, should be assumed.</p>
+<p>包含空格的可执行文件路径要加引号。命令继承 SandMan 的环境变量和当前工作目录，因此不要假定它在某个特定目录下运行（比如 Sandboxie 安装目录）。</p>
 <h2 id="onboxdelete">OnBoxDelete<a class="headerlink" href="#onboxdelete" title="Permanent link"></a></h2>
-<p>See the standalone <a href="../OnBoxDelete/">OnBoxDelete</a> reference for syntax, examples, execution timing, and limitations.</p>
-<p><code>OnBoxDelete</code> runs configured host-side commands before SandMan cleans the contents of a sandbox. It applies to:</p>
+<p>语法、示例、执行时机与限制请参阅独立的 <a href="../OnBoxDelete/">OnBoxDelete</a> 参考页。</p>
+<p><code>OnBoxDelete</code> 会在 SandMan 清理沙盒内容之前，执行配置好的宿主侧命令。它适用于：</p>
 <ul>
-<li>manual <strong>Delete Contents</strong> operations;</li>
-<li><a href="../AutoDelete/">AutoDelete</a> cleanup;</li>
-<li>equivalent SandMan content-cleanup operations;</li>
-<li>silent or asynchronous cleanup paths.</li>
+<li>手动执行的 <strong>删除内容</strong> 操作；</li>
+<li><a href="../AutoDelete/">自动删除</a>的清理；</li>
+<li>SandMan 中与之等效的内容清理操作；</li>
+<li>静默或异步的清理路径。</li>
 </ul>
-<p>Removing the sandbox definition itself does not normally invoke this trigger. <code>OnBoxDelete</code> describes automation before content cleanup, not removal of the sandbox configuration.</p>
-<p>When AutoDelete follows the closing of a box, the relevant order is:</p>
+<p>删除沙盒定义本身通常不会触发它。<code>OnBoxDelete</code> 描述的是内容清理之前的自动化，不是移除沙盒配置。</p>
+<p>当自动删除随沙盒关闭一并执行时，顺序是：</p>
 <ol>
-<li><code>OnBoxTerminate</code> runs first.</li>
-<li>SandMan may offer recovery handling.</li>
-<li>If cleanup proceeds, <code>OnBoxDelete</code> runs.</li>
-<li>SandMan performs the resulting snapshot-aware cleanup action.</li>
+<li>先运行 <code>OnBoxTerminate</code>。</li>
+<li>SandMan 可能提供恢复处理。</li>
+<li>如果清理照常进行，运行 <code>OnBoxDelete</code>。</li>
+<li>SandMan 执行相应的、能识别快照的清理动作。</li>
 </ol>
-<p>If AutoDelete recovery is cancelled before cleanup begins, <code>OnBoxTerminate</code> may already have run, but <code>OnBoxDelete</code> does not run.</p>
-<p><code>OnBoxDelete</code> runs before SandMan performs snapshot-aware cleanup. Depending on the cleanup selection and configuration, SandMan may return to the active snapshot state, return to the default snapshot state, or perform full cleanup when snapshots are removed. The trigger does not automatically receive snapshot information. See <a href="../../PlusContent/BoxSnapshots/">Box Snapshots</a> for general snapshot behavior.</p>
-<p><code>OnBoxDelete</code> is available since Sandboxie Plus 1.0.10.</p>
+<p>如果自动删除的恢复流程在清理开始前被取消，<code>OnBoxTerminate</code> 可能已经执行过，但 <code>OnBoxDelete</code> 不会运行。</p>
+<p><code>OnBoxDelete</code> 在 SandMan 执行能识别快照的清理之前运行。根据清理选项和配置，SandMan 可能回到当前活动的快照状态、回到默认快照状态，或在移除快照时执行完整清理。触发器不会自动收到快照信息。快照的一般行为参见<a href="../../PlusContent/BoxSnapshots/">沙盒快照（适用于 Sandboxie Plus）</a>。</p>
+<p><code>OnBoxDelete</code> 自 Sandboxie Plus 1.0.10 起提供。</p>
 <h2 id="onboxterminate">OnBoxTerminate<a class="headerlink" href="#onboxterminate" title="Permanent link"></a></h2>
-<p>See the standalone <a href="../OnBoxTerminate/">OnBoxTerminate</a> reference for syntax, examples, event timing, and limitations.</p>
-<p><code>OnBoxTerminate</code> normally runs when SandMan observes that a sandbox which had active processes now has no remaining active processes. It does not run for every individual process exit.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>active process count &gt; 0
+<p>语法、示例、事件时机与限制请参阅独立的 <a href="../OnBoxTerminate/">OnBoxTerminate</a> 参考页。</p>
+<p><code>OnBoxTerminate</code> 通常在 SandMan 观察到某个原本有活动进程的沙盒已经没有任何活动进程时运行。它不会因为单个进程退出而每次都触发。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>活动进程数 &gt; 0
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>        ↓
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>active process count = 0
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>活动进程数 = 0
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        ↓
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>OnBoxTerminate
 </span></code></pre></div>
-<p>This can occur after:</p>
+<p>以下情况都会让它触发：</p>
 <ul>
-<li>the last process exits naturally;</li>
-<li><strong>Terminate All</strong>, once all processes are actually gone;</li>
-<li>forced termination that leaves the box empty.</li>
+<li>最后一个进程自然退出；</li>
+<li><strong>终止所有程序（Terminate All）</strong>，待所有进程确实消失之后；</li>
+<li>强制终止后沙盒变为空。</li>
 </ul>
-<p>If the box later starts processes and becomes empty again, the trigger can run again. <code>LingerProcess</code> and <code>LeaderProcess</code> do not directly fire it, although they can influence when the box eventually reaches zero active processes.</p>
-<p><code>OnBoxTerminate</code> runs before SandMan's AutoDelete handling. Trigger exit status should not be treated as a prerequisite for AutoDelete.</p>
-<p>As an edge case, SandMan's startup cleanup mode can invoke box-closed handling for a box that is already empty, which can also cause <code>OnBoxTerminate</code> to run.</p>
-<p><code>OnBoxTerminate</code> is available since Sandboxie Plus 1.13.1.</p>
+<p>如果沙盒随后又启动了进程、再次变空，触发器可以再次运行。<code>LingerProcess</code> 和 <code>LeaderProcess</code> 不会直接触发它，但会影响沙盒最终何时归零。</p>
+<p><code>OnBoxTerminate</code> 在 SandMan 处理自动删除之前运行。触发命令的退出状态不应被视为自动删除的前提条件。</p>
+<p>还有一种边界情况：SandMan 的启动清理模式可能对一个活动进程数已经为零、但其中仍留有文件的沙盒调用同一个「沙盒已关闭」处理程序；此时即使刚刚并未观察到最后一个进程退出，也会触发 <code>OnBoxTerminate</code>。</p>
+<p><code>OnBoxTerminate</code> 自 Sandboxie Plus 1.13.1 起提供。</p>
 <h2 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h2>
-<p>See the standalone <a href="../OnFileRecovery/">OnFileRecovery</a> reference for syntax, examples, checker results, and limitations.</p>
-<p>For each file, <code>OnFileRecovery</code> runs configured checker commands before SandMan attempts to move that file to its host recovery destination. It is a per-file check, not a callback after the complete recovery operation.</p>
-<p>SandMan expands the configured command and appends the quoted physical path of the file inside sandbox storage. For example:</p>
+<p>语法、示例、检查器结果与限制请参阅独立的 <a href="../OnFileRecovery/">OnFileRecovery</a> 参考页。</p>
+<p>对每一个文件，<code>OnFileRecovery</code> 都会在 SandMan 尝试把它移到宿主的恢复目标位置之前，执行配置好的检查命令。它是逐文件的检查，而不是整次恢复完成后的回调。</p>
+<p>SandMan 会展开配置的命令，再把该文件在沙盒存储中的物理路径（带引号）追加到末尾。例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">"C:\Tools\scan.exe"</span><span class="w"> </span><span class="na">--check</span>
 </span></code></pre></div>
-<p>is executed conceptually as:</p>
+<p>实际执行时相当于：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>"C:\Tools\scan.exe" --check "&lt;physical sandbox file path&gt;"
 </span></code></pre></div>
-<p>The sandbox-file path is the final automatically appended argument when the configured command already contains arguments. SandMan does not automatically append the recovery destination, recovery method, or box name. <code>%BoxName%</code> can be used when the checker needs the box name.</p>
-<p>The checker applies to recovery operations that use SandMan's normal recovery engine, including:</p>
+<p>当配置的命令本身已有参数时，沙盒文件路径是最后自动追加的参数。SandMan 不会自动追加恢复目标位置、恢复方式或沙盒名。检查程序需要沙盒名时，可以用 <code>%BoxName%</code>。</p>
+<p>该检查适用于使用 SandMan 常规恢复引擎的恢复操作，包括：</p>
 <ul>
-<li>normal and <a href="../QuickRecovery/">Quick Recovery</a> flows;</li>
-<li>recovery from Auto/Instant Recovery prompts;</li>
-<li>recovery initiated from SandMan's file view.</li>
+<li>常规恢复和<a href="../QuickRecovery/">快速恢复</a>流程；</li>
+<li>从自动恢复／即时恢复提示中发起的恢复；</li>
+<li>从 SandMan 文件视图发起的恢复。</li>
 </ul>
-<p>This does not guarantee coverage of external drag-and-drop or other mechanisms that do not use SandMan's recovery engine.</p>
-<p>An exit code of zero allows recovery to continue. A nonzero exit code or failure to start the checker causes SandMan to ask whether the file should be recovered anyway or skipped. The decision can be applied to the remaining files in the current operation. Files already recovered are not rolled back.</p>
-<p>A checker is therefore a user-assisted compatibility and safety step, not a mandatory security boundary. A long-running checker can delay the recovery operation.</p>
-<p><code>OnFileRecovery</code> was introduced in Sandboxie Plus 1.7.0. Although current setting metadata lists 1.4.0, source history and the changelog identify 1.7.0 as its introduction.</p>
-<h2 id="failure-behavior">Failure behavior<a class="headerlink" href="#failure-behavior" title="Permanent link"></a></h2>
-<p>Trigger failure handling is not uniform and should not be treated as a transactional policy mechanism.</p>
-<p>For <code>OnBoxDelete</code> and <code>OnBoxTerminate</code>, do not assume that a nonzero command exit code cancels the cleanup, termination, or subsequent AutoDelete action. These triggers are intended for automation rather than enforcement. If cleanup later fails, commands that already ran are not rolled back.</p>
-<p><code>OnFileRecovery</code> is different because its result is explicitly considered by the recovery workflow, which lets the user continue or skip the affected file.</p>
-<h2 id="inheritance-imports-and-configuration-trust">Inheritance, imports, and configuration trust<a class="headerlink" href="#inheritance-imports-and-configuration-trust" title="Permanent link"></a></h2>
-<p>Trigger entries can come from the sandbox section, enabled templates, or <code>GlobalSettings</code>. SandMan can also disable inherited trigger entries. Saved changes generally apply to the next corresponding event; sandboxed applications do not need to restart solely because a trigger definition changed. Changes made after an operation has already captured its command list do not alter that running operation.</p>
+<p>这并不保证覆盖外部的拖放，或不经过 SandMan 恢复引擎的其它机制。</p>
+<p>退出码为零时，恢复照常继续。退出码非零或检查程序无法启动时，SandMan 会询问是仍然恢复该文件还是跳过。这个决定可以一并应用到本次操作中其余的文件。已经恢复的文件不会回滚。</p>
+<p>所以检查程序只是一道由用户参与把关的兼容性与安全性措施，不是强制的安全边界。运行时间很长的检查程序会拖慢恢复操作。</p>
+<p><code>OnFileRecovery</code> 在 Sandboxie Plus 1.7.0 中引入。虽然当前的设置元数据写的是 1.4.0，但源码历史和更新日志都表明它是在 1.7.0 引入的。</p>
+<h2 id="_2">失败行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>触发器失败时的处理并不统一，不要把它当成事务性的策略机制。</p>
+<p>对 <code>OnBoxDelete</code> 和 <code>OnBoxTerminate</code>，不要假定命令返回非零就会取消清理、终止或随后的自动删除动作。这两个触发器用于自动化，而不是强制执行。如果之后清理失败，已经执行过的命令也不会回滚。</p>
+<p><code>OnFileRecovery</code> 不同，因为恢复流程会明确考虑它的结果，据此让用户决定继续还是跳过受影响的文件。</p>
+<h2 id="_3">继承、导入与配置信任<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>触发条目可以来自沙盒节、已启用的模板或 <code>GlobalSettings</code>。SandMan 可以禁用直接配置在当前沙盒中的触发条目，但这不会屏蔽从模板或 <code>GlobalSettings</code> 继承的条目。已保存的改动一般从下一次对应事件起生效；沙盒化应用不需要仅仅因为触发器定义变了就重启。如果某次操作已经取好了命令清单，之后再改配置也不会影响那次正在进行的操作。</p>
 <blockquote>
-<p><strong>Review trigger settings when importing or enabling configuration from an untrusted source, because these entries can launch host-side commands through SandMan.</strong></p>
+<p><strong>从不受信任的来源导入或启用配置时，请检查触发设置，因为这些条目能通过 SandMan 启动宿主侧命令。</strong></p>
 </blockquote>
-<p>Imported sandbox configurations can contain trigger settings, as can templates received from another source. This does not make importing configurations unsafe by definition, but it makes reviewing their trigger entries important before enabling or using them. See <a href="../ImportBox/">Import Box</a> for import information.</p>
-<p>Normal <a href="../ConfigurationProtection/">Configuration Protection</a> can restrict who may change Sandboxie configuration. It does not make an arbitrary imported command trustworthy.</p>
-<h2 id="sandman-interface">SandMan interface<a class="headerlink" href="#sandman-interface" title="Permanent link"></a></h2>
-<p>The controls are located under:</p>
-<p><strong>Sandbox Options &gt; Advanced Options &gt; Triggers</strong></p>
-<p>The current user-facing actions are:</p>
+<p>导入的沙盒配置可能带有触发设置，从别处收到的模板也一样。这并不是说导入配置本身就一定不安全，但这些条目在启用或使用之前值得先检查一遍。导入相关信息参见<a href="../ImportBox/">导入沙盒</a>。</p>
+<p>常规的<a href="../ConfigurationProtection/">配置保护</a>可以限定谁能改动 Sandboxie 配置，但它不会让一条任意导入的命令变得可信。</p>
+<h2 id="sandman_1">SandMan 界面<a class="headerlink" href="#sandman_1" title="Permanent link"></a></h2>
+<p>相关控件位于：</p>
+<p><strong>沙盒选项 &gt; 高级选项 &gt; 触发器</strong></p>
+<p>当前面向用户的操作有：</p>
 <ul>
-<li><strong>On Delete Content</strong> — <strong>Run Command</strong>;</li>
-<li><strong>On Box Terminate</strong> — <strong>Run Command</strong>;</li>
-<li><strong>On File Recovery</strong> — <strong>Run File Checker</strong>.</li>
+<li><strong>删除内容时</strong> —— <strong>运行命令</strong>；</li>
+<li><strong>沙盒终止时</strong> —— <strong>运行命令</strong>；</li>
+<li><strong>文件恢复时</strong> —— <strong>运行文件检查器</strong>。</li>
 </ul>
-<p>SandMan accepts free-form command lines and supports multiple entries.</p>
-<h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
-<p><code>OnBoxDelete</code>, <code>OnBoxTerminate</code>, and <code>OnFileRecovery</code> are currently consumed by SandMan. Sharing the same Sandboxie configuration file does not cause Sandboxie Control Classic to execute them, and Classic does not provide equivalent support for these SandMan triggers.</p>
-<p><code>OnBoxDelete</code> is SandMan's modern pre-cleanup trigger. The legacy <a href="../DeleteCommand/">DeleteCommand</a> setting remains in use by Sandboxie Control Classic and <code>Start.exe</code>, where it selects the command that performs directory deletion.</p>
-<p>The two settings are not equivalent:</p>
+<p>SandMan 接受自由格式的命令行，并支持添加多条条目。</p>
+<h2 id="sandboxie-plus-classic">Sandboxie Plus 与 Classic<a class="headerlink" href="#sandboxie-plus-classic" title="Permanent link"></a></h2>
+<p><code>OnBoxDelete</code>、<code>OnBoxTerminate</code> 和 <code>OnFileRecovery</code> 目前由 SandMan 使用。共用同一份 Sandboxie 配置文件，并不会让 Sandboxie Control Classic 去执行它们，Classic 也没有为这些 SandMan 触发器提供对应的支持。</p>
+<p><code>OnBoxDelete</code> 是 SandMan 现代的清理前触发器。旧有的 <a href="../DeleteCommand/">DeleteCommand</a> 设置仍由 Sandboxie Control Classic 和 <code>Start.exe</code> 使用，在那里它指定执行目录删除的命令。</p>
+<p>两者并不等同：</p>
 <ul>
-<li><code>OnBoxDelete</code> runs user-configured automation before SandMan cleanup.</li>
-<li><code>DeleteCommand</code> selects the legacy deletion command used by Classic and <code>Start.exe</code> to remove prepared sandbox directories.</li>
+<li><code>OnBoxDelete</code> 在 SandMan 清理之前运行用户配置的自动化操作。</li>
+<li><code>DeleteCommand</code> 选定 Classic 和 <code>Start.exe</code> 用来删除已准备好的沙盒目录的旧式删除命令。</li>
 </ul>
 
 
@@ -8216,9 +8216,6 @@
 
 
 
-
-  
-  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AllowCoverTaskbar is a sandbox setting in Sandboxie Ini available since Sandboxie Plus 1.14.2. It is disabled by default.">
+        <meta name="description" content="AllowCoverTaskbar 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.14.2 起提供，默认关闭。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,29 +7948,29 @@
 
 
 <h1 id="allowcovertaskbar">AllowCoverTaskbar<a class="headerlink" href="#allowcovertaskbar" title="Permanent link"></a></h1>
-<p><em>AllowCoverTaskbar</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since Sandboxie Plus 1.14.2. It is disabled by default.</p>
+<p><em>AllowCoverTaskbar</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.14.2 起提供，默认关闭。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BlockInterferenceControl</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">AllowCoverTaskbar</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>This setting only has an effect when <code>BlockInterferenceControl=y</code>. When interference control is disabled, <em>AllowCoverTaskbar</em> is effectively inert.</p>
-<h2 id="behavior">Behavior<a class="headerlink" href="#behavior" title="Permanent link"></a></h2>
-<p><em>AllowCoverTaskbar</em> is a compatibility option for selected restrictions imposed by <em>BlockInterferenceControl</em>. It is not an independent taskbar-access feature and does not grant general permission to interact with the Windows taskbar.</p>
-<p>With <code>BlockInterferenceControl=y</code> and <code>AllowCoverTaskbar=n</code>, Sandboxie may adjust selected window position, size, and z-order requests associated with taskbar coverage. Enabling <em>AllowCoverTaskbar</em> skips those specific adjustments for relevant intercepted operations involving <code>CreateWindowExW</code>, <code>MoveWindow</code>, and <code>SetWindowPos</code>.</p>
-<p>The setting does not disable the rest of <em>BlockInterferenceControl</em>. Restrictions on foreground activation, the <code>BringWindowToTop</code> API, direct cursor repositioning, cursor confinement, and cursor hiding remain active. It also does not restore the initial <code>WS_EX_TOPMOST</code> style removed from intercepted window creation by <em>BlockInterferenceControl</em>.</p>
-<p>The current application-window restriction logic uses the Windows primary-display work area rather than a fully per-monitor taskbar model. Do not rely on it to model every secondary-monitor taskbar, window spanning multiple monitors, or unusual shell or appbar arrangement exactly.</p>
-<h2 id="runtime-behavior">Runtime behavior<a class="headerlink" href="#runtime-behavior" title="Permanent link"></a></h2>
-<p><em>AllowCoverTaskbar</em> is read when a sandboxed process initializes. Restart already-running sandboxed processes after changing the setting; newly started processes receive the new value. There is no documented per-program syntax for this setting.</p>
-<h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>The option is available at <strong>Sandbox Options &gt; General Options &gt; Restrictions &gt; Other restrictions</strong> under the label <strong>Allow sandboxed windows to cover the taskbar</strong>.</p>
-<p>The checkbox is unchecked by default and is enabled only when <strong>Prevent interference with the user interface (Experimental)</strong> is enabled. It has no dedicated tooltip.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>AllowCoverTaskbar</em> was introduced in Sandboxie Plus 1.14.2 as a compatibility option for <em>BlockInterferenceControl</em>. Its default remains disabled.</p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<p>只有在 <code>BlockInterferenceControl=y</code> 时这项设置才起作用。干扰控制关掉时，<em>AllowCoverTaskbar</em> 实际上不起任何作用。</p>
+<h2 id="_1">行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p><em>AllowCoverTaskbar</em> 是针对 <em>BlockInterferenceControl</em> 部分限制的兼容选项。它本身不是独立的任务栏访问功能，也不等于允许程序随意操作 Windows 任务栏。</p>
+<p>在 <code>BlockInterferenceControl=y</code>、<code>AllowCoverTaskbar=n</code> 时，Sandboxie 可能调整与覆盖任务栏有关的窗口位置、大小和 Z 序请求。启用 <em>AllowCoverTaskbar</em> 后，涉及 <code>CreateWindowExW</code>、<code>MoveWindow</code> 和 <code>SetWindowPos</code> 的相关拦截操作会跳过这些具体调整。</p>
+<p>这项设置不会关掉 <em>BlockInterferenceControl</em> 的其余部分。对前台激活、<code>BringWindowToTop</code> API、直接移动光标、限制光标范围和隐藏光标的限制依然有效。它也不会恢复 <em>BlockInterferenceControl</em> 在被拦截的窗口创建中移除的初始 <code>WS_EX_TOPMOST</code> 样式。</p>
+<p>当前的应用窗口限制逻辑使用 Windows 的主显示器工作区，而不是按每台显示器分别建模任务栏。不要指望它能精确对应每一块副屏的任务栏、跨多台显示器的窗口，或特殊的 shell／应用栏布局。</p>
+<h2 id="_2">运行时行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><em>AllowCoverTaskbar</em> 在沙盒化进程初始化时读取。改动设置后要重启已在运行的沙盒化进程；新启动的进程才会拿到新值。这项设置没有公开的逐程序语法。</p>
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>该选项位于 <strong>沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 其它限制</strong>，标签为 <strong>允许沙盒窗口覆盖任务栏</strong>。</p>
+<p>复选框默认不勾选，且只有在启用 <strong>阻止对用户界面的干扰（实验性）</strong> 后才可用。它没有专门的工具提示。</p>
+<h2 id="_3">版本历史<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><em>AllowCoverTaskbar</em> 在 Sandboxie Plus 1.14.2 中作为 <em>BlockInterferenceControl</em> 的兼容选项引入，默认值一直是关闭。</p>
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
-<li><code>BlockInterferenceControl</code> is the direct dependency of this setting.</li>
-<li><a href="../BorderExcludeTaskbar/">Border Exclude Taskbar</a> independently controls Sandboxie Plus's visual border overlay; it does not alter application-window restrictions.</li>
+<li><code>BlockInterferenceControl</code> 是本设置直接依赖的设置。</li>
+<li><a href="../BorderExcludeTaskbar/">边框排除任务栏</a>单独控制 Sandboxie Plus 的可视边框叠加层，不会改变应用窗口的限制。</li>
 </ul>
 
 

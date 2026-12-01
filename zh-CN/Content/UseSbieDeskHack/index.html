@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7974,14 +7974,14 @@
 <div id="security-information-queries"></div>
 
 <h2 id="_3">安全信息查询<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
-<p>对于部分失败的窗口对象 DACL 查询，Sandboxie 可以使用其虚拟窗口站重试。这仅涉及特定的 <code>GetSecurityInfo</code> 和相关 NTMARTA 兼容性路径，并非重定向所有安全描述符请求。对于内部识别为特定浏览器映像类型的进程，还存在范围有限的 <code>SetSecurityInfo</code> 兼容性处理；它不会让所有操作都返回成功。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>对于部分失败的窗口对象 DACL 查询，Sandboxie 可以使用其占位 Window Station 重试。这仅涉及特定的 <code>GetSecurityInfo</code> 和相关 NTMARTA 兼容性路径，并非重定向所有安全描述符请求。对于内部识别为特定浏览器映像类型的进程，还存在范围有限的 <code>SetSecurityInfo</code> 兼容性处理；它不会让所有操作都返回成功。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div id="desktop-creation"></div>
 
 <h2 id="_4">桌面创建<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p><code>CreateDesktopA/W</code> 包装函数按以下顺序处理：<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <ol>
 <li>调用原生 Windows API，成功后立即返回。</li>
-<li>如果虚拟窗口站可用，临时切换到该窗口站并使用原始参数重试。此重试不受 <code>UseSbieDeskHack</code> 控制。</li>
+<li>如果占位 Window Station 可用，临时切换到该窗口站并使用原始参数重试。此重试不受 <code>UseSbieDeskHack</code> 控制。</li>
 <li>如果仍然失败，且此设置或内置映像例外允许，则将设备、显示模式和安全属性参数设为 null 后重试。</li>
 <li>如果此前保存了原窗口站，则恢复它。返回成功创建的桌面句柄，或进入 Sandboxie 的最终兼容性回退路径。</li>
 </ol>
@@ -7991,7 +7991,7 @@
 <p class="admonition-title">Note</p>
 <p>对于内部识别为 Chrome、Firefox 或 Acrobat Reader 映像类型的进程，<code>UseSbieDeskHack=n</code> 不会禁用所有相关兼容性处理。这些内置例外独立于配置值。<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 </div>
-<p>启用 <a href="../OpenWndStation/">OpenWndStation</a> 时，不会安装通常的桌面钩子组及相关安全信息钩子。应用程序隔离舱模式也会绕过通常的桌面钩子组。此选项不会恢复这些路径。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>启用 <a href="../OpenWndStation/">OpenWndStation</a> 时，不会安装通常的桌面钩子组及相关安全信息钩子。应用隔间模式也会绕过通常的桌面钩子组。此选项不会恢复这些路径。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <div id="sandbox-options"></div>
 
 <h2 id="_5">沙盒选项<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
@@ -8009,10 +8009,10 @@
 
 <h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../SandboxDesktop/">沙盒桌面与窗口站</a></li>
+<li><a href="../SandboxDesktop/">沙盒桌面与 Window Station</a></li>
 <li><a href="../OpenWndStation/">OpenWndStation</a></li>
-<li><a href="../UseSbieWndStation/">Use Sbie Window Station</a></li>
-<li><a href="../SpecialImage/">Special Image</a></li>
+<li><a href="../UseSbieWndStation/">UseSbieWndStation</a></li>
+<li><a href="../SpecialImage/">特殊图像分类</a></li>
 </ul>
 <div class="footnote">
 <hr />

@@ -29,7 +29,7 @@
     
     
       
-        <title>Apply ElevateCreateProcess Fix - Sandboxie 文档</title>
+        <title>应用 ElevateCreateProcess 修复 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#apply-elevatecreateprocess-fix" class="md-skip">
+        <a href="#elevatecreateprocess" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Apply ElevateCreateProcess Fix
+              应用 ElevateCreateProcess 修复
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,40 +7947,40 @@
   
 
 
-<h1 id="apply-elevatecreateprocess-fix">Apply ElevateCreateProcess Fix<a class="headerlink" href="#apply-elevatecreateprocess-fix" title="Permanent link"></a></h1>
-<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link"></a></h2>
-<p><strong>ApplyElevateCreateProcessFix</strong> enables Sandboxie's legacy ElevateCreateProcess compatibility fallback when a process launch through <code>CreateProcess</code> fails because elevation is required. It is disabled by default and can be configured for the whole sandbox or for the sandboxed executable making the <code>CreateProcess</code> call.</p>
+<h1 id="elevatecreateprocess">应用 ElevateCreateProcess 修复<a class="headerlink" href="#elevatecreateprocess" title="Permanent link"></a></h1>
+<h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p><strong>ApplyElevateCreateProcessFix</strong> 会在通过 <code>CreateProcess</code> 启动进程、因需要提升权限而失败时，启用 Sandboxie 旧有的 ElevateCreateProcess 兼容回退。它默认关闭，可以按整个沙盒配置，也可以只对发起 <code>CreateProcess</code> 调用的沙盒化可执行文件配置。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ApplyElevateCreateProcessFix</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>For a process-specific rule:</p>
+<p>针对特定进程的规则：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApplyElevateCreateProcessFix</span><span class="o">=</span><span class="s">legacy-installer.exe,y</span>
 </span></code></pre></div>
-<p>The optional executable selector is matched against the sandboxed process that attempted the launch, not the requested child executable.</p>
-<h2 id="when-it-applies">When it applies<a class="headerlink" href="#when-it-applies" title="Permanent link"></a></h2>
-<p>The setting does not force every process launch to elevate. Sandboxie first uses the normal <code>CreateProcess</code> path. The fallback is considered only when that attempt fails with <code>ERROR_ELEVATION_REQUIRED</code> and the effective <strong>ApplyElevateCreateProcessFix</strong> rule is enabled for the calling process.</p>
-<p>Sandboxie retries the launch with <code>ShellExecuteExW</code> using the <code>runas</code> verb. If it succeeds, Sandboxie returns the new process handle through the original process-information structure. Cancelling the elevation prompt cancels the launch. Sandboxie also skips this fallback when the launch is already being handled through <code>ShellExecute</code>, preventing a recursive elevation attempt.</p>
-<p>The resulting <code>runas</code> request can subsequently enter Sandboxie's UAC proxy. <a href="../NoUACProxy/">No UAC Proxy</a> controls whether supported elevation RPC is intercepted, while <a href="../UseSandboxieUAC/">Use Sandboxie UAC</a> controls the enhanced prompt when proxying is active.</p>
-<h2 id="why-it-is-legacy-behavior">Why it is legacy behavior<a class="headerlink" href="#why-it-is-legacy-behavior" title="Permanent link"></a></h2>
-<p>Older Sandboxie versions automatically emulated an ElevateCreateProcess compatibility shim sometimes applied by Windows Program Compatibility Assistant. Automatic emulation could turn a normal <code>ERROR_ELEVATION_REQUIRED</code> result into an elevation prompt even when the application expected the call to fail. Sandboxie Plus 0.8.0 / Classic 5.50.0 therefore made the behavior opt-in.</p>
-<p>Use this workaround only for applications that require the legacy behavior. It does not guarantee that Windows will approve the elevation or that the target application will start successfully.</p>
-<h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
-<p>The box-wide checkbox is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>:</p>
+<p>可选的 exe 选择器匹配的是发起启动的沙盒化进程，而不是它请求启动的子进程。</p>
+<h2 id="_2">适用时机<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>这项设置不会让每次启动进程都去提升权限。Sandboxie 先走正常的 <code>CreateProcess</code> 路径，只有当这次尝试以 <code>ERROR_ELEVATION_REQUIRED</code> 失败，且调用进程的有效 <strong>ApplyElevateCreateProcessFix</strong> 规则处于启用状态时，才考虑回退。</p>
+<p>Sandboxie 随后用 <code>ShellExecuteExW</code> 和 <code>runas</code> 动词重试启动。如果成功，它通过原来的进程信息结构返回新的进程句柄。取消权限提升提示，就等于取消这次启动。如果这次启动本来就在通过 <code>ShellExecute</code> 处理，Sandboxie 也会跳过该回退，以免递归地再次请求提升。</p>
+<p>由此产生的 <code>runas</code> 请求之后可以进入 Sandboxie 的 UAC 代理。<a href="../NoUACProxy/">无 UAC 代理</a>决定是否拦截受支持的提升 RPC，而 <a href="../UseSandboxieUAC/">使用 Sandboxie UAC</a>决定在代理生效时使用哪种增强提示。</p>
+<h2 id="_3">为什么属于旧有行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>较早的 Sandboxie 版本会自动模拟 Windows 程序兼容性助手有时会施加的 ElevateCreateProcess 兼容垫片。自动模拟会把本来正常的 <code>ERROR_ELEVATION_REQUIRED</code> 结果变成权限提升提示，即使应用期望这次调用失败。因此 Sandboxie Plus 0.8.0 / Classic 5.50.0 改为需要用户显式开启。</p>
+<p>只对确实需要旧有行为的应用使用这个变通方案。它既不保证 Windows 会批准提升，也不保证目标应用能成功启动。</p>
+<h2 id="sandman">SandMan 配置<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>整个沙盒的复选框位于 <strong>沙盒选项 &gt; 各种选项 &gt; 兼容性</strong>：</p>
 <blockquote>
 <p>Apply ElevateCreateProcess Workaround (legacy behaviour)</p>
 </blockquote>
-<p>The dedicated checkbox writes the box-wide value. SandMan's advanced-options editor also lists <strong>ApplyElevateCreateProcessFix</strong> for process-specific configuration.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>Sandboxie evaluates the effective rule when an applicable <code>CreateProcess</code> failure occurs. After the configuration has been saved and reloaded, subsequent launch attempts from an already-running sandboxed process can use the new value; restarting SandMan, SbieSvc, or the driver is not normally required.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p>The setting was introduced in Sandboxie Plus 0.8.0 / Classic 5.50.0 when the previously automatic compatibility behavior became opt-in. A dedicated SandMan checkbox was added in Sandboxie Plus 1.4.2 / Classic 5.59.2.</p>
-<p>The 1.4.2 / 5.59.2 changelog also announced message <code>SBIE2226</code> for processes that need this setting. The current implementation retains the message text but does not actively emit it, so users should not rely on receiving that notification.</p>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<p>这个专用复选框写入的是整个沙盒的值。SandMan 的高级选项编辑器也会列出 <strong>ApplyElevateCreateProcessFix</strong>，用于按进程配置。</p>
+<h2 id="_4">应用更改<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>Sandboxie 在出现适用的 <code>CreateProcess</code> 失败时评估生效规则。保存并重新加载配置后，已在运行的沙盒化进程后续的启动尝试就能使用新值；通常不需要重启 SandMan、SbieSvc 或驱动程序。</p>
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>这项设置随原先自动启用的兼容行为改为需显式开启，在 Sandboxie Plus 0.8.0 / Classic 5.50.0 中引入。SandMan 的专用复选框在 Sandboxie Plus 1.4.2 / Classic 5.59.2 中加入。</p>
+<p>1.4.2 / 5.59.2 的更新日志还提到了面向需要该设置的进程的消息 <code>SBIE2226</code>。当前实现保留了消息文本，但并不主动发出它，所以不要指望一定能收到该通知。</p>
+<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../NoUACProxy/">No UAC Proxy</a></li>
+<li><a href="../NoUACProxy/">无 UAC 代理</a></li>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
-<li><a href="../UseSandboxieUAC/">Use Sandboxie UAC</a></li>
+<li><a href="../UseSandboxieUAC/">使用 Sandboxie UAC</a></li>
 </ul>
 
 

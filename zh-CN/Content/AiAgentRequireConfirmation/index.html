@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AiAgentRequireConfirmation keeps SandMan from automatically approving AI agent operations that go through its consent prompt. It is a global-only Sandboxie Plus setting, introduced in 1.19.1 / 5.74.1. 1">
+        <meta name="description" content="AiAgentRequireConfirmation 让 SandMan 不再自动批准那些经过其同意提示的 AI 代理操作。它是 Sandboxie Plus 的全局设置，自 1.19.1 / 5.74.1 起提供。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>AI Agent Require Confirmation - Sandboxie 文档</title>
+        <title>AI Agent 要求确认 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ai-agent-require-confirmation" class="md-skip">
+        <a href="#ai-agent" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              AI Agent Require Confirmation
+              AI Agent 要求确认
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,34 +7947,34 @@
   
 
 
-<h1 id="ai-agent-require-confirmation">AI Agent Require Confirmation<a class="headerlink" href="#ai-agent-require-confirmation" title="Permanent link"></a></h1>
-<p><code>AiAgentRequireConfirmation</code> keeps SandMan from automatically approving AI agent operations that go through its consent prompt. It is a global-only Sandboxie Plus setting, introduced in 1.19.1 / 5.74.1. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="ai-agent">AI Agent 要求确认<a class="headerlink" href="#ai-agent" title="Permanent link"></a></h1>
+<p><code>AiAgentRequireConfirmation</code> 让 SandMan 不再自动批准那些经过其同意提示的 AI 代理操作。它是 Sandboxie Plus 的全局设置，自 1.19.1 / 5.74.1 起提供。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>AiAgentRequireConfirmation=(y|n)</code></p>
-<p>Set this in <code>[GlobalSettings]</code> in <a href="../SandboxieIni/">Sandboxie.ini</a>. When SandMan is connected to the Sandboxie API, <code>y</code> turns either permissive consent mode into <strong>Ask before every change</strong> for requests that go through the consent check. With <code>n</code> (the default), SandMan uses the selected mode as-is. This setting does not rewrite the user's preference or turn <strong>Look, do not touch</strong> into a prompt: that mode still refuses those requests. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>To require confirmation before applying AI agent edits to an existing sandbox:</p>
+<p>在 <a href="../SandboxieIni/">Sandboxie.ini</a> 的 <code>[GlobalSettings]</code> 中设置。SandMan 连接到 Sandboxie API 后，设为 <code>y</code> 会把两种较宽松的同意模式都变成 <strong>Ask before every change</strong>，但只针对要经过同意检查的请求。设为 <code>n</code>（默认值）时，SandMan 按用户选定的模式执行。这条设置不会改写用户保存的偏好，也不会把 <strong>Look, do not touch</strong> 变成提示：该模式依旧会拒绝这类请求。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>要求在 AI 代理把改动应用到现有沙盒之前先获得确认：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">AiAgentRequireConfirmation</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>SandMan can still stage proposed edits in a temporary configuration copy without asking. It checks consent when the agent asks to apply those edits to the original sandbox. To distinguish a staged copy from the original, see <a href="../IsShadow/">Is Shadow</a>. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>SandMan 仍然可以在不询问的情况下，把建议的改动写入临时配置副本。只有当代理要求把这些改动应用到原沙盒时，它才会征求同意。要区分暂存副本和原沙盒，参见 <a href="../IsShadow/">Is Shadow</a>。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../AllowAiAgent/">Allow AI Agent</a></li>
-<li><a href="../AiAgentEndpoint/">AI Agent Endpoint</a></li>
-<li><a href="../AiAgentRequirePairing/">AI Agent Require Pairing</a></li>
+<li><a href="../AllowAiAgent/">允许 AI Agent</a></li>
+<li><a href="../AiAgentEndpoint/">AI Agent 端点</a></li>
+<li><a href="../AiAgentRequirePairing/">AI Agent 要求配对</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">Release 1.19.1 / 5.74.1</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L40-L53">tagged consent policy</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">1.19.1 / 5.74.1 版本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L40-L53">该版本的同意策略</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L40-L113">Effective consent mode and action handling</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L40-L113">实际生效的同意模式与操作处理</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L480-L505">Writing edits to the staged copy</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L575-L602">consent before applying them to the original</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L480-L505">把改动写入暂存副本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L575-L602">应用到原沙盒前征求同意</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

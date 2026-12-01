@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="OnFileRecovery runs configured host-side checker commands before SandMan recovers each file from sandbox storage. It is a setting in Sandboxie.ini, introduced in 1.7.0 / 5.62.0. This is a SandMan feature, not a Sandboxie Control Classic trigger.1">
+        <meta name="description" content="OnFileRecovery 会在 SandMan 从沙盒存储中恢复每个文件之前，运行配置好的宿主侧检查器命令。它是 Sandboxie.ini 中的一项设置，自 1.7.0 / 5.62.0 起引入。这是 SandMan 的功能，而不是 Sandboxie Control Classic 的触发器。1">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,85 +7948,97 @@
 
 
 <h1 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h1>
-<p><code>OnFileRecovery</code> runs configured host-side checker commands before SandMan recovers each file from sandbox storage. It is a setting in <a href="SandboxieIni.html">Sandboxie.ini</a>, introduced in 1.7.0 / 5.62.0. This is a SandMan feature, not a Sandboxie Control Classic trigger.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>OnFileRecovery</code> 会在 SandMan 从沙盒存储中恢复每个文件之前，运行配置好的宿主侧检查器命令。它是 <a href="SandboxieIni.html">Sandboxie.ini</a> 中的一项设置，自 1.7.0 / 5.62.0 起引入。这是 SandMan 的功能，而不是 Sandboxie Control Classic 的触发器。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>OnFileRecovery=&lt;command line&gt;</code></p>
-<p>Each entry specifies a checker command, not a boolean switch. Repeat the setting for multiple checkers. Entries may come from the sandbox section, enabled templates, or <code>[GlobalSettings]</code>. SandMan expands each command and appends the quoted physical path of the file inside sandbox storage as its final argument.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>每个条目指定一条检查器命令，而不是布尔开关。要使用多个检查器，请重复该设置。条目可以来自沙盒节、已启用的模板或 <code>[GlobalSettings]</code>。SandMan 会展开每条命令，并把该文件在沙盒存储中的物理路径（带引号）作为最后一个参数追加到末尾。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">"C:\Tools\scan.exe"</span><span class="w"> </span><span class="na">--check --box "%BoxName%"</span>
 </span></code></pre></div>
-<p>The example requires a user-provided checker that accepts these arguments; <code>scan.exe</code> is not a bundled Sandboxie tool. For each file, SandMan invokes it conceptually as:</p>
+<p>该示例需要一个由用户提供的检查器，并且它能接受这些参数；<code>scan.exe</code> 并不是 Sandboxie 自带的工具。对每个文件，SandMan 概念上会这样调用它：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>"C:\Tools\scan.exe" --check --box "DefaultBox" "&lt;physical sandbox file path&gt;"
 </span></code></pre></div>
-<p>Do not append a file placeholder yourself. SandMan supplies the source file path automatically, not the recovery destination or recovery method. <code>%BoxName%</code> supplies the sandbox name when the checker needs it.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Other useful expansions are <code>%BoxPath%</code> (sandbox file root) and <code>%SbieHome%</code> (Sandboxie installation directory). See <a href="ExpandableVariables.html">Expandable Variables</a>.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<p>Quote executable paths and arguments containing spaces. Commands launch directly, without an implicit shell, and inherit SandMan's environment and working directory. Use an explicit interpreter for scripts that require one.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<h2 id="recovery-behavior">Recovery behavior<a class="headerlink" href="#recovery-behavior" title="Permanent link"></a></h2>
-<p>The checker runs before the file is moved to its host recovery destination, not after recovery completes. This applies to operations using SandMan's recovery engine, including <a href="QuickRecovery.html">Quick Recovery</a>, recovery prompts, and recovery from its file view. It does not guarantee coverage of external drag-and-drop or other paths that bypass that engine.<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Checkers run sequentially for each file. Their results are handled as follows:<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>不要自己再追加文件占位符。SandMan 会自动提供源文件路径，而不是恢复目标位置或恢复方式。当检查器需要沙盒名时，由 <code>%BoxName%</code> 提供。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>其它有用的展开是 <code>%BoxPath%</code>（沙盒文件根）和 <code>%SbieHome%</code>（Sandboxie 安装目录）。参见<a href="ExpandableVariables.html">可展开变量</a>。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>对可执行文件路径和含空格的参数加引号。命令会被直接启动，不经过隐式的 shell，并继承 SandMan 的环境与工作目录。需要解释器的脚本请显式指定解释器。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<div id="recovery-behavior"></div>
+
+<h2 id="_3">恢复行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>检查器在该文件被移动到宿主恢复目标位置之前运行，而不是在恢复完成之后。这适用于使用 SandMan 恢复引擎的操作，包括<a href="QuickRecovery.html">快速恢复</a>、恢复提示，以及从 SandMan 文件视图发起的恢复。它不保证覆盖外部的拖放，或其它绕过该引擎的路径。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>对每个文件，检查器依次顺序运行。其结果按以下方式处理：<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <table>
 <thead>
 <tr>
-<th>Result</th>
-<th>Effect</th>
+<th>结果</th>
+<th>效果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Exit code <code>0</code></td>
-<td>Continue to the next checker, then attempt recovery.</td>
+<td>退出码 <code>0</code></td>
+<td>继续下一个检查器，然后尝试恢复。</td>
 </tr>
 <tr>
-<td>Nonzero exit code or failure to start</td>
-<td>Ask whether to recover the file anyway.</td>
+<td>退出码非零或无法启动</td>
+<td>询问是否仍然恢复该文件。</td>
 </tr>
 <tr>
-<td><strong>Yes</strong> to that question</td>
-<td>Continue to any remaining checkers and, if allowed, recovery.</td>
+<td>对该问题选择 <strong>是（Yes）</strong></td>
+<td>继续执行其余检查器，并在允许时执行恢复。</td>
 </tr>
 <tr>
-<td><strong>No</strong> to that question</td>
-<td>Skip the remaining checkers and recovery of this file.</td>
+<td>对该问题选择 <strong>否（No）</strong></td>
+<td>跳过其余检查器，并跳过该文件的恢复。</td>
 </tr>
 </tbody>
 </table>
-<p>The question offers <strong>Do this for all files!</strong>, which reuses the decision for subsequent checker failures in the current operation. Files already recovered are not rolled back. Passing a checker does not guarantee that the later file move will succeed.<sup id="fnref5:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>In the checked 1.19.1 implementation, the checker launcher does not enforce its nominal timeout. A checker that does not finish can therefore stall the recovery operation.<sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>With no effective <code>OnFileRecovery</code> entries, no custom checker from this setting runs. However, an installed <strong>FileChecker</strong> add-on supplies its own checker before the configured commands; removing these entries does not disable that add-on's check.<sup id="fnref6:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="host-side-execution-and-configuration-trust">Host-side execution and configuration trust<a class="headerlink" href="#host-side-execution-and-configuration-trust" title="Permanent link"></a></h2>
+<p>该问题提供 <strong>对所有文件执行此操作！（Do this for all files!）</strong>，它会把该决定复用于当前操作中后续的检查器失败。已经恢复的文件不会回滚。通过检查器并不保证随后的文件移动一定成功。<sup id="fnref5:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>在已核查的 1.19.1 实现中，检查器启动器并不强制执行它名义上的超时。因此，一个迟迟不结束的检查器会拖住恢复操作。<sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>没有生效的 <code>OnFileRecovery</code> 条目时，本设置不会运行任何自定义检查器。不过，已安装的 <strong>FileChecker</strong> 附加组件会在配置的命令之前提供它自己的检查器；移除这些条目并不会禁用该附加组件的检查。<sup id="fnref6:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="host-side-execution-and-configuration-trust"></div>
+
+<h2 id="_4">宿主侧执行与配置信任<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Checkers run on the host, outside the originating sandbox, and inspect files from sandbox storage. Use trusted checker programs and review commands in imported configurations, templates, and global settings.</p>
+<p>检查器在宿主上运行，位于发起它的沙盒之外，并且会检查沙盒存储中的文件。请使用可信的检查器程序，并检查导入的配置、模板与全局设置中的命令。</p>
 </div>
-<p>The command inherits SandMan's user and security context, including elevation if SandMan is already elevated; it does not automatically request elevation. The sandbox's restrictions do not contain the checker.<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>This is a user-assisted check, not mandatory enforcement or a guarantee that a file is safe. The user can choose to recover a file despite a failed check.</p>
-<h2 id="sandman-interface">SandMan interface<a class="headerlink" href="#sandman-interface" title="Permanent link"></a></h2>
-<p>Open <strong>Sandbox Options &gt; Advanced Options &gt; Triggers</strong> and add a checker for <strong>On File Recovery</strong>. SandMan accepts a command line and supports multiple entries.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<p>该命令继承 SandMan 的用户与安全上下文，包括 SandMan 已经提升权限时所处的提升状态；它不会自动请求提升权限。沙盒的限制并不能约束该检查器。<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>这是一道由用户参与把关的检查，而不是强制性的执行措施，也不保证文件是安全的。即使检查失败，用户仍可以选择恢复该文件。</p>
+<div id="sandman-interface"></div>
+
+<h2 id="sandman">SandMan 界面<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>打开 <strong>沙盒选项（Sandbox Options） &gt; 高级选项（Advanced Options） &gt; 触发器（Triggers）</strong>，并为 <strong>文件恢复时（On File Recovery）</strong> 添加一个检查器。SandMan 接受一条命令行，并支持多个条目。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div id="related-pages"></div>
+
+<h2 id="_5">相关页面<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><a href="SandManTriggers.html">SandMan Triggers</a>: shared configuration and comparisons with other triggers.</li>
-<li><a href="QuickRecovery.html">Quick Recovery</a>: recovering files from a sandbox.</li>
-<li><a href="AutoRecover.html">AutoRecover</a>: automatic recovery prompts.</li>
-<li><a href="OnBoxDelete.html">OnBoxDelete</a>: the separate pre-cleanup trigger.</li>
+<li><a href="SandManTriggers.html">SandMan 触发器</a>：共享的配置以及与其他触发器的比较。</li>
+<li><a href="QuickRecovery.html">快速恢复</a>：从沙盒中恢复文件。</li>
+<li><a href="AutoRecover.html">自动恢复</a>：自动恢复提示。</li>
+<li><a href="OnBoxDelete.html">OnBoxDelete</a>：独立的清理前触发器。</li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/CHANGELOG.md#L2163-L2166">1.7.0 / 5.62.0 release and OnFileRecovery introduction</a>. This release record takes precedence over the older <code>AddedVersion=1.4.0</code> catalog value; the paired version does not imply Classic support.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/CHANGELOG.md#L2163-L2166">1.7.0 / 5.62.0 发布记录与 OnFileRecovery 的引入</a>。该发布记录优先于设置目录中较旧的 <code>AddedVersion=1.4.0</code> 值；成对的版本号并不意味着 Classic 支持。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L109-L122">Checker collection and expansion</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L167-L259">per-file checking and recovery decisions</a>. The same checker collection is also used by the separate file-check operation.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L109-L122">检查器收集与展开</a> 以及 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandManRecovery.cpp#L167-L259">逐文件检查与恢复决策</a>。同一套检查器收集逻辑也被单独的文件检查操作使用。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/Sandboxie/SandBox.cpp#L327-L349">Sandbox command expansion</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/Sandboxie/SandBox.cpp#L327-L349">沙盒命令展开</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/SbieUtils.cpp#L323-L379">Checker process creation, output capture, exit status, and unused timeout parameter</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/QSbieAPI/SbieUtils.cpp#L323-L379">检查器进程创建、输出捕获、退出状态与未使用的超时参数</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L315-L338">Trigger loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L633-L645">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L1242-L1249">checker command entry</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L315-L338">触发器加载</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L633-L645">保存</a> 以及 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L1242-L1249">检查器命令输入</a>。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

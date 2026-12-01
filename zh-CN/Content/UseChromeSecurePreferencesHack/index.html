@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseChromeSecurePreferencesHack is a sandbox setting in Sandboxie Ini. It enables Sandboxie&#x27;s compatibility workaround for the Secure Preferences file used by Chrome and some related applications.">
+        <meta name="description" content="UseChromeSecurePreferencesHack 是 Sandboxie Ini 中的一项沙盒设置。它启用 Sandboxie 针对 Chrome 及部分相关应用所用 Secure Preferences 文件的兼容变通。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Use Chrome Secure Preferences Hack - Sandboxie 文档</title>
+        <title>使用 Chrome 安全首选项变通方案 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-chrome-secure-preferences-hack" class="md-skip">
+        <a href="#chrome" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use Chrome Secure Preferences Hack
+              使用 Chrome 安全首选项变通方案
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,60 +7947,60 @@
   
 
 
-<h1 id="use-chrome-secure-preferences-hack">Use Chrome Secure Preferences Hack<a class="headerlink" href="#use-chrome-secure-preferences-hack" title="Permanent link"></a></h1>
-<p><em>UseChromeSecurePreferencesHack</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>. It enables Sandboxie's compatibility workaround for the Secure Preferences file used by Chrome and some related applications.</p>
+<h1 id="chrome">使用 Chrome 安全首选项变通方案<a class="headerlink" href="#chrome" title="Permanent link"></a></h1>
+<p><em>UseChromeSecurePreferencesHack</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置。它启用 Sandboxie 针对 Chrome 及部分相关应用所用 Secure Preferences 文件的兼容变通。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseChromeSecurePreferencesHack</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting may be disabled globally or for a particular executable:</p>
+<p>该设置既可在全局关闭，也可针对特定可执行文件关闭：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">UseChromeSecurePreferencesHack</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseChromeSecurePreferencesHack</span><span class="o">=</span><span class="s">browser.exe,n</span>
 </span></code></pre></div>
-<h2 id="scope-and-default">Scope and default<a class="headerlink" href="#scope-and-default" title="Permanent link"></a></h2>
-<p>The workaround is enabled by default only for processes that Sandboxie internally classifies as Chrome or Chromium applications. That classification can come from <a href="../SpecialImage/"><code>SpecialImage=chrome</code></a>, bundled application mappings, or compatible <a href="../UseElectronDetection/">Electron/Chromium detection</a>. It is not limited to an exact <code>chrome.exe</code> filename.</p>
-<p>For a qualifying process:</p>
+<h2 id="_1">范围与默认值<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>只有被 Sandboxie 内部归类为 Chrome 或 Chromium 应用的进程，才会默认启用这个变通方案。该分类可能来自 <a href="../SpecialImage/"><code>SpecialImage=chrome</code></a>、内置的应用映射，或兼容的 <a href="../UseElectronDetection/">Electron/Chromium 检测</a>。它并不限于文件名正好是 <code>chrome.exe</code>。</p>
+<p>对于符合条件的进程：</p>
 <ul>
-<li>when the setting is absent, the workaround is enabled;</li>
-<li><code>UseChromeSecurePreferencesHack=n</code> disables it;</li>
-<li><code>UseChromeSecurePreferencesHack=y</code> enables it explicitly.</li>
+<li>设置缺失时，变通方案启用；</li>
+<li><code>UseChromeSecurePreferencesHack=n</code> 会关闭它；</li>
+<li><code>UseChromeSecurePreferencesHack=y</code> 会显式启用它。</li>
 </ul>
-<p>The setting is inactive for unrelated process classifications. Classification alone also does not guarantee that an application uses Chrome's Secure Preferences format or benefits from this workaround.</p>
-<h2 id="compatibility-behavior">Compatibility behavior<a class="headerlink" href="#compatibility-behavior" title="Permanent link"></a></h2>
-<p>The current workaround combines three behaviors for qualifying processes.</p>
-<h3 id="secure-preferences-migration">Secure Preferences migration<a class="headerlink" href="#secure-preferences-migration" title="Permanent link"></a></h3>
-<p>When the process accesses a host file named <code>Secure Preferences</code>, Sandboxie can direct the request into its copy-on-write <a href="../FileMigrationSettings/">file migration</a> path. The compatibility changes are then applied to the sandbox copy rather than intentionally overwriting the host file.</p>
-<p>Ordinary Sandboxie file and path rules still apply. A direct or normal path rule can change or bypass the migration path used by this workaround.</p>
-<h3 id="encrypted-hash-entries">Encrypted-hash entries<a class="headerlink" href="#encrypted-hash-entries" title="Permanent link"></a></h3>
-<p>While creating the sandbox copy, Sandboxie can remove JSON members whose names end in <code>_encrypted_hash</code>. This is not decryption, and it does not recover the protected values.</p>
-<p>In the current implementation, this transformed-copy path applies to non-empty matching files smaller than 16 MiB. Larger files, or files that cannot be transformed, may use normal migration behavior instead. The workaround should not be treated as a guarantee for every future Chromium preferences format.</p>
-<h3 id="domain-member-compatibility-query">Domain-member compatibility query<a class="headerlink" href="#domain-member-compatibility-query" title="Permanent link"></a></h3>
-<p>For a qualifying process, the workaround also makes the relevant <code>IsOS(OS_DOMAINMEMBER)</code> compatibility query report true. This affects the application's view of that query; it does not change the computer's Windows domain membership.</p>
-<p>Sandboxie's project rationale is to influence Chrome's Secure Preferences validation behavior in combination with the migrated and adjusted sandbox copy. It does not disable Sandboxie isolation.</p>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link"></a></h2>
-<p>The project's documented benefit is limited to compatibility for browser settings and extensions. This workaround does not provide access to protected host data such as:</p>
+<p>对无关的进程分类，这项设置不起作用。仅凭分类本身，也不保证应用确实使用 Chrome 的 Secure Preferences 格式，或能从这一变通中受益。</p>
+<h2 id="_2">兼容行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>当前的变通方案对符合条件的进程结合了三项行为。</p>
+<h3 id="secure-preferences">Secure Preferences 迁移<a class="headerlink" href="#secure-preferences" title="Permanent link"></a></h3>
+<p>当进程访问名为 <code>Secure Preferences</code> 的宿主文件时，Sandboxie 可以把该请求引入其写时复制的<a href="../FileMigrationSettings/">文件迁移</a>路径。兼容性改动随后会施加在沙盒副本上，而不是有意覆盖宿主文件。</p>
+<p>Sandboxie 常规的文件与路径规则依然适用。直接路径或常规路径规则可能改变或绕过这个变通方案所使用的迁移路径。</p>
+<h3 id="_3">加密哈希成员<a class="headerlink" href="#_3" title="Permanent link"></a></h3>
+<p>在创建沙盒副本时，Sandboxie 可以移除名称以 <code>_encrypted_hash</code> 结尾的 JSON 成员。这不是解密，也不会还原受保护的值。</p>
+<p>在当前实现中，这条“转换副本”路径适用于大小小于 16 MiB 的非空匹配文件。更大的文件，或无法转换的文件，可能改用常规的迁移行为。不应把该变通视为对今后每一种 Chromium 首选项格式的保证。</p>
+<h3 id="_4">域成员兼容查询<a class="headerlink" href="#_4" title="Permanent link"></a></h3>
+<p>对符合条件的进程，该变通方案还会让相关的 <code>IsOS(OS_DOMAINMEMBER)</code> 兼容查询返回真。它影响的是应用看到的查询结果，不会改变计算机在 Windows 域中的成员身份。</p>
+<p>Sandboxie 项目的用意，是配合迁移并调整过的沙盒副本来影响 Chrome 对 Secure Preferences 的校验行为。它不会关闭 Sandboxie 隔离。</p>
+<h2 id="_5">限制<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>项目文档所说明的收益，仅限于浏览器设置与扩展的兼容性。这个变通方案并不提供对受保护宿主数据的访问，例如：</p>
 <ul>
-<li>credentials;</li>
-<li>cookies;</li>
-<li>saved passwords;</li>
-<li>Application-Bound Encryption secrets or keys.</li>
+<li>凭据；</li>
+<li>cookie；</li>
+<li>已保存的密码；</li>
+<li>应用绑定加密（Application-Bound Encryption）的密钥或机密。</li>
 </ul>
-<p>Applications classified as Chrome or Chromium can differ in file formats and security policies. Behavior confirmed for Chrome should not be assumed to apply identically to Edge, Brave, every Chromium derivative, or every Electron application.</p>
-<h2 id="template-interactions">Template interactions<a class="headerlink" href="#template-interactions" title="Permanent link"></a></h2>
-<p>The bundled <code>Chromium_Elevation</code> template explicitly sets:</p>
+<p>被归类为 Chrome 或 Chromium 的应用，其文件格式与安全策略可能各不相同。为 Chrome 确认的行为不应假定也同样适用于 Edge、Brave、其它 Chromium 衍生版本或每一个 Electron 应用。</p>
+<h2 id="_6">模板交互<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>内置的 <code>Chromium_Elevation</code> 模板显式设置：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">UseChromeSecurePreferencesHack</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>That template disables this workaround where the separate Chromium elevation compatibility mechanism is used. The elevation mechanism is independent and is not enabled by this setting.</p>
-<p>The bundled <code>Edge_Fix</code> template contains a <code>NormalFilePath</code> rule for Edge's <code>Secure Preferences</code> file. Such a direct or normal path rule can alter whether the usual sandbox migration and transformation path is reached; it does not directly disable <em>UseChromeSecurePreferencesHack</em>.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>The setting and application classification are established during process initialization. Restart the affected browser or application and its relevant child processes after changing the configuration.</p>
-<p>This setting has no dedicated control in SandMan or Sandboxie Control Classic. Configure it manually in <code>Sandboxie.ini</code>, through the INI editor, or through an applicable template.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>UseChromeSecurePreferencesHack</em> was introduced publicly in Sandboxie Plus 1.18.0 / Classic 5.73.0. The current implementation retains the same overall compatibility approach.</p>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<p>在采用另一套 Chromium 权限提升兼容机制的场景中，该模板会关掉这个变通方案。那套提升机制是独立的，本设置也不会启用它。</p>
+<p>内置的 <code>Edge_Fix</code> 模板含有一条针对 Edge <code>Secure Preferences</code> 文件的 <code>NormalFilePath</code> 规则。这类直接或常规路径规则会改变是否走到常规的沙盒迁移与转换路径；它并不会直接关闭 <em>UseChromeSecurePreferencesHack</em>。</p>
+<h2 id="_7">应用更改<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<p>该设置和应用分类在进程初始化时确定。改动配置后要重启受影响的浏览器或应用及其相关子进程。</p>
+<p>SandMan 和 Sandboxie Control Classic 都没有为这项设置提供专门的控件。请手工修改 <code>Sandboxie.ini</code>、通过 INI 编辑器，或借助适用的模板来配置。</p>
+<h2 id="_8">版本历史<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
+<p><em>UseChromeSecurePreferencesHack</em> 在 Sandboxie Plus 1.18.0 / Classic 5.73.0 中公开发布。当前实现沿用同一套整体兼容思路。</p>
+<h2 id="_9">相关配置<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../SpecialImage/">Special Image Classification</a></li>
-<li><a href="../UseElectronDetection/">Use Electron Detection</a></li>
-<li><a href="../FileMigrationSettings/">File Migration Settings</a></li>
+<li><a href="../SpecialImage/">特殊映像分类</a></li>
+<li><a href="../UseElectronDetection/">使用 Electron 检测</a></li>
+<li><a href="../FileMigrationSettings/">文件迁移设置</a></li>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 </ul>
 

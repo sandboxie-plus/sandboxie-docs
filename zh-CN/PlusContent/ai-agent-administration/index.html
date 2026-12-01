@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use the global AI-agent settings in Sandboxie.ini to control whether SandMan can open the listener, which pipe it uses, and whether users can waive pairing or confirmations. The settings belong in [GlobalSettings]. SandMan reads these policies when it is connected to the Sandboxie API; they are not per-sandbox settings. 1 2 3">
+        <meta name="description" content="AI Agent 的行为由 Sandboxie.ini 里的几个全局设置决定：SandMan 能不能开启监听、用哪个命名管道、用户能不能跳过配对或确认。它们写在 [GlobalSettings] 段里，对单个沙盒无效。SandMan 连上 Sandboxie API 时会读取这些策略。 1 2 3">
       
       
       
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ai-agent-administration" class="md-skip">
+        <a href="#ai-agent" class="md-skip">
           跳转至
         </a>
       
@@ -1228,10 +1228,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#choose-the-control-you-need" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Choose the control you need
+        该用哪个设置
       
     </span>
   </a>
@@ -1239,10 +1239,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-diagnosis-without-automatic-changes" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Allow diagnosis without automatic changes
+        只诊断，不自动改动
       
     </span>
   </a>
@@ -1250,10 +1250,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#stop-access-now" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stop access now
+        立刻切断访问
       
     </span>
   </a>
@@ -1261,10 +1261,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
+        另请参阅
       
     </span>
   </a>
@@ -1441,7 +1441,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7779,7 +7779,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7928,7 +7928,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8046,68 +8046,68 @@
   
 
 
-<h1 id="ai-agent-administration">AI Agent Administration<a class="headerlink" href="#ai-agent-administration" title="Permanent link"></a></h1>
-<p>Use the global AI-agent settings in <a href="../../Content/SandboxieIni/">Sandboxie.ini</a> to control whether SandMan can open the listener, which pipe it uses, and whether users can waive pairing or confirmations. The settings belong in <code>[GlobalSettings]</code>. SandMan reads these policies when it is connected to the Sandboxie API; they are not per-sandbox settings. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="choose-the-control-you-need">Choose the control you need<a class="headerlink" href="#choose-the-control-you-need" title="Permanent link"></a></h2>
+<h1 id="ai-agent">AI Agent 管理<a class="headerlink" href="#ai-agent" title="Permanent link"></a></h1>
+<p>AI Agent 的行为由 <a href="../../Content/SandboxieIni/">Sandboxie.ini</a> 里的几个全局设置决定：SandMan 能不能开启监听、用哪个命名管道、用户能不能跳过配对或确认。它们写在 <code>[GlobalSettings]</code> 段里，对单个沙盒无效。SandMan 连上 Sandboxie API 时会读取这些策略。 <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_1">该用哪个设置<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <table>
 <thead>
 <tr>
-<th>Goal</th>
-<th>Setting</th>
-<th>Effect</th>
+<th>想达到的效果</th>
+<th>设置</th>
+<th>具体表现</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Prevent the listener from opening</td>
+<td>不让监听打开</td>
 <td><a href="../../Content/AllowAiAgent/"><code>AllowAiAgent=n</code></a></td>
-<td>Blocks a new listener. It does not stop one that is already open. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+<td>新的监听开不起来；但已经在跑的监听不受影响。 <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
 </tr>
 <tr>
-<td>Keep a fixed pipe name</td>
+<td>固定管道名称</td>
 <td><a href="../../Content/AiAgentEndpoint/"><code>AiAgentEndpoint</code></a></td>
-<td>A nonempty global name overrides the per-user choice at listener startup. The client must use the same name. <sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
+<td>只要在全局设置了非空名称，启动监听时就以它为准，覆盖用户自己的选择。客户端必须用同一个名称。 <sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup></td>
 </tr>
 <tr>
-<td>Prevent users from waiving the pairing code</td>
+<td>不让用户跳过配对码</td>
 <td><a href="../../Content/AiAgentRequirePairing/"><code>AiAgentRequirePairing=y</code></a></td>
-<td>Requires a code for clients that are not already authorized. It does not revoke existing authorizations or remove remembered clients. <sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
+<td>未获授权的客户端必须输入配对码。已授权的不会被撤销，记住过的客户端也不会被清掉。 <sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></td>
 </tr>
 <tr>
-<td>Keep confirmation on for covered operations</td>
+<td>强制保留确认</td>
 <td><a href="../../Content/AiAgentRequireConfirmation/"><code>AiAgentRequireConfirmation=y</code></a></td>
-<td>Treats less restrictive consent modes as <strong>Ask before every change</strong>. It leaves <strong>Look, do not touch</strong> in effect if the user selected it. <sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
+<td>把较宽松的同意模式一律当成 <strong>Ask before every change</strong>。用户选的 <strong>Look, do not touch</strong> 仍然有效。 <sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup></td>
 </tr>
 </tbody>
 </table>
-<p>Use <a href="../../Content/ConfigurationProtection/">Configuration Protection</a> if users should not be able to change these policies in <code>Sandboxie.ini</code>.</p>
-<h2 id="allow-diagnosis-without-automatic-changes">Allow diagnosis without automatic changes<a class="headerlink" href="#allow-diagnosis-without-automatic-changes" title="Permanent link"></a></h2>
-<p>Keep pairing enabled and select <strong>Look, do not touch</strong> for diagnosis. Pairing governs access to tools that read live Sandboxie information; the consent mode decides how SandMan handles requests that go through its change-approval check. A paired client can still read diagnostics. A temporary configuration copy is distinct from applying edits to the original sandbox. <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>To let users approve changes individually without letting them turn off confirmations, set <code>AiAgentRequireConfirmation=y</code>. This policy enforces a minimum level of confirmation; it does not change the user's saved preference. <sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="stop-access-now">Stop access now<a class="headerlink" href="#stop-access-now" title="Permanent link"></a></h2>
-<p>If a listener is already open, turn it off with <strong>Options &gt; AI Agent Connection (MCP)</strong> or exit SandMan. Set <code>AllowAiAgent=n</code> if it must not open again. To change the endpoint instead, close and reopen the listener after editing the setting, and update the client to match. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>如果不想让用户改动 <code>Sandboxie.ini</code> 里的这些策略，请配合使用<a href="../../Content/ConfigurationProtection/">配置保护</a>。</p>
+<h2 id="_2">只诊断，不自动改动<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>诊断时请保持配对开启，并选 <strong>Look, do not touch</strong>。这两件事管的不是一回事：配对管“能不能读取本机实时信息”，同意模式管“SandMan 怎么处理需要批准的请求”。配对之后照样能读诊断信息。另外，改写临时副本，和被批准后应用到原沙盒，是两回事。 <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>如果希望用户逐项批准改动、又不允许他们关掉确认，请设置 <code>AiAgentRequireConfirmation=y</code>。它只负责抬高确认的下限，不会改动用户自己保存的偏好。 <sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_3">立刻切断访问<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>监听已经开着的话，用 <strong>选项 &gt; AI Agent Connection (MCP)</strong> 关掉，或者直接退出 SandMan。想让它以后都开不起来，就设置 <code>AllowAiAgent=n</code>。如果想换端点，改完设置后要关掉监听再重新打开，同时把客户端的配置一起改过来。 <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../ai-agent-connection/">AI Agent Connection (MCP)</a></li>
-<li><a href="../ai-agent-troubleshooting/">AI Agent Troubleshooting</a></li>
+<li><a href="../ai-agent-connection/">AI Agent 连接（MCP）</a></li>
+<li><a href="../ai-agent-troubleshooting/">AI Agent 故障排除</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3145-L3176">Listener startup policy and endpoint selection</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3145-L3176">监听启动策略与端点选择</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L239-L249">Pairing policy</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L359-L389">remembered clients</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L750">pairing checks on tools</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L239-L249">配对策略</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L359-L389">已记住的客户端</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L750">工具端的配对检查</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L39-L61">Policy and effective consent mode</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L83-L110">consent decisions</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L39-L61">策略与实际生效的同意模式</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L83-L110">同意决策</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L480-L505">Writing to a staged copy</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L575-L602">approval before applying it to the original sandbox</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L480-L505">写入暂存副本</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp#L575-L602">应用到原沙盒前的批准</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3179-L3200">Stop and clear the listener</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">listener toggle</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3179-L3200">停止并清除监听</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">监听开关</a>。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

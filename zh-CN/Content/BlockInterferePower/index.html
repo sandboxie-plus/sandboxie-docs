@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BlockInterferePower is a sandbox setting in Sandboxie Ini available since Sandboxie Plus 1.13.2. It is disabled by default and is currently marked as Experimental.">
+        <meta name="description" content="BlockInterferePower 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.13.2 起提供。它默认关闭，目前标记为实验性。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,56 +7948,56 @@
 
 
 <h1 id="blockinterferepower">BlockInterferePower<a class="headerlink" href="#blockinterferepower" title="Permanent link"></a></h1>
-<p><em>BlockInterferePower</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since Sandboxie Plus 1.13.2. It is disabled by default and is currently marked as Experimental.</p>
-<p>For example:</p>
+<p><em>BlockInterferePower</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.13.2 起提供。它默认关闭，目前标记为实验性。</p>
+<p>例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BlockInterferePower</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>When enabled, the setting prevents selected mechanisms used by sandboxed processes from interfering with host power and session behavior. It is not complete power-management isolation.</p>
+<p>启用后，这项设置会阻止沙盒化进程用特定机制干扰宿主的电源与会话行为。它并不是完整的电源管理隔离。</p>
 <h2 id="setthreadexecutionstate">SetThreadExecutionState<a class="headerlink" href="#setthreadexecutionstate" title="Permanent link"></a></h2>
-<p>Sandboxie blocks calls to <code>SetThreadExecutionState</code> while this setting is enabled. The implementation does not selectively allow individual execution-state flags.</p>
-<p>Consequently, requests using flags such as <code>ES_SYSTEM_REQUIRED</code>, <code>ES_DISPLAY_REQUIRED</code>, or <code>ES_AWAYMODE_REQUIRED</code> do not keep the host system or display active through this API.</p>
-<p>This behavior is limited to <code>SetThreadExecutionState</code>. Modern power-request mechanisms such as <code>PowerSetRequest</code> are not covered.</p>
-<h2 id="shutdown-behavior">Shutdown behavior<a class="headerlink" href="#shutdown-behavior" title="Permanent link"></a></h2>
-<p>The setting covers two shutdown-related paths:</p>
+<p>启用该设置期间，Sandboxie 会阻止对 <code>SetThreadExecutionState</code> 的调用，并且不会按标志做选择性放行。</p>
+<p>因此，使用 <code>ES_SYSTEM_REQUIRED</code>、<code>ES_DISPLAY_REQUIRED</code> 或 <code>ES_AWAYMODE_REQUIRED</code> 等标志的请求，无法再通过这个 API 让宿主系统或显示器保持活动。</p>
+<p>这一行为只限于 <code>SetThreadExecutionState</code>。<code>PowerSetRequest</code> 这类较新的电源请求机制不在其覆盖范围内。</p>
+<h2 id="_1">关机行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>该设置涉及两条与关机相关的路径：</p>
 <ul>
-<li><code>ShutdownBlockReasonCreate</code> is blocked, so an application cannot register a shutdown-block reason through that API.</li>
-<li>For intercepted <code>WM_QUERYENDSESSION</code> messages, Sandboxie returns success without calling the application's original handler. This prevents the application from vetoing shutdown through that path.</li>
+<li><code>ShutdownBlockReasonCreate</code> 会被阻止，应用无法通过该 API 登记阻止关机的理由。</li>
+<li>对于被拦截的 <code>WM_QUERYENDSESSION</code> 消息，Sandboxie 直接返回成功，不调用应用原来的处理函数。这样应用就无法通过这条路径否决关机。</li>
 </ul>
-<p><em>BlockInterferePower</em> does not block Windows shutdown. In these cases, it reduces the ability of a sandboxed application to prevent shutdown. It does not generally block shutdown, restart, or suspend APIs.</p>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link"></a></h2>
-<p>The setting does not cover every power-management mechanism. The current implementation does not apply this setting to:</p>
+<p><em>BlockInterferePower</em> 并不会阻止 Windows 关机。在上述情况下，它削弱的是沙盒化应用阻止关机的能力。它通常不会阻止关机、重启或挂起相关的 API。</p>
+<h2 id="_2">限制<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>这项设置并不覆盖所有电源管理机制。当前实现不会把该设置应用于：</p>
 <ul>
 <li><code>PowerCreateRequest</code></li>
 <li><code>PowerSetRequest</code></li>
 <li><code>PowerClearRequest</code></li>
 <li><code>SetSuspendState</code></li>
-<li>power-plan APIs</li>
+<li>电源计划相关 API</li>
 </ul>
-<p>Other shutdown and session-management APIs should not be assumed to be covered.</p>
-<h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link"></a></h2>
-<p>Applications that use the affected APIs may behave differently when the setting is enabled. For example:</p>
+<p>其它关机和会话管理 API 也不应被假定为已在覆盖范围内。</p>
+<h2 id="_3">兼容性<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>启用该设置后，使用上述 API 的应用行为可能改变。例如：</p>
 <ul>
-<li>media players using <code>SetThreadExecutionState</code> may no longer keep the display or system awake;</li>
-<li>games and presentation software using that API may lose the same behavior;</li>
-<li>long-running applications relying on it may no longer inhibit sleep;</li>
-<li>applications cannot register a shutdown-block reason through <code>ShutdownBlockReasonCreate</code>;</li>
-<li>applications cannot veto end-session through the intercepted <code>WM_QUERYENDSESSION</code> path.</li>
+<li>使用 <code>SetThreadExecutionState</code> 的媒体播放器可能无法再让显示器或系统保持唤醒；</li>
+<li>使用该 API 的游戏和演示软件可能失去同样的效果；</li>
+<li>依赖它长时间运行的应用可能无法再阻止进入睡眠；</li>
+<li>应用无法再通过 <code>ShutdownBlockReasonCreate</code> 登记阻止关机的理由；</li>
+<li>应用无法再通过被拦截的 <code>WM_QUERYENDSESSION</code> 路径否决结束会话。</li>
 </ul>
-<p>These effects apply only to applications that use the covered mechanisms.</p>
-<h2 id="compartment-mode">Compartment Mode<a class="headerlink" href="#compartment-mode" title="Permanent link"></a></h2>
-<p>This setting is intended for normal security-isolation boxes and is not supported as a complete feature in Compartment Mode.</p>
-<h2 id="runtime-and-scope">Runtime and scope<a class="headerlink" href="#runtime-and-scope" title="Permanent link"></a></h2>
-<p>The primary restrictions are installed when a sandboxed process initializes. Enabling the setting after a process has already started does not retroactively install them. Existing sandboxed applications should therefore be restarted after changing the option.</p>
-<p>Some individual paths may consult the current configuration dynamically, but restarting affected sandboxed applications is the reliable way to apply changes.</p>
-<p>These restrictions are implemented primarily through user-mode API interception inside sandboxed processes. They should not be described as kernel-enforced protection or as covering alternative, unhooked APIs.</p>
-<h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>The option is available under:</p>
-<p><strong>Sandbox Options &gt; General Options &gt; Restrictions &gt; Prevent sandboxed processes from interfering with power operations (Experimental)</strong></p>
-<p>It is unchecked by default. The interface disables this option when security isolation is disabled.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>BlockInterferePower</em> was introduced in Sandboxie Plus 1.13.2 and later received interface and configuration-persistence maintenance. Its default has remained disabled.</p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<p>这些影响只出现在使用上述机制的应用上。</p>
+<h2 id="_4">隔间模式<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>该设置面向常规的安全隔离沙盒，在隔间模式下并不作为完整的功能提供支持。</p>
+<h2 id="_5">运行时与范围<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>主要限制在沙盒化进程初始化时安装。进程启动之后再启用该设置，不会追溯安装这些限制。因此，改动该选项后应重启已有的沙盒化应用。</p>
+<p>个别路径可能会动态读取当前配置，但重启受影响的沙盒化应用才是可靠的生效方式。</p>
+<p>这些限制主要通过在沙盒化进程内部拦截用户态 API 来实现。不应把它们描述为由内核强制执行的保护，也不能认为它们覆盖了替代的、未被钩子的 API。</p>
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>该选项位于：</p>
+<p><strong>沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止沙盒化进程干扰电源操作（实验性）</strong></p>
+<p>默认不勾选。关闭安全隔离后，界面会禁用该选项。</p>
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p><em>BlockInterferePower</em> 在 Sandboxie Plus 1.13.2 中引入，之后在界面和配置持久化方面做过维护。它的默认值一直是关闭。</p>
+<h2 id="_7">相关设置<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 <li><a href="../BlockInterferenceControl/">BlockInterferenceControl</a></li>

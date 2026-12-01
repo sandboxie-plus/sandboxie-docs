@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BlockInterferenceControl is a sandbox setting in Sandboxie Ini available since Sandboxie Plus 1.13.6. It is disabled by default and is currently marked as Experimental.">
+        <meta name="description" content="BlockInterferenceControl 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.13.6 起提供。它默认关闭，目前标记为实验性。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,14 +7948,14 @@
 
 
 <h1 id="blockinterferencecontrol">BlockInterferenceControl<a class="headerlink" href="#blockinterferencecontrol" title="Permanent link"></a></h1>
-<p><em>BlockInterferenceControl</em> is a sandbox setting in <a href="SandboxieIni.html">Sandboxie Ini</a> available since Sandboxie Plus 1.13.6. It is disabled by default and is currently marked as Experimental.</p>
-<p>For example:</p>
+<p><em>BlockInterferenceControl</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.13.6 起提供。它默认关闭，目前标记为实验性。</p>
+<p>例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BlockInterferenceControl</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>When enabled, this setting restricts selected cursor, foreground, activation, and topmost-window operations performed by sandboxed processes. It does not block every possible user-interface or input interaction and should not be treated as complete desktop isolation.</p>
-<h2 id="affected-behavior">Affected behavior<a class="headerlink" href="#affected-behavior" title="Permanent link"></a></h2>
-<p>The setting restricts selected behavior associated with these Windows APIs:</p>
+<p>启用后，这项设置会限制沙盒化进程执行的特定光标、前台、激活和置顶窗口操作。它不会拦截所有可能的用户界面或输入交互，因此不能当作完整的桌面隔离。</p>
+<h2 id="_1">受影响的行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>该设置限制与下列 Windows API 相关的部分行为：</p>
 <ul>
 <li><code>SetCursorPos</code></li>
 <li><code>ClipCursor</code></li>
@@ -7964,43 +7964,43 @@
 <li><code>SetActiveWindow</code></li>
 <li><code>BringWindowToTop</code></li>
 <li><code>SwitchToThisWindow</code></li>
-<li>selected operations performed through <code>CreateWindowEx</code>, <code>MoveWindow</code>, and <code>SetWindowPos</code></li>
+<li>经由 <code>CreateWindowEx</code>、<code>MoveWindow</code> 和 <code>SetWindowPos</code> 执行的特定操作</li>
 </ul>
-<p>These APIs are not all handled in the same way. Some calls are blocked, while selected window-creation, positioning, and topmost requests are modified before being passed to Windows.</p>
-<h2 id="cursor-behavior">Cursor behavior<a class="headerlink" href="#cursor-behavior" title="Permanent link"></a></h2>
-<p><em>BlockInterferenceControl</em> blocks direct cursor repositioning through <code>SetCursorPos</code>.</p>
-<p>Creating or changing cursor confinement with <code>ClipCursor(rect)</code> is also blocked. <code>ClipCursor(NULL)</code> remains allowed so that an existing confinement can be released.</p>
-<p>Requests to hide the cursor through <code>ShowCursor(FALSE)</code> are suppressed, while requests to show the cursor remain allowed.</p>
-<p>This setting does not specifically block <code>SendInput</code>, raw input, mouse capture, cursor-shape changes, or every simulated-input mechanism. Some of those paths may be subject to separate Sandboxie protections.</p>
-<h2 id="foreground-and-window-activation">Foreground and window activation<a class="headerlink" href="#foreground-and-window-activation" title="Permanent link"></a></h2>
-<p>The setting suppresses explicit calls through <code>SetForegroundWindow</code>, <code>SetActiveWindow</code>, <code>BringWindowToTop</code>, and <code>SwitchToThisWindow</code>.</p>
-<p>These restrictions are not limited to unsandboxed target windows. The current behavior also applies when the target belongs to the same sandbox. <code>SetFocus</code> is not part of this setting.</p>
-<h2 id="topmost-windows-and-z-order">Topmost windows and z-order<a class="headerlink" href="#topmost-windows-and-z-order" title="Permanent link"></a></h2>
-<p>For intercepted window-creation paths, Sandboxie removes the <code>WS_EX_TOPMOST</code> style. When taskbar covering is not allowed, selected <code>HWND_TOPMOST</code> requests through <code>SetWindowPos</code> are also reduced.</p>
-<p>The setting limits selected topmost requests but does not block every ordinary z-order change. Window positioning and sizing requests may also be adjusted to keep sandboxed windows from covering the taskbar.</p>
-<h2 id="allowing-taskbar-coverage">Allowing taskbar coverage<a class="headerlink" href="#allowing-taskbar-coverage" title="Permanent link"></a></h2>
-<p>The related setting:</p>
+<p>这些 API 的处理方式并不相同。有些调用会被直接阻止，而部分窗口创建、定位和置顶请求则是在传给 Windows 之前被改写。</p>
+<h2 id="_2">光标行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><em>BlockInterferenceControl</em> 会阻止通过 <code>SetCursorPos</code> 直接移动光标。</p>
+<p>通过 <code>ClipCursor(rect)</code> 建立或修改光标范围同样会被阻止。<code>ClipCursor(NULL)</code> 仍然允许，以便释放已有的范围限制。</p>
+<p>通过 <code>ShowCursor(FALSE)</code> 隐藏光标的请求会被拦下，而显示光标的请求照常放行。</p>
+<p>这项设置并不专门拦截 <code>SendInput</code>、原始输入、鼠标捕获、光标形状改变或其它各种模拟输入的机制。其中一些路径可能受 Sandboxie 另设的保护约束。</p>
+<h2 id="_3">前台与窗口激活<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>该设置会拦下通过 <code>SetForegroundWindow</code>、<code>SetActiveWindow</code>、<code>BringWindowToTop</code> 和 <code>SwitchToThisWindow</code> 发出的显式调用。</p>
+<p>这些限制并不只针对沙盒外的目标窗口。当前行为对同一沙盒内的目标同样生效。<code>SetFocus</code> 不在本设置的范围内。</p>
+<h2 id="z">置顶窗口与 Z 序<a class="headerlink" href="#z" title="Permanent link"></a></h2>
+<p>对于被拦截的窗口创建路径，Sandboxie 会移除 <code>WS_EX_TOPMOST</code> 样式。在不允许覆盖任务栏时，通过 <code>SetWindowPos</code> 发出的特定 <code>HWND_TOPMOST</code> 请求也会被削弱。</p>
+<p>该设置限制的是特定的置顶请求，并不会阻止所有常规的 Z 序变化。窗口定位和大小请求也可能被调整，以免沙盒窗口遮住任务栏。</p>
+<h2 id="_4">允许覆盖任务栏<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>相关设置：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">AllowCoverTaskbar</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>relaxes some of the position and size restrictions that <em>BlockInterferenceControl</em> applies around <code>MoveWindow</code>, <code>SetWindowPos</code>, and selected window-creation positioning.</p>
-<p><em>AllowCoverTaskbar</em> does not disable all interference-control behavior. In particular, it does not restore the blocked foreground and activation APIs or every topmost request.</p>
-<h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link"></a></h2>
-<p>Some blocked operations report failure to the application instead of being silently allowed. Programs that depend on the restricted behavior may therefore work differently inside the sandbox.</p>
-<p>The Sandboxie project warns that this option may cause compatibility issues with games and does not recommend it for gaming boxes. Games may depend on cursor confinement, direct cursor movement, foreground activation, or fullscreen and topmost-window behavior. This warning does not mean that every game is incompatible.</p>
-<h2 id="runtime-and-scope">Runtime and scope<a class="headerlink" href="#runtime-and-scope" title="Permanent link"></a></h2>
-<p>The setting is read when a sandboxed process initializes. Existing processes generally need to be restarted after changing the configuration; newly started sandboxed processes receive the new value.</p>
-<p>It applies at sandbox and process level and has no documented per-program syntax. The restrictions are implemented primarily through user-mode API interception inside sandboxed processes rather than as kernel-enforced protection. Alternative APIs not covered by this setting should not be assumed to be blocked.</p>
-<h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>The option is available under:</p>
-<p><strong>Sandbox Options &gt; General Options &gt; Restrictions &gt; Prevent interference with the user interface (Experimental)</strong></p>
-<p>It is unchecked by default. Its tooltip warns that preventing mouse movement, bringing windows to the front, and similar operations is likely to cause issues with games.</p>
-<p>When the option is enabled, the <strong>Allow sandboxed windows to cover the taskbar</strong> control becomes available.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>BlockInterferenceControl</em> was introduced in Sandboxie Plus 1.13.6. <em>AllowCoverTaskbar</em> was added later as a compatibility option. The default for <em>BlockInterferenceControl</em> has remained disabled.</p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<p>会放宽 <em>BlockInterferenceControl</em> 围绕 <code>MoveWindow</code>、<code>SetWindowPos</code> 和特定窗口创建定位所施加的部分位置与大小限制。</p>
+<p><em>AllowCoverTaskbar</em> 并不会关闭干扰控制的全部行为。尤其是，它既不会恢复被拦下的前台激活 API，也不会恢复所有置顶请求。</p>
+<h2 id="_5">兼容性<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>部分被拦下的操作会向应用返回失败，而不是被悄悄放行。依赖这些受限行为运作的程序，在沙盒里的表现可能因此不同。</p>
+<p>Sandboxie 项目提示该选项可能与游戏产生兼容问题，不建议在游戏沙盒里使用。游戏可能依赖光标范围限制、直接移动光标、前台激活，或全屏与置顶窗口行为。这条提示并不意味着每个游戏都不兼容。</p>
+<h2 id="_6">运行时与范围<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>该设置在沙盒化进程初始化时读取。改动配置后通常需要重启已有进程；新启动的沙盒化进程才会拿到新值。</p>
+<p>它作用于沙盒和进程层级，没有公开的逐程序语法。这些限制主要通过在沙盒化进程内部拦截用户态 API 来实现，而不是由内核强制执行。本设置未涵盖的其它 API 不应被假定为已被阻止。</p>
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>该选项位于：</p>
+<p><strong>沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止对用户界面的干扰（实验性）</strong></p>
+<p>默认不勾选。它的工具提示提示：阻止鼠标移动、把窗口提到最前之类的操作很可能导致游戏出现问题。</p>
+<p>启用该选项后，<strong>允许沙盒窗口覆盖任务栏</strong> 控件才可用。</p>
+<h2 id="_7">版本历史<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<p><em>BlockInterferenceControl</em> 在 Sandboxie Plus 1.13.6 中引入。<em>AllowCoverTaskbar</em> 后来作为兼容选项加入。<em>BlockInterferenceControl</em> 的默认值一直是关闭。</p>
+<h2 id="_8">相关设置<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
-<li><a href="BlockScreenCapture.html">Block Screen Capture</a>, which uses a separate screen-capture protection mechanism</li>
+<li><a href="BlockScreenCapture.html">阻止屏幕截图</a>，它采用另一套屏幕截图保护机制</li>
 <li><a href="BlockInterferePower.html">BlockInterferePower</a></li>
 </ul>
 

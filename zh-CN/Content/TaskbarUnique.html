@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="TaskbarUnique is an inactive setting for adding text to the prefix Sandboxie uses for taskbar application IDs (AppUserModelID). It is not an on/off setting for taskbar grouping. 1">
+        <meta name="description" content="TaskbarUnique 是一项当前不生效的设置，用来给 Sandboxie 构造任务栏应用 ID（AppUserModelID）前缀时追加一段文字。它不是任务栏分组功能的开关。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Taskbar Unique - Sandboxie 文档</title>
+        <title>任务栏唯一标识 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#taskbar-unique" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Taskbar Unique
+              任务栏唯一标识
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,26 +7947,26 @@
   
 
 
-<h1 id="taskbar-unique">Taskbar Unique<a class="headerlink" href="#taskbar-unique" title="Permanent link"></a></h1>
-<p><code>TaskbarUnique</code> is an inactive setting for adding text to the prefix Sandboxie uses for taskbar application IDs (<code>AppUserModelID</code>). It is not an on/off setting for taskbar grouping. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">任务栏唯一标识<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>TaskbarUnique</code> 是一项当前不生效的设置，用来给 Sandboxie 构造任务栏应用 ID（<code>AppUserModelID</code>）前缀时追加一段文字。它不是任务栏分组功能的开关。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>TaskbarUnique=&lt;text&gt;</code></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The checked-in standard build does not define <code>CUSTOM_APPUSERMODELID</code>, so it does not read this entry. The destination buffer and the formatter that would add that text to the prefix are also commented out. Defining the flag alone would not restore the feature. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>仓库中的标准构建没有定义 <code>CUSTOM_APPUSERMODELID</code>，因此不会读取这条设置。本应把这段文字加进前缀的目标缓冲区和格式化函数也已被注释掉。仅定义该宏并不能恢复这项功能。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
 </div>
-<h2 id="standard-behavior">Standard behavior<a class="headerlink" href="#standard-behavior" title="Permanent link"></a></h2>
-<p>When Sandboxie prefixes a taskbar application ID, the prefix is <code>Sandbox.&lt;box&gt;.</code> with the actual sandbox name in place of <code>&lt;box&gt;</code>. It does not include a value from <code>TaskbarUnique</code>. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<h2 id="_3">标准行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>Sandboxie 给任务栏应用 ID 加前缀时，前缀是 <code>Sandbox.&lt;box&gt;.</code>，其中 <code>&lt;box&gt;</code> 换成实际的沙盒名。前缀中不包含 <code>TaskbarUnique</code> 的值。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="TaskbarName.html">Taskbar Name</a></li>
-<li><a href="TaskbarProgram.html">Taskbar Program</a></li>
+<li><a href="TaskbarName.html">任务栏名称</a></li>
+<li><a href="TaskbarProgram.html">任务栏程序</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L173-L202">Taskbar ID prefix construction</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L173-L202">任务栏 ID 前缀的构造</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

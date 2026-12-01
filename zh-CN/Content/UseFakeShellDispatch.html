@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseFakeShellDispatch is a sandbox setting in Sandboxie Ini, available since Sandboxie Plus 1.17.3. It provides a Shell automation compatibility fallback and is enabled by default.">
+        <meta name="description" content="UseFakeShellDispatch 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供。它提供 Shell 自动化的兼容回退，默认启用。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Use Fake Shell Dispatch - Sandboxie 文档</title>
+        <title>使用伪 Shell Dispatch - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-fake-shell-dispatch" class="md-skip">
+        <a href="#shell-dispatch" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use Fake Shell Dispatch
+              使用伪 Shell Dispatch
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,19 +7947,19 @@
   
 
 
-<h1 id="use-fake-shell-dispatch">Use Fake Shell Dispatch<a class="headerlink" href="#use-fake-shell-dispatch" title="Permanent link"></a></h1>
-<p><em>UseFakeShellDispatch</em> is a sandbox setting in <a href="SandboxieIni.html">Sandboxie Ini</a>, available since Sandboxie Plus 1.17.3. It provides a Shell automation compatibility fallback and is enabled by default.</p>
+<h1 id="shell-dispatch">使用伪 Shell Dispatch<a class="headerlink" href="#shell-dispatch" title="Permanent link"></a></h1>
+<p><em>UseFakeShellDispatch</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供。它提供 Shell 自动化的兼容回退，默认启用。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseFakeShellDispatch</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting does not replace all COM activation, does not emulate the complete Windows Shell, and is not limited to Electron or WebView2 applications.</p>
-<h2 id="shell-dispatch-behavior">Shell-dispatch behavior<a class="headerlink" href="#shell-dispatch-behavior" title="Permanent link"></a></h2>
-<p>For eligible desktop-dispatch requests made through <code>IShellWindows::FindWindowSW</code>, Sandboxie can preserve a usable sandbox-local dispatch object or fall back to a partial synthetic Shell-dispatch chain.</p>
-<p>In a normal security-isolation box, Sandboxie first tries to preserve a usable real Shell dispatch associated with the sandbox. If that cannot be used, it may try other usable real Shell-dispatch paths before falling back to the synthetic implementation.</p>
-<p>In Compartment Mode, eligible desktop-dispatch requests use the synthetic Shell-dispatch chain instead of the original host desktop dispatch. This behavior applies to the eligible Shell-dispatch request; it is not a general replacement for all COM traffic.</p>
-<p>The fallback supports the core <code>IShellDispatch</code> and <code>IShellDispatch2</code> interfaces needed for this compatibility path. It does not promise support for later <code>IShellDispatch3</code> through <code>IShellDispatch6</code> interfaces.</p>
-<h2 id="supported-operations">Supported operations<a class="headerlink" href="#supported-operations" title="Permanent link"></a></h2>
-<p>The synthetic object provides a limited set of properties and actions, including:</p>
+<p>这项设置既不替代所有 COM 激活，也不仿真完整的 Windows Shell，并且不限于 Electron 或 WebView2 应用。</p>
+<h2 id="shell-dispatch_1">Shell Dispatch 行为<a class="headerlink" href="#shell-dispatch_1" title="Permanent link"></a></h2>
+<p>对于经由 <code>IShellWindows::FindWindowSW</code> 发出的符合条件的桌面 dispatch 请求，Sandboxie 可以保留一个可用的沙盒本地 dispatch 对象，或回退到一条部分合成的 Shell Dispatch 链。</p>
+<p>在常规的安全隔离沙盒中，Sandboxie 先尝试保留一个与该沙盒关联、确实可用的真实 Shell dispatch。如果它不可用，可能会再试其它可用的真实 Shell Dispatch 路径，之后才回退到合成实现。</p>
+<p>在隔间模式下，符合条件的桌面 dispatch 请求会使用合成的 Shell Dispatch 链，而不是原本的宿主桌面 dispatch。该行为只针对符合条件的 Shell Dispatch 请求，并不是对所有 COM 通信的通用替换。</p>
+<p>该回退支持这条兼容路径所需的核心 <code>IShellDispatch</code> 和 <code>IShellDispatch2</code> 接口，不承诺支持较新的 <code>IShellDispatch3</code> 到 <code>IShellDispatch6</code> 接口。</p>
+<h2 id="_1">支持的操作<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>合成对象提供了一组有限的属性和动作，包括：</p>
 <ul>
 <li><code>Application</code></li>
 <li><code>Parent</code></li>
@@ -7969,39 +7969,39 @@
 <li><code>ControlPanelItem</code></li>
 <li><code>ShellExecute</code></li>
 </ul>
-<p><code>Open</code>, <code>Explore</code>, <code>ControlPanelItem</code>, and <code>ShellExecute</code> can perform real Shell actions through Sandboxie's existing shell-execution path; they do not merely return a fabricated success result.</p>
-<p>The fallback is intentionally partial and does not implement the full <code>IShellDispatch</code> or <code>IShellDispatch2</code> surface. Operations such as <code>BrowseForFolder</code>, <code>MinimizeAll</code>, <code>ShutdownWindows</code>, <code>FindFiles</code>, and <code>ServiceStart</code> are representative examples that are not implemented. Unsupported operations can return a not-implemented or member-not-found style COM failure rather than being silently treated as successful.</p>
-<p>Possible outcomes for an eligible request therefore include use of a real usable dispatch, use of the synthetic dispatch, an error for an unsupported synthetic operation, or a COM failure when a required interface or object cannot be created.</p>
-<h2 id="per-process-configuration">Per-process configuration<a class="headerlink" href="#per-process-configuration" title="Permanent link"></a></h2>
-<p><em>UseFakeShellDispatch</em> supports image-qualified values:</p>
+<p><code>Open</code>、<code>Explore</code>、<code>ControlPanelItem</code> 和 <code>ShellExecute</code> 可以通过 Sandboxie 现有的 shell 执行路径执行真实的 Shell 动作，而不只是返回一个编造的成功结果。</p>
+<p>这个回退有意只做一部分，不实现完整的 <code>IShellDispatch</code> 或 <code>IShellDispatch2</code> 接口面。<code>BrowseForFolder</code>、<code>MinimizeAll</code>、<code>ShutdownWindows</code>、<code>FindFiles</code> 和 <code>ServiceStart</code> 等操作是尚未实现的典型例子。不受支持的操作可能返回“未实现”或“找不到成员”之类的 COM 失败，而不是被悄悄当作成功。</p>
+<p>因此，一个符合条件的请求可能出现几种结果：使用真实可用的 dispatch、使用合成的 dispatch、对不支持的合成操作报错，或在所需接口或对象无法创建时返回 COM 失败。</p>
+<h2 id="_2">逐进程配置<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><em>UseFakeShellDispatch</em> 支持带映像限定的值：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseFakeShellDispatch</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UseFakeShellDispatch</span><span class="o">=</span><span class="s">problem.exe,n</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">UseFakeShellDispatch</span><span class="o">=</span><span class="s">another.exe,y</span>
 </span></code></pre></div>
-<p>The unqualified value provides the normal box-level default. A process-qualified entry can disable or enable the behavior for a specific executable, and an exact image-specific setting takes precedence according to Sandboxie's normal image-aware configuration behavior.</p>
-<h2 id="electron-and-webview2">Electron and WebView2<a class="headerlink" href="#electron-and-webview2" title="Permanent link"></a></h2>
-<p>The feature was introduced partly to address Shell-dispatch compatibility cases seen with WebView2-related software, but the implementation itself is general. It is a Shell automation compatibility fallback that may also help some WebView2-based applications.</p>
-<p><em>UseFakeShellDispatch</em> and <a href="UseElectronDetection.html">UseElectronDetection</a> are independent compatibility controls:</p>
+<p>未限定的值提供沙盒级的常规默认值。带进程限定的条目可以为特定可执行文件关闭或开启该行为，精确到映像的设置会按 Sandboxie 常规的按映像配置行为优先。</p>
+<h2 id="electron-webview2">Electron 与 WebView2<a class="headerlink" href="#electron-webview2" title="Permanent link"></a></h2>
+<p>这项功能在引入时部分是为了解决 WebView2 相关软件遇到的 Shell Dispatch 兼容问题，但实现本身是通用的。它是一个 Shell 自动化兼容回退，也可能对某些基于 WebView2 的应用有帮助。</p>
+<p><em>UseFakeShellDispatch</em> 与 <a href="UseElectronDetection.html">使用 Electron 检测</a>是彼此独立的兼容控制：</p>
 <ul>
-<li><em>UseFakeShellDispatch</em> does not depend on Chrome or Electron process classification.</li>
-<li><em>UseElectronDetection</em> does not enable or disable fake Shell dispatch.</li>
-<li><em>UseFakeShellDispatch</em> is evaluated for eligible Shell-dispatch calls, while <em>UseElectronDetection</em> classifies processes during startup.</li>
+<li><em>UseFakeShellDispatch</em> 不依赖 Chrome 或 Electron 的进程分类。</li>
+<li><em>UseElectronDetection</em> 不会开启或关闭伪 Shell Dispatch。</li>
+<li><em>UseFakeShellDispatch</em> 在出现符合条件的 Shell Dispatch 调用时评估，而 <em>UseElectronDetection</em> 是在启动期间对进程分类。</li>
 </ul>
-<h2 id="com-and-isolation-considerations">COM and isolation considerations<a class="headerlink" href="#com-and-isolation-considerations" title="Permanent link"></a></h2>
-<p>Normal Sandboxie COM and CLSID restrictions still apply. The fallback does not itself grant <code>OpenClsid</code> access or bypass <code>ClosedClsid</code> handling; initial COM activation must succeed through Sandboxie's normal path before the <code>IShellWindows</code> compatibility hook can apply. <code>BoxedCOM</code> is a broader, related COM-isolation setting rather than a prerequisite for this fallback.</p>
-<p>The setting reduces dependence on a host Explorer dispatch object while routing supported Shell actions through Sandboxie's existing shell-execution path. It is a compatibility mechanism, not a standalone security boundary. A resulting launch can still be affected by separately configured <a href="BreakoutProcess.html">Breakout Process</a> or <a href="BreakoutDocument.html">Breakout Document</a> rules; this setting does not itself create breakout behavior.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>The setting is evaluated for the current image when an eligible <code>FindWindowSW</code> request occurs. A configuration change can affect subsequent eligible calls in an already-running process, but it does not retroactively replace COM objects or results already returned. Restarting the application is usually not required solely for future eligible calls to use the new value.</p>
-<h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>There is currently no dedicated SandMan checkbox for <em>UseFakeShellDispatch</em>. Configure it through Sandboxie's INI configuration. The absence of a checkbox does not mean that the feature is disabled; its runtime default is enabled.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>UseFakeShellDispatch</em> was introduced in Sandboxie Plus 1.17.3. It is enabled by default, supports per-process disabling, and currently has no dedicated SandMan checkbox.</p>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<h2 id="com">COM 与隔离方面的考虑<a class="headerlink" href="#com" title="Permanent link"></a></h2>
+<p>Sandboxie 常规的 COM 和 CLSID 限制依然适用。回退本身不会授予 <code>OpenClsid</code> 访问权，也不会绕过 <code>ClosedClsid</code> 的处理；初始的 COM 激活必须先通过 Sandboxie 的正常路径成功，<code>IShellWindows</code> 兼容钩子才会起作用。<code>BoxedCOM</code> 是一项范围更广的相关 COM 隔离设置，而不是这个回退的前提条件。</p>
+<p>该设置减少了对宿主资源管理器 dispatch 对象的依赖，同时把受支持的 Shell 动作导向 Sandboxie 现有的 shell 执行路径。它是兼容机制，不是独立的安全边界。由此发起的启动仍可能受另行配置的<a href="BreakoutProcess.html">分离沙盒进程</a>或<a href="BreakoutDocument.html">分离文档</a>规则影响；本设置本身不会产生分离行为。</p>
+<h2 id="_3">应用更改<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>该设置在出现符合条件的 <code>FindWindowSW</code> 请求时，按当前映像判断是否生效。配置改动可以影响已在运行的进程后续符合条件的调用，但不会追溯替换已经返回的 COM 对象或结果。通常不必仅为了后续符合条件的调用能用上新值而重启应用。</p>
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>SandMan 目前没有为 <em>UseFakeShellDispatch</em> 提供专用复选框。请通过 Sandboxie 的 INI 配置设置。没有复选框并不意味着该功能被关闭；它的运行时默认值是启用。</p>
+<h2 id="_4">版本历史<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p><em>UseFakeShellDispatch</em> 在 Sandboxie Plus 1.17.3 中引入。它默认启用，支持按进程关闭，目前没有专门的 SandMan 复选框。</p>
+<h2 id="_5">相关配置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
-<li><a href="BreakoutProcess.html">Breakout Process</a></li>
-<li><a href="BreakoutDocument.html">Breakout Document</a></li>
+<li><a href="BreakoutProcess.html">分离沙盒进程</a></li>
+<li><a href="BreakoutDocument.html">分离文档</a></li>
 <li><code>OpenClsid</code></li>
 <li><code>ClosedClsid</code></li>
 <li><code>BoxedCOM</code></li>

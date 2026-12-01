@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AiAgentEndpoint sets the named pipe SandMan listens on for local AI agent connections. It is a global-only Sandboxie Plus setting, introduced in 1.19.1 / 5.74.1. 1">
+        <meta name="description" content="AiAgentEndpoint 指定 SandMan 用来接受本机 AI 代理连接的命名管道。它是 Sandboxie Plus 的全局设置，自 1.19.1 / 5.74.1 起提供。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>AI Agent Endpoint - Sandboxie 文档</title>
+        <title>AI Agent 端点 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ai-agent-endpoint" class="md-skip">
+        <a href="#ai-agent" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              AI Agent Endpoint
+              AI Agent 端点
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,35 +7947,35 @@
   
 
 
-<h1 id="ai-agent-endpoint">AI Agent Endpoint<a class="headerlink" href="#ai-agent-endpoint" title="Permanent link"></a></h1>
-<p><code>AiAgentEndpoint</code> sets the named pipe SandMan listens on for local AI agent connections. It is a global-only Sandboxie Plus setting, introduced in 1.19.1 / 5.74.1. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="ai-agent">AI Agent 端点<a class="headerlink" href="#ai-agent" title="Permanent link"></a></h1>
+<p><code>AiAgentEndpoint</code> 指定 SandMan 用来接受本机 AI 代理连接的命名管道。它是 Sandboxie Plus 的全局设置，自 1.19.1 / 5.74.1 起提供。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>AiAgentEndpoint=&lt;pipe-name&gt;</code></p>
-<p>Put the pipe name in <code>[GlobalSettings]</code> in <a href="../SandboxieIni/">Sandboxie.ini</a>. Use just the name, without a pipe path or surrounding spaces. Start it with <code>SbieMcp</code> (case-insensitive), keep it to 64 characters or fewer, and use only ASCII letters, digits, underscores, hyphens, and periods. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>To use a custom name:</p>
+<p>把管道名写在 <a href="../SandboxieIni/">Sandboxie.ini</a> 的 <code>[GlobalSettings]</code> 中。只写名称，不要带管道路径，也不要留首尾空格。名称要以 <code>SbieMcp</code> 开头（不区分大小写），长度不超过 64 个字符，且只能使用 ASCII 字母、数字、下划线、连字符和句点。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>要使用自定义名称：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">AiAgentEndpoint</span><span class="o">=</span><span class="s">SbieMcp_Custom</span>
 </span></code></pre></div>
-<p>Close and reopen the listener using <strong>AI Agent Connection (MCP)</strong> in SandMan, and update the client's configuration to use the same pipe name. A listener that is already open keeps its original name. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<p>SandMan reads the global value when it starts the listener and is connected to the Sandboxie API. If the global value is unavailable or empty, SandMan uses <code>Options/McpEndpoint</code> from the per-user <code>Sandboxie-Plus.ini</code>, with <code>SbieMcp</code> as the default. If the selected name fails validation, the listener does not start; SandMan does not try another name. <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>用 SandMan 的 <strong>AI Agent Connection (MCP)</strong> 关掉监听再重新打开，并把客户端的配置也改成同一个管道名。已经在运行的监听会继续使用原来的名称。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>SandMan 在启动监听、并且已连接到 Sandboxie API 时读取这个全局值。如果全局值为空或不可用，SandMan 改用当前用户的 <code>Sandboxie-Plus.ini</code> 中的 <code>Options/McpEndpoint</code>，默认为 <code>SbieMcp</code>。如果选定的名称未通过校验，监听不会启动，SandMan 也不会再尝试其它名称。<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../AllowAiAgent/">Allow AI Agent</a></li>
-<li><a href="../AiAgentRequirePairing/">AI Agent Require Pairing</a></li>
-<li><a href="../AiAgentRequireConfirmation/">AI Agent Require Confirmation</a></li>
+<li><a href="../AllowAiAgent/">允许 AI Agent</a></li>
+<li><a href="../AiAgentRequirePairing/">AI Agent 要求配对</a></li>
+<li><a href="../AiAgentRequireConfirmation/">AI Agent 要求确认</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">Release 1.19.1 / 5.74.1</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandMan.cpp#L3158-L3175">tagged SandMan source</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">1.19.1 / 5.74.1 版本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/SandboxiePlus/SandMan/SandMan.cpp#L3158-L3175">该版本的 SandMan 源码</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpProtocol.cpp#L9-L47">Endpoint name validation</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpProtocol.cpp#L9-L47">端点名称校验</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3163-L3176">Endpoint selection</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L124-L143">validation before opening the listener</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">listener toggle</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3163-L3176">端点选择</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L124-L143">打开监听前的校验</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">监听开关</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

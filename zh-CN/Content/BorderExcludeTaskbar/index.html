@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BorderExcludeTaskbar is a sandbox setting in Sandboxie Ini available since Sandboxie Plus 1.17.3. It is enabled by default.">
+        <meta name="description" content="BorderExcludeTaskbar 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供，默认开启。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,55 +7948,55 @@
 
 
 <h1 id="borderexcludetaskbar">BorderExcludeTaskbar<a class="headerlink" href="#borderexcludetaskbar" title="Permanent link"></a></h1>
-<p><em>BorderExcludeTaskbar</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since Sandboxie Plus 1.17.3. It is enabled by default.</p>
+<p><em>BorderExcludeTaskbar</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供，默认开启。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderExcludeTaskbar</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>This setting affects only the visual border overlay drawn by Sandboxie Plus (SandMan). It does not move, resize, or clip the sandboxed application's window.</p>
-<h2 id="border-overlay-behavior">Border overlay behavior<a class="headerlink" href="#border-overlay-behavior" title="Permanent link"></a></h2>
-<p>Sandboxie Plus draws the colored frame and optional sandbox name or alias label in a separate overlay window. When <em>BorderExcludeTaskbar</em> is enabled, SandMan clips that overlay around regions excluded from each monitor's reported work area. These regions normally include the Windows taskbar and may include other registered appbar or reserved desktop areas.</p>
-<p>The clipping logic derives exclusions from the monitor and work-area rectangles reported for each display, so it is monitor-aware and can account for reserved work areas on multiple monitors. Exact results depend on the information Windows reports; auto-hide taskbars, unusual shell replacements, and unusual appbar layouts may behave differently.</p>
-<p>Sandboxed target windows using topmost behavior are exempt from this border-overlay clipping. This is an overlay-rendering exception and does not give the underlying application permission to change taskbar behavior.</p>
-<p>The colored frame and sandbox label are rendered in the same overlay, so exclusions affect both where they intersect a reserved work-area region. This includes label-oriented border modes.</p>
-<p><em>BorderExcludeTaskbar</em> is meaningful only while Sandboxie Plus is displaying a visual sandbox border or label. If border display is disabled, there is no overlay for the setting to clip. See <a href="../BorderColor/">Border Color</a>.</p>
-<h2 id="configuration-and-runtime-behavior">Configuration and runtime behavior<a class="headerlink" href="#configuration-and-runtime-behavior" title="Permanent link"></a></h2>
-<p>The setting can be configured per sandbox. A value in the global configuration acts as a fallback, and the default is enabled. There is no documented per-program syntax.</p>
-<p>This is SandMan overlay behavior, so changing the setting does not require restarting the sandboxed application. The change is applied when the border region is rebuilt. In focused-window border modes, refocusing, moving, or resizing the target window may be necessary before the changed exclusion becomes visible.</p>
-<p>In the current SandMan layout, open <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> and find <strong>Taskbar</strong> under <strong>Visibility</strong>:</p>
+<p>这项设置只影响 Sandboxie Plus（SandMan）绘制的可视边框叠加层。它不会移动、缩放或裁剪被沙盒化的应用窗口。</p>
+<h2 id="_1">边框叠加层的行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie Plus 把彩色边框，以及可选的沙盒名或别名标签，画在一个独立的叠加窗口中。启用 <em>BorderExcludeTaskbar</em> 后，SandMan 会把该叠加层裁剪到各显示器工作区之外被排除的区域。这些区域通常包括 Windows 任务栏，也可能包括其它已注册的应用栏或预留的桌面区域。</p>
+<p>裁剪逻辑根据每台显示器上报的显示器矩形和工作区矩形推导排除区域，因此能按显示器分别处理，也能兼顾多台显示器上的预留工作区。实际结果取决于 Windows 上报的信息；自动隐藏的任务栏、特殊的 shell 替代品和不常见的应用栏布局可能表现不同。</p>
+<p>使用置顶行为的沙盒化目标窗口不受这种边框叠加层裁剪的限制。这只是叠加层绘制的例外，并不代表该应用有权改变任务栏行为。</p>
+<p>彩色边框和沙盒标签画在同一个叠加层中，所以排除区域会同时作用于两者与预留工作区相交的部分，采用标签的边框模式也包括在内。</p>
+<p>只有在 Sandboxie Plus 显示可视沙盒边框或标签时，<em>BorderExcludeTaskbar</em> 才有意义。如果边框显示已关闭，就没有可供该设置裁剪的叠加层。参见 <a href="../BorderColor/">边框颜色</a>。</p>
+<h2 id="_2">配置与运行时行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>这项设置可以按沙盒配置。全局配置中的值作为回退，默认开启。没有公开的逐程序语法。</p>
+<p>这是 SandMan 的叠加层行为，所以改动设置后不需要重启沙盒化应用。边框区域重建时改动就会生效。在聚焦窗口边框模式下，可能需要重新聚焦、移动或缩放目标窗口，改动后的排除效果才会显现。</p>
+<p>在当前 SandMan 布局中，请打开 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong>，在 <strong>可见性（Visibility）</strong> 下找到 <strong>任务栏（Taskbar）</strong>：</p>
 <table>
 <thead>
 <tr>
-<th>Choice</th>
-<th>Configuration when applied</th>
+<th>选项</th>
+<th>应用后对应的配置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Use inherited/default setting</strong></td>
-<td>Removes the direct sandbox override when selected instead of an explicit value; follows the global value, or the enabled default if no global value is set.</td>
+<td><strong>使用继承/默认设置（Use inherited/default setting）</strong></td>
+<td>选择该项而非某个显式值时，会移除沙盒上的直接覆盖；此时跟随全局值，若没有设置全局值则使用默认的开启状态。</td>
 </tr>
 <tr>
-<td><strong>Avoid covering the taskbar</strong></td>
-<td>Writes <code>BorderExcludeTaskbar=y</code>.</td>
+<td><strong>避免覆盖任务栏（Avoid covering the taskbar）</strong></td>
+<td>写入 <code>BorderExcludeTaskbar=y</code>。</td>
 </tr>
 <tr>
-<td><strong>Allow covering the taskbar</strong></td>
-<td>Writes <code>BorderExcludeTaskbar=n</code>.</td>
+<td><strong>允许覆盖任务栏（Allow covering the taskbar）</strong></td>
+<td>写入 <code>BorderExcludeTaskbar=n</code>。</td>
 </tr>
 </tbody>
 </table>
-<p>The selector is disabled when the border mode is <strong>Border disabled</strong>. Allowing the overlay to cover the taskbar does not change the application-window restrictions controlled by <a href="../AllowCoverTaskbar/">Allow Cover Taskbar</a>.</p>
+<p>当边框模式为 <strong>边框已禁用（Border disabled）</strong> 时，该选择器被禁用。允许叠加层覆盖任务栏不会改变由 <a href="../AllowCoverTaskbar/">Allow Cover Taskbar</a> 控制的应用窗口限制。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Older SandMan layouts keep border controls under <strong>General Options &gt; Box Options &gt; Appearance</strong> and may not expose this selector. If it is absent, configure <code>BorderExcludeTaskbar</code> in the INI file.</p>
+<p>旧版 SandMan 布局把边框控件放在 <strong>常规选项 &gt; 沙盒选项 &gt; 外观（Appearance）</strong> 下，可能不提供这个选择器。如果没有，请直接在 INI 文件中配置 <code>BorderExcludeTaskbar</code>。</p>
 </div>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>BorderExcludeTaskbar</em> was introduced in Sandboxie Plus 1.17.3. It was initially associated with all-window border behavior, while the current implementation also applies to focused-window border modes. Its default remains enabled.</p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<h2 id="_3">版本历史<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><em>BorderExcludeTaskbar</em> 在 Sandboxie Plus 1.17.3 中引入。最初只配合全窗口边框行为，当前实现也适用于聚焦窗口边框模式。它的默认值始终是开启。</p>
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
-<li><a href="../BorderColor/">Border Color</a></li>
-<li><a href="../AllowCoverTaskbar/">Allow Cover Taskbar</a> controls selected application-window restrictions and is independent of this border-overlay setting.</li>
+<li><a href="../BorderColor/">边框颜色</a></li>
+<li><a href="../AllowCoverTaskbar/">Allow Cover Taskbar</a>控制的是部分应用窗口限制，与本边框叠加层设置相互独立。</li>
 </ul>
 
 

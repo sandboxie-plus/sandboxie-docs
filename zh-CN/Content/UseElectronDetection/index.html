@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="UseElectronDetection is a sandbox setting in Sandboxie Ini, available since Sandboxie Plus 1.17.4. It enables an early heuristic that can classify matching Chromium-style applications as Chrome for Sandboxie compatibility handling.">
+        <meta name="description" content="UseElectronDetection 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.17.4 起提供。它会启用一项早期启发式判断，把符合条件的 Chromium 风格应用归类为 Chrome，从而套用 Sandboxie 的兼容处理。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Use Electron Detection - Sandboxie 文档</title>
+        <title>使用 Electron 检测 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#use-electron-detection" class="md-skip">
+        <a href="#electron" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use Electron Detection
+              使用 Electron 检测
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,55 +7947,55 @@
   
 
 
-<h1 id="use-electron-detection">Use Electron Detection<a class="headerlink" href="#use-electron-detection" title="Permanent link"></a></h1>
-<p><em>UseElectronDetection</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>, available since Sandboxie Plus 1.17.4. It enables an early heuristic that can classify matching Chromium-style applications as Chrome for Sandboxie compatibility handling.</p>
+<h1 id="electron">使用 Electron 检测<a class="headerlink" href="#electron" title="Permanent link"></a></h1>
+<p><em>UseElectronDetection</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.17.4 起提供。它会启用一项早期启发式判断，把符合条件的 Chromium 风格应用归类为 Chrome，从而套用 Sandboxie 的兼容处理。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseElectronDetection</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting is enabled by default. Set it to <em>n</em> to disable the early file-layout heuristic:</p>
+<p>该设置默认启用。设为 <em>n</em> 可关闭这项早期的文件布局启发式判断：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseElectronDetection</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<h2 id="detection-behavior">Detection behavior<a class="headerlink" href="#detection-behavior" title="Permanent link"></a></h2>
-<p>The heuristic is evaluated during early process initialization. It does not parse Electron metadata and does not directly detect WebView2. Instead, it checks for a Chromium-style file layout near the application's executable.</p>
-<p>The current implementation checks the executable directory and its <code>app</code> and <code>resources</code> subdirectories for characteristic packaging files, including:</p>
+<h2 id="_1">检测行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>这项启发式判断在进程初始化早期执行。它不解析 Electron 元数据，也不直接检测 WebView2，而是检查应用可执行文件附近是不是 Chromium 风格的文件布局。</p>
+<p>当前实现会检查可执行文件所在目录及其 <code>app</code>、<code>resources</code> 子目录，查找特征性的打包文件，包括：</p>
 <ul>
 <li><code>chrome_100_percent.pak</code></li>
 <li><code>chrome_200_percent.pak</code></li>
 <li><code>resources.pak</code></li>
 <li><code>chrome_elf.dll</code></li>
 </ul>
-<p>A match to any one candidate is currently sufficient. These filenames explain the heuristic's behavior, but they should not be treated as a permanent application-detection specification.</p>
-<p>Explicit <a href="../SpecialImage/">SpecialImage</a> configuration and built-in image classifications are evaluated before this heuristic. Automatic detection is used only when the process has not already received another classification; it does not overwrite an explicit classification.</p>
-<p>When a process matches, Sandboxie uses its existing Chrome-oriented process classification for that process. This classification can influence Chromium-related compatibility handling, such as hook selection, command-line handling, desktop or window-station compatibility, token handling, and the <a href="../UseChromeSecurePreferencesHack/">Use Chrome Secure Preferences Hack</a>. It does not disable sandbox isolation or grant broad host access.</p>
-<h2 id="detection-limitations">Detection limitations<a class="headerlink" href="#detection-limitations" title="Permanent link"></a></h2>
-<p>This is a file-layout heuristic, not exact Electron identification. It can both miss Electron applications and match other Chromium-based packages.</p>
-<p>False positives are possible because the characteristic files are not exclusive to Electron. Applications built with CEF, NW.js, WebView2, or other Chromium-based components may use similar layouts, but no particular product is guaranteed to match.</p>
-<p>False negatives are possible when:</p>
+<p>目前命中其中任意一个就足以判为匹配。这些文件名解释了该启发式判断的行为，但不应被当作固定不变的应用识别规范。</p>
+<p>显式的 <a href="../SpecialImage/">SpecialImage</a> 配置和内置映像分类会先于这项启发式判断评估。只有在进程尚未获得其它分类时才会使用自动检测；它不会覆盖显式分类。</p>
+<p>进程匹配后，Sandboxie 会对该进程套用现有的 Chrome 导向进程分类。这个分类会影响 Chromium 相关的兼容处理，例如钩子选择、命令行处理、桌面或 Window Station 兼容性、令牌处理，以及<a href="../UseChromeSecurePreferencesHack/">使用 Chrome 安全首选项变通方案</a>。它不会关闭沙盒隔离，也不会授予宽泛的宿主访问权。</p>
+<h2 id="_2">检测的局限<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>这是基于文件布局的启发式判断，不是精确的 Electron 识别。它既可能漏掉 Electron 应用，也可能匹配到其它基于 Chromium 的安装包。</p>
+<p>误判是可能的，因为这些特征文件并非 Electron 独有。用 CEF、NW.js、WebView2 或其它 Chromium 组件构建的应用也可能采用类似布局，但没有任何特定产品保证一定匹配。</p>
+<p>以下情况可能漏判：</p>
 <ul>
-<li>The application uses different packaging.</li>
-<li>Expected files have been renamed.</li>
-<li>The files are stored outside the checked directories.</li>
-<li>Relevant Chromium components appear only later at runtime.</li>
+<li>应用采用了不同的打包方式。</li>
+<li>预期的文件被改了名。</li>
+<li>文件存放在被检查目录之外。</li>
+<li>相关 Chromium 组件直到运行时较晚阶段才出现。</li>
 </ul>
-<p>Disabling <em>UseElectronDetection</em> disables only this early file-layout check. Sandboxie's independent <code>DynamicImageDetection</code> mechanism may still classify a process later if Chromium-related modules are loaded.</p>
-<p>Classification is performed separately for each process. Child processes run their own classification logic rather than simply inheriting the parent process's in-memory classification.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>The setting is read during early process initialization. Changing it does not reclassify applications that are already running. Restart the affected application and its relevant child processes after changing the setting. SandMan itself does not need to be restarted.</p>
-<h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>The setting is available at:</p>
-<p><strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong></p>
-<p>The checkbox is labeled <strong>Use heuristics to identify Electron/Chromium based processes</strong>. It is checked by default and has no dedicated tooltip. Clearing it writes a disabled override; the normal checked state relies on the enabled default behavior.</p>
-<h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link"></a></h2>
-<p>Sandboxie also has a separate command-line-based diagnostic that may report <code>SBIE2189</code> when a process appears Chromium-based but does not have Chrome classification. This diagnostic is not the same algorithm as <em>UseElectronDetection</em>, and the setting does not directly emit the message.</p>
-<p>After user confirmation, the troubleshooter may offer to add an image-qualified <code>SpecialImage=chrome,&lt;program&gt;</code> entry for the affected executable.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>UseElectronDetection</em> was introduced in Sandboxie Plus 1.17.4 and is enabled by default. In configuration metadata it replaced the older <em>UseElectronWorkaround</em> setting, which was removed in the same release. The older setting used a different compatibility mechanism and is not an alias for <em>UseElectronDetection</em>.</p>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<p>关闭 <em>UseElectronDetection</em> 只会关掉这项早期的文件布局检查。如果之后加载了 Chromium 相关模块，Sandboxie 另一套独立的 <code>DynamicImageDetection</code> 机制仍可能对进程进行分类。</p>
+<p>分类是逐个进程分别做的。子进程会跑自己的分类逻辑，而不是直接继承父进程在内存里的分类结果。</p>
+<h2 id="_3">应用更改<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>该设置在进程初始化早期读取。改动它不会重新分类已在运行的应用。改动后要重启受影响的应用及其相关子进程。SandMan 本身无需重启。</p>
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>该设置位于：</p>
+<p><strong>沙盒选项 &gt; 各种选项 &gt; 兼容性</strong></p>
+<p>复选框标签为 <strong>Use heuristics to identify Electron/Chromium based processes</strong>，默认勾选，没有专门的工具提示。取消勾选会写入一个关闭的覆盖值；正常的勾选状态依赖默认的启用行为。</p>
+<h2 id="_4">诊断<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>Sandboxie 还有一项独立的、基于命令行的诊断：当某个进程看起来基于 Chromium 却没有 Chrome 分类时，它可能报出 <code>SBIE2189</code>。这项诊断与 <em>UseElectronDetection</em> 用的不是同一套算法，该设置也不会直接发出这条消息。</p>
+<p>经用户确认后，疑难解答程序可能为受影响的可执行文件添加一条带映像限定的 <code>SpecialImage=chrome,&lt;program&gt;</code>。</p>
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p><em>UseElectronDetection</em> 在 Sandboxie Plus 1.17.4 中引入并默认启用。在配置元数据中，它取代了较早的 <em>UseElectronWorkaround</em> 设置，后者在同一版本中被移除。旧设置采用的是另一种兼容机制，并不是 <em>UseElectronDetection</em> 的别名。</p>
+<h2 id="_6">相关配置<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
-<li><a href="../SpecialImage/">Special Image Classification</a></li>
-<li><a href="../CustomChromiumFlags/">Custom Chromium Flags</a></li>
+<li><a href="../SpecialImage/">特殊映像分类</a></li>
+<li><a href="../CustomChromiumFlags/">自定义 Chromium 启动参数</a></li>
 <li><code>DynamicImageDetection</code></li>
 </ul>
 

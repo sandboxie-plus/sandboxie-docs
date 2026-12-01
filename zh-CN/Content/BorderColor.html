@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7949,25 +7949,129 @@
 
 <h1 id="_1">边框颜色<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><em>BorderColor</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置。它控制 Sandboxie 是否在活动的前台窗口周围显示彩色边框（如果该窗口属于沙盒化应用程序）。</p>
-<p>用法：</p>
-<p><div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">BorderColor</span><span class="o">=</span><span class="c1">#00FFFF,ttl,6</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">   </span><span class="na">BorderColor</span><span class="o">=</span><span class="c1">#00FFFF,off,6</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">   </span><span class="na">BorderColor</span><span class="o">=</span><span class="c1">#00FFFF,on,6</span>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>当前格式为：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BorderColor</span><span class="o">=</span><span class="c1">#hex_color_code,border_mode,border_width,border_color_alpha,label_mode[,label_font_size]</span>
 </span></code></pre></div>
-其默认值为 <em>"#00FFFF,ttl,6"</em>。该数字表示所绘制边框的默认像素宽度，可以省略。</p>
-<p>如果 <em>BorderColor</em> 以 <em>",off,6"</em> 结尾，Sandboxie 不绘制边框，而在旧版本中它是 <em>",n"</em>。</p>
-<p>颜色以类似 HTML 的 RGB 颜色表示法指定：</p>
+<p>例如：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BorderColor</span><span class="o">=</span><span class="c1">#00FFFF,ttl,6,192,in,6</span>
+</span></code></pre></div>
+<p>颜色以六位十六进制值按 #BBGGRR 顺序给出：蓝、绿、红。</p>
 <ul>
-<li>井号前缀后跟一个恰好 6 位长的十六进制（基数为 16）数字。</li>
-<li>前两位十六进制数字表示颜色的红色分量。</li>
-<li>接下来的两位十六进制数字表示颜色的绿色分量。</li>
-<li>最后两位十六进制数字表示颜色的蓝色分量。</li>
+<li>井号前缀一个六位十六进制数字。</li>
+<li>前两位数字表示蓝色分量。</li>
+<li>接下来的两位数字表示绿色分量。</li>
+<li>最后两位数字表示红色分量。</li>
 </ul>
-<p>当 <a href="SandboxieControl.html">沙盒管理器</a> 未运行时，不会绘制边框。</p>
+<p>其余字段的含义如下：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>取值与行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>border_mode</code></td>
+<td>选择边框显示的时机与位置。参见<a href="#border-modes">边框模式</a>。</td>
+</tr>
+<tr>
+<td><code>border_width</code></td>
+<td>边框宽度，单位为像素。当前默认值为 <code>6</code>。</td>
+</tr>
+<tr>
+<td><code>border_color_alpha</code></td>
+<td>边框不透明度，取值范围 <code>0</code> 到 <code>255</code>。当前默认值与非法值回退值均为 <code>192</code>。</td>
+</tr>
+<tr>
+<td><code>label_mode</code></td>
+<td><code>no</code> 隐藏标签，<code>out</code> 把标签放在所选边的边框外侧，<code>in</code> 把标签放在边框内侧。</td>
+</tr>
+<tr>
+<td><code>label_font_size</code></td>
+<td>标签的可选参考大小。省略或非法时，使用边框宽度。</td>
+</tr>
+</tbody>
+</table>
+<div id="border-modes"></div>
+
+<h2 id="_3">边框模式<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>SandMan 目前把主要模式呈现如下：</p>
+<table>
+<thead>
+<tr>
+<th>INI 模式</th>
+<th>SandMan 标签</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td><strong>边框已禁用（Border disabled）</strong></td>
+<td>不显示边框。</td>
+</tr>
+<tr>
+<td><code>ttl</code></td>
+<td><strong>仅当标题获得焦点时显示（Show only when title is in focus）</strong></td>
+<td>按标题焦点行为显示边框。</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><strong>始终显示（仅聚焦窗口）（Always show (focused window only)）</strong></td>
+<td>为获得焦点的适用窗口显示边框。</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td><strong>为此沙盒中的所有窗口显示（Show for all windows in this box）</strong></td>
+<td>为该沙盒中所有适用的窗口显示边框。</td>
+</tr>
+</tbody>
+</table>
+<p><code>ttloutside</code>、<code>onoutside</code> 和 <code>alloutside</code> 变体使用对应模式，但把边框绘制在应用程序框架之外。SandMan 在选择器里用 <strong>(outside)</strong> 标识这些条目。</p>
+<p>运行时还接受 <code>ttllbl</code>、<code>onlbl</code> 和 <code>alllbl</code>。这些仅标签形式只显示沙盒名或别名，不绘制彩色边框。仅标签模式使用非外侧摆放；该模式不保留 <code>outside</code> 后缀。</p>
+<div id="label-placement"></div>
+
+<h2 id="_4">标签位置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p><code>label_mode</code> 字段对应以下 SandMan 选项：</p>
+<table>
+<thead>
+<tr>
+<th>INI 值</th>
+<th>SandMan 标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no</code></td>
+<td><strong>不在边框中显示（Don't show in border）</strong></td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><strong>显示在边框外侧（Show outside the border）</strong></td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td><strong>显示在边框内侧（Show within the border）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a href="BorderLabelPosition.html">边框标签位置</a>选择所在边、该边上的位置、侧边文字方向，以及被裁剪时的移动方式。<a href="BorderLabelFont.html">边框标签字体</a>选择字体和可选的显式磅值。</p>
+<p>显示的文字可能受沙盒别名以及 <a href="BoxAlias.html">沙盒别名</a>中所述的全局别名显示设置影响。</p>
+<div id="borderinsidemaximized"></div>
+
+<h2 id="borderinsidemaximized">BorderInsideMaximized<a class="headerlink" href="#borderinsidemaximized" title="Permanent link"></a></h2>
+<p><em>BorderInsideMaximized</em> 控制外侧边框或摆放于外侧的标签在窗口最大化或贴靠（snapped）时如何放置。该设置默认启用。</p>
+<p>启用后，当外侧摆放会超出应用程序框架时，SandMan 会在这样的窗口内侧绘制叠加层。这只改变边框叠加层的摆放位置，不改变应用程序窗口的大小或位置。</p>
+<p>要关闭自动的内侧摆放：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">BorderInsideMaximized</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>设置元数据把 <em>BorderInsideMaximized</em> 记为 1.18.1 版引入，而该功能在 Sandboxie Plus 1.18.2 / Classic 5.73.2 的发布说明中描述。</p>
 <div id="sandman-interface"></div>
 
 <h2 id="sandman">SandMan 界面<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
@@ -7987,21 +8091,24 @@
 <tbody>
 <tr>
 <td><strong>边框（Frame）</strong></td>
-<td>边框模式、颜色、宽度、不透明度和 <strong>最大化或贴靠时显示在窗口内侧</strong>。</td>
+<td>边框模式、颜色、宽度、不透明度，以及 <strong>最大化或贴靠时显示在窗口内侧（Inside when maximized or snapped）</strong>。</td>
 </tr>
 <tr>
 <td><strong>沙盒标签（Sandbox label）</strong></td>
-<td>标签显示、内外侧位置、仅显示标签、大小、<a href="BorderLabelFont.html">字体</a>、<a href="BorderLabelPosition.html">所在边及位置、文字方向和自适应移动</a>。</td>
+<td>标签的显示与内外侧摆放、仅标签显示、大小、字体、所在边、位置、侧边文字方向和自适应移动。</td>
 </tr>
 <tr>
 <td><strong>可见性（Visibility）</strong></td>
-<td><strong>任务栏（Taskbar）</strong> 和 <strong>屏幕捕获（Screen capture）</strong>。</td>
+<td><strong>任务栏（Taskbar）</strong>（<a href="BorderExcludeTaskbar.html">BorderExcludeTaskbar</a>）和 <strong>屏幕捕获（Screen capture）</strong>（<a href="HideBordersFromCapture.html">HideBordersFromCapture</a>）。</td>
 </tr>
 </tbody>
 </table>
 <p><strong>最大化或贴靠时显示在窗口内侧</strong> 控制 <code>BorderInsideMaximized</code>；当边框或已启用的标签位于外侧时可用。字体和位置控件要求启用标签；任务栏和捕获选项要求启用边框模式，包括仅显示标签的模式。</p>
 <p>这些控件只影响 SandMan 绘制的边框和标签叠加层，不会改变应用程序窗口的大小、位置或沙盒隔离。SandMan 必须保持运行才能显示叠加层。</p>
-<p>相关 <a href="SandboxieControl.html">沙盒管理器</a> 设置：<a href="AppearanceSettings.html">沙盒设置 &gt; 外观</a></p>
+<div id="sandboxie-control-classic"></div>
+
+<h2 id="sandboxie-control-classic">Sandboxie Control Classic<a class="headerlink" href="#sandboxie-control-classic" title="Permanent link"></a></h2>
+<p>Sandboxie Control Classic 在<a href="AppearanceSettings.html">沙盒设置 &gt; 外观</a>下提供其既有的边框控件。Classic 可用的控件可能不同于当前 SandMan 的模式与选项；特别是不要假定历史 Classic 界面会暴露每一个较新的 SandMan 模式。</p>
 
 
 

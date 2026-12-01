@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CustomProcessCommandLine transforms the arguments of matching sandboxed processes.">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Custom Process Command Line - Sandboxie 文档</title>
+        <title>自定义进程命令行 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#custom-process-command-line" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Custom Process Command Line
+              自定义进程命令行
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,335 +7947,234 @@
   
 
 
-<h1 id="custom-process-command-line">Custom Process Command Line<a class="headerlink" href="#custom-process-command-line" title="Permanent link"></a></h1>
-<p><em>CustomProcessCommandLine</em> transforms the arguments of matching sandboxed processes.</p>
-<p>Rules use Sandboxie's normal process and ProcessGroup prefix. Sandboxie applications and
-programs launched from the Sandboxie installation directory are exempt.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<h1 id="_1">自定义进程命令行<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><em>CustomProcessCommandLine</em> 会改写匹配的沙盒化进程的参数。</p>
+<p>规则沿用 Sandboxie 常规的进程选择与 ProcessGroup 前缀写法。Sandboxie 自身的应用，以及从 Sandboxie 安装目录启动的程序，不在其作用范围内。</p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--verbose</span>
 </span></code></pre></div>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h2 id="_3">语法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;selector&gt;,&lt;action&gt;[</span><span class="c1">;&lt;condition-or-option&gt;...]</span>
 </span></code></pre></div>
-<h2 id="selectors">Selectors<a class="headerlink" href="#selectors" title="Permanent link"></a></h2>
+<h2 id="_4">选择器<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><code>app.exe</code> or <code>app*.exe</code>: Match an image using the common Sandboxie process pattern.</li>
-<li><code>&lt;Group&gt;</code>: Match a configured ProcessGroup, including nested groups.</li>
-<li><code>*</code>: Match every process.</li>
-<li><code>!app.exe</code>: Negate the selector.</li>
-<li><code>&lt;Special:Chrome&gt;</code>, <code>&lt;Special:Firefox&gt;</code>, <code>&lt;Special:Thunderbird&gt;</code>,
-  <code>&lt;Special:Browser&gt;</code>, <code>&lt;Special:Mail&gt;</code>, or <code>&lt;Special:Plugin&gt;</code>: Match the
-  corresponding SpecialImage classification.</li>
+<li><code>app.exe</code> 或 <code>app*.exe</code>：用常见的 Sandboxie 进程模式匹配某个映像。</li>
+<li><code>&lt;Group&gt;</code>：匹配某个已配置的 ProcessGroup，包括嵌套的组。</li>
+<li><code>*</code>：匹配所有进程。</li>
+<li><code>!app.exe</code>：对选择器取反。</li>
+<li><code>&lt;Special:Chrome&gt;</code>、<code>&lt;Special:Firefox&gt;</code>、<code>&lt;Special:Thunderbird&gt;</code>、
+  <code>&lt;Special:Browser&gt;</code>、<code>&lt;Special:Mail&gt;</code> 或 <code>&lt;Special:Plugin&gt;</code>：匹配
+  相应的 SpecialImage 分类。</li>
 </ul>
-<h2 id="actions">Actions<a class="headerlink" href="#actions" title="Permanent link"></a></h2>
+<h2 id="_5">动作<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><code>Clear=Arguments</code>: Remove every argument while preserving the executable token.</li>
-<li><code>Set=&lt;arguments&gt;</code>: Replace the entire argument list.</li>
-<li><code>Remove=&lt;pattern&gt;</code>: Remove matching arguments.</li>
-<li><code>RemoveSequence=&lt;sequence&gt;</code>: Remove a contiguous sequence of matching arguments.</li>
-<li><code>Replace=&lt;pattern&gt;;With=&lt;arguments&gt;</code>: Replace matching arguments in place.</li>
-<li><code>ReplaceSequence=&lt;sequence&gt;;With=&lt;arguments&gt;</code>: Replace a contiguous sequence in place.</li>
-<li><code>Add=&lt;arguments&gt;</code>: Add arguments at the end by default.</li>
+<li><code>Clear=Arguments</code>：清空所有参数，但保留可执行文件标记。</li>
+<li><code>Set=&lt;arguments&gt;</code>：替换整个参数列表。</li>
+<li><code>Remove=&lt;pattern&gt;</code>：移除匹配的参数。</li>
+<li><code>RemoveSequence=&lt;sequence&gt;</code>：移除连续的一段匹配参数。</li>
+<li><code>Replace=&lt;pattern&gt;;With=&lt;arguments&gt;</code>：就地替换匹配的参数。</li>
+<li><code>ReplaceSequence=&lt;sequence&gt;;With=&lt;arguments&gt;</code>：就地替换连续的一段匹配参数。</li>
+<li><code>Add=&lt;arguments&gt;</code>：默认在末尾追加参数。</li>
 </ul>
-<p>Every enabled rule must contain exactly one action. The executable token uses
-program-name quoting: quotes group spaces, and backslashes remain literal.
-Later arguments retain normal command-line backslash/quote escaping.</p>
-<p>For <code>Add</code>, use <code>At=Start|End</code>, <code>Before=&lt;pattern&gt;</code>, or <code>After=&lt;pattern&gt;</code> to
-control placement. <code>Duplicate=Skip</code> is the default; <code>Duplicate=Allow</code> permits
-duplicates. <code>Remove</code>, <code>Replace</code>, <code>RemoveSequence</code>, and <code>ReplaceSequence</code> accept
-<code>Occurrences=First|Last|All</code> (default: <code>All</code>). <code>Last</code> selects only the rightmost
-match in the current argument list, before the action modifies it. For
-<code>RemoveSequence</code>, overlapping matches are included when locating the last match.
-With <code>Match=Pattern</code>, each element in a sequence is matched independently.
-Write the value as a normal command-line fragment; quote individual elements
-that contain spaces.</p>
-<p>For example, <code>app.exe a a a b</code> with <code>RemoveSequence=a a;Occurrences=Last</code>
-becomes <code>app.exe a b</code>, removing the second and third <code>a</code> arguments.</p>
-<h2 id="variable-expansion">Variable Expansion<a class="headerlink" href="#variable-expansion" title="Permanent link"></a></h2>
-<p>Add, Set, and With payloads expand process environment variables first, followed
-by unresolved Sandboxie variables such as %USER%, %SANDBOX%, and %SBIEHOME%.
-<code>Expand=y|n</code> controls both steps for each rule and defaults to <code>y</code>. Use <code>Expand=n</code>
-to keep the output payload literal. The option is valid only on Add, Set, Replace,
-and ReplaceSequence rules; for replacements it controls With, not the pattern.
-Invalid or repeated values, and explicit use on other actions, invalidate the rule.
-Quote expanded paths that may contain spaces; expansion does not add quoting or
-provide capture/template substitution.</p>
-<p>Existing rules that contain literal percent-delimited text in these payloads
-may need <code>Expand=n</code> after updating, because expansion is enabled by default.
-For example, quote a path in the rule itself so it remains one argument after
-expansion:</p>
+<p>每条启用的规则必须恰好包含一个动作。可执行文件标记使用程序名引号规则：引号用于把空格归组，反斜杠按字面处理。其后的参数沿用常规的命令行反斜杠／引号转义。</p>
+<p>对 <code>Add</code>，可用 <code>At=Start|End</code>、<code>Before=&lt;pattern&gt;</code> 或 <code>After=&lt;pattern&gt;</code> 控制插入位置。<code>Duplicate=Skip</code> 是默认值；<code>Duplicate=Allow</code> 允许重复。<code>Remove</code>、<code>Replace</code>、<code>RemoveSequence</code> 和 <code>ReplaceSequence</code> 接受 <code>Occurrences=First|Last|All</code>（默认 <code>All</code>）。<code>Last</code> 只选当前参数列表中最右边的那处匹配，且是在动作修改列表之前判断。对 <code>RemoveSequence</code>，定位最后一处匹配时也会计入相互重叠的匹配。使用 <code>Match=Pattern</code> 时，序列中的每个元素各自独立匹配。值按普通命令行片段书写；含空格的单个元素要加引号。</p>
+<p>例如，对 <code>app.exe a a a b</code> 执行 <code>RemoveSequence=a a;Occurrences=Last</code> 后，结果是 <code>app.exe a b</code>，即移除了第二和第三个 <code>a</code> 参数。</p>
+<h2 id="_6">变量展开<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>Add、Set 和 With 的载荷会先展开进程环境变量，再展开尚未解析的 Sandboxie 变量，例如 %USER%、%SANDBOX% 和 %SBIEHOME%。<code>Expand=y|n</code> 对每条规则同时控制这两个步骤，默认为 <code>y</code>。用 <code>Expand=n</code> 可以保持输出载荷为字面值。该选项只在 Add、Set、Replace 和 ReplaceSequence 规则上有效；对替换类规则，它控制的是 With，不是模式。取值无效、重复出现，或在其它动作上显式使用，都会使该规则失效。展开后的路径可能含空格，请自行加引号；展开本身不会补引号，也不提供捕获或模板替换。</p>
+<p>如果已有规则在这些载荷中包含字面的百分号定界文本，升级后可能需要加上 <code>Expand=n</code>，因为展开默认已启用。例如，可以在规则里就把路径引起来，使其展开后仍是单个参数：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile "%USERPROFILE%\My Profile"</span>
 </span></code></pre></div>
-<p>Expansion occurs after rule parsing, so commas and semicolons in variable values
-remain payload text, not rule fields. Selectors, matching patterns, conditions,
-IDs, and Before/After anchors are not expanded. Payloads are prepared once and
-shared by API transformation and PEB replay.</p>
-<p>Failed driver-variable queries retain the original token, including unknown
-variables. The first failed status per payload is reported in Resource Access
-Monitor with a literal-fallback outcome, without arguments or expanded values.
-The driver collapses some underlying causes into the same status as unknown
-variables, so these failures cannot be classified more precisely here.</p>
-<p>Identifiable query buffer errors (<code>STATUS_BUFFER_TOO_SMALL</code> or
-<code>STATUS_BUFFER_OVERFLOW</code>) and local capacity/sizing failures discard the entire
-plan before API or PEB publication, not just the affected rule. Existing fatal
-preparation errors also discard the plan. A later fatal error overrides an earlier
-fallback status in that payload's diagnostic. <code>Expand=n</code> bypasses expansion queries
-and expansion-failure diagnostics; payloads without expansion attempts are not logged.</p>
-<p>The compatibility setting CustomChromiumFlags retains its existing literal
-payload behavior.</p>
-<h2 id="other-rule-fields">Other Rule Fields<a class="headerlink" href="#other-rule-fields" title="Permanent link"></a></h2>
+<p>展开发生在规则解析之后，因此变量值里的逗号和分号仍属于载荷文本，不会被当作规则字段。选择器、匹配模式、条件、ID 以及 Before/After 锚点都不做展开。载荷只准备一次，由 API 转换和 PEB 重放共用。</p>
+<p>驱动程序变量查询失败时保留原标记，未知变量也一样。每个载荷中第一次失败的状态会在资源访问监视器中以“字面值回退”的结果报告，其中不含参数或展开后的值。驱动程序会把某些底层原因归并到与未知变量相同的状态，因此这里无法把这些失败区分得更细。</p>
+<p>可识别的查询缓冲区错误（<code>STATUS_BUFFER_TOO_SMALL</code> 或 <code>STATUS_BUFFER_OVERFLOW</code>）以及本地容量／大小计算失败，会在向 API 或 PEB 发布之前丢弃整个计划，而不只是丢弃受影响的那条规则。已有的致命性准备错误同样会丢弃计划。该载荷的诊断中，较晚出现的致命错误会覆盖较早的回退状态。<code>Expand=n</code> 会绕过展开查询和展开失败诊断；没有尝试过展开的载荷不会记录日志。</p>
+<p>兼容设置 CustomChromiumFlags 保持其原有的字面载荷行为。</p>
+<h2 id="_7">其它规则字段<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
-<li><code>If=&lt;pattern&gt;</code>: Apply only when the condition matches. Repeated fields use AND.</li>
-<li><code>Skip=&lt;pattern&gt;</code>: Skip when the condition matches. Repeated fields use OR.</li>
-<li><code>IfArg=&lt;pattern&gt;</code> / <code>SkipArg=&lt;pattern&gt;</code>: Match an argument without interpreting
-  reserved condition names. These still use the rule's Match and CaseSensitive
-  settings; for example, <code>IfArg=Empty</code> matches an argument literally named Empty
-  with the default exact mode.</li>
-<li><code>IfSequence=&lt;sequence&gt;</code> / <code>SkipSequence=&lt;sequence&gt;</code>: Match contiguous decoded
-  arguments together, using the same fragment quoting and matching rules as
-  RemoveSequence. For example, <code>IfSequence=--profile "Work profile"</code> tests the
-  option and its value together.</li>
+<li><code>If=&lt;pattern&gt;</code>：仅在条件匹配时应用。重复出现的字段之间是 AND 关系。</li>
+<li><code>Skip=&lt;pattern&gt;</code>：条件匹配时跳过。重复出现的字段之间是 OR 关系。</li>
+<li><code>IfArg=&lt;pattern&gt;</code> / <code>SkipArg=&lt;pattern&gt;</code>：匹配参数，但不把保留的条件名当作条件解释。它们仍使用该规则的 Match 与 CaseSensitive 设置；例如在默认的精确模式下，<code>IfArg=Empty</code> 匹配的是字面名为 Empty 的参数。</li>
+<li><code>IfSequence=&lt;sequence&gt;</code> / <code>SkipSequence=&lt;sequence&gt;</code>：把连续的已解码参数作为一个整体匹配，片段引号与匹配规则和 RemoveSequence 相同。例如 <code>IfSequence=--profile "Work profile"</code> 会同时检验该选项和它的值。</li>
 </ul>
-<h3 id="argument-state-conditions">Argument-State Conditions<a class="headerlink" href="#argument-state-conditions" title="Permanent link"></a></h3>
-<p>These inspect the argument list selected by <code>ConditionSource</code>, except
-<code>InputArgCount</code>, which always uses the original input.</p>
+<h3 id="_8">参数状态条件<a class="headerlink" href="#_8" title="Permanent link"></a></h3>
+<p>这些条件检视由 <code>ConditionSource</code> 选定的参数列表，但 <code>InputArgCount</code> 例外，它始终基于原始输入。</p>
 <table>
 <thead>
 <tr>
-<th>Condition</th>
-<th>Meaning</th>
+<th>条件</th>
+<th>含义</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Empty</code></td>
-<td>No arguments after the executable name.</td>
+<td>可执行文件名之后没有任何参数。</td>
 </tr>
 <tr>
 <td><code>NotEmpty</code></td>
-<td>At least one argument after the executable name.</td>
+<td>可执行文件名之后至少有一个参数。</td>
 </tr>
 <tr>
 <td><code>ArgCount&gt;=2</code></td>
-<td>The selected argument count satisfies the comparison; this example requires at least two. By default, it counts arguments produced by preceding rules.</td>
+<td>所选参数的个数满足比较；本例要求至少两个。默认统计的是前面规则产生的参数。</td>
 </tr>
 <tr>
 <td><code>InputArgCount&gt;=2</code></td>
-<td>The original argument count, before any rules ran, satisfies the comparison; this example requires at least two.</td>
+<td>任何规则运行之前的原始参数个数满足比较；本例要求至少两个。</td>
 </tr>
 </tbody>
 </table>
-<h3 id="process-state-conditions">Process-State Conditions<a class="headerlink" href="#process-state-conditions" title="Permanent link"></a></h3>
+<h3 id="_9">进程状态条件<a class="headerlink" href="#_9" title="Permanent link"></a></h3>
 <table>
 <thead>
 <tr>
-<th>Condition</th>
-<th>Meaning</th>
-<th>Process flag</th>
+<th>条件</th>
+<th>含义</th>
+<th>进程标志</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Forced</code></td>
-<td>Sandboxie recorded the process as forced into the sandbox by a forcing rule, such as <code>ForceProcess</code>, <code>ForceFolder</code> or <code>ForceChildren</code>.</td>
+<td>Sandboxie 记录该进程是被强制规则（例如 <code>ForceProcess</code>、<code>ForceFolder</code> 或 <code>ForceChildren</code>）强制进沙盒的。</td>
 <td><code>SBIE_FLAG_FORCED_PROCESS</code></td>
 </tr>
 <tr>
 <td><code>ForcedChild</code></td>
-<td>The process carries <code>ForceChildren</code> provenance, including descendants that inherit the flag from their parent.</td>
+<td>该进程带有 <code>ForceChildren</code> 来源标记，包括从父进程继承该标志的后代进程。</td>
 <td><code>SBIE_FLAG_FORCED_CHILD_PROCESS</code></td>
 </tr>
 <tr>
 <td><code>ParentWasStartExe</code></td>
-<td>Its recorded parent was Sandboxie's <code>Start.exe</code>.</td>
+<td>记录的父进程是 Sandboxie 的 <code>Start.exe</code>。</td>
 <td><code>SBIE_FLAG_PARENT_WAS_START_EXE</code></td>
 </tr>
 <tr>
 <td><code>DropRights</code></td>
-<td>Drop-rights mode is enabled for this process. This is distinct from the separate flag indicating that rights were actually dropped.</td>
+<td>该进程启用了放弃权限模式。这与表示权限确实已被放弃的另一个独立标志不同。</td>
 <td><code>SBIE_FLAG_DROP_RIGHTS</code></td>
 </tr>
 <tr>
 <td><code>FakeAdmin</code></td>
-<td>Fake-administrator mode is flagged; this does not test actual administrator privileges.</td>
+<td>已标记为伪管理员模式；这并不检验实际是否具备管理员权限。</td>
 <td><code>SBIE_FLAG_FAKE_ADMIN</code></td>
 </tr>
 <tr>
 <td><code>OpenAllWinClass</code></td>
-<td>The broad all-window-classes-open flag is set. A specific window-class exception alone does not satisfy this condition.</td>
+<td>已设置宽泛的“所有窗口类全开放”标志。仅有一个特定的窗口类例外并不满足该条件。</td>
 <td><code>SBIE_FLAG_OPEN_ALL_WIN_CLASS</code></td>
 </tr>
 <tr>
 <td><code>AppCompartment</code></td>
-<td>Application Compartment / <code>NoSecurityIsolation</code> mode is flagged.</td>
+<td>已标记为应用隔间 / <code>NoSecurityIsolation</code> 模式。</td>
 <td><code>SBIE_FLAG_APP_COMPARTMENT</code></td>
 </tr>
 <tr>
 <td><code>ProcessInAppPkg</code></td>
-<td>Sandboxie detected the process as being in an app package. This is separate from <code>AppCompartment</code> mode.</td>
+<td>Sandboxie 检测到该进程位于某个应用包中。这与 <code>AppCompartment</code> 模式是两回事。</td>
 <td><code>SBIE_FLAG_PROCESS_IN_APP_PKG</code></td>
 </tr>
 <tr>
 <td><code>PCA</code></td>
-<td>The Program Compatibility Assistant job flag is set, not merely a general compatibility-mode setting. The process may be restarted outside that job.</td>
+<td>已设置程序兼容性助手作业标志，而不是泛指某种兼容模式设置。该进程可能在该作业之外被重启。</td>
 <td><code>SBIE_FLAG_PROCESS_IN_PCA_JOB</code></td>
 </tr>
 </tbody>
 </table>
-<p>These conditions test the process flags queried at DLL initialization; they do
-not change sandbox settings or process privileges. All named conditions work
-with both <code>If=</code> and <code>Skip=</code> and their names are case-insensitive. They are
-reserved names, evaluated before argument matching.</p>
-<p>For example, <code>CustomProcessCommandLine=app.exe,Add=--restricted;If=DropRights</code>
-adds an argument only when <code>SBIE_FLAG_DROP_RIGHTS</code> is set.
-<code>CustomProcessCommandLine=app.exe,Add=--safe-mode;Skip=AppCompartment</code>
-skips the rule when <code>SBIE_FLAG_APP_COMPARTMENT</code> is set.</p>
-<h3 id="combining-conditions">Combining Conditions<a class="headerlink" href="#combining-conditions" title="Permanent link"></a></h3>
-<p>All positive spellings (<code>If</code>, <code>IfArg</code>, <code>IfSequence</code>) share an eight-condition
-limit and use AND. All skip spellings share another eight-condition limit and
-use OR. Preparing a condition must succeed: an allocation or pattern-preparation
-failure discards the private plan rather than being treated as a nonmatch.</p>
+<p>这些条件检验的是 DLL 初始化时查询到的进程标志；它们不会改变沙盒设置或进程权限。所有具名条件都能配合 <code>If=</code> 和 <code>Skip=</code> 使用，名称不区分大小写。它们是保留名称，在参数匹配之前评估。</p>
+<p>例如，<code>CustomProcessCommandLine=app.exe,Add=--restricted;If=DropRights</code> 只在设置了 <code>SBIE_FLAG_DROP_RIGHTS</code> 时才追加参数。<code>CustomProcessCommandLine=app.exe,Add=--safe-mode;Skip=AppCompartment</code> 在设置了 <code>SBIE_FLAG_APP_COMPARTMENT</code> 时跳过该规则。</p>
+<h3 id="_10">组合条件<a class="headerlink" href="#_10" title="Permanent link"></a></h3>
+<p>所有肯定式写法（<code>If</code>、<code>IfArg</code>、<code>IfSequence</code>）共用八个条件的上限，彼此为 AND 关系。所有跳过式写法共用另一个八个条件的上限，彼此为 OR 关系。条件准备必须成功：分配失败或模式准备失败会丢弃整个私有计划，而不是当作不匹配处理。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--restricted</span><span class="c1">;If=Forced;If=DropRights;Skip=AppCompartment</span>
 </span></code></pre></div>
-<p>This requires both <code>Forced</code> and <code>DropRights</code> and skips the rule when <code>AppCompartment</code>
-is true. Conditions inspect state; they do not enable those modes.</p>
-<p><code>Id:&lt;name&gt;</code> is a separate applied-rule predicate, not a process-state flag.
-See <a href="#applied-id-conditions">Applied-ID Conditions</a>.</p>
-<h3 id="condition-source-and-matching">Condition Source and Matching<a class="headerlink" href="#condition-source-and-matching" title="Permanent link"></a></h3>
-<p><code>ConditionSource=Current</code> is the default. <code>ConditionSource=Input</code> evaluates
-argument-based conditions against the immutable argument list from before any
-rules ran. This includes argument/sequence matches, Empty, NotEmpty and ArgCount.
-InputArgCount always refers to the original count; process-flag and applied-ID
-conditions do not depend on ConditionSource. Actions always modify the current argument list.
-For example, a later rule can test an input argument that an earlier rule removed.</p>
-<p>The count excludes the executable token. Comparisons support <code>=</code>, <code>&lt;</code>, <code>&lt;=</code>,
-<code>&gt;</code>, and <code>&gt;=</code>.</p>
-<p><code>Match=Exact</code> is the default. <code>Match=Pattern</code> uses the common Sandboxie pattern
-engine. <code>Match=Text</code> matches text within one decoded argument. Argument matching
-is case-sensitive by default; use <code>CaseSensitive=n</code> for case-insensitive matching.</p>
-<p>Use <code>;;</code> when an action or condition needs a literal semicolon.</p>
-<h2 id="identity-and-ordering">Identity and Ordering<a class="headerlink" href="#identity-and-ordering" title="Permanent link"></a></h2>
+<p>这要求同时满足 <code>Forced</code> 和 <code>DropRights</code>，并在 <code>AppCompartment</code> 为真时跳过该规则。条件只是检视状态，并不会去启用这些模式。</p>
+<p><code>Id:&lt;name&gt;</code> 是另一种针对“已应用规则”的谓词，不是进程状态标志。参见<a href="#applied-id-conditions">已应用 ID 条件</a>。</p>
+<h3 id="_11">条件来源与匹配<a class="headerlink" href="#_11" title="Permanent link"></a></h3>
+<p><code>ConditionSource=Current</code> 是默认值。<code>ConditionSource=Input</code> 让基于参数的条件针对任何规则运行之前的不可变参数列表求值，包括参数／序列匹配、Empty、NotEmpty 和 ArgCount。InputArgCount 始终指原始个数；进程标志条件和已应用 ID 条件不受 ConditionSource 影响。动作则始终修改当前参数列表。例如，靠后的规则可以检验某个已被前面规则移除的输入参数。</p>
+<p>计数不包含可执行文件标记。比较支持 <code>=</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>&gt;</code> 和 <code>&gt;=</code>。</p>
+<p><code>Match=Exact</code> 是默认值。<code>Match=Pattern</code> 使用 Sandboxie 通用的模式引擎。<code>Match=Text</code> 在单个已解码参数内部做文本匹配。参数匹配默认区分大小写；需要不区分大小写时使用 <code>CaseSensitive=n</code>。</p>
+<p>当动作或条件需要字面分号时，请写 <code>;;</code>。</p>
+<h2 id="_12">标识与顺序<a class="headerlink" href="#_12" title="Permanent link"></a></h2>
 <ul>
-<li><code>Id=&lt;name&gt;</code> gives a rule a case-insensitive identity.</li>
-<li>A more local sandbox rule with the same ID replaces an inherited rule.</li>
-<li><code>Disabled=y</code> with an ID suppresses the inherited rule.</li>
-<li><code>Order=0..9999</code> explicitly positions the rule.</li>
-<li><code>Stop=y</code> stops later rules after this rule successfully applies.</li>
+<li><code>Id=&lt;name&gt;</code> 给规则一个不区分大小写的标识。</li>
+<li>同一 ID 下，位置更靠近的沙盒规则会替换继承来的规则。</li>
+<li>带 ID 的 <code>Disabled=y</code> 会抑制继承来的规则。</li>
+<li><code>Order=0..9999</code> 显式指定规则位置。</li>
+<li><code>Stop=y</code> 在该规则成功应用后停止后续规则。</li>
 </ul>
-<p>Default orders are Clear/Set 100, Remove/RemoveSequence 200, Replace/ReplaceSequence 300, and Add 400.
-Rules with the same order retain their effective configuration sequence.</p>
-<h2 id="applied-id-conditions">Applied-ID Conditions<a class="headerlink" href="#applied-id-conditions" title="Permanent link"></a></h2>
-<p><code>If=Id:SomeID</code> is true only after an earlier effective rule with that ID has
-successfully reported its action applied. <code>Skip=Id:SomeID</code> suppresses the current
-rule after that same result. References compare IDs exactly and case-insensitively,
-independently of Match, CaseSensitive and ConditionSource.</p>
+<p>默认顺序为 Clear/Set 100、Remove/RemoveSequence 200、Replace/ReplaceSequence 300、Add 400。顺序相同的规则保持其在有效配置中的先后次序。</p>
+<div id="applied-id-conditions"></div>
+
+<h2 id="id">已应用 ID 条件<a class="headerlink" href="#id" title="Permanent link"></a></h2>
+<p>只有当此前某条有效的同 ID 规则成功报告其动作已应用之后，<code>If=Id:SomeID</code> 才为真。<code>Skip=Id:SomeID</code> 则在同一结果出现后抑制当前规则。引用的 ID 按精确、不区分大小写的方式比较，与 Match、CaseSensitive 和 ConditionSource 都无关。</p>
 <ul>
-<li>Missing, disabled, condition-skipped and not-yet-executed IDs are false.</li>
-<li>No-match removal/replacement and duplicate-skipped Add do not activate a gate.</li>
-<li>Applied does not mean a net text change: Clear/Set and a matching same-value
-  Replace retain their existing successful-action reporting.</li>
-<li>Rules run once by Order, then effective configuration order for ties.
-  References never reorder, defer or rerun rules. A reference to a later rule is
-  false; therefore a Skip referring to that later rule does not suppress anything.</li>
-<li>Give the gate a lower Order when default action ordering would place a child
-  first. Defaults already place Remove before Add, but Add before Remove needs
-  an explicit override. Across inherited/template rules, explicit orders make
-  the dependency unambiguous.</li>
-<li>Children keep their own IDs or no IDs. Repeating the gate ID would invoke
-  override handling, not create group membership.</li>
-<li>Stop=y still stops all subsequent rules, including dependent children.</li>
-<li>The Id: prefix is reserved in generic If/Skip conditions. To match an argument
-  literally named Id:SomeID, use <code>IfArg=Id:SomeID</code> / <code>SkipArg=Id:SomeID</code>.</li>
+<li>缺失的、已禁用的、因条件被跳过以及尚未执行的 ID 都为假。</li>
+<li>未匹配到内容的移除／替换，以及因重复被跳过的 Add，都不会激活闸门。</li>
+<li>“已应用”不等于文本发生了净变化：Clear/Set 以及匹配到相同值的 Replace 仍按其既有的成功动作报告规则处理。</li>
+<li>规则先按 Order 执行，顺序相同者再按有效配置次序。引用关系从不会让规则重排、延后或重跑。引用靠后的规则恒为假；因此指向该靠后规则的 Skip 什么也不会抑制。</li>
+<li>如果默认的动作顺序会把子规则排到前面，就给闸门设一个更小的 Order。默认顺序已经让 Remove 排在 Add 之前，但要让 Add 排在 Remove 之前就需要显式覆盖。在继承／模板规则之间，显式的 Order 能让依赖关系不含歧义。</li>
+<li>子规则保留自己的 ID，或干脆没有 ID。重复写闸门 ID 会触发覆盖处理，而不是建立组成员关系。</li>
+<li><code>Stop=y</code> 依然会停止所有后续规则，包括依赖它的子规则。</li>
+<li><code>Id:</code> 前缀在通用的 If/Skip 条件中是保留的。要匹配一个字面名为 Id:SomeID 的参数，请使用 <code>IfArg=Id:SomeID</code> / <code>SkipArg=Id:SomeID</code>。</li>
 </ul>
-<p>For example, the first rule consumes an input marker and activates two children;
-when the marker is absent, only the alternative Add runs:</p>
+<p>例如，第一条规则消耗掉一个输入标记并激活两个子规则；标记不存在时，只运行备用的 Add：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=SafeProfile</span><span class="c1">;Order=100;Remove=--safe-profile</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Order=200</span><span class="c1">;Add=--disable-plugins;If=Id:SafeProfile</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Order=200</span><span class="c1">;Add=--verbose;If=Id:SafeProfile</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--normal-mode</span><span class="c1">;Skip=Id:SafeProfile</span>
 </span></code></pre></div>
-<p>These results are local to the current transformation. If a later action or
-publication fails, the entire plan, including its internal gate results, is
-discarded; no applied state is carried into another process or transformation.</p>
-<h2 id="peb-publication">PEB Publication<a class="headerlink" href="#peb-publication" title="Permanent link"></a></h2>
-<p><code>UpdatePEB=y|n|KeepOriginal</code> controls each rule's contribution to the PEB command
-line. The default is <code>y</code>:</p>
+<p>这些结果只对当前这次转换有效。如果后续动作或发布失败，整个计划连同其内部闸门结果都会被丢弃；已应用状态不会带到另一个进程或另一次转换中。</p>
+<h2 id="peb">PEB 发布<a class="headerlink" href="#peb" title="Permanent link"></a></h2>
+<p><code>UpdatePEB=y|n|KeepOriginal</code> 控制每条规则对 PEB 命令行的贡献。默认为 <code>y</code>：</p>
 <table>
 <thead>
 <tr>
-<th>Value</th>
-<th>Effect when the rule's action applies</th>
+<th>取值</th>
+<th>该规则动作应用时的效果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>y</code></td>
-<td>Include the action in the PEB result.</td>
+<td>把该动作计入 PEB 结果。</td>
 </tr>
 <tr>
 <td><code>n</code></td>
-<td>Omit the action from the PEB result, but retain it in the API result.</td>
+<td>该动作不计入 PEB 结果，但保留在 API 结果中。</td>
 </tr>
 <tr>
 <td><code>KeepOriginal</code></td>
-<td>Preserve the entire original PEB command line, overriding all other rules' PEB modes.</td>
+<td>保留原始 PEB 命令行，覆盖其它所有规则的 PEB 模式。</td>
 </tr>
 </tbody>
 </table>
-<p><code>GetCommandLineW</code> and <code>GetCommandLineA</code> still expose the full transformed result.
-Conditions, <code>ConditionSource=Current|Input</code>, applied-ID gates, ordering and <code>Stop</code>
-are evaluated once using that full state, including actions marked <code>n</code>.
-Skipped, disabled and duplicate-skipped rules do not affect PEB publication.</p>
-<p>When an applied rule uses <code>n</code>, the PEB result starts from the original arguments
-and replays only applied <code>y</code> actions in order. Each action rematches against
-that independent state; conditions and ID gates are not re-evaluated. For
-example, a replacement targeting an argument introduced only by an <code>n</code> action
-will not find that argument in the PEB result.</p>
+<p><code>GetCommandLineW</code> 和 <code>GetCommandLineA</code> 仍会暴露完整的转换结果。条件、<code>ConditionSource=Current|Input</code>、已应用 ID 闸门、顺序和 <code>Stop</code> 都基于这份完整状态统一评估一次，其中包括标记为 <code>n</code> 的动作。被跳过、被禁用以及因重复被跳过的规则不影响 PEB 发布。</p>
+<p>当某条已应用的规则使用 <code>n</code> 时，PEB 结果从原始参数出发，只按顺序重放已应用的 <code>y</code> 动作。每个动作针对这份独立的状态重新匹配；条件和 ID 闸门不会重新评估。例如，如果某个替换针对的是仅由某条 <code>n</code> 动作引入的参数，那么它在 PEB 结果中找不到该参数。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--api-only</span><span class="c1">;UpdatePEB=n</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--visible</span>
 </span></code></pre></div>
-<p>The API result contains both added arguments; the PEB result contains only
-<code>--visible</code>. With <code>UpdatePEB=KeepOriginal</code> on either applied rule, the PEB retains
-the original command line instead. An action can apply without a net text
-change, so such a rule can still control publication. If preparing either
-result fails, neither result is published.</p>
-<p><code>CustomChromiumFlags</code> actions retain their existing behavior and participate in
-PEB publication with the default <code>y</code> mode.</p>
-<h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link"></a></h2>
+<p>API 结果包含两个追加的参数；PEB 结果只有 <code>--visible</code>。如果任一已应用规则设置了 <code>UpdatePEB=KeepOriginal</code>，PEB 则改为保留原始命令行。动作可能在不产生净文本变化的情况下“应用”，所以这样的规则依然能左右发布结果。只要两个结果中有任何一个准备失败，两个都不会发布。</p>
+<p><code>CustomChromiumFlags</code> 的动作保持其既有行为，并以默认的 <code>y</code> 模式参与 PEB 发布。</p>
+<h2 id="_13">说明<a class="headerlink" href="#_13" title="Permanent link"></a></h2>
 <ul>
-<li>All effective sandbox, template, and global rules are collected before execution.</li>
-<li>Conditions inspect the command line produced by earlier ordered rules unless ConditionSource=Input is selected.</li>
-<li>Invalid rules are ignored without partially modifying the command line.</li>
-<li>The final command line is published only after the complete plan succeeds.</li>
-<li><code>CustomChromiumFlags</code> uses the same transformation path.</li>
+<li>所有有效的沙盒、模板和全局规则都会在执行前收集完毕。</li>
+<li>除非选择 ConditionSource=Input，条件检视的是按顺序执行前面规则之后产生的命令行。</li>
+<li>无效规则会被忽略，不会导致命令行被部分修改。</li>
+<li>只有整个计划成功，才会发布最终命令行。</li>
+<li><code>CustomChromiumFlags</code> 使用同一套转换路径。</li>
 </ul>
-<h2 id="limits-and-diagnostics">Limits and Diagnostics<a class="headerlink" href="#limits-and-diagnostics" title="Permanent link"></a></h2>
+<h2 id="_14">限制与诊断<a class="headerlink" href="#_14" title="Permanent link"></a></h2>
 <ul>
-<li>Up to 128 valid selector-matching rules are retained, including generated
-  compatibility rules, before ID overrides are resolved. Later matching rules
-  are ignored at the limit; rules for unrelated images do not consume slots.</li>
-<li>Positive and skip conditions have separate eight-condition limits, shared across
-  the generic, argument-only and sequence spellings.</li>
-<li>A parsed command line or argument fragment supports up to 512 tokens,
-  including its executable token (or the internal fragment placeholder).</li>
-<li>Explicit options on enabled rules must be valid for the action, even at defaults:
-  <code>Occurrences</code> is only for removal/replacement actions; <code>Duplicate</code> is only for Add.</li>
-<li>With Resource Access Monitor active and process monitoring enabled,
-  reason-only <code>CustomProcessCommandLine:</code> trace messages report invalid or
-  oversized rules, relevant-rule overflow, token limits and discarded plans.
-  They contain no rule text or argument values and are not persistent popup logs.</li>
-<li>Invalid or oversized individual rules are ignored. Preparation, action or
-  publication failure discards the private plan and keeps the original command
-  line. This includes argument-pattern preparation failures during actions,
-  not just during conditions. Ordinary no-match and unchanged results are not
-  reported as failures.</li>
-<li>If Add would insert inside an unterminated quoted argument, the entire plan
-  is discarded and the original command line is kept. This applies to appending
-  at the end or after that argument; no closing quote is synthesized.</li>
+<li>在解析 ID 覆盖之前，最多保留 128 条有效的选择器匹配规则，包括生成的兼容规则。达到上限后，后出现的匹配规则会被忽略；与无关映像的规则不占用名额。</li>
+<li>肯定式条件和跳过式条件各有八个条件的上限，通用写法、仅参数写法和序列写法共同占用。</li>
+<li>一条解析后的命令行或参数片段最多支持 512 个词元，其中包括其可执行文件标记（或内部片段占位符）。</li>
+<li>启用规则上显式写出的选项必须对该动作有效，即便写的都是默认值：<code>Occurrences</code> 只用于移除／替换类动作；<code>Duplicate</code> 只用于 Add。</li>
+<li>在资源访问监视器已启用且进程监控开启时，只含原因的 <code>CustomProcessCommandLine:</code> 跟踪消息会报告无效或超长的规则、相关规则溢出、词元上限以及被丢弃的计划。这些消息不含规则文本或参数值，也不是持久化的弹窗日志。</li>
+<li>无效或超长的单条规则会被忽略。准备、动作或发布失败会丢弃私有计划并保留原命令行。这也包括动作期间（而不只是条件期间）的参数模式准备失败。普通的未匹配和结果无变化都不算失败。</li>
+<li>如果 Add 会插入到某个未闭合的引号参数内部，整个计划会被丢弃并保留原命令行。追加到末尾或追加到该参数之后的场景同样如此；不会自动补上闭合引号。</li>
 </ul>
-<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link"></a></h2>
+<h2 id="_15">示例<a class="headerlink" href="#_15" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;Special:Chrome&gt;,Add=--disable-background-networking</span><span class="c1">;Skip=--type=*;Match=Pattern</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Clear=Arguments</span><span class="c1">;Skip=InputArgCount&gt;8</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">ping.exe,RemoveSequence=-w *</span><span class="c1">;Match=Pattern</span>
@@ -8286,7 +8185,7 @@ PEB publication with the default <code>y</code> mode.</p>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Replace=--mode=old</span><span class="c1">;With=--mode=new</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--verbose</span><span class="c1">;Occurrences=Last</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,ReplaceSequence=--profile old</span><span class="c1">;With=--profile new;Occurrences=Last</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--work</span><span class="c1">;IfSequence=--profile "Work profile"</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--work</span><span class="c1">;IfSequence=--profile "Work Profile"</span>
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--literal</span><span class="c1">;IfArg=Empty</span>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--role=worker</span>
 </span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--worker-mode</span><span class="c1">;IfArg=--role=worker;ConditionSource=Input</span>
@@ -8301,9 +8200,6 @@ PEB publication with the default <code>y</code> mode.</p>
 
 
 
-
-  
-  
 
 
 

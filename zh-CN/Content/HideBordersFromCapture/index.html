@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="HideBordersFromCapture is a sandbox setting in Sandboxie Ini available since Sandboxie Plus 1.17.3.">
+        <meta name="description" content="HideBordersFromCapture 是 Sandboxie Ini 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,59 +7948,59 @@
 
 
 <h1 id="hidebordersfromcapture">HideBordersFromCapture<a class="headerlink" href="#hidebordersfromcapture" title="Permanent link"></a></h1>
-<p><em>HideBordersFromCapture</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since Sandboxie Plus 1.17.3.</p>
+<p><em>HideBordersFromCapture</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">HideBordersFromCapture</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>This setting applies to Sandboxie Plus's visual border overlay, not to the sandboxed application's content. Enabling it does not make the application's own window uncapturable.</p>
-<h2 id="capture-behavior">Capture behavior<a class="headerlink" href="#capture-behavior" title="Permanent link"></a></h2>
-<p>Sandboxie Plus (SandMan) applies Windows display affinity to the separate window used for the colored border and sandbox name or alias label. When <em>HideBordersFromCapture</em> is enabled, SandMan first requests <code>WDA_EXCLUDEFROMCAPTURE</code>. If Windows rejects that request, it falls back to <code>WDA_MONITOR</code>. When the setting is disabled, the overlay uses <code>WDA_NONE</code>.</p>
-<p><code>WDA_EXCLUDEFROMCAPTURE</code> asks compatible Windows capture paths to omit the overlay window and is supported starting with Windows 10 version 2004. On earlier Windows versions, Microsoft documents this value as behaving like <code>WDA_MONITOR</code>. The <code>WDA_MONITOR</code> fallback keeps the overlay visible on a monitor but may show it as blank elsewhere, while <code>WDA_NONE</code> applies no display-affinity restriction. Compatible OS-managed capture paths normally omit or blank the Sandboxie border overlay, but compatibility with every capture or recording tool is not guaranteed.</p>
-<p>Because the colored frame and label share the same overlay, the display-affinity setting applies to both. The sandboxed application's content remains capturable unless another independent setting affects it.</p>
-<p>Windows display affinity is not a DRM mechanism or security boundary. This option is intended to keep Sandboxie's visual border and label out of compatible screenshots or screen recordings; it does not provide screenshot protection for the sandboxed application.</p>
-<p>For the Windows API semantics and limitations, see Microsoft's <a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity"><code>SetWindowDisplayAffinity</code> documentation</a>.</p>
-<h2 id="default-and-configuration-scope">Default and configuration scope<a class="headerlink" href="#default-and-configuration-scope" title="Permanent link"></a></h2>
-<p>The metadata default for <em>HideBordersFromCapture</em> is disabled. An explicit per-box value takes precedence, followed by an explicit global value. If neither value exists, SandMan uses the box-local <em>CoverBoxedWindows</em> value as the fallback. With neither setting enabled in the box, the effective behavior is off.</p>
-<p>This fallback is specifically to the box-local <em>CoverBoxedWindows</em> value; it does not use template or global inheritance of that setting. There is no documented per-program syntax for <em>HideBordersFromCapture</em>.</p>
-<h2 id="runtime-behavior">Runtime behavior<a class="headerlink" href="#runtime-behavior" title="Permanent link"></a></h2>
-<p>Existing SandMan border overlays can have their display-affinity state updated dynamically, and the border subsystem refreshes existing overlays. Restarting the sandboxed application is normally unnecessary.</p>
-<p>In the current SandMan layout, open <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> and find <strong>Screen capture</strong> under <strong>Visibility</strong>:</p>
+<p>这项设置针对的是 Sandboxie Plus 的可视边框叠加层，而不是沙盒化应用的内容。启用它并不会让应用自己的窗口变得无法被截取。</p>
+<h2 id="_1">截取行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie Plus（SandMan）会为绘制彩色边框和沙盒名／别名标签的那个独立窗口设置 Windows 显示亲和性。启用 <em>HideBordersFromCapture</em> 时，SandMan 先请求 <code>WDA_EXCLUDEFROMCAPTURE</code>；如果 Windows 拒绝该请求，就回退到 <code>WDA_MONITOR</code>。关闭该设置时，叠加层使用 <code>WDA_NONE</code>。</p>
+<p><code>WDA_EXCLUDEFROMCAPTURE</code> 会要求兼容的 Windows 截取路径略过该叠加层窗口，从 Windows 10 版本 2004 起受支持。在更早的 Windows 版本上，微软文档说明该值的行为等同于 <code>WDA_MONITOR</code>。<code>WDA_MONITOR</code> 回退能让叠加层在显示器上可见，但在别处可能显示为空白；<code>WDA_NONE</code> 则不加任何显示亲和性限制。兼容的操作系统级截取路径通常会略过或抹掉 Sandboxie 边框叠加层，但并不保证与每一种截取或录屏工具都兼容。</p>
+<p>由于彩色边框和标签共用同一个叠加层，显示亲和性设置对两者同时生效。除非另有独立设置干预，沙盒化应用的内容仍然可以被截取。</p>
+<p>Windows 显示亲和性不是 DRM 机制，也不是安全边界。这个选项的用意是让 Sandboxie 的可视边框和标签不出现在兼容的截图或录屏中；它并不为沙盒化应用提供截图防护。</p>
+<p>Windows API 的语义与限制参见微软的 <a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity"><code>SetWindowDisplayAffinity</code> 文档</a>。</p>
+<h2 id="_2">默认值与配置范围<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><em>HideBordersFromCapture</em> 的元数据默认值是关闭。显式的逐沙盒值优先，其次是显式的全局值。如果两者都不存在，SandMan 使用沙盒本地的 <em>CoverBoxedWindows</em> 值作为回退。如果沙盒内两项设置都未启用，实际行为就是关闭。</p>
+<p>这个回退专门指向沙盒本地的 <em>CoverBoxedWindows</em> 值，不会使用该设置经由模板或全局继承来的值。<em>HideBordersFromCapture</em> 没有公开的逐程序语法。</p>
+<h2 id="_3">运行时行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>已有的 SandMan 边框叠加层可以动态更新显示亲和性状态，边框子系统也会刷新已有的叠加层。通常不需要重启沙盒化应用。</p>
+<p>在当前 SandMan 布局中，请打开 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong>，在 <strong>可见性（Visibility）</strong> 下找到 <strong>屏幕捕获（Screen capture）</strong>：</p>
 <table>
 <thead>
 <tr>
-<th>Choice</th>
-<th>Configuration when applied</th>
+<th>选项</th>
+<th>应用后对应的配置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Use inherited/automatic setting</strong></td>
-<td>Removes the direct sandbox override when selected instead of an explicit value; the global value or automatic fallback described above applies.</td>
+<td><strong>使用继承/自动设置（Use inherited/automatic setting）</strong></td>
+<td>选择该项而非某个显式值时，会移除沙盒上的直接覆盖；此时应用全局值或上文所述的自动回退。</td>
 </tr>
 <tr>
-<td><strong>Hide border and label from capture</strong></td>
-<td>Writes <code>HideBordersFromCapture=y</code>.</td>
+<td><strong>从捕获中隐藏边框与标签（Hide border and label from capture）</strong></td>
+<td>写入 <code>HideBordersFromCapture=y</code>。</td>
 </tr>
 <tr>
-<td><strong>Include border and label in capture</strong></td>
-<td>Writes <code>HideBordersFromCapture=n</code>.</td>
+<td><strong>在捕获中包含边框与标签（Include border and label in capture）</strong></td>
+<td>写入 <code>HideBordersFromCapture=n</code>。</td>
 </tr>
 </tbody>
 </table>
-<p>The selector is disabled when the border mode is <strong>Border disabled</strong>. It controls only SandMan's overlay, not capture protection for the application itself.</p>
+<p>当边框模式为 <strong>边框已禁用（Border disabled）</strong> 时，该选择器被禁用。它只控制 SandMan 的叠加层，不控制对应用程序自身的截图防护。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Older SandMan layouts keep border controls under <strong>General Options &gt; Box Options &gt; Appearance</strong> and may not expose this selector. If it is absent, configure <code>HideBordersFromCapture</code> in the INI file.</p>
+<p>旧版 SandMan 布局把边框控件放在 <strong>常规选项 &gt; 沙盒选项 &gt; 外观（Appearance）</strong> 下，可能不提供这个选择器。如果没有，请直接在 INI 文件中配置 <code>HideBordersFromCapture</code>。</p>
 </div>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
-<li><a href="../BorderColor/">Border Color</a> controls whether and how the visual border is displayed.</li>
-<li><a href="../CoverBoxedWindows/">Cover Boxed Windows</a> concerns capture and display-affinity behavior of sandboxed application windows, while <em>HideBordersFromCapture</em> concerns SandMan's border and label overlay. The two settings do not have identical fallback or inheritance semantics.</li>
-<li><a href="../BlockScreenCapture/">Block Screen Capture</a> independently controls capture operations initiated by sandboxed processes. It does not control whether SandMan's overlay appears in compatible host-side capture paths.</li>
+<li><a href="../BorderColor/">边框颜色</a>控制可视边框是否显示以及如何显示。</li>
+<li><a href="../CoverBoxedWindows/">覆盖沙盒窗口</a>针对的是沙盒化应用窗口的截取与显示亲和性行为，而 <em>HideBordersFromCapture</em> 针对的是 SandMan 的边框与标签叠加层。两者的回退和继承语义并不相同。</li>
+<li><a href="../BlockScreenCapture/">阻止屏幕截图</a>独立控制沙盒化进程发起的截取操作，它不决定 SandMan 的叠加层是否会出现在兼容的宿主侧截取路径中。</li>
 </ul>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>HideBordersFromCapture</em> was introduced in Sandboxie Plus 1.17.3 to separate border-overlay capture behavior from the broader <em>CoverBoxedWindows</em> behavior. Its explicit metadata default remains disabled, subject to the runtime fallback described above.</p>
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p><em>HideBordersFromCapture</em> 在 Sandboxie Plus 1.17.3 中引入，目的是把边框叠加层的截取行为从范围更广的 <em>CoverBoxedWindows</em> 行为中分离出来。它的显式元数据默认值仍为关闭，并受上文所述运行时回退的影响。</p>
 
 
 

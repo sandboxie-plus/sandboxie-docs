@@ -1463,7 +1463,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7801,7 +7801,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7950,7 +7950,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8083,20 +8083,24 @@
 </span></code></pre></div>
 <p>直接使用图片时走 Qt 的图片处理，支持的格式取决于该构建中可用的图片支持。<code>BoxIcon</code> 会用在 SandMan 的主沙盒列表/树、在沙盒中运行时的沙盒选择器、沙盒选项预览，以及系统托盘的沙盒列表/菜单中，具体受相关图标显示偏好约束。</p>
 <p>自定义图标、按颜色生成的图标、沙盒类型图标与状态叠加层是彼此独立的展示层。如果自定义图标无法加载，回退行为会因界面位置而异。托盘在回退到常规的颜色/类型图标之前，会先尝试非内置 <code>DblClickAction</code> 的目标图标；主沙盒树不使用同样的回退。图标选择不会改变沙盒类型、安全预设或运行时执行策略。</p>
-<p>在 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒选项 &gt; 外观</strong> 下，打开颜色按钮的菜单并选择 <strong>自定义图标</strong>。图标选择器把 Windows 资源选择结果存为 <code>path,index</code>，它不是一个专门的图片路径编辑器。颜色重置控件重置的是颜色，不是 <code>BoxIcon</code>。</p>
+<p>在 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong> 下，打开颜色按钮的菜单并选择 <strong>自定义图标（Custom icon）</strong>。图标选择器把 Windows 资源选择结果存为 <code>path,index</code>，它不是一个专门的图片路径编辑器。颜色重置控件重置的是颜色，不是 <code>BoxIcon</code>。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>旧版 SandMan 布局把颜色控件放在 <strong>常规选项 &gt; 沙盒选项 &gt; 外观（Appearance）</strong> 下。该独立选项卡的布局参见<a href="../BorderColor/#sandman-interface">边框颜色</a>。</p>
+</div>
 <h2 id="_3">保留自定义颜色<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[ExampleBox]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">CustomColor</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
 <p><code>CustomColor</code> 不定义颜色。实际颜色仍然保存在 <a href="../BorderColor/"><code>BorderColor</code></a> 中。<code>CustomColor=y</code> 告诉 SandMan 在更改 <strong>沙盒类型预设配置</strong> 时保留该颜色。没有这个标志时，更改预设可能套用新选中预设的颜色。即使没有这个标志，自定义的 <code>BorderColor</code> 仍然可用；这个标志管的是切换预设时的保留行为。</p>
 <p>此设置不会启用边框、不含 RGB 值，也不控制边框宽度或透明度。它同样不会保留旧的安全/隔离预设：即使颜色被保留，更改 <strong>沙盒类型预设配置</strong> 仍会更改适用的预设控件。</p>
-<p>没有名为 <code>CustomColor</code> 的复选框。<strong>沙盒选项 &gt; 常规选项 &gt; 沙盒选项 &gt; 外观</strong> 下的颜色控件管理它的状态。选择或调整自定义颜色并在应用后，会记录 <code>CustomColor=y</code>；重置为预设颜色并在应用后，会移除该标志。没有直接值时，读取方的回退处于禁用状态。</p>
+<p>没有名为 <code>CustomColor</code> 的复选框。<strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong> 下的边框颜色控件通过颜色按钮的菜单管理它的状态。选择或调整自定义颜色并在应用后，会记录 <code>CustomColor=y</code>；重置为预设颜色并在应用后，会移除该标志。没有直接值时，读取方的回退处于禁用状态。</p>
 <h2 id="_4">双击动作<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p><code>DblClickAction</code> 选择在沙盒上发生适用的双击时执行的动作：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[ExampleBox]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">DblClickAction</span><span class="o">=</span><span class="s">!browse</span>
 </span></code></pre></div>
-<p>在 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒选项 &gt; 双击动作：</strong> 下，可编辑的选择器提供：</p>
+<p>在 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒选项</strong> 中 <strong>双击动作：</strong> 选择器旁边，可编辑的选择器提供：</p>
 <table>
 <thead>
 <tr>
@@ -8141,7 +8145,7 @@
 </span></code></pre></div>
 <p><code>PinToTray</code> 把沙盒标记为固定，供 SandMan 的托盘列表过滤器使用。没有直接值时，它的读取方与复选框都回退为未固定。它不会为该沙盒额外创建一个通知区域图标。</p>
 <p>复选框位于 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒选项</strong>，标签为 <strong>固定住此沙盒，以便总是在系统托盘列表显示</strong>。勾选会写入直接的 <code>PinToTray=y</code>；取消勾选通常会移除该直接标量值。它不会显示继承来的模板/全局值。</p>
-<p>SandMan 的偏好项 <code>Options/SysTrayFilter</code> 在 <strong>全局设置 &gt; 系统集成 &gt; 任务栏托盘 &gt; 沙盒列表显示：</strong> 下配置。它是管理器偏好，不是由这些沙盒读取方继承的 <code>GlobalSettings</code> 值。其缺值回退为 <strong>所有沙盒</strong>。</p>
+<p>SandMan 的偏好项 <code>Options/SysTrayFilter</code> 在 <strong>全局设置 &gt; 系统集成 &gt; 系统托盘 &gt; 沙盒列表显示：（Show boxes in tray list:）</strong> 下配置。它是管理器偏好，不是由这些沙盒读取方继承的 <code>GlobalSettings</code> 值。其缺值回退为 <strong>所有沙盒（All Boxes）</strong>。</p>
 <table>
 <thead>
 <tr>

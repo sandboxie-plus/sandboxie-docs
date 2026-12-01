@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus can connect a local AI agent to SandMan to help diagnose sandbox problems. A paired agent can inspect sandbox settings, running processes, and recent Sandboxie messages. Start with diagnosis before asking the agent to change anything. The connection was introduced in Sandboxie Plus 1.19.1 / 5.74.1. 1">
+        <meta name="description" content="Sandboxie Plus 允许把本机的 AI Agent 接到 SandMan 上，帮你排查沙盒问题。配对之后，Agent 可以读取沙盒设置、正在运行的进程，以及最近的 Sandboxie 消息。建议先让它诊断，确认思路之后再让它动手修改。该功能从 Sandboxie Plus 1.19.1 / 5.74.1 起提供。 1">
       
       
       
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ai-agent-connection-mcp" class="md-skip">
+        <a href="#ai-agent-mcp" class="md-skip">
           跳转至
         </a>
       
@@ -1200,10 +1200,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#connect-an-agent" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connect an agent
+        连接 Agent
       
     </span>
   </a>
@@ -1211,10 +1211,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pairing-and-approval" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pairing and approval
+        配对与批准
       
     </span>
   </a>
@@ -1222,10 +1222,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#disconnect" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Disconnect
+        断开连接
       
     </span>
   </a>
@@ -1233,10 +1233,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
+        另请参阅
       
     </span>
   </a>
@@ -1441,7 +1441,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7779,7 +7779,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7928,7 +7928,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8046,42 +8046,46 @@
   
 
 
-<h1 id="ai-agent-connection-mcp">AI Agent Connection (MCP)<a class="headerlink" href="#ai-agent-connection-mcp" title="Permanent link"></a></h1>
-<p>Sandboxie Plus can connect a local AI agent to SandMan to help diagnose sandbox problems. A paired agent can inspect sandbox settings, running processes, and recent Sandboxie messages. Start with diagnosis before asking the agent to change anything. The connection was introduced in Sandboxie Plus 1.19.1 / 5.74.1. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="connect-an-agent">Connect an agent<a class="headerlink" href="#connect-an-agent" title="Permanent link"></a></h2>
+<h1 id="ai-agent-mcp">AI Agent 连接（MCP）<a class="headerlink" href="#ai-agent-mcp" title="Permanent link"></a></h1>
+<p>Sandboxie Plus 允许把本机的 AI Agent 接到 SandMan 上，帮你排查沙盒问题。配对之后，Agent 可以读取沙盒设置、正在运行的进程，以及最近的 Sandboxie 消息。建议先让它诊断，确认思路之后再让它动手修改。该功能从 Sandboxie Plus 1.19.1 / 5.74.1 起提供。 <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div class="admonition note">
+<p class="admonition-title">关于界面名称</p>
+<p>该功能的界面目前还没有简体中文翻译。文中的一级菜单用中文（帮助、选项、全局设置），其下的条目名保留英文原文，方便你在界面上对应。</p>
+</div>
+<h2 id="agent">连接 Agent<a class="headerlink" href="#agent" title="Permanent link"></a></h2>
 <ol>
-<li>In SandMan, open <strong>Help &gt; Troubleshoot with an AI Agent</strong>. Follow the setup instructions for your MCP client. Use a trusted local client running outside any sandbox. SandMan refuses connections from sandboxed processes. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
-<li>In SandMan, turn on <strong>Options &gt; AI Agent Connection (MCP)</strong> if it is not already on. <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
-<li>Ask the client to inspect one named sandbox. If it asks for a pairing code, open <strong>Options &gt; AI Agent Session Window</strong> and give the displayed code only to the client you intended to connect. <sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
-<li>Check that the agent can identify the sandbox and summarize its recent messages. If it can look up documentation but cannot see your sandboxes, check <a href="../ai-agent-troubleshooting/#the-agent-can-read-documentation-but-not-my-sandboxes">pairing and connection problems</a>. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
+<li>在 SandMan 中打开 <strong>帮助 &gt; Troubleshoot with an AI Agent</strong>，再按你的 MCP 客户端对应的步骤操作。客户端要可信，而且要运行在任何沙盒之外——SandMan 不接受沙盒内进程发起的连接。 <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li>如果 <strong>选项 &gt; AI Agent Connection (MCP)</strong> 还没打开，先打开它。 <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+<li>让客户端检查某一个指定的沙盒。如果它索要配对码，打开 <strong>选项 &gt; AI Agent Session Window</strong>，把窗口里显示的配对码只告诉你想连的那个客户端。 <sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
+<li>确认 Agent 能认出这个沙盒，并说清它最近的消息。如果它能查文档、却看不到你的沙盒，请参阅<a href="../ai-agent-troubleshooting/#the-agent-can-read-documentation-but-not-my-sandboxes">配对与连接问题</a>。 <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
 </ol>
-<h2 id="pairing-and-approval">Pairing and approval<a class="headerlink" href="#pairing-and-approval" title="Permanent link"></a></h2>
-<p>Pairing lets the client use tools that can read information about your Sandboxie installation. It does not approve changes. SandMan uses a separate consent mode for requests such as applying configuration edits or starting a program. For a diagnostic session, choose <strong>Look, do not touch</strong> to refuse requests that go through the change-approval check. <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<p>The connection to SandMan is local. Your AI client may still send the conversation and tool results to its model provider. Review the client's data-handling settings before sharing sensitive diagnostics.</p>
-<h2 id="disconnect">Disconnect<a class="headerlink" href="#disconnect" title="Permanent link"></a></h2>
-<p>Turn off <strong>Options &gt; AI Agent Connection (MCP)</strong> when you are finished. This stops the listener and closes its active connections. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<h2 id="_1">配对与批准<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>配对只解决“能不能看”，不代表“能不能改”。客户端要修改配置、启动程序时，SandMan 会另外走一遍同意流程。如果这次只想诊断，请选 <strong>Look, do not touch</strong>：凡是需要批准的请求，一律直接拒绝。 <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>连接只在本机进行。但 AI 客户端仍可能把对话内容和工具返回的结果发给它的模型服务商。分享敏感诊断信息之前，先确认该客户端的数据处理设置。</p>
+<h2 id="_2">断开连接<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>用完后关闭 <strong>选项 &gt; AI Agent Connection (MCP)</strong>。监听会停止，已建立的连接也会断开。 <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../ai-agent-administration/">AI Agent Administration</a></li>
-<li><a href="../ai-agent-troubleshooting/">AI Agent Troubleshooting</a></li>
+<li><a href="../ai-agent-administration/">AI Agent 管理</a></li>
+<li><a href="../ai-agent-troubleshooting/">AI Agent 故障排除</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">Sandboxie Plus 1.19.1 / 5.74.1 release</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpTools.cpp#L282-L320">diagnostic tools</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">Sandboxie Plus 1.19.1 / 5.74.1 发行版</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpTools.cpp#L282-L320">诊断工具</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L793-L798">Setup menu</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConnectDialog.cpp#L100-L153">client setup dialog</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L250-L271">local client checks</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L793-L798">设置菜单项</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConnectDialog.cpp#L100-L153">客户端设置对话框</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L250-L271">本地客户端检查</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L928-L934">Options menu actions</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">listener toggle</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L192-L223">listener shutdown</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L928-L934">选项菜单操作</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">监听开关</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L192-L223">监听关闭</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3374-L3384">Pairing code in the session window</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L750">pairing checks on tools</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3374-L3384">会话窗口中的配对码</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L750">工具端的配对检查</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L54-L110">Consent modes and decisions</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp">operation handlers</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L54-L110">同意模式与决策</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpOperate.cpp">操作处理程序</a>。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

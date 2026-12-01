@@ -6,9 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="FakeProcessMitigations is an experimental compatibility setting available since
-Sandboxie Plus 1.19.1. It changes what an affected sandboxed process is told about
-two Windows process mitigation policies. It is disabled by default.">
+        <meta name="description" content="FakeProcessMitigations 是实验性的兼容设置，自 Sandboxie Plus 1.19.1 起提供。它改变受影响的沙盒化进程在两项 Windows 进程缓解策略上得到的结果。默认关闭。">
       
       
       
@@ -31,7 +29,7 @@ two Windows process mitigation policies. It is disabled by default.">
     
     
       
-        <title>Fake Process Mitigations - Sandboxie 文档</title>
+        <title>伪造进程缓解策略 - Sandboxie 文档</title>
       
     
     
@@ -78,7 +76,7 @@ two Windows process mitigation policies. It is disabled by default.">
     <div data-md-component="skip">
       
         
-        <a href="#fake-process-mitigations" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -113,7 +111,7 @@ two Windows process mitigation policies. It is disabled by default.">
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Fake Process Mitigations
+              伪造进程缓解策略
             
           </span>
         </div>
@@ -1344,7 +1342,7 @@ two Windows process mitigation policies. It is disabled by default.">
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7682,7 +7680,7 @@ two Windows process mitigation policies. It is disabled by default.">
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7831,7 +7829,7 @@ two Windows process mitigation policies. It is disabled by default.">
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7949,55 +7947,44 @@ two Windows process mitigation policies. It is disabled by default.">
   
 
 
-<h1 id="fake-process-mitigations">Fake Process Mitigations<a class="headerlink" href="#fake-process-mitigations" title="Permanent link"></a></h1>
-<p><code>FakeProcessMitigations</code> is an experimental compatibility setting available since
-Sandboxie Plus 1.19.1. It changes what an affected sandboxed process is told about
-two Windows process mitigation policies. It is disabled by default.</p>
-<p><strong>This setting does not enable those Windows protections.</strong> An application may
-rely on restrictions that are reported as enabled but are not actually enforced.
-Use it only when needed for compatibility, preferably for a specific executable.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<h1 id="_1">伪造进程缓解策略<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>FakeProcessMitigations</code> 是实验性的兼容设置，自 Sandboxie Plus 1.19.1 起提供。它改变受影响的沙盒化进程在两项 Windows 进程缓解策略上得到的结果。默认关闭。</p>
+<p><strong>这项设置并不会启用那些 Windows 防护。</strong> 应用可能依赖某些被报告为已启用、实际却未强制执行的限制。只在确有兼容需要时使用，最好只针对特定的可执行文件。</p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">FakeProcessMitigations</span><span class="o">=</span><span class="s">app.exe,y</span>
 </span></code></pre></div>
-<p>This enables the setting for <code>app.exe</code> in <code>DefaultBox</code>. Restart affected
-processes after changing it. Remove the entry or set it to <code>n</code> to disable it:</p>
+<p>这样就在 <code>DefaultBox</code> 中为 <code>app.exe</code> 启用该设置。改动后要重启受影响的进程。删除该条目或设为 <code>n</code> 即可关闭：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">FakeProcessMitigations</span><span class="o">=</span><span class="s">app.exe,n</span>
 </span></code></pre></div>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h2 id="_3">语法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">FakeProcessMitigations</span><span class="o">=</span><span class="s">[&lt;process&gt;,]y|n</span>
 </span></code></pre></div>
-<p>Omitting the process selector applies the setting to processes in the sandbox:</p>
+<p>省略进程选择器时，对该沙盒中的进程生效：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">FakeProcessMitigations</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The setting selects processes by image, not by command-line arguments.</p>
-<h2 id="reported-policies">Reported Policies<a class="headerlink" href="#reported-policies" title="Permanent link"></a></h2>
-<p>When enabled, Sandboxie hooks <code>GetProcessMitigationPolicy</code> if the API is
-available. The real API is called first. Only a successful query using the
-current-process pseudo-handle and a sufficiently sized output buffer is changed:</p>
+<p>该设置按映像选择进程，不按命令行参数选择。</p>
+<h2 id="_4">报告的策略<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>启用后，只要相关 API 可用，Sandboxie 就会钩子 <code>GetProcessMitigationPolicy</code>。它先调用真实 API，只有同时满足以下条件的成功查询才会被改写：使用当前进程的伪句柄，且输出缓冲区足够大。</p>
 <table>
 <thead>
 <tr>
-<th>Policy</th>
-<th>Reported values</th>
+<th>策略</th>
+<th>报告值</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>ProcessDynamicCodePolicy</code></td>
-<td><code>ProhibitDynamicCode=1</code>, <code>AllowThreadOptOut=0</code>, and <code>AllowRemoteDowngrade=0</code>. Other bits are unchanged.</td>
+<td><code>ProhibitDynamicCode=1</code>、<code>AllowThreadOptOut=0</code>、<code>AllowRemoteDowngrade=0</code>，其它位保持不变。</td>
 </tr>
 <tr>
 <td><code>ProcessExtensionPointDisablePolicy</code></td>
-<td><code>DisableExtensionPoints=1</code>. Other bits are unchanged.</td>
+<td><code>DisableExtensionPoints=1</code>，其它位保持不变。</td>
 </tr>
 </tbody>
 </table>
-<p>Failed queries, other policies, and queries using a real process handle are not
-modified, even if that handle refers to the calling process. Native or direct
-queries that bypass this API hook are not changed. The setting does not change
-Windows mitigation enforcement and does not guarantee that an application will
-start or work correctly.</p>
+<p>失败的查询、其它策略，以及使用真实进程句柄的查询都不会被改写，即使该句柄指向的就是调用进程。绕过这个 API 钩子的原生查询或直接查询也不会被改写。这项设置不改变 Windows 缓解策略的强制执行，也不保证应用一定能启动或正常运行。</p>
 
 
 

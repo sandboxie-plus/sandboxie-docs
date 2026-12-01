@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="IContextMenuClsid selects which shell extensions receive a data-object compatibility wrapper in sandboxed Windows Explorer. The value identifies the extension&#x27;s COM class; it does not register the class or allow otherwise blocked access. 1">
+        <meta name="description" content="IContextMenuClsid 决定哪些 shell 扩展会在沙盒化的 Windows 资源管理器中获得数据对象兼容包装。该值标识扩展的 COM 类；它既不会注册该类，也不会放开原本被阻止的访问。1">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,31 +7948,31 @@
 
 
 <h1 id="icontextmenu-clsid">IContextMenu CLSID<a class="headerlink" href="#icontextmenu-clsid" title="Permanent link"></a></h1>
-<p><code>IContextMenuClsid</code> selects which shell extensions receive a data-object compatibility wrapper in sandboxed Windows Explorer. The value identifies the extension's COM class; it does not register the class or allow otherwise blocked access. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>IContextMenuClsid</code> 决定哪些 shell 扩展会在沙盒化的 Windows 资源管理器中获得数据对象兼容包装。该值标识扩展的 COM 类；它既不会注册该类，也不会放开原本被阻止的访问。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>IContextMenuClsid={&lt;extension-clsid&gt;}</code></p>
-<p>In <a href="SandboxieIni.html">Sandboxie.ini</a>, put the extension's class ID inside literal braces. Use a separate entry for each class. Sandboxie checks the current sandbox's list, including entries it inherits from templates and <code>[GlobalSettings]</code>. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>This example uses the class ID from the legacy Microsoft Security Essentials template and adds the wrapper for this extension in one sandbox. It does not enable the rest of that template. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>在 <a href="SandboxieIni.html">Sandboxie.ini</a> 中，把扩展的类 ID 连同花括号一起写进去。每个类各写一条。Sandboxie 会检查当前沙盒的清单，其中包括从模板和 <code>[GlobalSettings]</code> 继承来的条目。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>下面的例子采用旧版 Microsoft Security Essentials 模板中的类 ID，在一个沙盒里为这个扩展添加包装。它并不会启用该模板的其它内容。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">IContextMenuClsid</span><span class="o">=</span><span class="s">{09A47860-11B0-4DA5-AFA5-26D86198A780}</span>
 </span></code></pre></div>
-<p>Reload the configuration and restart sandboxed Explorer to try it with a newly created extension object. The wrapper applies after Explorer successfully creates an object for the listed class with the <code>IContextMenu</code> interface. It wraps the <code>IDataObject</code> passed to <code>IShellExtInit::Initialize</code>; it does not change other context-menu classes. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>重新加载配置并重启沙盒化的资源管理器，就能用新建的扩展对象来验证。包装只在资源管理器成功为所列的类创建了支持 <code>IContextMenu</code> 接口的对象之后才生效。它包装的是传给 <code>IShellExtInit::Initialize</code> 的 <code>IDataObject</code>，不会改变其它右键菜单类。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="UseFakeShellDispatch.html">Use Fake Shell Dispatch</a></li>
+<li><a href="UseFakeShellDispatch.html">使用伪 Shell Dispatch</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/com.c#L693-L701">COM activation check</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L2126-L2207">shell extension wrapper and CLSID lookup</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/com.c#L693-L701">COM 激活检查</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sh.c#L2126-L2207">shell 扩展包装与 CLSID 查询</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">Lookup in the sandbox, templates, and global settings</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">在沙盒、模板和全局设置中的查询</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/install/Templates.ini#L2546-L2554">Microsoft Security Essentials compatibility template</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/install/Templates.ini#L2546-L2554">Microsoft Security Essentials 兼容模板</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

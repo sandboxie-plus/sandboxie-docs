@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="OpenWndStation relaxes Sandboxie&#x27;s normal Desktop and Window Station isolation path for compatibility. It is a box-wide setting in Sandboxie Ini, disabled by default. It changes GUI initialization, selected API hooks, token handling, and Job Object UI limits; it does not create a separate desktop for the sandbox.123">
+        <meta name="description" content="OpenWndStation 为兼容性放宽 Sandboxie 常规的桌面与 Window Station 隔离路径。它是 Sandboxie Ini 中一项对整个沙盒生效的设置，默认禁用。它会改变 GUI 初始化、部分 API 钩子、令牌处理以及作业对象 UI 限制；它不会为沙盒创建独立的桌面。123">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,87 +7948,103 @@
 
 
 <h1 id="openwndstation">OpenWndStation<a class="headerlink" href="#openwndstation" title="Permanent link"></a></h1>
-<p><code>OpenWndStation</code> relaxes Sandboxie's normal Desktop and Window Station isolation path for compatibility. It is a box-wide setting in <a href="SandboxieIni.html">Sandboxie Ini</a>, disabled by default. It changes GUI initialization, selected API hooks, token handling, and Job Object UI limits; it does not create a separate desktop for the sandbox.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>OpenWndStation</code> 为兼容性放宽 Sandboxie 常规的桌面与 Window Station 隔离路径。它是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中一项对整个沙盒生效的设置，默认禁用。它会改变 GUI 初始化、部分 API 钩子、令牌处理以及作业对象 UI 限制；它不会为沙盒创建独立的桌面。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>OpenWndStation=(y|n)</code></p>
 <ul>
-<li><code>y</code> enables the compatibility relaxation for the sandbox.</li>
-<li><code>n</code> retains the normal Desktop and Window Station isolation path. This is the default when no effective configuration overrides it.</li>
+<li><code>y</code> 为该沙盒启用这项兼容性放宽。</li>
+<li><code>n</code> 保留常规的桌面与 Window Station 隔离路径。没有其它有效配置覆盖它时，这就是默认值。</li>
 </ul>
-<p>This setting does not support the <code>program.exe,value</code> form used by <a href="UseSbieWndStation.html">UseSbieWndStation</a> and <a href="UseSbieDeskHack.html">UseSbieDeskHack</a>.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>本设置不支持 <a href="UseSbieWndStation.html">UseSbieWndStation</a> 和 <a href="UseSbieDeskHack.html">UseSbieDeskHack</a> 所使用的 <code>program.exe,value</code> 写法。</p>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OpenWndStation</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>Use this only when an application needs the broader compatibility path. To restore the normal path, use <code>OpenWndStation=n</code> or remove the entry if no global or template value enables it.</p>
+<p>只有在应用程序确实需要更宽泛的兼容路径时才使用它。要恢复常规路径，请设置 <code>OpenWndStation=n</code>；如果没有任何全局值或模板值启用它，也可以直接移除该条目。</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Enabling this setting reduces desktop isolation, including selected token and Job Object restrictions. It is broader than the two <code>UseSbie*</code> compatibility settings, not an equivalent replacement for them.</p>
+<p>启用本设置会削弱桌面隔离，包括部分令牌限制与作业对象限制。它比两个 <code>UseSbie*</code> 兼容设置更宽泛，并不是它们的等效替代品。</p>
 </div>
-<p>Restart the affected sandboxed process tree after changing the setting. Existing processes do not have their tokens, GUI bootstrap, or Job Object setup rebuilt by editing the INI file.</p>
-<h2 id="gui-initialization-and-hooks">GUI initialization and hooks<a class="headerlink" href="#gui-initialization-and-hooks" title="Permanent link"></a></h2>
-<p>Normally, Sandboxie uses temporary dummy GUI objects during initialization before substituting handles for the real interactive Window Station and Desktop. With <code>OpenWndStation=y</code>, it skips that dummy-object bootstrap path so Windows can connect the process more directly to the interactive objects.<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p>The <code>Gui_InitEnum</code> group of Desktop and Window Station hooks is not installed. This includes the normal <code>CreateWindowStation</code>, <code>CreateDesktop</code>, and <code>OpenDesktop</code> compatibility wrappers. The related security-information hooks used by <code>UseSbieDeskHack</code> are also gated off.<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>This does not disable all GUI hooks or independent window-class, window-message, or clipboard policies. With <code>NoSecurityIsolation=y</code>, the normal GUI bootstrap, token replacement, and related Job Object UI-limit path are already bypassed, making <code>OpenWndStation</code> largely redundant for those mechanisms. See <a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a> for the shared architecture and interactions.</p>
-<h2 id="token-and-integrity-behavior">Token and integrity behavior<a class="headerlink" href="#token-and-integrity-behavior" title="Permanent link"></a></h2>
-<p>In the normal restricted-token path, Sandboxie uses Untrusted integrity and restricts the logon-SID group. <code>OpenWndStation=y</code> selects Low integrity instead and preserves the group marked with <code>SE_GROUP_LOGON_ID</code>.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Two related token options affect this distinction:</p>
+<p>更改本设置后，请重新启动受影响的沙盒化进程树。已存在的进程不会因为编辑 INI 文件而重建其令牌、GUI 引导或作业对象设置。</p>
+<div id="gui-initialization-and-hooks"></div>
+
+<h2 id="gui">GUI 初始化与钩子<a class="headerlink" href="#gui" title="Permanent link"></a></h2>
+<p>通常，Sandboxie 在初始化期间先使用临时的占位 GUI 对象，之后再把这些句柄替换为真实交互式 Window Station 和桌面的句柄。设置 <code>OpenWndStation=y</code> 后，它跳过这条占位对象引导路径，使 Windows 能把进程更直接地连接到交互式对象。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><code>Gui_InitEnum</code> 这一组桌面与 Window Station 钩子不再安装，其中包括常规的 <code>CreateWindowStation</code>、<code>CreateDesktop</code> 和 <code>OpenDesktop</code> 兼容包装函数。<code>UseSbieDeskHack</code> 所使用的相关安全信息钩子也会被关闭。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>这不会禁用全部 GUI 钩子，也不会禁用独立的窗口类、窗口消息或剪贴板策略。设置 <code>NoSecurityIsolation=y</code> 时，常规的 GUI 引导、令牌替换以及相关的作业对象 UI 限制路径本就已被绕过，因此对这几个机制来说，<code>OpenWndStation</code> 在很大程度上是多余的。共享架构与相互作用参见<a href="SandboxDesktop.html">沙盒桌面与 Window Station</a>。</p>
+<div id="token-and-integrity-behavior"></div>
+
+<h2 id="_3">令牌与完整性行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>在常规的受限令牌路径下，Sandboxie 使用不受信任完整性，并对登录 SID 组施加限制。设置 <code>OpenWndStation=y</code> 后改用低完整性，并保留带 <code>SE_GROUP_LOGON_ID</code> 标记的组。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>还有两个相关的令牌选项会影响这一区别：</p>
 <ul>
-<li><code>NoUntrustedToken=y</code> independently selects Low rather than Untrusted integrity.</li>
-<li><code>KeepTokenIntegrity=y</code> preserves the source integrity level, superseding that Low-versus-Untrusted choice.</li>
+<li><code>NoUntrustedToken=y</code> 独立地选择低完整性而非不受信任完整性。</li>
+<li><code>KeepTokenIntegrity=y</code> 保留源完整性级别，会取代上述「低完整性还是不受信任完整性」的选择。</li>
 </ul>
-<p>These changes do not preserve every property of the original token. Administrator groups, privileges, and other token restrictions remain separate.</p>
-<h2 id="job-object-ui-restrictions">Job Object UI restrictions<a class="headerlink" href="#job-object-ui-restrictions" title="Permanent link"></a></h2>
-<p>With <code>OpenWndStation=y</code>, Sandboxie omits the normal basic UI-limit set applied through its Job Object setup:<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>这些改动不会保留原始令牌的所有属性。管理员组、特权以及其它令牌限制仍然各自独立生效。</p>
+<div id="job-object-ui-restrictions"></div>
+
+<h2 id="ui">作业对象 UI 限制<a class="headerlink" href="#ui" title="Permanent link"></a></h2>
+<p>设置 <code>OpenWndStation=y</code> 时，Sandboxie 会通过其作业对象设置省去常规的基础 UI 限制集：<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <ul>
-<li><code>JOB_OBJECT_UILIMIT_EXITWINDOWS</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_HANDLES</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS</code>;</li>
-<li><code>JOB_OBJECT_UILIMIT_READCLIPBOARD</code>.</li>
+<li><code>JOB_OBJECT_UILIMIT_EXITWINDOWS</code>；</li>
+<li><code>JOB_OBJECT_UILIMIT_HANDLES</code>；</li>
+<li><code>JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS</code>；</li>
+<li><code>JOB_OBJECT_UILIMIT_READCLIPBOARD</code>。</li>
 </ul>
-<p>The process may still belong to a Sandboxie Job Object. Omitting these limits does not disable every clipboard hook, remove filesystem, registry, IPC, or network isolation, or grant unrestricted access to GUI objects.</p>
-<h2 id="sandbox-options">Sandbox Options<a class="headerlink" href="#sandbox-options" title="Permanent link"></a></h2>
-<p>In SandMan, open <strong>Sandbox Options &gt; Security Options &gt; Security Isolation &gt; Desktop Isolation</strong> and use:</p>
-<p><strong>Open Window Station (improves compatibility by reducing desktop isolation)</strong></p>
-<p>Checking the box writes <code>OpenWndStation=y</code>. Clearing it removes the explicit box value rather than writing <code>n</code>, so an inherited global or template value can become effective. The unchecked state corresponds to the runtime's disabled default only when no inherited value enables it.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<p>The runtime behavior is in shared Sandboxie components; this SandMan control does not establish an equivalent control in Sandboxie Control Classic.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<p>进程仍可能属于某个 Sandboxie 作业对象。省去这些限制并不会关闭全部剪贴板钩子，不会移除文件系统、注册表、IPC 或网络隔离，也不会授予对 GUI 对象的无限制访问。</p>
+<div id="sandbox-options"></div>
+
+<h2 id="_4">沙盒选项<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>在 SandMan 中，打开 <strong>沙盒选项（Sandbox Options） &gt; 安全选项（Security Options） &gt; 安全隔离（Security Isolation） &gt; 桌面隔离（Desktop Isolation）</strong>，使用：</p>
+<p><strong>打开 Window Station（通过减少桌面隔离提高兼容性）（Open Window Station (improves compatibility by reducing desktop isolation)）</strong></p>
+<p>勾选该复选框会写入 <code>OpenWndStation=y</code>。取消勾选会移除沙盒中的显式值，而不是写入 <code>n</code>，因此继承来的全局值或模板值可能因此生效。只有在没有任何继承值启用它时，未勾选状态才对应运行时的默认关闭状态。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>运行时行为位于 Sandboxie 的共享组件中；这个 SandMan 控件并不表示 Sandboxie Control Classic 中有等效控件。</p>
+<div id="version-history"></div>
+
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><strong>Changed in 1.15.6 / 5.70.6:</strong> Fixed a Windows 10 BSoD involving <code>OpenWndStation=y</code> and applications calling <code>CreateDesktopA/W</code>. The current path omits the relevant Job Object UI limits; the old failure is not a current documented limitation.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></li>
-<li><strong>Changed in 1.16.7 / 5.71.7:</strong> Fixed the interaction with <code>SandboxieAllGroup=y</code> by preserving the logon SID before adding the Sandboxie group.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></li>
+<li><strong>在 1.15.6 / 5.70.6 中变更：</strong> 修复了一处 Windows 10 蓝屏（BSoD）问题，涉及 <code>OpenWndStation=y</code> 与调用 <code>CreateDesktopA/W</code> 的应用。当前路径会省去相关的作业对象 UI 限制；旧的故障不是当前仍有记录的限制。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></li>
+<li><strong>在 1.16.7 / 5.71.7 中变更：</strong> 通过在加入 Sandboxie 组之前先保留登录 SID，修复了与 <code>SandboxieAllGroup=y</code> 的相互影响。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></li>
 </ul>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<div id="related-pages"></div>
+
+<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
-<li><a href="SandboxDesktop.html">Sandbox Desktop and Window Station</a></li>
-<li><a href="UseSbieWndStation.html">Use Sbie Window Station</a></li>
-<li><a href="UseSbieDeskHack.html">Use Sbie Desk Hack</a></li>
-<li><a href="AdvancedTokenSettings.html">Advanced Token Settings</a></li>
-<li><a href="OpenWinClass.html">Open Win Class</a></li>
-<li><a href="NoRenameWinClass.html">No Rename Win Class</a></li>
+<li><a href="SandboxDesktop.html">沙盒桌面与 Window Station</a></li>
+<li><a href="UseSbieWndStation.html">UseSbieWndStation</a></li>
+<li><a href="UseSbieDeskHack.html">UseSbieDeskHack</a></li>
+<li><a href="AdvancedTokenSettings.html">高级令牌设置</a></li>
+<li><a href="OpenWinClass.html">开放窗口类</a></li>
+<li><a href="NoRenameWinClass.html">不重命名窗口类</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/gui.c#L963-L977">GUI initialization</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L250">Desktop/Window Station hook initialization</a>, 1.19.1 / 5.74.1.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/gui.c#L963-L977">GUI initialization</a> 与 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/guienum.c#L228-L250">Desktop/Window Station hook initialization</a>，1.19.1 / 5.74.1。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1320-L1351">Token integrity selection</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L2344-L2359">integrity-preservation override</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1424-L1433">logon-SID preservation</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1320-L1351">Token integrity selection</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L2344-L2359">integrity-preservation override</a>，以及 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/drv/token.c#L1424-L1433">logon-SID preservation</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/svc/GuiServer.cpp#L1070-L1092">GuiServer Job Object UI restrictions</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/svc/GuiServer.cpp#L1070-L1092">GuiServer Job Object UI restrictions</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253">ADVAPI security-information hook gate</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688">NTMARTA hook gate</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L244-L253">ADVAPI security-information hook gate</a> 与 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/Sandboxie/core/dll/advapi.c#L685-L688">NTMARTA hook gate</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L229">SandMan loading</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L501">saving</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L229">SandMan loading</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsAdvanced.cpp#L501">saving</a>，以及 <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/SandboxiePlus/SandMan/Windows/OptionsWindow.cpp#L1165-L1199">checkbox write/reset helper</a>。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:6">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L878-L896">1.15.6 / 5.70.6 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L878-L896">1.15.6 / 5.70.6 changelog</a>。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:7">
-<p>Source: <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L561-L570">1.16.7 / 5.71.7 changelog</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p>来源：<a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada9496e372a509e43463915568420788e33340d/CHANGELOG.md#L561-L570">1.16.7 / 5.71.7 changelog</a>。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

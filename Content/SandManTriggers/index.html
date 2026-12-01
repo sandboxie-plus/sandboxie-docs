@@ -8159,7 +8159,7 @@
 </ul>
 <p>If the box later starts processes and becomes empty again, the trigger can run again. <code>LingerProcess</code> and <code>LeaderProcess</code> do not directly fire it, although they can influence when the box eventually reaches zero active processes.</p>
 <p><code>OnBoxTerminate</code> runs before SandMan's AutoDelete handling. Trigger exit status should not be treated as a prerequisite for AutoDelete.</p>
-<p>As an edge case, SandMan's startup cleanup mode can invoke box-closed handling for a box that is already empty, which can also cause <code>OnBoxTerminate</code> to run.</p>
+<p>As an edge case, SandMan's startup cleanup mode can invoke the same box-closed handling for a sandbox that already has zero active processes, even if files remain. This can run <code>OnBoxTerminate</code> even when no last-process exit was just observed.</p>
 <p><code>OnBoxTerminate</code> is available since Sandboxie Plus 1.13.1.</p>
 <h2 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h2>
 <p>See the standalone <a href="../OnFileRecovery/">OnFileRecovery</a> reference for syntax, examples, checker results, and limitations.</p>
@@ -8186,7 +8186,7 @@
 <p>For <code>OnBoxDelete</code> and <code>OnBoxTerminate</code>, do not assume that a nonzero command exit code cancels the cleanup, termination, or subsequent AutoDelete action. These triggers are intended for automation rather than enforcement. If cleanup later fails, commands that already ran are not rolled back.</p>
 <p><code>OnFileRecovery</code> is different because its result is explicitly considered by the recovery workflow, which lets the user continue or skip the affected file.</p>
 <h2 id="inheritance-imports-and-configuration-trust">Inheritance, imports, and configuration trust<a class="headerlink" href="#inheritance-imports-and-configuration-trust" title="Permanent link"></a></h2>
-<p>Trigger entries can come from the sandbox section, enabled templates, or <code>GlobalSettings</code>. SandMan can also disable inherited trigger entries. Saved changes generally apply to the next corresponding event; sandboxed applications do not need to restart solely because a trigger definition changed. Changes made after an operation has already captured its command list do not alter that running operation.</p>
+<p>Trigger entries can come from the sandbox section, enabled templates, or <code>GlobalSettings</code>. SandMan can disable trigger entries configured directly in the current sandbox, but this does not mask entries inherited from templates or <code>GlobalSettings</code>. Saved changes generally apply to the next corresponding event; sandboxed applications do not need to restart solely because a trigger definition changed. Changes made after an operation has already captured its command list do not alter that running operation.</p>
 <blockquote>
 <p><strong>Review trigger settings when importing or enabling configuration from an untrusted source, because these entries can launch host-side commands through SandMan.</strong></p>
 </blockquote>

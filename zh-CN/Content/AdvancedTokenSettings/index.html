@@ -1346,7 +1346,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7983,7 +7983,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -8132,7 +8132,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8397,7 +8397,7 @@
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="na">KeepUserGroup</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
 <p><em>KeepUserGroup</em> 默认值为 <code>n</code>。这里的“用户组”指 SID 与令牌的 <code>TokenUser</code> 相匹配的令牌组条目。它不特指 <code>BUILTIN\Users</code>、<em>SandboxieAll</em> 组或登录 SID。</p>
-<p>在正常的组限制过程中，Sandboxie 可以禁用组或将它们转换为仅拒绝。启用 <em>KeepUserGroup</em> 后，与令牌用户 SID 相匹配的组会被保留，而不接受这种正常处理。<code>TokenUser</code> 身份本身仍可能在后续被正常的匿名登录（Anonymous Logon）或 Sandboxie SID 路径替换。</p>
+<p>在正常的组限制过程中，Sandboxie 可以禁用组或将它们转换为仅拒绝。启用 <em>KeepUserGroup</em> 后，与令牌用户 SID 相匹配的组会被保留，而不接受这种正常处理。<code>TokenUser</code> 身份本身仍可能在后续被常规的匿名登录身份或 Sandboxie 专用 SID 路径替换；相关机制参见<a href="../SandboxieLogon/">沙盒安全标识符（SID）</a>。</p>
 <h2 id="unstrippedtoken">UnstrippedToken<a class="headerlink" href="#unstrippedtoken" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="na">UnstrippedToken</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>

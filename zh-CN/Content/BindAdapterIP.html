@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="绑定适配器 IP 是 Sandboxie Ini 中的一项沙盒设置，自 v1.15.10 / 5.70.10 起可用。此设置控制沙盒化程序使用哪个 IP 地址进行网络通信。">
+        <meta name="description" content="BindAdapterIP 为匹配的沙盒化进程在受支持的 Winsock 操作中选择一个字面本地 IPv4 或 IPv6 地址。它自 Sandboxie Plus 1.15.10 / Classic 5.70.10 起引入。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7948,8 +7948,43 @@
 
 
 <h1 id="ip">绑定适配器 IP<a class="headerlink" href="#ip" title="Permanent link"></a></h1>
-<p><strong>绑定适配器 IP</strong> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 <strong>v1.15.10 / 5.70.10</strong> 起可用。此设置控制沙盒化程序使用哪个 IP 地址进行网络通信。</p>
-<p><strong>完整说明和用法请参阅：</strong> <a href="BindAdapter.html">绑定适配器</a></p>
+<p><em>BindAdapterIP</em> 为匹配的沙盒化进程在受支持的 Winsock 操作中选择一个字面本地 IPv4 或 IPv6 地址。它自 Sandboxie Plus 1.15.10 / Classic 5.70.10 起引入。</p>
+<p>该地址必须分配给一个可正常工作的宿主网络接口。如果该地址消失，规则不会自动迁移到新的 DHCP、VPN 或适配器地址。当 Sandboxie 应当跟随某个命名适配器当前可用地址时，请改用 <a href="BindAdapter.html"><em>BindAdapter</em></a>。</p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BindAdapterIP</span><span class="o">=</span><span class="s">[process,]ip_address</span>
+</span></code></pre></div>
+<p>省略 <code>process</code> 可把规则应用到沙盒中的每个进程；也可以指定可执行文件名，构成按程序的规则。每个进程可以各选一个 IPv4 和一个 IPv6 地址；两个地址族分别独立判定。</p>
+<p>示例：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BindAdapterIP</span><span class="o">=</span><span class="s">192.0.2.25</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BindAdapterIP</span><span class="o">=</span><span class="s">browser.exe,2001:db8::25</span>
+</span></code></pre></div>
+<p>上面两个地址是保留给文档使用的，无法作为本地绑定地址生效。请把它们替换成宿主上实际分配给活动接口的地址。</p>
+<p>规则从沙盒的有效配置中读取，包括继承来的模板设置。Sandboxie Plus 界面管理作用于整个沙盒的 IPv4 与 IPv6 值；按可执行文件区分的规则需要通过手动编辑 <a href="SandboxieIni.html">Sandboxie Ini</a> 配置。</p>
+<div id="behavior-and-precedence"></div>
+
+<h2 id="_2">行为与优先级<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>对于匹配的进程，SbieDll 通过其用户模式 Winsock 拦截层应用所配置的地址。这覆盖受支持的连接与数据报路径，但它不是防火墙，也不保证覆盖绕过这些路径的网络代码。</p>
+<p>生效的 <em>BindAdapter</em> 规则在配置上优先于 <em>BindAdapterIP</em>。当所配置的命名适配器不可用时，字面 IP 规则不会被用作回退。</p>
+<p><em>StrictBindIP</em>（自 Sandboxie Plus 1.16.7 起加入）默认启用。在常规的被拦截路径上，它可以阻止不可用的地址或未配置的地址族退化成未绑定的连接；常见可观察到的错误是 <code>WSAEADDRNOTAVAIL</code>。设置 <code>StrictBindIP=n</code> 后，如果无法应用绑定，Windows 可能改选其它本地地址与路由，流量因此可能经由另一个接口发出，只有在确实接受这种行为时才应启用该兼容回退。语法、受影响的操作类别与限制参见<a href="BindAdapter.html">绑定适配器</a>。</p>
+<p>由于 <em>BindAdapterIP</em> 标识的是一个字面地址，DHCP 续租、VPN 重新连接或其它宿主网络变更都可能使它变得不可用。Sandboxie 会重新校验该地址是否仍分配给一个可工作的接口，但不会改写规则去使用替代地址。更改所配置的规则后，请重新启动受影响的沙盒化进程。通常不需要重启 SandMan 或 Sandboxie 服务。</p>
+<div id="sandboxie-plus-interface"></div>
+
+<h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>打开 <strong>沙盒选项（Sandbox Options）</strong> &gt; <strong>网络选项（Network Options）</strong> &gt; <strong>其它选项（Other Options）</strong>。在 <strong>绑定到适配器 IP（Bind to Adapter IP）</strong> 分组中选择 <strong>无（不绑定到适配器）（None (Don't bind to adapter)）</strong>，然后在该 <strong>IPv4：</strong> 或 <strong>IPv6：</strong> 字段中输入地址。</p>
+<p>Sandboxie Classic 也使用共享的 SbieDll 运行时，在该功能可用的前提下可以读取兼容的手动配置，但不提供等效的现代界面。</p>
+<div id="security-limitation"></div>
+
+<h2 id="_3">安全限制<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><em>BindAdapterIP</em> 控制受支持的用户模式套接字路径上的源地址。它不会创建 WFP 规则，也不提供绝对的接口限制。如果需要阻止经由其它接口的直接流量，请使用单独的网络策略；参见 <a href="../PlusContent/WFPSupport.html">WFP（Windows 过滤平台）支持</a>。</p>
+<div id="related-settings"></div>
+
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<ul>
+<li><a href="BindAdapter.html">绑定适配器</a>：命名适配器绑定、<em>StrictBindIP</em>、与代理的交互，以及详细限制</li>
+<li><a href="../PlusContent/ProxySupport.html">代理支持</a>：SOCKS5 代理行为与绑定交互</li>
+</ul>
 
 
 

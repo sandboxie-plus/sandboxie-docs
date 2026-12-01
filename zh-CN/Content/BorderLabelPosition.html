@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BorderLabelPosition 用于控制 Sandboxie Plus 边框上沙盒名称标签所在的边及其位置。这是从版本 1.19.1 开始提供的单个沙盒设置。必须在 BorderColor 中启用标签。">
+        <meta name="description" content="BorderLabelPosition 用于控制 边框颜色上沙盒名称标签所在的边及其位置。这是一项逐沙盒设置，自 1.19.1 版起提供。必须在 BorderColor 中启用标签。">
       
       
       
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7950,16 +7950,28 @@
 <div id="border-label-position"></div>
 
 <h1 id="_1">边框标签位置<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><code>BorderLabelPosition</code> 用于控制 <a href="BorderColor.html">Sandboxie Plus 边框</a>上沙盒名称标签所在的边及其位置。这是从版本 1.19.1 开始提供的单个沙盒设置。必须在 <code>BorderColor</code> 中启用标签。</p>
+<p><code>BorderLabelPosition</code> 用于控制 <a href="BorderColor.html">边框颜色</a>上沙盒名称标签所在的边及其位置。这是一项逐沙盒设置，自 1.19.1 版起提供。必须在 <code>BorderColor</code> 中启用标签。</p>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderLabelPosition</span><span class="o">=</span><span class="s">left,50,rotated,adaptive-any</span>
+</span></code></pre></div>
+<p>这会把标签放在左边的中间位置，文字从上向下阅读。如果所选位置会被裁剪，自适应模式可能改用其他边。这些控件位于 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong> 的 <strong>沙盒标签（Sandbox label）</strong> 区域。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>在旧版 SandMan 布局中，边框控件位于 <strong>常规选项 &gt; 沙盒选项 &gt; 外观（Appearance）</strong>。如果缺少某个标签位置控件，你所用的版本可能早于该选项。当前布局请参阅<a href="BorderColor.html#sandman-interface">边框颜色</a>。</p>
+</div>
 <div id="syntax"></div>
 
-<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
-<p><code>BorderLabelPosition=placement,percent[,text_mode[,movement_mode]]</code></p>
+<h2 id="_3">语法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BorderLabelPosition</span><span class="o">=</span><span class="s">placement,percent[,text_mode[,movement_mode]]</span>
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
 <th>字段</th>
-<th>值</th>
+<th>取值</th>
 </tr>
 </thead>
 <tbody>
@@ -7969,7 +7981,7 @@
 </tr>
 <tr>
 <td><code>percent</code></td>
-<td><code>0</code> 到 <code>100</code> 之间的整数，按扣除标签大小和边框留白后的可移动范围计算。上边和下边从左向右，左边和右边从上向下。</td>
+<td><code>0</code> 到 <code>100</code> 之间的整数，按扣除标签大小和边框留白后的可移动行程计算。上边和下边从左向右，左边和右边从上向下。</td>
 </tr>
 <tr>
 <td><code>text_mode</code></td>
@@ -7982,17 +7994,6 @@
 </tbody>
 </table>
 <p>值缺失或无效时，使用 <code>top,50,stacked,adaptive-any</code>。现有的双字段值（如 <code>bottom,50</code>）仍然有效。</p>
-<div id="usage"></div>
-
-<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderLabelPosition</span><span class="o">=</span><span class="s">left,50,rotated,adaptive-any</span>
-</span></code></pre></div>
-<p>这会将标签放在左边的中间位置，文字从上向下阅读。如果所选位置会被裁剪，自适应模式可能改用其他边。这些控件位于 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong> 的 <strong>沙盒标签（Sandbox label）</strong> 区域。</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>在旧版 SandMan 布局中，边框控件位于 <strong>常规选项 &gt; 沙盒选项 &gt; 外观</strong>。如果缺少某个标签位置控件，当前版本可能尚未提供该选项。有关当前布局和本文所用译名，请参阅<a href="BorderColor.html#sandman-interface">边框颜色</a>。</p>
-</div>
 <div id="side-label-text"></div>
 
 <h2 id="_4">两侧标签文字<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
@@ -8045,16 +8046,16 @@
 </tr>
 <tr>
 <td><code>adaptive-opposite</code></td>
-<td>先尝试对边；如果仍被裁剪，则在所选边向内移动。</td>
+<td>先尝试对边；如果仍被裁剪，则在所选边向内回退。</td>
 </tr>
 <tr>
 <td><code>adaptive-any</code></td>
-<td>依次尝试所选边、对边和其余各边，最后向内移动。所选边再次能够容纳标签时，会移回所选边。</td>
+<td>依次尝试所选边、对边和其余各边，最后向内回退。所选边再次能够容纳标签时，会返回所选边。</td>
 </tr>
 </tbody>
 </table>
 <p>对于能够容纳标签的其余各边，<code>adaptive-any</code> 会选择距显示器边界余量更大的边；余量相同时按固定顺序选择。应用 <code>BorderExcludeTaskbar</code> 时，自适应位置计算使用显示器工作区，否则使用显示器边界；现有的置顶窗口例外仍然适用。窗口完全位于屏幕外或可见空间不足时，可能无法完整显示标签。</p>
-<p><code>BorderColor</code> 的标签模式 <code>in</code> 和 <code>out</code> 相对于所选边生效。<code>BorderInsideMaximized</code> 是独立设置，即使移动模式为 <code>fixed</code>，仍可将最大化或贴靠窗口外侧的边框和标签移到内侧。有关字体选择，请参阅<a href="BorderLabelFont.html">边框标签字体</a>。</p>
+<p><code>BorderColor</code> 的标签模式 <code>in</code> 和 <code>out</code> 相对于所选边生效。<code>BorderInsideMaximized</code> 是独立设置，即使移动模式为 <code>fixed</code>，仍可将位于外侧的边框和标签移入已最大化或贴靠的窗口内侧。字体选择参见<a href="BorderLabelFont.html">边框标签字体</a>。</p>
 
 
 

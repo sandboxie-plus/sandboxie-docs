@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="TaskbarProgram is an inactive setting for choosing a different launcher in a taskbar relaunch command. It concerns which executable starts the relaunch, not which application the taskbar relaunches. 1">
+        <meta name="description" content="TaskbarProgram 是一项当前不生效的设置，用来给任务栏的重新启动命令换一个启动器。它管的是由哪个可执行文件发起重新启动，而不是任务栏要重启哪个应用。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Taskbar Program - Sandboxie 文档</title>
+        <title>任务栏程序 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#taskbar-program" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Taskbar Program
+              任务栏程序
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,26 +7947,26 @@
   
 
 
-<h1 id="taskbar-program">Taskbar Program<a class="headerlink" href="#taskbar-program" title="Permanent link"></a></h1>
-<p><code>TaskbarProgram</code> is an inactive setting for choosing a different launcher in a taskbar relaunch command. It concerns which executable starts the relaunch, not which application the taskbar relaunches. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">任务栏程序<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>TaskbarProgram</code> 是一项当前不生效的设置，用来给任务栏的重新启动命令换一个启动器。它管的是由哪个可执行文件发起重新启动，而不是任务栏要重启哪个应用。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>TaskbarProgram=&lt;executable-path&gt;</code></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The path is read only in code guarded by <code>CUSTOM_APPUSERMODELID</code>. The checked-in standard build does not define that flag and ignores this entry. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>只有由 <code>CUSTOM_APPUSERMODELID</code> 宏控制的代码才会读取这个路径。仓库中的标准构建没有定义该宏，因此会忽略这条设置。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
 </div>
-<h2 id="standard-behavior">Standard behavior<a class="headerlink" href="#standard-behavior" title="Permanent link"></a></h2>
-<p>Sandboxie builds its relaunch command using the <code>Start.exe</code> from its installation, followed by <code>/box:</code> with the sandbox name and then the application to relaunch. It does not use a launcher path from the INI. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<h2 id="_3">标准行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>Sandboxie 构造重新启动命令时，用的是自带安装目录里的 <code>Start.exe</code>，后面跟 <code>/box:</code> 加沙盒名，再接要重启的应用。它不会从 INI 里取启动器路径。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="TaskbarName.html">Taskbar Name</a></li>
-<li><a href="TaskbarUnique.html">Taskbar Unique</a></li>
+<li><a href="TaskbarName.html">任务栏名称</a></li>
+<li><a href="TaskbarUnique.html">任务栏唯一标识</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L696-L727">Conditional reader and standard relaunch command</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/taskbar.c#L696-L727">受条件控制的读取代码与标准重新启动命令</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

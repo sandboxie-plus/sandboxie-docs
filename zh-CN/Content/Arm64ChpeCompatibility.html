@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie supports several process architectures on Windows on ARM64, but they do not all use the same injection path. Its CHPE workaround is primarily about making x86 processes, including programs selected by force rules, compatible with Sandboxie&#x27;s x86 hooks. It is not a security-hardening setting.">
+        <meta name="description" content="Sandboxie 在 Windows on ARM64 上支持多种进程架构，但它们走的注入路径并不相同。它提供的 CHPE 变通方案，主要是为了让 x86 进程（包括由强制规则选中的程序）能与 Sandboxie 的 x86 钩子兼容。它不是一项安全加固设置。">
       
       
       
@@ -33,7 +33,7 @@
     
     
       
-        <title>ARM64 and CHPE Compatibility - Sandboxie 文档</title>
+        <title>ARM64 与 CHPE 兼容性 - Sandboxie 文档</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#arm64-and-chpe-compatibility" class="md-skip">
+        <a href="#arm64-chpe" class="md-skip">
           跳转至
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              ARM64 and CHPE Compatibility
+              ARM64 与 CHPE 兼容性
             
           </span>
         </div>
@@ -1346,7 +1346,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7697,7 +7697,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7715,7 +7715,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7741,10 +7741,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-architectures" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported architectures
+        支持的架构
       
     </span>
   </a>
@@ -7752,10 +7752,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-x86-chpe-matters" class="md-nav__link">
+  <a href="#x86-chpe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why x86 CHPE matters
+        为什么 x86 CHPE 需要处理
       
     </span>
   </a>
@@ -7763,22 +7763,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#disablechpe-and-its-global-scope" class="md-nav__link">
+  <a href="#disablechpe" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DisableCHPE and its global scope
+        DisableCHPE 及其全局作用范围
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="DisableCHPE and its global scope">
+    <nav class="md-nav" aria-label="DisableCHPE 及其全局作用范围">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#backup-restoration-and-failures" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Backup, restoration, and failures
+        备份、还原与失败情形
       
     </span>
   </a>
@@ -7791,10 +7791,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-happens-with-disablechpen" class="md-nav__link">
+  <a href="#disablechpen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What happens with DisableCHPE=n
+        DisableCHPE=n 会怎样
       
     </span>
   </a>
@@ -7802,10 +7802,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture-failures-and-sbie2338" class="md-nav__link">
+  <a href="#sbie2338" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Architecture failures and SBIE2338
+        架构相关的失败与 SBIE2338
       
     </span>
   </a>
@@ -7813,10 +7813,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#applying-changes" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Applying changes
+        应用更改
       
     </span>
   </a>
@@ -7824,10 +7824,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#version-history" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Version history
+        版本历史
       
     </span>
   </a>
@@ -7835,10 +7835,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-pages" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related pages
+        相关页面
       
     </span>
   </a>
@@ -7989,7 +7989,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8107,67 +8107,69 @@
   
 
 
-<h1 id="arm64-and-chpe-compatibility">ARM64 and CHPE Compatibility<a class="headerlink" href="#arm64-and-chpe-compatibility" title="Permanent link"></a></h1>
-<p>Sandboxie supports several process architectures on Windows on ARM64, but they do not all use the same injection path. Its CHPE workaround is primarily about making x86 processes, including programs selected by force rules, compatible with Sandboxie's x86 hooks. It is not a security-hardening setting.</p>
-<h2 id="supported-architectures">Supported architectures<a class="headerlink" href="#supported-architectures" title="Permanent link"></a></h2>
+<h1 id="arm64-chpe">ARM64 与 CHPE 兼容性<a class="headerlink" href="#arm64-chpe" title="Permanent link"></a></h1>
+<p>Sandboxie 在 Windows on ARM64 上支持多种进程架构，但它们走的注入路径并不相同。它提供的 CHPE 变通方案，主要是为了让 x86 进程（包括由强制规则选中的程序）能与 Sandboxie 的 x86 钩子兼容。它不是一项安全加固设置。</p>
+<h2 id="_1">支持的架构<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <table>
 <thead>
 <tr>
-<th>Process on Windows on ARM64</th>
-<th>Current Sandboxie behavior</th>
+<th>Windows on ARM64 上的进程</th>
+<th>Sandboxie 当前的行为</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Native ARM64</td>
-<td>Supported by the ARM64 driver, low-level injection, syscall hooks, and SbieDll build.</td>
+<td>原生 ARM64</td>
+<td>由 ARM64 驱动程序、底层注入、系统调用钩子和 SbieDll 构建提供支持。</td>
 </tr>
 <tr>
-<td>x64 process on ARM64</td>
-<td>Detected as an AMD64 target and handled by Sandboxie through its ARM64EC-specific low-level injection path and ARM64EC SbieDll build. This is distinct from native ARM64 and does not guarantee every application is compatible.</td>
+<td>ARM64 上的 x64 进程</td>
+<td>按 AMD64 目标识别，由 Sandboxie 通过其 ARM64EC 专用的底层注入路径和 ARM64EC 版 SbieDll 处理。这与原生 ARM64 不同，也不保证每个应用都兼容。</td>
 </tr>
 <tr>
-<td>Emulated x86 without CHPE binaries</td>
-<td>Supported through the x86/WoW64 path and x86 SbieDll.</td>
+<td>不带 CHPE 二进制文件的仿真 x86</td>
+<td>通过 x86/WoW64 路径和 x86 版 SbieDll 支持。</td>
 </tr>
 <tr>
 <td>ARM32</td>
-<td>Not implemented; an attempted sandbox injection reports <code>SBIE2338</code> and the process cannot start in the sandbox. ARM32 is not x86.</td>
+<td>未实现；尝试注入沙盒时会报 <code>SBIE2338</code>，进程无法在沙盒中启动。ARM32 不是 x86。</td>
 </tr>
 </tbody>
 </table>
-<p>Sandboxie detects the target process architecture during injection. For an x64 target on ARM64, Sandboxie uses its internal ARM64EC-specific injection data and ARM64EC SbieDll build. This describes Sandboxie's implementation path; it should not be read as saying that x64 emulation and ARM64EC are interchangeable architecture terms. Users do not select a separate ARM64EC mode in Sandbox Options. This path is also distinct from the x86 CHPE workaround below.</p>
-<h2 id="why-x86-chpe-matters">Why x86 CHPE matters<a class="headerlink" href="#why-x86-chpe-matters" title="Permanent link"></a></h2>
-<p>CHPE uses hybrid system binaries for some x86 processes on Windows on ARM64. Sandboxie's current x86 injection path expects the ordinary x86 <code>ntdll.dll</code> from <code>SysWOW64</code>, not a CHPE-only <code>ntdll.dll</code> from <code>SyChpe32</code>. When the ordinary x86 module is absent, injection fails with the CHPE form of <code>SBIE2338</code>.</p>
-<p>For this reason, Sandboxie normally arranges for new x86 processes to use non-CHPE system binaries. This matters especially to <a href="ForceProcess.html">forced programs</a> and <a href="ForceFolder.html">forced folders</a>: a host process selected for forcing may already have begun with CHPE binaries before Sandboxie attempts injection.</p>
-<h2 id="disablechpe-and-its-global-scope">DisableCHPE and its global scope<a class="headerlink" href="#disablechpe-and-its-global-scope" title="Permanent link"></a></h2>
-<p>On an ARM64 build, SbieSvc reads the Boolean <code>DisableCHPE</code> from global configuration during startup. Its default is <code>y</code>. When enabled and the service's driver-assist startup succeeds, SbieSvc sets <code>LoadCHPEBinaries=0</code> under this <strong>host</strong> registry key:</p>
+<p>Sandboxie 在注入时检测目标进程的架构。对 ARM64 上的 x64 目标，Sandboxie 会使用内部的 ARM64EC 专用注入数据和 ARM64EC 版 SbieDll。这里描述的是 Sandboxie 的实现路径，不应据此认为 x64 仿真与 ARM64EC 是可以互换的架构术语。用户不需要在沙盒选项里另选一个 ARM64EC 模式。这条路径也与下面针对 x86 的 CHPE 变通方案不同。</p>
+<h2 id="x86-chpe">为什么 x86 CHPE 需要处理<a class="headerlink" href="#x86-chpe" title="Permanent link"></a></h2>
+<p>在 Windows on ARM64 上，某些 x86 进程会使用 CHPE 混合系统二进制文件。Sandboxie 当前的 x86 注入路径期望拿到 <code>SysWOW64</code> 中普通的 x86 <code>ntdll.dll</code>，而不是 <code>SyChpe32</code> 中专供 CHPE 使用的 <code>ntdll.dll</code>。当普通 x86 模块缺失时，注入会以 <code>SBIE2338</code> 的 CHPE 形式失败。</p>
+<p>正因如此，Sandboxie 通常会安排新的 x86 进程使用非 CHPE 的系统二进制文件。这对<a href="ForceProcess.html">强制程序</a>和<a href="ForceFolder.html">强制文件夹</a>尤其重要：被选中强制的宿主进程，可能在 Sandboxie 尝试注入之前就已经用 CHPE 二进制文件启动了。</p>
+<div id="disablechpe-and-its-global-scope"></div>
+
+<h2 id="disablechpe">DisableCHPE 及其全局作用范围<a class="headerlink" href="#disablechpe" title="Permanent link"></a></h2>
+<p>在 ARM64 构建上，SbieSvc 在启动时从全局配置读取布尔值 <code>DisableCHPE</code>，默认是 <code>y</code>。启用后，且服务的驱动辅助启动成功时，SbieSvc 会在下面这个<strong>宿主</strong>注册表项下设置 <code>LoadCHPEBinaries=0</code>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>HKLM\SOFTWARE\Microsoft\Wow64\x86\xtajit
 </span></code></pre></div>
-<p>That key is global to x86 process creation on the host. The default workaround can therefore affect new x86 processes <strong>outside</strong> sandboxes while SbieSvc runs; it is not a per-box setting or a change to one application's image options. It does not retroactively change processes that are already running.</p>
-<p>To opt out of the service's host-wide registry change, use:</p>
+<p>该注册表项在宿主上对所有 x86 进程的创建生效。因此，SbieSvc 运行期间，这个默认变通方案可能影响沙盒<strong>之外</strong>新启动的 x86 进程；它不是逐沙盒设置，也不是修改某一个应用的映像选项。它不会追溯修改已在运行的进程。</p>
+<p>如果不想让服务改动整台主机的注册表，可以这样关闭：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableCHPE</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>This is an advanced compatibility trade-off, not a recommended general configuration. A value in an individual sandbox section does not control the service's global lookup. The setting is not an independent ARM64EC toggle.</p>
-<h3 id="backup-restoration-and-failures">Backup, restoration, and failures<a class="headerlink" href="#backup-restoration-and-failures" title="Permanent link"></a></h3>
-<p>When enabling the workaround, SbieSvc opens or creates the host key. If <code>LoadCHPEBinaries_old</code> is absent and an existing <code>LoadCHPEBinaries</code> value can be read, it saves that value as <code>LoadCHPEBinaries_old</code>; it does not overwrite an existing backup. It then attempts to write <code>LoadCHPEBinaries=0</code>. If the original value was absent, there is no old value to save.</p>
-<p>On a normal service stop or shutdown with the workaround enabled, SbieSvc attempts to restore the saved value and deletes the backup. If no backup exists, it deletes <code>LoadCHPEBinaries</code> instead. These operations are attempted, not guaranteed: failure to open the key prevents the change or restoration, and the code does not check every read, write, or delete result. Partial registry failures or an abnormal shutdown can leave the host CHPE configuration different from its original state, including leaving <code>LoadCHPEBinaries=0</code>. A later start with the workaround still enabled preserves an existing backup and can restore it on a later normal stop; starting with <code>DisableCHPE=n</code> does not run that restoration path. Do not assume automatic recovery after a crash.</p>
-<h2 id="what-happens-with-disablechpen">What happens with <code>DisableCHPE=n</code><a class="headerlink" href="#what-happens-with-disablechpen" title="Permanent link"></a></h2>
-<p><code>DisableCHPE=n</code> stops SbieSvc from applying its startup-wide <code>xtajit</code> write. Ordinary new x86 host processes can then use CHPE when Windows and their other configuration permit it. If such a process matches <code>ForceProcess</code> or <code>ForceFolder</code> and starts with CHPE binaries, Sandboxie's injection cannot find the expected ordinary x86 <code>ntdll.dll</code>: it reports <code>SBIE2338 (CHPE)</code> and the driver marks the process for termination instead of successfully forcing it into the box. The same injection failure is possible for any x86 target that reaches Sandboxie's injection step with the CHPE <code>ntdll.dll</code> already loaded; the error is not exclusive to force rules.</p>
-<p>This opt-out does <strong>not</strong> disable Sandboxie's per-process CHPE handling. Separate from the host-wide registry write, SbieSvc installs SbieDll's image-option hook in the service process, SbieDll installs the corresponding hook during process initialization, and the ARM64 low-level x86 path installs its own equivalent handling. These paths report <code>LoadCHPEBinaries=0</code> for the relevant process-creation queries and are not gated by the <code>DisableCHPE</code> configuration value. Consequently, a sandboxed process or child may still be created without CHPE; <code>DisableCHPE=n</code> does not promise that every x86 process will use it.</p>
-<h2 id="architecture-failures-and-sbie2338">Architecture failures and <code>SBIE2338</code><a class="headerlink" href="#architecture-failures-and-sbie2338" title="Permanent link"></a></h2>
-<p>The current ARM64 injection path emits <code>SBIE2338</code> for two distinct conditions: an unsupported ARM32 target (<code>ARM32</code>) and an x86 target whose ordinary <code>SysWOW64</code> <code>ntdll.dll</code> cannot be found (<code>CHPE</code>). In either case the failed injection is reported to the driver, which marks the process for termination. The ARM64EC path is implemented separately; its other initialization failures are not these two <code>SBIE2338</code> cases.</p>
-<h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
-<p>The global <code>DisableCHPE</code> value is read during SbieSvc driver-assist startup. Reloading Sandboxie.ini while SbieSvc remains running does not reapply or undo the host registry change. Restart SbieSvc after changing the global value, and start new affected x86 processes to observe the changed process-creation behavior. The code does not require a Windows reboot or a separate driver restart solely for this setting. Changing the value cannot rebuild an already running process's architecture or injected hooks.</p>
-<p>SandMan has no dedicated <code>DisableCHPE</code> control in its current options interface. Configure it manually in the global section of <a href="SandboxieIni.html">Sandboxie Ini</a>.</p>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p>Sandboxie Plus 1.5.0 / Classic 5.60.0 introduced Windows on ARM64 support, including ARM64/ARM64EC injection and hooks, the CHPE workaround, and the ARM32 limitation. Later releases fixed specific ARM64 compatibility problems, including an ARM64 FFS-hook issue and x64-process startup on ARM64. The 1.18.5 source change hardens ARM64 hook-target scanning for Chromium/Firefox-style interceptors; it does not change <code>DisableCHPE</code> configuration or the CHPE lifecycle described here.</p>
-<h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
+<p>这是高级的兼容性取舍，不是推荐的通用配置。写在单个沙盒节里的值不会影响服务读取的全局值。这项设置也不是独立的 ARM64EC 开关。</p>
+<h3 id="_2">备份、还原与失败情形<a class="headerlink" href="#_2" title="Permanent link"></a></h3>
+<p>启用变通方案时，SbieSvc 会打开或创建上述宿主注册表项。如果 <code>LoadCHPEBinaries_old</code> 不存在，而现有的 <code>LoadCHPEBinaries</code> 值可以读取，它就把该值保存为 <code>LoadCHPEBinaries_old</code>；它不会覆盖已有的备份。随后它尝试写入 <code>LoadCHPEBinaries=0</code>。如果原本没有这个值，就没有旧值可保存。</p>
+<p>在变通方案启用的情况下正常停止服务或关机时，SbieSvc 会尝试还原保存的值并删除备份。如果没有备份，它改为删除 <code>LoadCHPEBinaries</code>。这些都只是尝试，并不保证成功：打不开注册表项就无法完成改动或还原，而且代码并不检查每次读、写、删的结果。部分注册表操作失败或异常关机，都可能让宿主的 CHPE 配置与原状态不同，包括留下 <code>LoadCHPEBinaries=0</code>。变通方案仍启用时的再次启动会保留已有备份，并可能在之后的正常停止时还原它；以 <code>DisableCHPE=n</code> 启动则不会走这条还原路径。不要指望崩溃后能自动恢复。</p>
+<h2 id="disablechpen"><code>DisableCHPE=n</code> 会怎样<a class="headerlink" href="#disablechpen" title="Permanent link"></a></h2>
+<p><code>DisableCHPE=n</code> 会阻止 SbieSvc 在启动时执行那次针对 <code>xtajit</code> 的全局写入。只要 Windows 和进程自身的其它配置允许，普通的新 x86 宿主进程就可以使用 CHPE。如果这样的进程匹配 <code>ForceProcess</code> 或 <code>ForceFolder</code>，并且是用 CHPE 二进制文件启动的，Sandboxie 的注入就找不到期望的普通 x86 <code>ntdll.dll</code>：它会报 <code>SBIE2338 (CHPE)</code>，驱动程序把该进程标记为终止，而不是成功强制进盒。任何在进入 Sandboxie 注入环节时已加载 CHPE <code>ntdll.dll</code> 的 x86 目标，都可能遇到同样的注入失败；这个错误并不专属于强制规则。</p>
+<p>这个退出选项<strong>不会</strong>关闭 Sandboxie 的逐进程 CHPE 处理。与那次全局注册表写入不同，SbieSvc 会在服务进程中安装 SbieDll 的映像选项钩子，SbieDll 会在进程初始化期间安装相应的钩子，ARM64 的底层 x86 路径也有自己的等效处理。这些路径会针对相关的进程创建查询报告 <code>LoadCHPEBinaries=0</code>，且不受 <code>DisableCHPE</code> 配置值控制。因此，沙盒化进程及其子进程仍可能在不使用 CHPE 的情况下创建；<code>DisableCHPE=n</code> 并不承诺每个 x86 进程都会用上 CHPE。</p>
+<h2 id="sbie2338">架构相关的失败与 <code>SBIE2338</code><a class="headerlink" href="#sbie2338" title="Permanent link"></a></h2>
+<p>当前 ARM64 注入路径会因两种不同情况报出 <code>SBIE2338</code>：不受支持的 ARM32 目标（<code>ARM32</code>），以及找不到普通 <code>SysWOW64</code> <code>ntdll.dll</code> 的 x86 目标（<code>CHPE</code>）。无论哪种情况，失败的注入都会报告给驱动程序，由后者把该进程标记为终止。ARM64EC 路径是单独实现的；它的其它初始化失败不属于上述两种 <code>SBIE2338</code> 情形。</p>
+<h2 id="_3">应用更改<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>全局 <code>DisableCHPE</code> 值在 SbieSvc 驱动辅助启动期间读取。SbieSvc 仍在运行时重新加载 Sandboxie.ini，既不会重新施加、也不会撤销那次宿主注册表改动。改动全局值后要重启 SbieSvc，并启动新的受影响的 x86 进程，才能观察到进程创建行为的改变。仅就这项设置而言，代码并不要求重启 Windows 或单独重启驱动程序。改动这个值也无法重建已在运行进程的架构或已注入的钩子。</p>
+<p>SandMan 当前的选项界面里没有专门的 <code>DisableCHPE</code> 控件。请在 <a href="SandboxieIni.html">Sandboxie Ini</a> 的全局节中手动配置。</p>
+<h2 id="_4">版本历史<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>Sandboxie Plus 1.5.0 / Classic 5.60.0 引入 Windows on ARM64 支持，包括 ARM64/ARM64EC 注入与钩子、CHPE 变通方案，以及 ARM32 限制。后续版本修复了一些具体的 ARM64 兼容问题，包括 ARM64 的 FFS 钩子问题和 ARM64 上 x64 进程的启动问题。1.18.5 的源码改动强化了 ARM64 上针对 Chromium/Firefox 风格拦截器的钩子目标扫描；它不改变 <code>DisableCHPE</code> 配置，也不改变本文描述的 CHPE 生命周期。</p>
+<h2 id="_5">相关页面<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><a href="AdvancedLoaderCompatibility.html">Advanced Loader and SxS Compatibility</a> covers the separate ARM64 template use of <code>DisableBoxedWinSxS</code>.</li>
-<li><a href="HostInjection.html">Host Injection</a> covers the separate <code>HostInjectDllARM64</code> list.</li>
-<li><a href="FeatureComparison.html">Feature Comparison</a> summarizes product availability rather than per-architecture injection details.</li>
+<li><a href="AdvancedLoaderCompatibility.html">高级加载器与 SxS 兼容性</a>介绍 ARM64 模板对 <code>DisableBoxedWinSxS</code> 的另一项用法。</li>
+<li><a href="HostInjection.html">宿主注入</a>介绍另一份 <code>HostInjectDllARM64</code> 清单。</li>
+<li><a href="FeatureComparison.html">功能对比</a>概述的是产品功能的可用情况，而不是各架构的注入细节。</li>
 </ul>
 
 

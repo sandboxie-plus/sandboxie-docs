@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use this page either to investigate a sandbox problem with a connected agent or to get the connection working. Start with the Sandboxie message log; turn on resource tracing only when the messages do not explain the problem. 1">
+        <meta name="description" content="本页有两种用法：配合已连上的 Agent 排查沙盒问题，或者把连不上的连接修好。请先看 Sandboxie 消息日志；只有日志说不清问题时，才需要打开资源跟踪。 1">
       
       
       
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ai-agent-troubleshooting" class="md-skip">
+        <a href="#ai-agent" class="md-skip">
           跳转至
         </a>
       
@@ -1256,10 +1256,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#diagnose-a-sandbox-problem" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Diagnose a sandbox problem
+        排查沙盒问题
       
     </span>
   </a>
@@ -1267,10 +1267,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-client-cannot-connect" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The client cannot connect
+        客户端连不上
       
     </span>
   </a>
@@ -1278,10 +1278,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-agent-can-read-documentation-but-not-my-sandboxes" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The agent can read documentation but not my sandboxes
+        Agent 能查文档，却看不到我的沙盒
       
     </span>
   </a>
@@ -1289,10 +1289,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-agent-can-inspect-but-cannot-apply-a-change" class="md-nav__link">
+  <a href="#agent_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The agent can inspect but cannot apply a change
+        Agent 能查看，但改不了
       
     </span>
   </a>
@@ -1300,10 +1300,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#offline-documentation-is-unavailable" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Offline documentation is unavailable
+        离线文档用不了
       
     </span>
   </a>
@@ -1311,10 +1311,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See also
+        另请参阅
       
     </span>
   </a>
@@ -1463,7 +1463,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7801,7 +7801,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7950,7 +7950,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -8068,69 +8068,71 @@
   
 
 
-<h1 id="ai-agent-troubleshooting">AI Agent Troubleshooting<a class="headerlink" href="#ai-agent-troubleshooting" title="Permanent link"></a></h1>
-<p>Use this page either to investigate a sandbox problem with a connected agent or to get the connection working. Start with the Sandboxie message log; turn on resource tracing only when the messages do not explain the problem. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="diagnose-a-sandbox-problem">Diagnose a sandbox problem<a class="headerlink" href="#diagnose-a-sandbox-problem" title="Permanent link"></a></h2>
+<h1 id="ai-agent">AI Agent 故障排除<a class="headerlink" href="#ai-agent" title="Permanent link"></a></h1>
+<p>本页有两种用法：配合已连上的 Agent 排查沙盒问题，或者把连不上的连接修好。请先看 Sandboxie 消息日志；只有日志说不清问题时，才需要打开资源跟踪。 <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">排查沙盒问题<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <ol>
-<li>Tell the agent the sandbox name, the application, what you expected, and roughly when the problem happened.</li>
-<li>Ask it to search the message log first. For example: <em>Check the recent Sandboxie messages for BrowserBox. Tell me what Sandboxie reported when the app failed to start, and what is still uncertain. Do not change settings.</em> The message log does not require resource tracing. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></li>
-<li>If you need more detail about resource access, enable the <a href="../TraceLog/">Trace Log</a> in SandMan, reproduce the application problem, and ask the agent to look at that short time window. The trace cannot recover events that happened while tracing was off. Turn it off after collecting the evidence. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></li>
+<li>先告诉 Agent 这几件事：沙盒名称、涉及的程序、你期望的结果，以及问题大概出现在什么时候。</li>
+<li>让它先查消息日志。比如可以这样说：<em>看看 BrowserBox 最近的 Sandboxie 消息。程序启动失败时 Sandboxie 报了什么，还有哪些地方没确定，都告诉我。先不要改设置。</em> 查消息日志不需要开资源跟踪。 <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></li>
+<li>需要看清资源访问细节时，再在 SandMan 里打开<a href="../TraceLog/">跟踪日志</a>，重现一次问题，然后让 Agent 只看那段时间的记录。跟踪关着的时候发生的事，事后是补不回来的。取完证据就把跟踪关掉。 <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup></li>
 </ol>
-<p>Treat a denied access as a clue, not as proof that the application failed because of it. Review any proposed rule change before applying it; do not relax isolation just to remove a trace entry.</p>
-<h2 id="the-client-cannot-connect">The client cannot connect<a class="headerlink" href="#the-client-cannot-connect" title="Permanent link"></a></h2>
+<p>“访问被拒绝”只能当作线索，不能当成程序失败的证据。对 Agent 提出的规则改动，先审阅再决定是否应用；更不要为了让日志里少一条记录就放宽隔离。</p>
+<h2 id="_2">客户端连不上<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <ul>
-<li><strong>The client says Sandboxie-Plus is not accepting agent connections.</strong> Check that SandMan is running and <strong>Options &gt; AI Agent Connection (MCP)</strong> is on. If a custom pipe is in use, compare the client's pipe name with <a href="../../Content/AiAgentEndpoint/"><code>AiAgentEndpoint</code></a>. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
-<li><strong>The menu item is unavailable or the listener will not open.</strong> Check <strong>Settings &gt; General Config &gt; AI Agent</strong> and the SandMan message log. If an administrator has set <a href="../../Content/AllowAiAgent/"><code>AllowAiAgent=n</code></a>, ask the administrator; the user setting cannot override it. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
-<li><strong>Setup cannot find <code>SbieMcp.exe</code>.</strong> Open <strong>Help &gt; Troubleshoot with an AI Agent</strong> to check the installation. The setup dialog expects the bridge executable next to SandMan. <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
-<li><strong>SandMan refuses the client as sandboxed.</strong> This is expected. Use a trusted local client outside the sandbox; leave the application you are investigating sandboxed. <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
+<li><strong>客户端提示 Sandboxie-Plus 不接受 Agent 连接。</strong> 先确认 SandMan 正在运行，且 <strong>选项 &gt; AI Agent Connection (MCP)</strong> 已打开。如果用了自定义管道，把客户端的管道名和 <a href="../../Content/AiAgentEndpoint/"><code>AiAgentEndpoint</code></a> 对一下，看是否一致。 <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li><strong>菜单项是灰的，或者监听打不开。</strong> 检查 <strong>全局设置 &gt; 常规选项 &gt; AI Agent</strong>，再看看 SandMan 的消息日志。如果管理员设了 <a href="../../Content/AllowAiAgent/"><code>AllowAiAgent=n</code></a>，只能去找管理员；用户这边的设置盖不过它。 <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+<li><strong>设置时找不到 <code>SbieMcp.exe</code>。</strong> 打开 <strong>帮助 &gt; Troubleshoot with an AI Agent</strong> 检查安装。设置对话框要求桥接程序就放在 SandMan 旁边。 <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
+<li><strong>SandMan 说客户端在沙盒里，拒绝连接。</strong> 这是正常现象。请用沙盒外的可信客户端，同时让正在排查的那个程序继续留在沙盒里。 <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
 </ul>
-<h2 id="the-agent-can-read-documentation-but-not-my-sandboxes">The agent can read documentation but not my sandboxes<a class="headerlink" href="#the-agent-can-read-documentation-but-not-my-sandboxes" title="Permanent link"></a></h2>
-<p>Documentation lookup does not prove the client is paired. Ask the client to pair, look for the code in <strong>Options &gt; AI Agent Session Window</strong>, and give it only to that client. If the code expired, have the same client request a new one. Then ask it to list or inspect a sandbox again to verify access. <sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
-<h2 id="the-agent-can-inspect-but-cannot-apply-a-change">The agent can inspect but cannot apply a change<a class="headerlink" href="#the-agent-can-inspect-but-cannot-apply-a-change" title="Permanent link"></a></h2>
-<p>Check the consent mode and any prompt in the <strong>AI Agent Session Window</strong>. In <strong>Look, do not touch</strong>, covered changes are rejected without prompting. An administrator can also require confirmation even when the user has selected a less restrictive mode. This is separate from pairing; reconnecting will not lift the restriction. <sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
-<h2 id="offline-documentation-is-unavailable">Offline documentation is unavailable<a class="headerlink" href="#offline-documentation-is-unavailable" title="Permanent link"></a></h2>
-<p>If the agent reports that the offline documentation pack is missing, check for <code>docs.7z</code> next to <code>SandMan.exe</code> in the Sandboxie Plus installation folder. A missing pack affects documentation lookup, not the agent connection itself. <sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<div id="the-agent-can-read-documentation-but-not-my-sandboxes"></div>
+
+<h2 id="agent">Agent 能查文档，却看不到我的沙盒<a class="headerlink" href="#agent" title="Permanent link"></a></h2>
+<p>能查文档，并不说明客户端已经配对。请让它去配对：配对码显示在 <strong>选项 &gt; AI Agent Session Window</strong> 里，只给这一个客户端。配对码过期了，就让同一个客户端重新申请。之后再让它列一下沙盒、或者检查某个沙盒，确认能读到。 <sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<h2 id="agent_1">Agent 能查看，但改不了<a class="headerlink" href="#agent_1" title="Permanent link"></a></h2>
+<p>先看同意模式，以及 <strong>AI Agent Session Window</strong> 里有没有待处理的提示。在 <strong>Look, do not touch</strong> 下，需要批准的改动会被直接拒绝，连问都不会问你。管理员也可以在用户选了较宽松模式的情况下强制要求确认。这和配对是两件事，重连也不会解除限制。 <sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<h2 id="_3">离线文档用不了<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>如果 Agent 说找不到离线文档包，请到 Sandboxie Plus 安装目录下，看 <code>SandMan.exe</code> 旁边有没有 <code>docs.7z</code>。这个包只影响查文档，不影响 Agent 连接本身。 <sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
 <ol>
-<li>Sign in to GitHub and open a recent successful run on the <a href="https://github.com/sandboxie-plus/Sandboxie/actions/workflows/main.yml">Sandboxie CI workflow page</a>. Use the run for your installed build if it is still available.</li>
-<li>Under <strong>Artifacts</strong>, download <strong>Assets</strong> (<code>Assets.zip</code>). If the ZIP does not contain <code>docs.7z</code>, try another recent successful run. <sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></li>
-<li>Extract <code>docs.7z</code> from the ZIP and copy it next to <code>SandMan.exe</code>. Leave <code>docs.7z</code> itself packed. <sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
-<li>If <strong>Options &gt; AI Agent Connection (MCP)</strong> is already on, turn it off and back on to load the pack. Ask the agent to look up a Sandboxie setting to check that it works. <sup id="fnref3:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
+<li>登录 GitHub，打开 <a href="https://github.com/sandboxie-plus/Sandboxie/actions/workflows/main.yml">Sandboxie CI 工作流页面</a>，找最近一次成功的运行记录。如果能找到你所用版本对应的记录，优先用它。</li>
+<li>在 <strong>Artifacts</strong> 里下载 <strong>Assets</strong>（<code>Assets.zip</code>）。如果里面没有 <code>docs.7z</code>，换一个近期成功的记录再试。 <sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></li>
+<li>从 ZIP 里解出 <code>docs.7z</code>，复制到 <code>SandMan.exe</code> 旁边。<code>docs.7z</code> 本身保持压缩状态，不要再解开。 <sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
+<li>如果 <strong>选项 &gt; AI Agent Connection (MCP)</strong> 本来是开着的，请关掉再打开，让它重新加载文档包。然后让 Agent 查一个 Sandboxie 设置，看是否正常。 <sup id="fnref3:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
 </ol>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../ai-agent-connection/">AI Agent Connection (MCP)</a></li>
-<li><a href="../ai-agent-administration/">AI Agent Administration</a></li>
-<li><a href="../../Content/KnownConflicts/">Known Conflicts</a></li>
+<li><a href="../ai-agent-connection/">AI Agent 连接（MCP）</a></li>
+<li><a href="../ai-agent-administration/">AI Agent 管理</a></li>
+<li><a href="../../Content/KnownConflicts/">已知冲突</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpTools.cpp#L303-L320">Message log and trace tools</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpTools.cpp#L303-L320">消息日志与跟踪工具</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SbieMcp/main.cpp#L628-L637">Client connection error</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3145-L3176">listener startup and endpoint selection</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SbieMcp/main.cpp#L628-L637">客户端连接错误</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3145-L3176">监听启动与端点选择</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3213-L3233">Menu state and tooltips</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">listener startup warning</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3213-L3233">菜单状态与提示</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3259-L3264">监听启动警告</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L793-L798">Setup menu action</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConnectDialog.cpp#L100-L108">missing bridge message</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L793-L798">设置菜单项操作</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConnectDialog.cpp#L100-L108">缺少桥接程序的提示</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L250-L271">Sandboxed client check</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L250-L271">沙盒化客户端检查</a>。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:6">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L928-L934">Session window action</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3374-L3384">pairing code display</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L789">tool access and pairing code handling</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L928-L934">会话窗口操作</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/SandMan.cpp#L3374-L3384">配对码显示</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L731-L789">工具访问与配对码处理</a>。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:7">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L39-L102">Effective consent mode and read-only refusal</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpConsent.cpp#L39-L102">实际生效的同意模式与只读拒绝</a>。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
 </li>
 <li id="fn:8">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpDocs.cpp#L33-L51">Where SandMan looks for the archive</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L149-L158">loading the pack at listener startup</a>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpDocs.cpp#L33-L51">SandMan 查找该压缩包的位置</a> 以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/SandboxiePlus/SandMan/Mcp/McpServer.cpp#L149-L158">监听启动时加载文档包</a>。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:9">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/.github/workflows/main.yml#L187-L205">Sandboxie CI pack and artifact steps</a> and <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts">GitHub artifact download instructions</a>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/.github/workflows/main.yml#L187-L205">Sandboxie CI 文档包与构件步骤</a> 以及 <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts">GitHub 构件下载说明</a>。&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

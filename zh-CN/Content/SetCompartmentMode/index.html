@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SetCompartmentMode overrides how SbieDll classifies a sandboxed process during initialization. It was introduced in 1.17.0 / 5.72.0. The override changes only the DLL&#x27;s application-compartment flag; it does not change the sandbox mode enforced by the driver or create a Windows AppContainer. 1 2">
+        <meta name="description" content="SetCompartmentMode 覆盖 SbieDll 在初始化时对沙盒化进程所作的归类。该设置自 1.17.0 / 5.72.0 起提供。它改的只是 DLL 一侧的应用隔间标志，既不会改变驱动程序强制执行的沙盒模式，也不会创建 Windows AppContainer。1 2">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Set Compartment Mode - Sandboxie 文档</title>
+        <title>设置隔间模式 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#set-compartment-mode" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Set Compartment Mode
+              设置隔间模式
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,32 +7947,32 @@
   
 
 
-<h1 id="set-compartment-mode">Set Compartment Mode<a class="headerlink" href="#set-compartment-mode" title="Permanent link"></a></h1>
-<p><code>SetCompartmentMode</code> overrides how SbieDll classifies a sandboxed process during initialization. It was introduced in 1.17.0 / 5.72.0. The override changes only the DLL's application-compartment flag; it does not change the sandbox mode enforced by the driver or create a Windows AppContainer. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">设置隔间模式<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>SetCompartmentMode</code> 覆盖 SbieDll 在初始化时对沙盒化进程所作的归类。该设置自 1.17.0 / 5.72.0 起提供。它改的只是 DLL 一侧的应用隔间标志，既不会改变驱动程序强制执行的沙盒模式，也不会创建 Windows AppContainer。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>SetCompartmentMode=(y|n)</code></p>
-<p>In <a href="../SandboxieIni/">Sandboxie.ini</a>, <code>y</code> forces the DLL's flag on and <code>n</code> forces it off. The sandbox's effective value takes precedence over the global fallback. If the effective value is missing or not recognized, SbieDll uses the driver-reported flag. <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>To force only the DLL-side application-compartment flag for one sandbox:</p>
+<p>在 <a href="../SandboxieIni/">Sandboxie.ini</a> 中，<code>y</code> 强制打开 DLL 的标志，<code>n</code> 强制关闭。沙盒自身的有效值优先于全局回退值。如果有效值缺失或无法识别，SbieDll 使用驱动程序报告的值。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>只为一个沙盒强制设置 DLL 一侧的应用隔间标志：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">SetCompartmentMode</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>Reload the configuration and restart the affected processes. The DLL can now use compartment-mode behavior even if the driver's sandbox mode is unchanged. To configure an actual application compartment instead, see <a href="../NoSecurityIsolation/">No Security Isolation</a>. <sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>重新加载配置并重启受影响的进程。即使驱动程序侧的沙盒模式没变，DLL 现在也可以采用隔间模式的行为。要配置真正的应用隔间，参见 <a href="../NoSecurityIsolation/">无安全隔离</a>。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_4">另请参阅<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../../PlusContent/compartment-mode/">Application Compartment</a></li>
+<li><a href="../../PlusContent/compartment-mode/">应用隔间</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.17.0">Release 1.17.0 / 5.72.0</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.17.0/Sandboxie/core/dll/dllmain.c#L308-L314">tagged DLL initialization</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.17.0">1.17.0 / 5.72.0 版本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.17.0/Sandboxie/core/dll/dllmain.c#L308-L314">该版本的 DLL 初始化代码</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/dllmain.c#L311-L314">DLL compartment flag initialization</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sbieapi.c#L1387-L1401">Boolean configuration lookup</a>, and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">driver fallback to global settings</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/dllmain.c#L311-L314">DLL 隔间标志的初始化</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sbieapi.c#L1387-L1401">布尔配置的读取</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">驱动程序回退到全局设置</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/process.c#L730-L739">Driver compartment configuration</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/process.c#L817-L829">driver fallback</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/process.c#L730-L739">驱动程序中的隔间配置</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/process.c#L817-L829">驱动程序的回退处理</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

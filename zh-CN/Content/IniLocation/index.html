@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="IniLocation is a read-only Sandboxie driver query. It reports the driver&#x27;s location for the main Sandboxie.ini or which imported INI path is associated with a configuration section. It does not set either path. 1">
+        <meta name="description" content="IniLocation 是 Sandboxie 驱动程序提供的只读查询。它返回驱动程序认定的主 Sandboxie.ini 位置，或者某个配置节关联的是哪个导入的 INI 路径。它不能用来设置这两种路径。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>INI Location - Sandboxie 文档</title>
+        <title>INI 位置 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ini-location" class="md-skip">
+        <a href="#ini" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              INI Location
+              INI 位置
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,44 +7947,44 @@
   
 
 
-<h1 id="ini-location">INI Location<a class="headerlink" href="#ini-location" title="Permanent link"></a></h1>
-<p><code>IniLocation</code> is a read-only Sandboxie driver query. It reports the driver's location for the main <a href="../SandboxieIni/">Sandboxie.ini</a> or which imported INI path is associated with a configuration section. It does not set either path. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<p>There is no INI assignment. To query the main location from outside a sandbox, request <code>IniLocation</code> without a section. To query an imported path, request <code>IniLocation</code> as a property of the named section (<code>CONF_GET_PROPERTY</code>), not as a setting in that section. <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link"></a></h2>
+<h1 id="ini">INI 位置<a class="headerlink" href="#ini" title="Permanent link"></a></h1>
+<p><code>IniLocation</code> 是 Sandboxie 驱动程序提供的只读查询。它返回驱动程序认定的主 <a href="../SandboxieIni/">Sandboxie.ini</a> 位置，或者某个配置节关联的是哪个导入的 INI 路径。它不能用来设置这两种路径。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>没有对应的 INI 赋值。要在沙盒外查询主位置，请在不指定配置节的情况下请求 <code>IniLocation</code>。要查询导入的路径，请把 <code>IniLocation</code> 当作具名配置节的属性来请求（<code>CONF_GET_PROPERTY</code>），而不是把它当成该节里的设置。<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">查询结果<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <table>
 <thead>
 <tr>
-<th>Query</th>
-<th>Result</th>
+<th>查询方式</th>
+<th>结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Main location</td>
-<td><code>H</code> for the Sandboxie home directory, <code>W</code> for the Windows directory, or the custom INI path when the driver uses one from the registry.</td>
+<td>主位置</td>
+<td><code>H</code> 表示 Sandboxie 主目录，<code>W</code> 表示 Windows 目录；驱动程序从注册表使用自定义 INI 路径时，则返回该路径。</td>
 </tr>
 <tr>
-<td>Section property</td>
-<td>The section's associated imported INI path, if it has one. Otherwise there is no value.</td>
+<td>配置节属性</td>
+<td>该配置节关联的导入 INI 路径（如果存在），否则没有值。</td>
 </tr>
 </tbody>
 </table>
-<p>The Sandboxie service uses the main location result to resolve the file path. That result alone does not confirm that Sandboxie loaded a configuration file from there. <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>Sandboxie 服务用主位置的结果来解析文件路径。但只有这个结果，并不能证明 Sandboxie 确实从那里加载了配置文件。<sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie.ini</a></li>
-<li><a href="../ImportBox/">Import Box</a></li>
+<li><a href="../ImportBox/">导入沙盒</a></li>
 <li><a href="../IsVirtual/">Is Virtual</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1379-L1442">Main location and section-property lookup</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1379-L1442">主位置与配置节属性的查询</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/svc/sbieiniserver.cpp#L1339-L1388">INI path resolution in the service</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/svc/sbieiniserver.cpp#L1339-L1388">服务中的 INI 路径解析</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="DisableSbieDll is a debugging option that makes SbieDll return early during initialization. Despite its name, it does not stop Windows from loading SbieDll. The guarded reader is present in the source for 1.7.0 / 5.62.0. 1">
+        <meta name="description" content="DisableSbieDll 是一项调试选项，让 SbieDll 在初始化阶段提前返回。名字虽然叫“禁用”，它并不会阻止 Windows 加载 SbieDll。带保护的读取代码在 1.7.0 / 5.62.0 的源码中已经存在。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Disable SbieDll - Sandboxie 文档</title>
+        <title>禁用 SbieDll - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#disable-sbiedll" class="md-skip">
+        <a href="#sbiedll" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Disable SbieDll
+              禁用 SbieDll
             
           </span>
         </div>
@@ -1342,7 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Triggers
+    SandMan 触发器
   
 
     
@@ -7680,7 +7680,7 @@
   <span class="md-ellipsis">
     
   
-    ARM64 and CHPE Compatibility
+    ARM64 与 CHPE 兼容性
   
 
     
@@ -7829,7 +7829,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Desktop and Window Station
+    沙盒桌面与 Window Station
   
 
     
@@ -7947,35 +7947,35 @@
   
 
 
-<h1 id="disable-sbiedll">Disable SbieDll<a class="headerlink" href="#disable-sbiedll" title="Permanent link"></a></h1>
-<p><code>DisableSbieDll</code> is a debugging option that makes SbieDll return early during initialization. Despite its name, it does not stop Windows from loading SbieDll. The guarded reader is present in the source for 1.7.0 / 5.62.0. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="sbiedll">禁用 SbieDll<a class="headerlink" href="#sbiedll" title="Permanent link"></a></h1>
+<p><code>DisableSbieDll</code> 是一项调试选项，让 SbieDll 在初始化阶段提前返回。名字虽然叫“禁用”，它并不会阻止 Windows 加载 SbieDll。带保护的读取代码在 1.7.0 / 5.62.0 的源码中已经存在。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <p><code>DisableSbieDll=(y|n)</code></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This option needs a SbieDll build with <code>WITH_DEBUG</code> defined. The checked-in <code>SbieRelease</code> configurations do not define it, so the entry has no effect in those builds. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>该选项需要定义了 <code>WITH_DEBUG</code> 的 SbieDll 构建才会生效。仓库中的 <code>SbieRelease</code> 配置并没有定义它，所以在这些构建里这条设置不起作用。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 </div>
-<p>In a build that reads it, use <a href="SandboxieIni.html">Sandboxie.ini</a>. The sandbox's effective value takes precedence over the global fallback. The default is <code>n</code>. <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="debug-build-behavior">Debug-build behavior<a class="headerlink" href="#debug-build-behavior" title="Permanent link"></a></h2>
-<p>With <code>y</code>, the DLL skips the rest of its normal initialization for a newly started sandboxed process, including its usual user-mode hooks. The process is still sandboxed by the driver, and applications may fail without the hooks they normally use. The entry does not undo initialization in a process that is already running. <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link"></a></h2>
+<p>在会读取它的构建中，请写在 <a href="SandboxieIni.html">Sandboxie.ini</a> 中。沙盒自身的有效值优先于全局回退值。默认值为 <code>n</code>。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_2">调试构建下的行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>设为 <code>y</code> 时，DLL 会跳过新启动的沙盒化进程后续的常规初始化，包括它惯常安装的用户态钩子。该进程仍由驱动程序沙盒化，但缺少这些钩子后，应用可能出错。这条设置不会撤销一个已经在运行的进程的初始化。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<h2 id="_3">另请参阅<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="HookAndLoaderCompatibility.html">Hook and Loader Compatibility</a></li>
+<li><a href="HookAndLoaderCompatibility.html">钩子与加载器兼容性</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.7.0">Release 1.7.0 / 5.62.0</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.7.0/Sandboxie/core/dll/dllmain.c#L357-L366">tagged SbieDll source</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.7.0">1.7.0 / 5.62.0 版本</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.7.0/Sandboxie/core/dll/dllmain.c#L357-L366">该版本的 SbieDll 源码</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/SboxDll.vcxproj#L165-L350">SbieDll build configurations</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/SboxDll.vcxproj#L165-L350">SbieDll 的构建配置</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sbieapi.c#L1387-L1401">Boolean configuration lookup</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">driver configuration lookup</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/sbieapi.c#L1387-L1401">布尔配置的读取</a>以及<a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/drv/conf.c#L1443-L1468">驱动程序中的配置读取</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/dllmain.c#L376-L402">Debug-only return before hook initialization</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/affd54ff7a4575a2c811e64dba80593cffe7e52e/Sandboxie/core/dll/dllmain.c#L376-L402">仅在调试构建中钩子初始化之前提前返回</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
