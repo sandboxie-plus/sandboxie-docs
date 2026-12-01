@@ -1,4 +1,6 @@
-# AlertBeforeStart
+<div id="alertbeforestart"></div>
+
+# Alert Before Start
 
 *AlertBeforeStart* is a sandbox setting in [Sandboxie Ini](SandboxieIni.md), available since Sandboxie Plus 1.14.1 and Sandboxie Classic 5.69.1. It is disabled by default.
 

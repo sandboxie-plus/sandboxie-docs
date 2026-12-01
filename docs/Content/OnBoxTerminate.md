@@ -1,4 +1,6 @@
-# OnBoxTerminate
+<div id="onboxterminate"></div>
+
+# On Box Terminate
 
 `OnBoxTerminate` runs configured host-side commands when SandMan observes that a previously active sandbox has no remaining active processes. It is a setting in [Sandboxie.ini](SandboxieIni.md), available since 1.13.1 / 5.68.1. This is a SandMan feature, not a Sandboxie Control Classic trigger.[^1][^2]
 

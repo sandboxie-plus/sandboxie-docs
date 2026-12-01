@@ -1,4 +1,6 @@
-# RunCommand
+<div id="runcommand"></div>
+
+# Run Command
 
 `RunCommand` adds custom entries to a sandbox's **Run** menu in SandMan. Selecting an entry starts its configured command in that sandbox. Defining an entry does not start a program automatically, at sandbox startup, or on another sandbox event.
 

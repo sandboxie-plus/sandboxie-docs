@@ -1,4 +1,6 @@
-# BoxGrouping
+<div id="boxgrouping"></div>
+
+# Box Grouping
 
 `BoxGrouping` is a user-settings value available since Sandboxie Plus 1.9.1. It stores the per-user hierarchy used by SandMan to organize sandboxes into visual groups.
 

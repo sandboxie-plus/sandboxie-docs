@@ -1,4 +1,6 @@
-# BlockInterferenceControl
+<div id="blockinterferencecontrol"></div>
+
+# Block Interference Control
 
 _BlockInterferenceControl_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.13.6. It is disabled by default and is currently marked as Experimental.
 

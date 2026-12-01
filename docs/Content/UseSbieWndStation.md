@@ -1,4 +1,6 @@
-# UseSbieWndStation
+<div id="usesbiewndstation"></div>
+
+# Use Sbie Window Station
 
 `UseSbieWndStation`, available since 0.7.3 / 5.49.5, lets Sandboxie return its dummy Window Station when an application's `CreateWindowStationA/W` call fails. It is a compatibility setting in [Sandboxie Ini](SandboxieIni.md), enabled by default, with box-wide and per-image forms.[^1][^2]
 

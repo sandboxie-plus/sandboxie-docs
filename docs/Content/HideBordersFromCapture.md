@@ -1,4 +1,6 @@
-# HideBordersFromCapture
+<div id="hidebordersfromcapture"></div>
+
+# Hide Borders From Capture
 
 _HideBordersFromCapture_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.17.3.
 

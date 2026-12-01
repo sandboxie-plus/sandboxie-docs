@@ -1,4 +1,6 @@
-# BlockInterferePower
+<div id="blockinterferepower"></div>
+
+# Block Interfere Power
 
 _BlockInterferePower_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.13.2. It is disabled by default and is currently marked as Experimental.
 

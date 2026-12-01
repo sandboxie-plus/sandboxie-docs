@@ -1,4 +1,6 @@
-# BlockLocalLoop
+<div id="blocklocalloop"></div>
+
+# Block Local Loop
 
 **BlockLocalLoop** is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.17.4. It restricts matched IP-loopback traffic through Sandboxie's covered networking paths and is disabled by default.
 

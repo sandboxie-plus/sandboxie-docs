@@ -1,4 +1,6 @@
-# OnBoxDelete
+<div id="onboxdelete"></div>
+
+# On Box Delete
 
 `OnBoxDelete` runs configured host-side commands before SandMan cleans a sandbox's contents. It is a setting in [Sandboxie.ini](SandboxieIni.md), available since 1.0.10 / 5.55.10, and is consumed by Sandboxie Plus's SandMan rather than Sandboxie Control Classic.[^1]
 

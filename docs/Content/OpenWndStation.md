@@ -1,4 +1,6 @@
-# OpenWndStation
+<div id="openwndstation"></div>
+
+# Open Window Station
 
 `OpenWndStation` relaxes Sandboxie's normal Desktop and Window Station isolation path for compatibility. It is a box-wide setting in [Sandboxie Ini](SandboxieIni.md), disabled by default. It changes GUI initialization, selected API hooks, token handling, and Job Object UI limits; it does not create a separate desktop for the sandbox.[^1][^2][^3]
 

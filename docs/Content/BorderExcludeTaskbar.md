@@ -1,4 +1,6 @@
-# BorderExcludeTaskbar
+<div id="borderexcludetaskbar"></div>
+
+# Border Exclude Taskbar
 
 _BorderExcludeTaskbar_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.17.3. It is enabled by default.
 

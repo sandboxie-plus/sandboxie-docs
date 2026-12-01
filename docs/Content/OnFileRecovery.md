@@ -1,4 +1,6 @@
-# OnFileRecovery
+<div id="onfilerecovery"></div>
+
+# On File Recovery
 
 `OnFileRecovery` runs configured host-side checker commands before SandMan recovers each file from sandbox storage. It is a setting in [Sandboxie.ini](SandboxieIni.md), introduced in 1.7.0 / 5.62.0. This is a SandMan feature, not a Sandboxie Control Classic trigger.[^1]
 
