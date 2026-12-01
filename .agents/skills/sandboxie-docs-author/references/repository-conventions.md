@@ -29,6 +29,45 @@ Content examples, not mandatory layouts: `docs/Content/AlertBeforeStart.md`
 `docs/Content/SBIE1301.md` (message), and `docs/Content/KnownConflicts.md`
 (troubleshooting). Follow the existing reference for CLI/API pages.
 
+## Writing style and punctuation
+
+Apply these rules to newly written or revised documentation, including
+headings, prose, tables, lists, callouts, captions, and comments.
+
+- Use clear, direct, and natural wording. Avoid unnecessarily formal,
+  repetitive, or verbose phrasing.
+- Do not use Unicode arrow symbols such as `→`, `←`, or `⇒` as editorial
+  notation. Prefer plain wording or ASCII notation such as `->` when
+  an arrow is useful.
+- Do not use em dashes (`—`) or en dashes (`–`) in editorial text.
+  Prefer commas, periods, colons, parentheses, ASCII hyphens (`-`),
+  or clearer wording as appropriate. Express ranges using "to"
+  when this improves readability.
+- Avoid the word "Ensure" in instructional prose. Prefer "Make sure",
+  "Verify", "Confirm", or a more direct instruction, depending on
+  the intended meaning. Do not mechanically replace words when
+  rewriting the sentence would be clearer.
+- Preserve exact quotations, application labels, message text,
+  identifiers, commands, and executable syntax where these rules
+  would otherwise alter their meaning or accuracy.
+- Use natural phrasing and locale-appropriate punctuation in translated
+  documentation while respecting the applicable style restrictions.
+- Do not make unrelated stylistic changes during focused technical
+  edits unless requested.
+
+### Examples
+
+| Avoid | Prefer |
+| --- | --- |
+| Navigate to Options → General. | Navigate to Options > General. |
+| Driver → Service → Application | Driver -> Service -> Application |
+| This setting is optional — it is disabled by default. | This setting is optional and disabled by default. |
+| Ensure that Sandboxie is running. | Make sure Sandboxie is running. |
+| Ensure that the configuration is correct. | Verify the configuration. |
+| Ensure that the checkbox is selected. | Select the checkbox. |
+| Ensure that you restart the application. | Restart the application. |
+| Ensure that the setting has been applied successfully. | Confirm that the setting has been applied. |
+
 ## Promoting forwarding placeholders
 
 When authorized to convert a forwarding placeholder into a substantive standalone
