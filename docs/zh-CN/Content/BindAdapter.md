@@ -22,7 +22,7 @@
 BindAdapter=[process,]adapter_name
 ```
 
-省略 `process` 可把规则应用到沙盒中的每个进程；也可以指定可执行文件名，构成按程序的规则。含空格的适配器友好名称要加引号。
+省略 `process` 可把规则应用到沙盒中的每个进程；也可以指定可执行文件名，构成按程序的规则。含空格的适配器友好名称可以直接书写，不需要加引号。
 
 示例：
 
@@ -39,7 +39,7 @@ BindAdapter=browser.exe,My VPN
 
 ## 适配器选择与地址族
 
-命名适配器必须存在且处于工作状态。Sandboxie 最多使用它的一个可用 IPv4 地址和一个可用 IPv6 地址。在选择适配器期间，不可用的地址会被跳过。
+命名适配器必须存在且处于工作状态。Sandboxie 最多使用它的一个可用 IPv4 地址和一个可用 IPv6 地址。在选择适配器期间，Sandboxie 会排除 IPv4 链路本地地址 `169.254.0.0/16` 和 IPv6 链路本地地址 `fe80::/10`。
 
 因此一个适配器可能只提供：
 
@@ -49,7 +49,7 @@ BindAdapter=browser.exe,My VPN
 
 可用的地址族必须与套接字操作相匹配。*StrictBindIP* 控制未配置或当前不可用的地址族是否可以不经该绑定继续运行。
 
-Sandboxie 会定期刷新所选命名适配器的状态与地址。这使得进程初始化时缺失的适配器得以在之后被检测到。
+Sandboxie 会定期刷新所选命名适配器的状态与地址。这使得进程初始化时缺失的适配器得以在之后出现时被检测到，并能跟随 DHCP 续租或 VPN 重新连接等地址变化。适配器不可用时，Sandboxie 不会回退到 localhost。
 
 <div id="strictbindip"></div>
 
@@ -103,7 +103,7 @@ Sandboxie Plus 目前没有专门的 *StrictBindIP* 复选框。需要非默认�
 
 *BindAdapter* 与 *BindAdapterIP* 规则在沙盒化进程初始化 Winsock 时建立。更改这些设置后请重启受影响的沙盒化进程。
 
-已被选定的 *BindAdapter* 的物理状态与当前地址会在进程运行期间刷新。相比之下，*BindAdapterIP* 只会在其地址仍分配给活动接口时重新校验。
+已被选定的 *BindAdapter* 的物理状态与当前地址会在进程运行期间刷新。相比之下，*BindAdapterIP* 会重新校验其配置的字面地址是否仍分配给可工作的接口，但不会把规则改写为使用其他地址。*StrictBindIP* 会在拦截操作期间查询，因此保存后的更改可能影响绑定子系统已初始化的进程的后续操作。修改网络配置后重启受影响的进程仍是可靠做法；通常不需要重启 SandMan 或 Sandboxie 服务。
 
 <div id="sandboxie-plus-interface"></div>
 

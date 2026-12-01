@@ -210,7 +210,7 @@ CustomProcessCommandLine=<Browsers>,Remove=--bad-flag
 CustomProcessCommandLine=app.exe,Replace=--mode=old;With=--mode=new
 CustomProcessCommandLine=app.exe,Remove=--verbose;Occurrences=Last
 CustomProcessCommandLine=app.exe,ReplaceSequence=--profile old;With=--profile new;Occurrences=Last
-CustomProcessCommandLine=app.exe,Add=--work;IfSequence=--profile "Work Profile"
+CustomProcessCommandLine=app.exe,Add=--work;IfSequence=--profile "Work profile"
 CustomProcessCommandLine=app.exe,Add=--literal;IfArg=Empty
 CustomProcessCommandLine=app.exe,Remove=--role=worker
 CustomProcessCommandLine=app.exe,Add=--worker-mode;IfArg=--role=worker;ConditionSource=Input

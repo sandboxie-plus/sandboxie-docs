@@ -1,6 +1,6 @@
 # 边框颜色
 
-_BorderColor_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置。它控制 Sandboxie 是否在活动的前台窗口周围显示彩色边框（如果该窗口属于沙盒化应用程序）。
+_BorderColor_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置。它控制 SandMan 在适用的沙盒化窗口周围显示的彩色边框及可选沙盒名称标签。边框仅为可视指示，不会调整或移动应用窗口，也不改变沙盒隔离。
 
 <div id="syntax"></div>
 

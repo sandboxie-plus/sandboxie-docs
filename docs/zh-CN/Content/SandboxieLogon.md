@@ -36,7 +36,7 @@ AnonymousLogon=n
 
 *AnonymousLogon* 是一项作用于整个沙盒的布尔设置，默认值为 `y`。它没有专门的 SandMan 控件，属于高级手动配置项。运行时它不支持按可执行文件限定匹配。
 
-当匿名身份路径生效且未使用沙盒专属 SID 时，Sandboxie 会把 Windows 的 **ANONYMOUS LOGON** SID（`S-1-5-7`）替换为令牌用户。在相关的当前 Windows 路径上，Sandboxie 还可能把匿名身份验证 LUID 用于令牌构造。
+当匿名身份路径生效且未使用沙盒专属 SID 时，Sandboxie 使用 Windows 的 **ANONYMOUS LOGON** SID（`S-1-5-7`）替换令牌用户身份。在相关的当前 Windows 路径上，Sandboxie 还可能把匿名身份验证 LUID 用于令牌构造。
 
 常规配置为：
 
