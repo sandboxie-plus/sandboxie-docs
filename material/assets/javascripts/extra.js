@@ -78,6 +78,32 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// AI - Copilot Fusion - Standard
+// Keep documentation links on directory URLs and prevent Material's
+// language-switch handler from removing the trailing slash.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    const url = new URL(link.href);
+
+    if (
+      url.origin === location.origin &&
+      /^\/sandboxie-docs\/(?:ja\/|zh-CN\/)?(?:Content|PlusContent)\/.+\.html$/.test(url.pathname) &&
+      !url.pathname.endsWith("/index.html")
+    ) {
+      url.pathname = url.pathname.slice(0, -5) + "/";
+      link.href = url.href;
+    }
+  });
+
+  document.querySelectorAll(".md-select").forEach(function (select) {
+    select.addEventListener("click", function (event) {
+      if (event.target instanceof Element && event.target.closest("a.md-select__link")) {
+        event.stopPropagation();
+      }
+    });
+  });
+});
+
 // AI
 // Fixes broken search result highlights
 document$.subscribe(function() {
