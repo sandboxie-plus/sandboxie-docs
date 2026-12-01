@@ -90,7 +90,7 @@ Sandboxie 会将该 SID 作为普通启用组添加到沙盒化令牌中。该�
 
 ### 共享组与按沙盒身份
 
-`Sandboxie\All Sandboxes` 为所有沙盒共有，当策略需要匹配所有沙盒化进程时很有用。与 SandboxieLogon 配合使用的按沙盒身份则标识特定的沙盒，用途不同。
+`Sandboxie\All Sandboxes` 为所有沙盒共有，当策略需要匹配所有沙盒化进程时很有用。与 [SandboxieLogon](SandboxieLogon.md) 配合使用的按沙盒身份则标识特定的沙盒，用途不同。
 
 <div id="security-implications"></div>
 

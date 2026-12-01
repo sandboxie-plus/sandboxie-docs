@@ -2,23 +2,7 @@
 
 # 边框标签字体
 
-`BorderLabelFont` 用于选择 [Sandboxie Plus 边框](BorderColor.md)上沙盒名称标签的字体。这是从版本 1.19.1 开始提供的单个沙盒设置。未设置或值为空时，使用 **Segoe UI Bold**，并沿用 `BorderColor` 的标签大小参考值。
-
-<div id="syntax"></div>
-
-## 语法
-
-`BorderLabelFont=family[,weight][,italic][,underline][,strikeout][,style=name][,face=name][,native=family][,pt=points][,script=id]`
-
-| 字段 | 含义 |
-| --- | --- |
-| `family` | 字体族名称。省略时使用 Segoe UI。 |
-| `weight` | `thin`、`extralight`、`light`、`regular`、`medium`、`demibold`、`bold`、`extrabold` 或 `black`。默认为 bold。其他原生字重可使用 `weight=1` 到 `weight=1000` 指定。 |
-| `italic`、`underline`、`strikeout` | 可选的斜体、下划线和删除线效果。 |
-| `style`、`face` | 原生样式名称和完整字体名称。命名样式必须能解析为请求的原生轮廓字体。 |
-| `native` | 原生 GDI 字体族名称，用于其与 Qt 字体族名称不同的情况。 |
-| `pt` | 显式指定 `1` 到 `512` 之间的字号，单位为磅。省略时沿用 `BorderColor` 的旧标签大小参考值。 |
-| `script` | 字体选择器记住的非负书写系统筛选 ID；`0` 表示 Any。它不会设置标签的语言、方向或渲染器字符集。 |
+`BorderLabelFont` 用于选择 [边框颜色](BorderColor.md)上沙盒名称标签的字体。这是一项逐沙盒设置，自 1.19.1 版起提供。未设置或值为空时，使用 **Segoe UI Bold**，并沿用 `BorderColor` 的标签大小参考值。
 
 <div id="usage"></div>
 
@@ -32,7 +16,25 @@ BorderLabelFont=Arial,bold,pt=12
 必须在 `BorderColor` 中启用标签，标签才会显示。字体和标签大小控件位于 **沙盒选项 > 常规选项 > 沙盒边框（Box Border）** 的 **沙盒标签（Sandbox label）** 区域。字体选择器可预览支持的原生字体；重置按钮会清除字体覆盖设置并恢复旧的大小计算方式。
 
 > [!NOTE]
-> 在旧版 SandMan 布局中，这些控件位于 **常规选项 > 沙盒选项 > 外观**。有关当前布局和本文所用译名，请参阅[边框颜色](BorderColor.md#sandman-interface)。
+> 在旧版 SandMan 布局中，这些控件位于 **常规选项 > 沙盒选项 > 外观（Appearance）**。当前布局和本文所用译名请参阅[边框颜色](BorderColor.md#sandman-interface)。
+
+<div id="syntax"></div>
+
+## 语法
+
+```ini
+BorderLabelFont=family[,weight][,italic][,underline][,strikeout][,style=name][,face=name][,native=family][,pt=points][,script=id]
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `family` | 字体族名称。省略时使用 Segoe UI。 |
+| `weight` | `thin`、`extralight`、`light`、`regular`、`medium`、`demibold`、`bold`、`extrabold` 或 `black`。默认为 bold。其他原生字重可使用 `weight=1` 到 `weight=1000` 指定。 |
+| `italic`、`underline`、`strikeout` | 可选的斜体、下划线和删除线效果。 |
+| `style`、`face` | 原生样式名称和完整字体名称。命名样式必须能解析为请求的原生轮廓字体。 |
+| `native` | 原生 GDI 字体族名称，用于其与 Qt 字体族名称不同的情况。 |
+| `pt` | 显式指定 `1` 到 `512` 之间的字号，单位为磅。省略时沿用 `BorderColor` 的旧标签大小参考值。 |
+| `script` | 字体选择器记住的非负书写系统筛选 ID；`0` 表示 Any。它不会设置标签的语言、方向或渲染器字符集。 |
 
 例如，SandMan 保存的字体选择可能如下：
 

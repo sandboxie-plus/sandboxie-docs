@@ -93,7 +93,7 @@ If the box later starts processes and becomes empty again, the trigger can run a
 
 `OnBoxTerminate` runs before SandMan's AutoDelete handling. Trigger exit status should not be treated as a prerequisite for AutoDelete.
 
-As an edge case, SandMan's startup cleanup mode can invoke box-closed handling for a box that is already empty, which can also cause `OnBoxTerminate` to run.
+As an edge case, SandMan's startup cleanup mode can invoke the same box-closed handling for a sandbox that already has zero active processes, even if files remain. This can run `OnBoxTerminate` even when no last-process exit was just observed.
 
 `OnBoxTerminate` is available since Sandboxie Plus 1.13.1.
 
@@ -141,7 +141,7 @@ For `OnBoxDelete` and `OnBoxTerminate`, do not assume that a nonzero command exi
 
 ## Inheritance, imports, and configuration trust
 
-Trigger entries can come from the sandbox section, enabled templates, or `GlobalSettings`. SandMan can also disable inherited trigger entries. Saved changes generally apply to the next corresponding event; sandboxed applications do not need to restart solely because a trigger definition changed. Changes made after an operation has already captured its command list do not alter that running operation.
+Trigger entries can come from the sandbox section, enabled templates, or `GlobalSettings`. SandMan can disable trigger entries configured directly in the current sandbox, but this does not mask entries inherited from templates or `GlobalSettings`. Saved changes generally apply to the next corresponding event; sandboxed applications do not need to restart solely because a trigger definition changed. Changes made after an operation has already captured its command list do not alter that running operation.
 
 > **Review trigger settings when importing or enabling configuration from an untrusted source, because these entries can launch host-side commands through SandMan.**
 

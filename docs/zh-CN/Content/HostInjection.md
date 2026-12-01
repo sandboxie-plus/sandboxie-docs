@@ -109,7 +109,7 @@ HostInjectDll=\SboxHostDll.dll
 
 `HostInjectDll*` 则是把 DLL 加载到由 `HostInjectProcess` 选中的外部进程中。该进程保留其原有身份，不会进入普通沙盒路径。当前的宿主加载器只接受上文所述的、相对于 Sandboxie 安装目录的路径形式。
 
-SandMan 没有专门用于编辑 `HostInjectProcess` 或 `HostInjectDll*` 的界面；它们通常由兼容性模板或手动 INI 配置提供。**沙盒选项 > 高级选项 > Dll && 扩展** 管理的是受支持的 `InjectDll*` 附加组件条目，而不是宿主注入设置。
+SandMan 没有专门用于编辑 `HostInjectProcess` 或 `HostInjectDll*` 的界面；它们通常由兼容性模板或手动 INI 配置提供。**沙盒选项 > 其它杂项 > Dll && 扩展** 管理的是受支持的 `InjectDll*` 附加组件条目，而不是宿主注入设置。
 
 <div id="microsoft-office-click-to-run"></div>
 

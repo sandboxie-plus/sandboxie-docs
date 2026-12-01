@@ -98,9 +98,9 @@ SandMan 的复选框 **当沙盒外程序尝试访问沙盒根目录或沙盒化
 SandMan 提供以下控件：
 
 - **沙盒选项 > 常规选项 > 文件选项 > “磁盘/文件”访问权限 > 有程序打开硬盘句柄时警示** 控制 `NotifyDirectDiskAccess`。
-- **沙盒选项 > 网络选项 > 访问 > 程序被拒绝访问网络时，提示问题代码 SBIE1307** 控制 `NotifyInternetAccessDenied`。
+- **沙盒选项 > 网络选项 > 程序限制 > 程序被拒绝访问网络时，提示问题代码 SBIE1307** 控制 `NotifyInternetAccessDenied`。
 - **沙盒选项 > 常规选项 > 限制选项 > 其它限制 > 进程被拒绝访问非沙盒进程内存时，提示问题代码 SBIE2111** 控制 `NotifyProcessAccessDenied`。
-- **沙盒选项 > 程序控制 > 启动限制 > 程序启动失败时，提示问题代码 SBIE1308** 控制 `NotifyStartRunAccessDenied`。
+- **沙盒选项 > 启动限制 > 程序启动失败时，提示问题代码 SBIE1308** 控制 `NotifyStartRunAccessDenied`。
 - **沙盒选项 > 安全选项 > 沙盒保护 > 当沙盒外程序尝试访问沙盒根目录或沙盒化进程对象时，发出 SBIE1318 / SBIE1317 警告** 控制 `NotifyBoxProtected`。尽管标签如此，它并不保存 `NotifyRootProtected`。
 - **沙盒选项 > 其它杂项 > Dll && 扩展 > 映像保护 > 当一个程序试图加载一个沙盒内部的 DLL 文件时，提示问题代码 SBIE1305** 控制 `NotifyImageLoadDenied`。
 - **全局设置 > 程序控制 > 程序警报** 提供 **当强制沙盒化进程被禁止时，提示问题代码 SBIE1301**、**当进程被强制沙盒化时，提示问题代码 SBIE1321**，以及全局的 **程序启动失败时，提示问题代码 SBIE1308** 控件。
