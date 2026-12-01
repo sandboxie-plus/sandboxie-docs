@@ -7961,7 +7961,7 @@
 <h2 id="bindadapter">BindAdapter 语法<a class="headerlink" href="#bindadapter" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BindAdapter</span><span class="o">=</span><span class="s">[process,]adapter_name</span>
 </span></code></pre></div>
-<p>省略 <code>process</code> 可把规则应用到沙盒中的每个进程；也可以指定可执行文件名，构成按程序的规则。含空格的适配器友好名称要加引号。</p>
+<p>省略 <code>process</code> 可把规则应用到沙盒中的每个进程；也可以指定可执行文件名，构成按程序的规则。含空格的适配器友好名称可以直接书写，不需要加引号。</p>
 <p>示例：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BindAdapter</span><span class="o">=</span><span class="s">Ethernet</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BindAdapter</span><span class="o">=</span><span class="s">browser.exe,My VPN</span>
@@ -7971,7 +7971,7 @@
 <div id="adapter-selection-and-address-families"></div>
 
 <h2 id="_3">适配器选择与地址族<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
-<p>命名适配器必须存在且处于工作状态。Sandboxie 最多使用它的一个可用 IPv4 地址和一个可用 IPv6 地址。在选择适配器期间，不可用的地址会被跳过。</p>
+<p>命名适配器必须存在且处于工作状态。Sandboxie 最多使用它的一个可用 IPv4 地址和一个可用 IPv6 地址。在选择适配器期间，Sandboxie 会排除 IPv4 链路本地地址 <code>169.254.0.0/16</code> 和 IPv6 链路本地地址 <code>fe80::/10</code>。</p>
 <p>因此一个适配器可能只提供：</p>
 <ul>
 <li>只有 IPv4；</li>
@@ -7979,7 +7979,7 @@
 <li>两个地址族。</li>
 </ul>
 <p>可用的地址族必须与套接字操作相匹配。<em>StrictBindIP</em> 控制未配置或当前不可用的地址族是否可以不经该绑定继续运行。</p>
-<p>Sandboxie 会定期刷新所选命名适配器的状态与地址。这使得进程初始化时缺失的适配器得以在之后被检测到。</p>
+<p>Sandboxie 会定期刷新所选命名适配器的状态与地址。这使得进程初始化时缺失的适配器得以在之后出现时被检测到，并能跟随 DHCP 续租或 VPN 重新连接等地址变化。适配器不可用时，Sandboxie 不会回退到 localhost。</p>
 <div id="strictbindip"></div>
 
 <h2 id="strictbindip">StrictBindIP<a class="headerlink" href="#strictbindip" title="Permanent link"></a></h2>
@@ -8014,7 +8014,7 @@
 
 <h2 id="_5">应用配置更改<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p><em>BindAdapter</em> 与 <em>BindAdapterIP</em> 规则在沙盒化进程初始化 Winsock 时建立。更改这些设置后请重启受影响的沙盒化进程。</p>
-<p>已被选定的 <em>BindAdapter</em> 的物理状态与当前地址会在进程运行期间刷新。相比之下，<em>BindAdapterIP</em> 只会在其地址仍分配给活动接口时重新校验。</p>
+<p>已被选定的 <em>BindAdapter</em> 的物理状态与当前地址会在进程运行期间刷新。相比之下，<em>BindAdapterIP</em> 会重新校验其配置的字面地址是否仍分配给可工作的接口，但不会把规则改写为使用其他地址。<em>StrictBindIP</em> 会在拦截操作期间查询，因此保存后的更改可能影响绑定子系统已初始化的进程的后续操作。修改网络配置后重启受影响的进程仍是可靠做法；通常不需要重启 SandMan 或 Sandboxie 服务。</p>
 <div id="sandboxie-plus-interface"></div>
 
 <h2 id="sandboxie-plus">Sandboxie Plus 界面<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>

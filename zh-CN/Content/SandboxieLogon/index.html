@@ -7968,7 +7968,7 @@
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">AnonymousLogon</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
 <p><em>AnonymousLogon</em> 是一项作用于整个沙盒的布尔设置，默认值为 <code>y</code>。它没有专门的 SandMan 控件，属于高级手动配置项。运行时它不支持按可执行文件限定匹配。</p>
-<p>当匿名身份路径生效且未使用沙盒专属 SID 时，Sandboxie 会把 Windows 的 <strong>ANONYMOUS LOGON</strong> SID（<code>S-1-5-7</code>）替换为令牌用户。在相关的当前 Windows 路径上，Sandboxie 还可能把匿名身份验证 LUID 用于令牌构造。</p>
+<p>当匿名身份路径生效且未使用沙盒专属 SID 时，Sandboxie 使用 Windows 的 <strong>ANONYMOUS LOGON</strong> SID（<code>S-1-5-7</code>）替换令牌用户身份。在相关的当前 Windows 路径上，Sandboxie 还可能把匿名身份验证 LUID 用于令牌构造。</p>
 <p>常规配置为：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">SandboxieLogon</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">AnonymousLogon</span><span class="o">=</span><span class="s">y</span>
