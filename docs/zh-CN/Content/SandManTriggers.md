@@ -93,7 +93,7 @@ OnBoxTerminate
 
 `OnBoxTerminate` 在 SandMan 处理自动删除之前运行。触发命令的退出状态不应被视为自动删除的前提条件。
 
-还有一种边界情况：SandMan 的启动清理模式可能对一个本来就空的沙盒执行“沙盒已关闭”的处理，这同样会触发 `OnBoxTerminate`。
+还有一种边界情况：SandMan 的启动清理模式可能对一个活动进程数已经为零、但其中仍留有文件的沙盒调用同一个「沙盒已关闭」处理程序；此时即使刚刚并未观察到最后一个进程退出，也会触发 `OnBoxTerminate`。
 
 `OnBoxTerminate` 自 Sandboxie Plus 1.13.1 起提供。
 
