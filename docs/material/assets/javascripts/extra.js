@@ -67,6 +67,17 @@ document.addEventListener("DOMContentLoaded", function() {
   replaceZhUrls();
 });
 
+// AI - Copilot Fusion - Standard
+// Material's language-switch handler hijacks search result clicks into other
+// languages (it rebuilds the URL from the current page and drops the target).
+document.addEventListener("DOMContentLoaded", function () {
+  const results = document.querySelector(".md-search-result");
+  if (!results) return;
+  results.addEventListener("click", function (e) {
+    if (e.target.closest(".md-search-result__link")) e.stopPropagation();
+  });
+});
+
 // AI
 // Fixes broken search result highlights
 document$.subscribe(function() {
