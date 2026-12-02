@@ -68,6 +68,16 @@ headings, prose, tables, lists, callouts, captions, and comments.
 | Ensure that you restart the application. | Restart the application. |
 | Ensure that the setting has been applied successfully. | Confirm that the setting has been applied. |
 
+## Markdown tables
+
+- Escape every literal pipe inside a table cell as `\|`, including pipes in
+  inline code, option lists and link text. For example, write a table cell as
+  `ParentSameName=y\|n`, not `ParentSameName=y|n`.
+- Leave structural column separators unescaped. Check that every row has the
+  same number of columns as the header.
+- Apply this escaping only inside tables. Keep configuration syntax in prose
+  and fenced code blocks unchanged.
+
 ## Promoting forwarding placeholders
 
 When authorized to convert a forwarding placeholder into a substantive standalone

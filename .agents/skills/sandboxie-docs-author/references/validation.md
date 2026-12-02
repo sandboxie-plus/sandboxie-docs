@@ -8,7 +8,8 @@ Paths and commands below are relative to the docs checkout root.
 ## Validation: match the check to the claim
 
 - **Pending Markdown:** Read the changed and new files themselves. Check fences,
-  footnotes, relative links, images, incoming fragments, and touched indexes.
+  footnotes, [table cell escaping and column counts](repository-conventions.md#markdown-tables),
+  relative links, images, incoming fragments, and touched indexes.
   Confirm each new localized page has its corresponding substantive English source.
   Resolve new and retained fragment links in each affected locale against its
   actual localized or fallback target, including links copied from English
