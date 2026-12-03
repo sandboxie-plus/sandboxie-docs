@@ -856,8 +856,6 @@
 
 [TerminateUsingService](TerminateUsingService.md)
 
-[SandboxieDrv 使用未公开的内核导出函数实现其令牌魔法](TokenMagic.md)
-
 [SBIE DLL API](SBIEDLLAPI.md)
 
 [SBIE 消息](SBIEMessages.md)
@@ -1229,6 +1227,8 @@
 [模板版本](Tmpl.Version.md)
 
 [终止作业对象](TerminateJobObject.md)
+
+[令牌与系统调用内部实现](TokenMagic.md)
 
 [总内存限制](TotalMemoryLimit.md)
 
