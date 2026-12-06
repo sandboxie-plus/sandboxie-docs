@@ -40,7 +40,7 @@
 
 [允许嵌套作业对象](AllowBoxedJobs.md)
 
-[AllowCoverTaskbar](AllowCoverTaskbar.md)
+[允许覆盖任务栏](AllowCoverTaskbar.md)
 
 [允许强制系统身份](AllowForceSystem.md)
 
@@ -106,9 +106,9 @@
 
 [阻止 IE 嵌入](BlockIEEmbedding.md)
 
-[BlockInterferePower](BlockInterferePower.md)
+[阻止电源干扰](BlockInterferePower.md)
 
-[BlockInterferenceControl](BlockInterferenceControl.md)
+[阻止界面干扰](BlockInterferenceControl.md)
 
 [阻止本地回环](BlockLocalLoop.md)
 
@@ -135,7 +135,7 @@
 [边框颜色](BorderColor.md)
 
 
-[BorderExcludeTaskbar](BorderExcludeTaskbar.md)
+[边框排除任务栏](BorderExcludeTaskbar.md)
 
 [边框标签字体](BorderLabelFont.md)
 
@@ -430,7 +430,7 @@
 
 [帮助主题](HelpTopics.md)
 
-[HideBordersFromCapture](HideBordersFromCapture.md)
+[从屏幕捕获中隐藏边框](HideBordersFromCapture.md)
 
 [隐藏磁盘序列号](HideDiskSerialNumber.md)
 
@@ -643,11 +643,11 @@
 
 [对象名称查找兼容性](ObjectLookupCompatibility.md)
 
-[OnBoxDelete](OnBoxDelete.md)
+[沙盒删除时](OnBoxDelete.md)
 
-[OnBoxTerminate](OnBoxTerminate.md)
+[沙盒终止时](OnBoxTerminate.md)
 
-[OnFileRecovery](OnFileRecovery.md)
+[文件恢复时](OnFileRecovery.md)
 
 [开放所有系统调用](OpenAllSysCalls.md)
 
@@ -679,7 +679,7 @@
 
 [开放窗口类](OpenWinClass.md)
 
-[OpenWndStation](OpenWndStation.md)
+[打开 Window Station](OpenWndStation.md)
 
 [开放 WPAD 端点](OpenWPADEndpoint.md)
 
@@ -1306,7 +1306,7 @@
 
 [使用 SbieDesk Hack](UseSbieDeskHack.md)
 
-[UseSbieWndStation](UseSbieWndStation.md)
+[使用 Sbie Window Station](UseSbieWndStation.md)
 
 [使用安全模式](UseSecurityMode.md)
 

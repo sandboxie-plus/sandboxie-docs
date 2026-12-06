@@ -1,4 +1,6 @@
-# OnBoxTerminate
+<div id="onboxterminate"></div>
+
+# 沙盒终止时
 
 `OnBoxTerminate` 通常会在 SandMan 观察到某个原本有活动进程的沙盒不再有任何活动进程时，运行配置好的宿主侧命令。它是 [Sandboxie.ini](SandboxieIni.md) 中的一项设置，自 1.13.1 / 5.68.1 起提供。这是 SandMan 的功能，不是 Sandboxie Control Classic 的触发器。[^1][^2]
 

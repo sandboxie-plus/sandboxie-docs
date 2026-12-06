@@ -1,4 +1,6 @@
-# OnBoxDelete
+<div id="onboxdelete"></div>
+
+# 沙盒删除时
 
 `OnBoxDelete` 在 SandMan 清理沙盒内容之前运行配置好的宿主侧命令。它是 [Sandboxie.ini](SandboxieIni.md) 中的一项设置，自 1.0.10 / 5.55.10 起提供，由 Sandboxie Plus 的 SandMan 使用，而不是 Sandboxie Control Classic。[^1]
 

@@ -1,4 +1,6 @@
-# OpenWndStation
+<div id="openwndstation"></div>
+
+# 打开 Window Station
 
 `OpenWndStation` 为兼容性放宽 Sandboxie 常规的桌面与 Window Station 隔离路径。它是 [Sandboxie Ini](SandboxieIni.md) 中一项对整个沙盒生效的设置，默认禁用。它会改变 GUI 初始化、部分 API 钩子、令牌处理以及作业对象 UI 限制；它不会为沙盒创建独立的桌面。[^1][^2][^3]
 
