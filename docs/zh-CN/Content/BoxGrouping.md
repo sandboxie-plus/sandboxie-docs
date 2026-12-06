@@ -1,4 +1,6 @@
-# BoxGrouping
+<div id="boxgrouping"></div>
+
+# 沙盒分组
 
 `BoxGrouping` 是自 Sandboxie Plus 1.9.1 起提供的用户设置值。它保存每个用户的层级结构，供 SandMan 把沙盒组织成可视分组。
 

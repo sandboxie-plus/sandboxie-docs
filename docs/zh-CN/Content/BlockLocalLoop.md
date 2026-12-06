@@ -1,4 +1,6 @@
-# 阻止本地回环 {#blocklocalloop}
+<div id="blocklocalloop"></div>
+
+# 阻止本地回环
 
 **BlockLocalLoop** 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.17.4 起可用。它会限制 Sandboxie 所覆盖的网络路径上的匹配 IP 回环流量，默认禁用。
 

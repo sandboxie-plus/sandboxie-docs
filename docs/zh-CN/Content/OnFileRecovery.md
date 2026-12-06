@@ -1,4 +1,6 @@
-# OnFileRecovery
+<div id="onfilerecovery"></div>
+
+# 文件恢复时
 
 `OnFileRecovery` 会在 SandMan 从沙盒存储中恢复每个文件之前，运行配置好的宿主侧检查器命令。它是 [Sandboxie.ini](SandboxieIni.md) 中的一项设置，自 1.7.0 / 5.62.0 起引入。这是 SandMan 的功能，而不是 Sandboxie Control Classic 的触发器。[^1]
 
