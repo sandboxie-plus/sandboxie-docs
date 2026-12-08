@@ -1,24 +1,67 @@
 # 强制文件夹
 
-_ForceFolder_ 是 [Sandboxie.ini](SandboxieIni.md) 中的一项沙盒设置，它允许强制把文件夹内容运行在特定沙盒中。如果这些文件夹*（或其某个子文件夹）中的任何文件或程序在沙盒外启动，它们将被自动沙盒化到特定沙盒中。例如：
+_ForceFolder_ 是 [Sandboxie.ini](SandboxieIni.md) 中的一项沙盒设置，用于让匹配的程序自动在指定沙盒中启动。普通的文件夹条目作用于该文件夹及其子文件夹中的程序。例如：
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   ForceFolder=C:\Download
-   ForceFolder=E:\
+```ini
+[DefaultBox]
+ForceFolder=C:\Download
+ForceFolder=E:\
 ```
 
-第一个示例指定：从 C:\Download 文件夹（或其下包含的任何文件夹）启动的文件/程序，将被强制在沙盒 _DefaultBox_ 中运行。
+第一条会把从 `C:\Download` 或其任一子文件夹启动的程序强制到 `DefaultBox` 中。第二条作用于从 `E:` 盘启动的程序。文件夹匹配不区分大小写。
 
-第二个示例指定：从 E 盘启动的任何文件/程序，将被强制在沙盒 _DefaultBox_ 中运行。对于 CDROM 和 DVD 驱动器，这包括强制由 Windows 自动启动的 _AutoRun_ 程序。
+<div id="what-is-matched"></div>
 
-*   请记住：位于强制文件夹内、却指向非强制文件夹路径的快捷方式，不会启动沙盒化应用程序。例如：如果你把一个快捷方式放在 C:\ForcedFolder 内，而它指向 C:\SomeOtherPathThatIsNotForced，那么该快捷方式会触发非沙盒化应用程序。
+## 匹配的内容
 
-另一个注意事项：不支持新式 / Store 应用。如果你打开特定文件类型的默认应用程序是 Windows 新式应用（如 Windows 10 中的照片应用），该应用程序根本不会启动。更多信息请参阅 [已知冲突](KnownConflicts.md#microsoft-store-应用) 页面。
+在常规的强制规则求值过程中，Sandboxie 先拿可执行文件所在目录比对 _ForceFolder_。如果这一步没有选定沙盒，再比对 [强制进程](ForceProcess.md)。如果两次比对都没有选定沙盒，还会拿有效工作目录与文档参数去比对 _ForceFolder_。当被求值的进程本身就是 Sandboxie 的 `Start.exe` 时，后两项检查会被跳过。
 
-另请参阅：[强制进程](ForceProcess.md)。如果 _ForceFolder_ 和 _ForceProcess_ 都适用于某个正在启动的程序，则强制文件夹设置优先。
+普通的文件夹条目按递归路径前缀匹配。含 `*` 的条目改为按通配符模式与规范化后的目录路径匹配。`?` 字符本身不会把 _ForceFolder_ 条目切换成通配符匹配；只有当同一条目里同时含 `*` 时，它才作为通配符参与匹配。需要按可执行文件名选择时，请使用 [强制进程](ForceProcess.md)。
 
-相关 [沙盒管理器](SandboxieControl.md) 设置：[沙盒设置 > 程序启动 > 强制文件夹](ProgramStartSettings.md#强制文件夹)
+<div id="shortcuts"></div>
+
+## 快捷方式
+
+仅把一个快捷方式放在强制文件夹中，并不会强制位于该文件夹之外的目标程序。只要目标程序的可执行文件目录、有效工作目录或文档参数匹配某条 _ForceFolder_ 规则，它仍然可以被强制。
+
+<div id="immersive-applications"></div>
+
+## 沉浸式应用程序
+
+默认情况下，普通的 _ForceFolder_ 或 _ForceProcess_ 规则选定沙盒之后，如果 Sandboxie 判定所得进程属于沉浸式（immersive）/ AppContainer 应用程序，就会放弃该选择。在普通的非沙盒化父进程情形中，这项检查不会终止该进程；该进程会继续运行，只是不会经由这条路径被强制进所选沙盒。其它独立的启动策略仍可能影响最终结果。
+
+高级全局设置 `AllowForceImmersive` 可以让这些强制规则对这类进程生效：
+
+```ini
+[GlobalSettings]
+AllowForceImmersive=y
+```
+
+默认值为 `n`。该设置属于全局设置，而不是按沙盒设置，SandMan 目前也没有为它提供专门的控件。启用该设置并不保证对所有 AppContainer、UWP 或其它沉浸式应用程序都兼容。
+
+<div id="rule-order"></div>
+
+## 规则顺序
+
+对于可执行文件路径，匹配的 _ForceFolder_ 规则会先于 _ForceProcess_ 被检查。针对工作目录与文档参数的 _ForceFolder_ 检查发生得更晚，位于 _ForceProcess_ 之后，因此 _ForceFolder_ 并非在所有情况下都无条件优先。
+
+<div id="user-interfaces"></div>
+
+## 用户界面
+
+在 SandMan 中，打开 **沙盒选项 > 程序控制 > 强制沙盒化程序**，用 **强制沙盒化目录** 维护列表。同一页面还提供 **强制沙盒化程序**、**强制子进程**、**移除** 与 **显示模板** 控件。
+
+Sandboxie Control（Classic）提供相关的 [沙盒设置 > 程序启动 > 强制文件夹](ProgramStartSettings.md#强制文件夹)页面。
+
+<div id="version-history"></div>
+
+## 版本历史
+
+`AllowForceImmersive` 于 Sandboxie Plus 1.16.0 / Classic 5.71.0 引入。_ForceFolder_ 早于当前的版本元数据，其中没有记录它的引入版本。
+
+<div id="related-pages"></div>
+
+## 相关页面
+
+- [强制进程](ForceProcess.md)
+- [Sandboxie Ini](SandboxieIni.md)
