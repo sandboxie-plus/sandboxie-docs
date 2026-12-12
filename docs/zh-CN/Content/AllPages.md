@@ -736,7 +736,7 @@
 
 [安全桌面上的提示](PromptOnSecureDesktop.md)
 
-[仅限管理员访问加密沙盒数据](ProtectAdminOnly.md)
+[仅允许管理员访问](ProtectAdminOnly.md)
 
 [保护主机镜像](ProtectHostImages.md)
 
