@@ -11,7 +11,7 @@ When automatic linger cleanup would otherwise occur, `LingerExemptWnds=y` preven
 
 This setting does not make a process a lingerer and does not independently trigger termination. [Linger Process](LingerProcess.md) identifies configured linger candidates, while `LingerLeniency` controls separate startup and grace-period exemptions.
 
-Sandboxie Plus exposes the setting under **Sandbox Options > Program Control > Stop Behaviour > Stop Options** as **Don't stop lingering processes with windows**. The checkbox is selected for the default `y` behavior.
+In Sandboxie Plus 1.19.2 and later, open **Sandbox Options > Program Control > Stop Behaviour**. Under **Lingering cleanup options**, look for **Delay cleanup while a sandboxed program has a visible window**. In older versions with the split layout, look for **Don't stop lingering processes with windows** under **Stop Options**. The checkbox is selected for the default `y` behavior.
 
 The value is read during linger-cleanup evaluation. For predictable behavior after changing related leader, linger, or leniency policy, restart or recreate the affected sandbox process tree.
 

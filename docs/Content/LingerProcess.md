@@ -35,6 +35,8 @@ Setting it to `n` disables those behaviors. The setting is therefore broader tha
 
 The linger list is loaded when SandboxieRpcSs initializes inside the sandbox. Restart or recreate the affected sandbox process tree after changing the list or leniency policy for predictable behavior.
 
-In Sandboxie Plus, open **Sandbox Options > Program Control > Stop Behaviour > Lingering Programs**. `LingerLeniency` and the visible-window exemption are under **Stop Options**. Sandboxie Control Classic exposes the historical [Sandbox Settings > Program Stop > Lingering Programs](ProgramStopSettings.md#lingering-programs) page, but it should not be assumed to provide every newer SandMan control.
+In Sandboxie Plus 1.19.2 and later, open **Sandbox Options > Program Control > Stop Behaviour**, then select **Add Program > Lingering Program**. Find `LingerLeniency` and the visible-window exemption under **Lingering cleanup options** below the list. In older versions with the split layout, use **Stop Behaviour > Lingering Programs** for the list and **Stop Options** for the cleanup checkboxes.
+
+Sandboxie Control Classic exposes the historical [Sandbox Settings > Program Stop > Lingering Programs](ProgramStopSettings.md#lingering-programs) page, but it should not be assumed to provide every newer SandMan control.
 
 See [Program Stop Settings](ProgramStopSettings.md) for the complete lifecycle overview.

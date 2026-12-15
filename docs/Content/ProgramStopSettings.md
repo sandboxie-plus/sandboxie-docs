@@ -118,11 +118,14 @@ Leader or linger cleanup can indirectly lead to an `OnBoxTerminate` event by mak
 
 ## Sandboxie Plus interface
 
-Open **Sandbox Options > Program Control > Stop Behaviour**. The relevant tabs are:
+Open **Sandbox Options > Program Control > Stop Behaviour**.
 
-* **Lingering Programs** for `LingerProcess` entries;
-* **Leader Programs** for `LeaderProcess` entries;
-* **Stop Options**, containing **Don't stop lingering processes with windows** and **Use Linger Leniency**.
+In Sandboxie Plus 1.19.2 and later:
+
+* The combined list shows both `LeaderProcess` and `LingerProcess` entries. Select **Add Program**, then **Leader Program** or **Lingering Program** to add an entry. To change a local entry's role, edit its **Type**.
+* Under **Lingering cleanup options** below the list, use **Use linger leniency** and **Delay cleanup while a sandboxed program has a visible window**. Neither option prevents Sandboxie from terminating the remaining programs when the last running leader exits.
+
+In older versions with the split layout, use **Leader Programs** and **Lingering Programs** for the separate lists and **Stop Options** for the cleanup checkboxes.
 
 The restart and global-termination exclusion controls described above are under **Sandbox Options > Various Options > Compatibility**.
 
