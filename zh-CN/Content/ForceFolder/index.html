@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="ForceFolder 是 Sandboxie.ini 中的一项沙盒设置，它允许强制把文件夹内容运行在特定沙盒中。如果这些文件夹*（或其某个子文件夹）中的任何文件或程序在沙盒外启动，它们将被自动沙盒化到特定沙盒中。例如：">
+        <meta name="description" content="ForceFolder 是 Sandboxie.ini 中的一项沙盒设置，用于让匹配的程序自动在指定沙盒中启动。普通的文件夹条目作用于该文件夹及其子文件夹中的程序。例如：">
       
       
       
@@ -7948,22 +7948,50 @@
 
 
 <h1 id="_1">强制文件夹<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>ForceFolder</em> 是 <a href="../SandboxieIni/">Sandboxie.ini</a> 中的一项沙盒设置，它允许强制把文件夹内容运行在特定沙盒中。如果这些文件夹*（或其某个子文件夹）中的任何文件或程序在沙盒外启动，它们将被自动沙盒化到特定沙盒中。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">ForceFolder</span><span class="o">=</span><span class="s">C:\Download</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">   </span><span class="na">ForceFolder</span><span class="o">=</span><span class="s">E:</span>\
+<p><em>ForceFolder</em> 是 <a href="../SandboxieIni/">Sandboxie.ini</a> 中的一项沙盒设置，用于让匹配的程序自动在指定沙盒中启动。普通的文件夹条目作用于该文件夹及其子文件夹中的程序。例如：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ForceFolder</span><span class="o">=</span><span class="s">C:\Download</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">ForceFolder</span><span class="o">=</span><span class="s">E:</span>\
 </span></code></pre></div>
-<p>第一个示例指定：从 C:\Download 文件夹（或其下包含的任何文件夹）启动的文件/程序，将被强制在沙盒 <em>DefaultBox</em> 中运行。</p>
-<p>第二个示例指定：从 E 盘启动的任何文件/程序，将被强制在沙盒 <em>DefaultBox</em> 中运行。对于 CDROM 和 DVD 驱动器，这包括强制由 Windows 自动启动的 <em>AutoRun</em> 程序。</p>
+<p>第一条会把从 <code>C:\Download</code> 或其任一子文件夹启动的程序强制到 <code>DefaultBox</code> 中。第二条作用于从 <code>E:</code> 盘启动的程序。文件夹匹配不区分大小写。</p>
+<div id="what-is-matched"></div>
+
+<h2 id="_2">匹配的内容<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在常规的强制规则求值过程中，Sandboxie 先拿可执行文件所在目录比对 <em>ForceFolder</em>。如果这一步没有选定沙盒，再比对 <a href="../ForceProcess/">强制进程</a>。如果两次比对都没有选定沙盒，还会拿有效工作目录与文档参数去比对 <em>ForceFolder</em>。当被求值的进程本身就是 Sandboxie 的 <code>Start.exe</code> 时，后两项检查会被跳过。</p>
+<p>普通的文件夹条目按递归路径前缀匹配。含 <code>*</code> 的条目改为按通配符模式与规范化后的目录路径匹配。<code>?</code> 字符本身不会把 <em>ForceFolder</em> 条目切换成通配符匹配；只有当同一条目里同时含 <code>*</code> 时，它才作为通配符参与匹配。需要按可执行文件名选择时，请使用 <a href="../ForceProcess/">强制进程</a>。</p>
+<div id="shortcuts"></div>
+
+<h2 id="_3">快捷方式<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>仅把一个快捷方式放在强制文件夹中，并不会强制位于该文件夹之外的目标程序。只要目标程序的可执行文件目录、有效工作目录或文档参数匹配某条 <em>ForceFolder</em> 规则，它仍然可以被强制。</p>
+<div id="immersive-applications"></div>
+
+<h2 id="_4">沉浸式应用程序<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>默认情况下，普通的 <em>ForceFolder</em> 或 <em>ForceProcess</em> 规则选定沙盒之后，如果 Sandboxie 判定所得进程属于沉浸式（immersive）/ AppContainer 应用程序，就会放弃该选择。在普通的非沙盒化父进程情形中，这项检查不会终止该进程；该进程会继续运行，只是不会经由这条路径被强制进所选沙盒。其它独立的启动策略仍可能影响最终结果。</p>
+<p>高级全局设置 <code>AllowForceImmersive</code> 可以让这些强制规则对这类进程生效：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AllowForceImmersive</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>默认值为 <code>n</code>。该设置属于全局设置，而不是按沙盒设置，SandMan 目前也没有为它提供专门的控件。启用该设置并不保证对所有 AppContainer、UWP 或其它沉浸式应用程序都兼容。</p>
+<div id="rule-order"></div>
+
+<h2 id="_5">规则顺序<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>对于可执行文件路径，匹配的 <em>ForceFolder</em> 规则会先于 <em>ForceProcess</em> 被检查。针对工作目录与文档参数的 <em>ForceFolder</em> 检查发生得更晚，位于 <em>ForceProcess</em> 之后，因此 <em>ForceFolder</em> 并非在所有情况下都无条件优先。</p>
+<div id="user-interfaces"></div>
+
+<h2 id="_6">用户界面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>在 SandMan 中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 强制沙盒化程序</strong>，用 <strong>强制沙盒化目录</strong> 维护列表。同一页面还提供 <strong>强制沙盒化程序</strong>、<strong>强制子进程</strong>、<strong>移除</strong> 与 <strong>显示模板</strong> 控件。</p>
+<p>Sandboxie Control（Classic）提供相关的 <a href="../ProgramStartSettings/#强制文件夹">沙盒设置 &gt; 程序启动 &gt; 强制文件夹</a>页面。</p>
+<div id="version-history"></div>
+
+<h2 id="_7">版本历史<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<p><code>AllowForceImmersive</code> 于 Sandboxie Plus 1.16.0 / Classic 5.71.0 引入。<em>ForceFolder</em> 早于当前的版本元数据，其中没有记录它的引入版本。</p>
+<div id="related-pages"></div>
+
+<h2 id="_8">相关页面<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <ul>
-<li>请记住：位于强制文件夹内、却指向非强制文件夹路径的快捷方式，不会启动沙盒化应用程序。例如：如果你把一个快捷方式放在 C:\ForcedFolder 内，而它指向 C:\SomeOtherPathThatIsNotForced，那么该快捷方式会触发非沙盒化应用程序。</li>
+<li><a href="../ForceProcess/">强制进程</a></li>
+<li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 </ul>
-<p>另一个注意事项：不支持新式 / Store 应用。如果你打开特定文件类型的默认应用程序是 Windows 新式应用（如 Windows 10 中的照片应用），该应用程序根本不会启动。更多信息请参阅 <a href="../KnownConflicts/#microsoft-store-应用">已知冲突</a> 页面。</p>
-<p>另请参阅：<a href="../ForceProcess/">强制进程</a>。如果 <em>ForceFolder</em> 和 <em>ForceProcess</em> 都适用于某个正在启动的程序，则强制文件夹设置优先。</p>
-<p>相关 <a href="../SandboxieControl/">沙盒管理器</a> 设置：<a href="../ProgramStartSettings/#强制文件夹">沙盒设置 &gt; 程序启动 &gt; 强制文件夹</a></p>
 
 
 

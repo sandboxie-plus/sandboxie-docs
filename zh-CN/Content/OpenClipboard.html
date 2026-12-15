@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="OpenClipboard 是 Sandboxie Ini 中的一项沙盒设置，自 v0.7.5 / 5.49.8 起可用。它允许为沙盒禁用剪贴板访问。例如：">
+        <meta name="description" content="OpenClipboard 是 Sandboxie Ini 中的一项沙盒设置，自 v0.7.5 / 5.49.8 起可用。它控制 Sandboxie 的标准剪贴板数据操作钩子。使用方回退值为 y：如果没有配置有效值，或有效值为 y，该设置不会拒绝剪贴板数据操作。OpenClipboard=n 会拒绝经由钩子处理的剪贴板读取、写入与清空操作。其他 Windows 或 Sandboxie 限制仍可能影响剪贴板访问。">
       
       
       
@@ -7948,14 +7948,33 @@
 
 
 <h1 id="_1">开放剪贴板<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>OpenClipboard</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 v0.7.5 / 5.49.8 起可用。它允许为沙盒禁用剪贴板访问。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">OpenClipboard</span><span class="o">=</span><span class="s">n</span>
+<p><em>OpenClipboard</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 v0.7.5 / 5.49.8 起可用。它控制 Sandboxie 的标准剪贴板数据操作钩子。使用方回退值为 <code>y</code>：如果没有配置有效值，或有效值为 <code>y</code>，该设置不会拒绝剪贴板数据操作。<code>OpenClipboard=n</code> 会拒绝经由钩子处理的剪贴板读取、写入与清空操作。其他 Windows 或 Sandboxie 限制仍可能影响剪贴板访问。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OpenClipboard</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>相关 Sandboxie Plus 设置：沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止读取剪贴板的访问</p>
+<p>这是一项作用于整个沙盒的布尔设置。其有效值也可以通过正常的配置查找，由已启用的模板或 <code>GlobalSettings</code> 提供；它不支持按程序的选择器。</p>
+<div id="behavior"></div>
+
+<h2 id="_3">行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>在标准的钩子路径中，<code>OpenClipboard=n</code> 会拒绝 <code>GetClipboardData</code>、<code>SetClipboardData</code> 与 <code>EmptyClipboard</code>。被挂钩的 <code>OpenClipboard</code> 与 <code>CloseClipboard</code> 调用本身并不被该设置拒绝。对于被拒绝的数据操作，应用程序不应依赖某个特定的 Windows 错误码。</p>
+<p>Sandboxie 的正常 <a href="JobObjects.html">作业对象</a> 会独立限制剪贴板读取。它并不施加作业对象中相应的写入限制。当该设置允许剪贴板访问时，如果某次被挂钩的剪贴板读取通过直接调用 Windows 路径失败，Sandboxie 的 GUI 服务可以协助完成该读取。对于标准数据读取，服务会在返回数据之前重新检查 <code>OpenClipboard</code> 的有效值。独立的图元文件（metafile）路径则依赖剪贴板钩子的检查。不要把这些层次互相混淆。</p>
+<p>数据操作钩子会在每次操作发生时查询该设置。重新加载配置后，更改后的值可以影响那些已安装这些钩子的、正在运行进程中的后续操作。钩子的安装与是否加入作业对象都在进程启动时确定；更改相关设置不会回溯安装钩子，也不会重新分配已有的进程。</p>
+<div id="compatibility-and-limitations"></div>
+
+<h2 id="_4">兼容性与限制<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>在普通的 <a href="NoSecurityIsolation.html">应用隔间</a> 中，标准的 <code>OpenClipboard</code> 钩子强制执行并不生效，进程也不会被分配到 Sandboxie 的正常根作业对象。剪贴板访问仍受 Windows 与其他适用限制的约束。</p>
+<p>在 <a href="NoSandboxieDesktop.html"><code>NoSandboxieDesktop=y</code></a> 的情况下，标准的剪贴板钩子与 GUI 代理不会经由该路径安装，因此那些钩子不会强制执行 <code>OpenClipboard=n</code>。新启动的 NoSandboxieDesktop 进程同样会跳过 Sandboxie 的正常根作业对象分配路径及其剪贴板读取限制；已存在或继承而来的作业限制仍然可能生效。钩子缺失意味着 <code>OpenClipboard=n</code> 无法阻止写入或清空操作，尽管其他限制仍可能生效。</p>
+<p>该设置描述的是 Sandboxie 的标准剪贴板处理路径；它并不构成覆盖所有 Windows 数据传输 API 的保证。</p>
+<div id="sandman-interface"></div>
+
+<h2 id="sandman">SandMan 界面<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>在 Sandboxie Plus 中，该控件位于 <strong>沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止访问系统剪贴板</strong>。勾选它会写入 <code>OpenClipboard=n</code>；取消勾选则会移除沙盒的直接设置值。尽管英文界面标签（<strong>Block read access to the clipboard</strong>）只提到读取，但当有效设置为 <code>n</code> 时，标准钩子同样会拒绝剪贴板的写入与清空。</p>
+<p>对于应用隔间，SandMan 会禁用该复选框。该复选框管理的是沙盒的直接设置值，可能不会显示从模板或 <code>GlobalSettings</code> 继承而来的有效值。</p>
+<h2 id="sandboxie-control-classic">Sandboxie Control Classic<a class="headerlink" href="#sandboxie-control-classic" title="Permanent link"></a></h2>
+<p>在标准路径中，该设置由共享的 Sandboxie 组件处理。Sandboxie Control Classic 用户可以通过 <a href="SandboxieIni.html">Sandboxie Ini</a> 配置它。</p>
 
 
 

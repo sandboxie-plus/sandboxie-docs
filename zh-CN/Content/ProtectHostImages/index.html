@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="ProtectHostImages 是 Sandboxie Ini 中的一项沙盒设置，自 v1.9.0 / 5.64.0 版本起可用。启用此设置后，可防止沙盒外部的进程加载沙盒内的 DLL 文件。">
+        <meta name="description" content="ProtectHostImages 是 Sandboxie Ini 中的一项沙盒设置。它会保护那些主可执行映像来自宿主的特定沙盒化进程，使其不受源自沙盒内部的可执行内容的影响。">
       
       
       
@@ -7948,14 +7948,43 @@
 
 
 <h1 id="_1">保护主机镜像<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>ProtectHostImages</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 v1.9.0 / 5.64.0 版本起可用。启用此设置后，可防止沙盒外部的进程加载沙盒内的 DLL 文件。</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">ProtectHostImages</span><span class="o">=</span><span class="s">y</span>
+<p><em>ProtectHostImages</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置。它会保护那些主可执行映像来自宿主的特定沙盒化进程，使其不受源自沙盒内部的可执行内容的影响。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ProtectHostImages</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>对应的 Sandboxie Plus 设置路径：沙盒选项 &gt; 各种选项 &gt; DLL 和扩展 &gt; 防止主机上安装的沙盒程序从沙盒加载 DLL</p>
+<p>该设置默认处于禁用状态，并且需要当前有效的支持者证书。</p>
+<div id="behavior"></div>
+
+<h2 id="_2">行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>启用该设置后，驱动程序会找出可执行文件从宿主加载、而非从沙盒加载的沙盒化进程。对于这些进程，驱动会在正常映像加载期间阻止来自沙盒内路径的可执行映像映射。这样做的目的是防止被放入沙盒的 DLL 或其他可执行映像被加载进一个以沙盒方式运行的、安装在宿主上的程序。</p>
+<p>当前驱动程序还会阻止自身的可执行文件来自沙盒的进程获得对受保护主机映像进程的写访问权限，即使两者位于同一个沙盒内；它还会阻止该沙盒内映像进程通过受保护的路径启动主机映像子进程。</p>
+<p>该设置并不能阻止每一次 DLL 或映像加载、每一种形式的代码注入，也不能阻止与宿主进程的所有交互。可执行映像映射检查对进程创建期间所需的映射设有有限例外；针对进程创建的独立 <code>ProtectHostImages</code> 检查仍会生效。应用程序兼容性也可能要求设置文件迁移例外。</p>
+<p>对于 <a href="../../PlusContent/compartment-mode/">应用隔间</a> 沙盒（<code>NoSecurityIsolation=y</code>），<code>ProtectHostImages</code> 处于禁用状态。它与 <a href="../ConfidentialBox/">保密沙盒</a> 互相独立：前者限制沙盒内的映像操作及相关进程操作，后者限制从宿主打开的进程/线程句柄。</p>
+<div id="compatibility"></div>
+
+<h2 id="_3">兼容性<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>阻止沙盒内的可执行映像，可能会影响那些期望把已安装模块复制到沙盒内并从沙盒加载的应用程序。当前的默认模板已为 Firefox 系列浏览器的常见安装位置加入迁移例外。若自定义安装路径受到影响，可能需要为其添加等效的 <code>DontCopy</code> 规则。</p>
+<p>启用通知后，Sandboxie 会在可执行映像加载被阻止时发出消息 1305。相关的 <code>NotifyImageLoadDenied</code> 设置默认启用，其 SandMan 控件也已提供。</p>
+<div id="sandman-configuration"></div>
+
+<h2 id="sandman">SandMan 配置<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>该控件位于：</p>
+<p><strong>沙盒选项 &gt; 高级选项 &gt; Dll &amp; 扩展 &gt; 映像保护</strong></p>
+<p>其当前标签为：</p>
+<p><strong>阻止安装在宿主上的沙盒程序从沙盒内部加载 DLL 文件</strong></p>
+<p>相邻的 <strong>当一个程序试图加载一个沙盒内部的 DLL 文件时，提示问题代码 SBIE1305</strong> 复选框控制 <code>NotifyImageLoadDenied</code>。SandMan 支持全局的 <code>ProtectHostImages</code> 默认值，并允许按沙盒覆盖。</p>
+<p>驱动程序会在沙盒化进程初始化时记录 <code>ProtectHostImages</code>。更改后请重启受影响的沙盒化进程树。</p>
+<div id="version-history"></div>
+
+<h2 id="_4">版本历史<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p><code>ProtectHostImages</code> 与 <code>NotifyImageLoadDenied</code> 于 Sandboxie Plus 1.9.0 / Classic 5.64.0 引入。针对 Firefox 系列浏览器的兼容性修复随后在 Sandboxie Plus 1.15.4 / Classic 5.70.4 提供。</p>
+<div id="related-pages"></div>
+
+<h2 id="_5">相关页面<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../ConfidentialBox/">保密沙盒</a></li>
+<li><a href="../../PlusContent/BoxEncryption/">加密沙盒</a></li>
+</ul>
 
 
 

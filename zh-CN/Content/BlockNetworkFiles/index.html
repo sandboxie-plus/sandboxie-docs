@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BlockNetworkFiles 是 Sandboxie Ini 文件中的一个沙盒设置项。它指定了 Sandboxie 是否会阻止沙盒内程序在未被明确允许的情况下访问网络文件和文件夹。">
+        <meta name="description" content="BlockNetworkFiles 控制沙盒化进程对网络共享中文件与文件夹的访问。它是一种文件路径限制，而不是防火墙，也不拦截互联网连接。">
       
       
       
@@ -7948,16 +7948,44 @@
 
 
 <h1 id="_1">阻止网络文件访问<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><code>BlockNetworkFiles</code> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 文件中的一个沙盒设置项。它指定了 Sandboxie 是否会阻止沙盒内程序在未被明确允许的情况下访问网络文件和文件夹。</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">BlockNetworkFiles</span><span class="o">=</span><span class="s">n</span>
+<p><em>BlockNetworkFiles</em> 控制沙盒化进程对网络共享中文件与文件夹的访问。它是一种文件路径限制，而不是防火墙，也不拦截互联网连接。</p>
+<div id="configuration-and-defaults"></div>
+
+<h2 id="_2">配置与默认值<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BlockNetworkFiles</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>指定为 <em>n</em> 表示沙盒内的程序可以在未被明确允许的情况下访问网络文件，此时沙盒状态中会出现 "网络分享"。</p>
-<p>相关 Sandboxie Plus 设置路径：沙盒选项 &gt; 网络选项 &gt; 其他选项 &gt; 阻止网络文件和文件夹，除非已被明确打开</p>
-<p>在创建新沙盒并选择 "配置高级选项" 时的相关设置：沙盒隔离选项 &gt; 网络访问 &gt; 允许访问网络文件和文件夹</p>
+<p>取 <code>y</code> 时，网络共享路径在读取与写入两方面一开始都处于阻止状态，除非有匹配的文件访问规则允许访问。取 <code>n</code> 时，它们遵循正常的沙盒文件访问规则，这些规则仍可能对其加以限制。独立的网络策略也可能阻止访问共享所需的连接。</p>
+<p>当不存在有效值时，驱动程序以 <code>n</code> 作为回退值，尽管设置元数据把 <code>y</code> 列为默认值。通常，由 SandMan 或 Sandboxie Control Classic 新建并初始化的沙盒会显式获得 <code>BlockNetworkFiles=y</code>。沙盒自身的设置值优先于从 <code>[GlobalSettings]</code> 继承的值。</p>
+<div id="network-file-scope-and-exceptions"></div>
+
+<h2 id="_3">网络文件范围与例外<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>该限制覆盖通过已识别的网络重定向器路径进行的文件访问，包括普通的 UNC 共享与映射的网络驱动器。它作用于网络文件系统路径，而不是封锁 SMB 数据包或端口。经由其他提供程序的访问，仍取决于 Sandboxie 能识别的路径以及其他适用规则。</p>
+<p>更具体的文件访问规则可以允许访问选定的网络路径。例如，匹配的 <code>OpenFilePath</code> 可以允许直接访问宿主文件，而 <code>ReadFilePath</code> 可以允许读取但不允许写入。在规则特异性（rule specificity）模式下，<code>NormalFilePath</code> 可以为匹配的路径恢复正常的沙盒文件处理。这些规则还可以使用受支持的程序选择器或进程组选择器。结果取决于匹配的规则及其优先级；不应假定某条开放规则会覆盖所有独立的关闭规则。</p>
+<p><code>BlockNetworkFiles</code> 不能替代 <a href="../BlockWinRM/">阻止 WinRM</a>、互联网访问规则或 <a href="../../PlusContent/WFPSupport/">WFP（Windows 过滤平台）支持</a>。反过来，在存在独立的网络或设备限制时，把它设为 <code>n</code> 也不能保证某个共享可被访问。</p>
+<div id="user-interface"></div>
+
+<h2 id="_4">用户界面<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>在 SandMan 中，请使用 <strong>沙盒选项 &gt; 网络选项 &gt; 其它选项 &gt; 拦截对网络文件和文件夹的访问，除非专门开放访问权限</strong>。</p>
+<p>在使用高级选项创建沙盒时，<strong>沙盒隔离选项 &gt; 网络访问权限 &gt; 允许访问网络文件与文件夹</strong> 的含义是反向的：勾选会写入 <code>BlockNetworkFiles=n</code>，取消勾选则写入 <code>y</code>。向导默认不勾选该访问复选框，并对加固型沙盒类型禁用它。</p>
+<p>当网络文件阻止被禁用时，SandMan 可能会在沙盒状态中显示 <strong>网络共享</strong>。该状态指示不能替代对有效文件规则与网络规则的检查。</p>
+<p>Sandboxie Control Classic 也在其沙盒设置界面中提供网络文件复选框。</p>
+<div id="applying-changes"></div>
+
+<h2 id="_5">应用更改<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>驱动程序在初始化每个沙盒化进程时读取该选项。更改后请重启受影响的沙盒化进程；已在运行的进程不会因该更改而重建其已存储的值。对于新启动的进程，通常不需要重启 SandMan、服务或驱动程序。</p>
+<div id="version-history"></div>
+
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>设置元数据未标明引入版本。Sandboxie Plus 1.7.1 / Classic 5.62.1 修复了它与 <code>RestrictDevices=y</code> 的一处交互问题：此前尽管 <code>BlockNetworkFiles=y</code>，仍可访问映射的网络驱动器（<a href="https://github.com/sandboxie-plus/Sandboxie/issues/2629">issue #2629</a>）。</p>
+<div id="related-pages"></div>
+
+<h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../BlockWinRM/">阻止 WinRM</a></li>
+<li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
+<li><a href="../../PlusContent/WFPSupport/">WFP（Windows 过滤平台）支持</a></li>
+</ul>
 
 
 

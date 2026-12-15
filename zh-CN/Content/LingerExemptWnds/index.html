@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="LingerExemptWnds 是 Sandboxie Ini 中的一项沙盒设置，自 v1.13.4 / 5.68.4 起可用。用于让残留进程监视机制不再豁免带窗口的残留进程被终止。例如：">
+        <meta name="description" content="LingerExemptWnds 是 Sandboxie Ini 中一项按沙盒的布尔设置，自 Sandboxie Plus 1.13.4 / Classic 5.68.4 起可用。默认值为 y。">
       
       
       
@@ -7948,15 +7948,15 @@
 
 
 <h1 id="_1">窗口驻留豁免<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>LingerExemptWnds</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 v1.13.4 / 5.68.4 起可用。用于让残留进程监视机制不再豁免带窗口的残留进程被终止。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">LingerExemptWnds</span><span class="o">=</span><span class="s">n</span>
+<p><em>LingerExemptWnds</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中一项按沙盒的布尔设置，自 Sandboxie Plus 1.13.4 / Classic 5.68.4 起可用。默认值为 <code>y</code>。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">LingerExemptWnds</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p>相关 <a href="../SandboxieControl/">沙盒管理器</a> 设置：<a href="../ProgramStopSettings/#残留程序">沙盒设置 &gt; 程序停止 &gt; 残留程序</a></p>
-<p>另请参阅：<a href="../ProgramSettings/#linger">程序设置</a>。</p>
+<p>当自动驻留清理本应发生时，只要仍有沙盒进程持有可见的顶层窗口，<code>LingerExemptWnds=y</code> 就会阻止这次清理。设为 <code>n</code> 则取消该可见窗口豁免。</p>
+<p>该设置不会让进程成为驻留程序，也不会单独触发终止。<a href="../LingerProcess/">驻留进程</a> 负责识别已配置的驻留候选，<code>LingerLeniency</code> 则控制另外的启动豁免与宽限期豁免。</p>
+<p>在 Sandboxie Plus 1.19.2 及更高版本中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 停止行为</strong>，在 <strong>Lingering cleanup options</strong> 下找到 <strong>Delay cleanup while a sandboxed program has a visible window</strong>。采用独立选项卡的旧版本可在 <strong>停止选项</strong> 下找到 <strong>不要停止含有窗口的驻留进程</strong>。对应默认的 <code>y</code> 行为，该复选框处于选中状态。</p>
+<p>该值在驻留清理求值时读取。更改相关的引导程序、驻留或宽容策略之后，请重启或重建受影响的沙盒进程树，以获得可预期的行为。</p>
+<p>完整生命周期概述参见 <a href="../ProgramStopSettings/">程序停止设置</a>。</p>
 
 
 

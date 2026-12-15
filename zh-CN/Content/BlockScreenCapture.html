@@ -6,14 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BlockScreenCapture 是 Sandboxie Ini 中的一项沙盒设置，自 v1.13.6 / 5.68.6 起可用。启用后，它将阻止沙盒化进程访问沙盒外窗口的图像。例如：
-   .
-   .
-   .
-   [DefaultBox]
-   BlockScreenCapture=y
-
-与 BlockScreenCapture 类似的设置是 覆盖沙盒窗口。">
+        <meta name="description" content="BlockScreenCapture 是 Sandboxie Ini 中的一项沙盒设置，用于限制沙盒化进程对桌面或同一沙盒之外窗口发起的一部分捕获尝试。它覆盖 USER32 与 GDI 中部分常见的捕获路径，并不是完整的屏幕捕获防护机制。">
       
       
       
@@ -7955,15 +7948,56 @@
 
 
 <h1 id="_1">阻止屏幕截图<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>BlockScreenCapture</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 v1.13.6 / 5.68.6 起可用。启用后，它将阻止沙盒化进程访问沙盒外窗口的图像。例如：
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">BlockScreenCapture</span><span class="o">=</span><span class="s">y</span>
+<p><em>BlockScreenCapture</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，用于限制沙盒化进程对桌面或同一沙盒之外窗口发起的一部分捕获尝试。它覆盖 USER32 与 GDI 中部分常见的捕获路径，并不是完整的屏幕捕获防护机制。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BlockScreenCapture</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-与 <em>BlockScreenCapture</em> 类似的设置是 <a href="CoverBoxedWindows.html">覆盖沙盒窗口</a>。</p>
-<p>相关 Sandboxie Plus 设置：沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止沙盒化进程捕获窗口图像</p>
+<p>默认值为 <code>n</code>。</p>
+<div id="what-it-intercepts"></div>
+
+<h2 id="_2">拦截范围<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在常规 GUI 隔离生效的情况下，启用 <em>BlockScreenCapture</em> 后，Sandboxie 会拦截以下 USER32 函数：</p>
+<ul>
+<li><code>GetDC</code></li>
+<li><code>GetWindowDC</code></li>
+<li><code>GetDCEx</code></li>
+<li><code>PrintWindow</code></li>
+<li><code>ReleaseDC</code></li>
+</ul>
+<p>对于 <code>GetDC</code>、<code>GetWindowDC</code> 和 <code>GetDCEx</code>，若请求的目标是空窗口句柄、桌面窗口或同一沙盒之外的窗口，调用会收到一个由占位位图支撑的兼容内存 DC，而不是真实的显示器或窗口 DC。<code>ReleaseDC</code> 能够识别并释放这些替代 DC。</p>
+<p>对上述同一类外部目标，<code>PrintWindow</code> 会失败、返回零，并把 Windows 错误设为“拒绝访问”。目标为同一沙盒内窗口的调用仍可执行正常的 API 操作。</p>
+<p>当 ANSI 与 Unicode 版本的 <code>CreateDC</code> 路径请求 <code>DISPLAY</code> 驱动且未指定具体设备时，Sandboxie 也会拦截，并以占位 DC 替代。当前实现并不挂钩 <code>BitBlt</code> 或 <code>StretchBlt</code> 本身。</p>
+<div id="scope-and-limitations"></div>
+
+<h2 id="_3">适用范围与限制<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>此设置属于实验性功能，可能导致界面显示异常。正如 SandMan 的工具提示所述，它只阻止部分常见的屏幕捕获方式。不要把它当作能够防范所有捕获 API、捕获程序、显示驱动或录制手段的保护。</p>
+<p>配置了 <code>OpenWinClass=*</code> 时，SandMan 会禁用常规的 <em>BlockScreenCapture</em> 复选框，Sandboxie 也不再安装上文所述的主要 USER32 拦截路径。如果手动强制启用该设置，独立的 GDI 显示 DC 拦截仍可初始化，但不应把这种部分生效的行为视为正常或完整的捕获防护。</p>
+<div id="configuration-and-runtime-changes"></div>
+
+<h2 id="_4">配置与运行时变更<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p><em>BlockScreenCapture</em> 是沙盒级设置。当沙盒本身没有提供覆盖值时，常规模板与全局回退值可以共同决定它的有效值。</p>
+<p>该值在沙盒化进程初始化 GUI/GDI 钩子时被缓存。修改后请重启受影响的沙盒化应用程序；通常不需要重启 SandMan、服务或驱动程序。</p>
+<h2 id="sandman">SandMan<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>打开 <strong>沙盒选项 &gt; 常规选项 &gt; 限制</strong>，然后使用：</p>
+<blockquote>
+<p>阻止沙盒进程捕获窗口图像（实验性，可能会导致UI故障）</p>
+</blockquote>
+<p>工具提示为：</p>
+<blockquote>
+<p>此功能仅能阻止常见的一些，而不是所有的屏幕捕获方法。</p>
+</blockquote>
+<div id="related-settings"></div>
+
+<h2 id="_5">相关设置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<ul>
+<li><a href="CoverBoxedWindows.html">覆盖沙盒窗口</a> 请求 Windows 在支持的捕获路径中排除符合条件的沙盒化应用程序窗口。</li>
+<li><a href="HideBordersFromCapture.html">从屏幕捕获中隐藏边框</a> 作用于 SandMan 单独绘制的边框与标签叠加层。</li>
+</ul>
+<p>这些控件相互独立，作用方向也不同。</p>
+<div id="version-history"></div>
+
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<p>该功能以 <code>IsBlockCapture</code> 之名在 Sandboxie Plus 1.13.4 / Classic 5.68.4 中引入，并在 1.13.6 / 5.68.6 中更名为 <code>BlockScreenCapture</code>，同一版本还包含针对 Windows 7 与 KeePass 的兼容性修复。</p>
 
 
 

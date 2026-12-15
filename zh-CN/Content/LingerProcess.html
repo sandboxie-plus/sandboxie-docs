@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="LingerProcess 是 Sandboxie Ini 文件中的一个沙盒设置。它用于指定某些程序的名称，当这些程序成为特定沙盒中最后运行的程序时，会被自动终止。此设置适用于某些程序偶尔会启动 辅助程序 来执行特定任务，而即使原程序已经结束，辅助程序仍然继续运行。例如：">
+        <meta name="description" content="LingerProcess 是 Sandboxie Ini 中一项可重复的按沙盒设置。它指定一些辅助程序或后台可执行文件，当沙盒中不再有普通的非驻留程序时，Sandboxie 可以把它们视为清理候选。">
       
       
       
@@ -7948,21 +7948,35 @@
 
 
 <h1 id="_1">驻留进程<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>LingerProcess</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 文件中的一个沙盒设置。它用于指定某些程序的名称，当这些程序成为特定沙盒中最后运行的程序时，会被自动终止。此设置适用于某些程序偶尔会启动 <em>辅助程序</em> 来执行特定任务，而即使原程序已经结束，辅助程序仍然继续运行。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">LingerProcess</span><span class="o">=</span><span class="s">jusched.exe</span>
+<p><em>LingerProcess</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中一项可重复的按沙盒设置。它指定一些辅助程序或后台可执行文件，当沙盒中不再有普通的非驻留程序时，Sandboxie 可以把它们视为清理候选。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">LingerProcess</span><span class="o">=</span><span class="s">helper.exe</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">LingerProcess</span><span class="o">=</span><span class="s">updater.exe</span>
 </span></code></pre></div>
-<p><em>jusched.exe</em> 是 Sun Java 框架的一部分。当 Internet Explorer 启动 Java 框架时，偶尔会调用它。此 <em>LingerProcess</em> 示例设置指定，如果 <em>jusched.exe</em> 成为 DefaultBox 沙盒中最后一个运行的程序，则它会被终止。</p>
-<p>如果某进程是沙盒中最先启动的进程，驻留进程不会终止该进程。</p>
-<p>例如，默认配置中将 Adobe Acrobat Reader 作为驻留进程，因为一般情况下在通过 Web 浏览器查看 PDF 文件时会启动该程序，而且即使浏览器关闭，该程序仍会继续运行。
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">   </span><span class="na">LingerProcess</span><span class="o">=</span><span class="s">acrord32.exe</span>
-</span></code></pre></div></p>
-<p>然而，如果你手动在沙盒中启动 Adobe Acrobat Reader，例如通过 Sandboxie 开始菜单运行该程序，则驻留进程设置不会对该进程生效。</p>
-<p>相关 <a href="SandboxieControl.html">沙盒管理器</a> 设置：<a href="ProgramStopSettings.html#残留程序">沙盒设置 -&gt; 程序控制 -&gt; 停止行为 -&gt; 驻留进程</a></p>
-<p>另见：<a href="ProgramSettings.html#linger">程序设置</a>。</p>
+<p>名称按精确、不区分大小写的方式匹配。当前的实现不做通配符匹配。</p>
+<p>匹配的进程不会被立即终止。只有当沙盒中剩余的相关进程全都是驻留程序，并且没有适用的豁免阻止清理时，才会考虑自动清理。Sandboxie 在内部也会把自己的一些服务或辅助进程当作驻留程序；这份实现清单可能会变化。</p>
+<div id="linger-leniency"></div>
+
+<h2 id="_2">驻留宽容<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p><code>LingerLeniency</code> 默认启用。启用期间，它会：</p>
+<ol>
+<li>保留 SandboxieRpcSs 初始化时已经活动的、匹配配置的驻留程序；</li>
+<li>对通过相关强制路径或 <code>Start.exe</code> 路径显式启动的、匹配配置的驻留程序给予豁免；</li>
+<li>在自动清理之前，对最近启动的剩余进程施加当前的五秒宽限检查。</li>
+</ol>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">LingerLeniency</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>把它设为 <code>n</code> 会禁用上述行为。因此该设置的范围比单纯的超时开关更宽，五秒的间隔也不能通过它配置。它不支持「沙盒中的第一个进程始终豁免」这样无条件的规则。</p>
+<p><code>LingerLeniency</code> 于 Sandboxie Plus 1.0.7 / Classic 5.55.7 引入。Sandboxie Plus 1.13.4 / Classic 5.68.4 扩展了 <code>LingerLeniency=n</code>，使其同时禁用五秒宽限检查。</p>
+<div id="visible-windows"></div>
+
+<h2 id="_3">可见窗口<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><a href="LingerExemptWnds.html">窗口驻留豁免</a> 单独控制一个可见的顶层窗口是否会阻止原本符合条件的驻留清理。它并不会把该进程归类为驻留程序。</p>
+<p>驻留列表在沙盒内的 SandboxieRpcSs 初始化时加载。更改列表或宽容策略之后，请重启或重建受影响的沙盒进程树，以获得可预期的行为。</p>
+<p>在 Sandboxie Plus 1.19.2 及更高版本中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 停止行为</strong>，选择 <strong>添加程序 &gt; Lingering Program</strong>。列表下方的 <strong>Lingering cleanup options</strong> 提供 <code>LingerLeniency</code> 与可见窗口豁免。采用独立选项卡的旧版本可在 <strong>停止行为 &gt; 驻留程序</strong> 中编辑列表，在 <strong>停止选项</strong> 中调整清理选项。</p>
+<p>Sandboxie Control（Classic）提供历史页面 <a href="ProgramStopSettings.html#残留程序">沙盒设置 &gt; 程序停止 &gt; 驻留程序</a>，但不应假定它提供所有较新的 SandMan 控件。</p>
+<p>完整生命周期概述参见 <a href="ProgramStopSettings.html">程序停止设置</a>。</p>
 
 
 

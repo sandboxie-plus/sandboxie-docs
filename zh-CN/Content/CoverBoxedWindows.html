@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CoverBoxedWindows 是 Sandboxie Ini 中的一项沙盒设置，自 v1.13.6 / 5.68.6 起可用。启用后，它将阻止宿主进程对沙盒化进程截屏。">
+        <meta name="description" content="CoverBoxedWindows 是 Sandboxie Ini 中的一项沙盒设置，它要求 Windows 把符合条件的沙盒化应用程序窗口从兼容的捕获途径中排除。它并不会让每一个沙盒窗口在所有情况下都无法被捕获。">
       
       
       
@@ -7948,15 +7948,50 @@
 
 
 <h1 id="_1">覆盖沙盒窗口<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>CoverBoxedWindows</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 v1.13.6 / 5.68.6 起可用。启用后，它将阻止宿主进程对沙盒化进程截屏。</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">CoverBoxedWindows</span><span class="o">=</span><span class="s">y</span>
+<p><em>CoverBoxedWindows</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，它要求 Windows 把符合条件的沙盒化应用程序窗口从兼容的捕获途径中排除。它并不会让每一个沙盒窗口在所有情况下都无法被捕获。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">CoverBoxedWindows</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>与 <em>CoverBoxedWindows</em> 类似的设置是 <a href="BlockScreenCapture.html">阻止屏幕截图</a>。</p>
-<p>相关 Sandboxie Plus 设置：沙盒选项 &gt; 安全选项 &gt; 沙盒保护 &gt; 阻止进程从沙盒窗口捕获窗口图像</p>
+<p>默认值为 <code>n</code>。</p>
+<div id="how-it-works"></div>
+
+<h2 id="_2">工作方式<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>Sandboxie 会拦截沙盒化进程中的 ANSI 与 Unicode <code>CreateWindowEx</code> 路径。当某个窗口在父窗口/所有者参数为空的情况下创建成功后，Sandboxie 会以 <code>WDA_EXCLUDEFROMCAPTURE</code>（<code>0x00000011</code>）调用 Windows 的 <code>SetWindowDisplayAffinity</code> API。</p>
+<p>这适用于经由上述被拦截的创建路径创建的、符合条件的无父窗口。Sandboxie 不会把该显示亲和性递归应用到子窗口，也不会应用到以非空父窗口/所有者参数创建的所属窗口。当前实现不检查 <code>SetWindowDisplayAffinity</code> 是否成功，调用失败时也不会重试或采用回退方案。</p>
+<div id="windows-behavior-and-limitations"></div>
+
+<h2 id="windows">Windows 行为与限制<a class="headerlink" href="#windows" title="Permanent link"></a></h2>
+<p>Microsoft 的文档指出，<code>SetWindowDisplayAffinity</code> 要求目标是由调用进程拥有的顶层窗口，并且只在桌面窗口管理器正在合成桌面时生效。它影响的是操作系统公开的一组特定捕获功能，而不是每一种捕获手段。</p>
+<p>从 Windows 10 版本 2004 起，<code>WDA_EXCLUDEFROMCAPTURE</code> 才提供其排除行为。在更早的受支持 Windows 版本上，Microsoft 的文档说明该值的行为等同于 <code>WDA_MONITOR</code>，即在显示器上显示该窗口，但在其他场合呈现为没有内容。</p>
+<p>Windows 的显示亲和性不是一项安全功能，也不构成 DRM 保证。捕获结果取决于 Windows 以及所使用的捕获途径。参见 Microsoft 的 <a href="https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowdisplayaffinity"><code>SetWindowDisplayAffinity</code> 文档</a>。</p>
+<p>此外还有一些本项目特有的限制：</p>
+<ul>
+<li><em>CoverBoxedWindows</em> 目前对 128 及以后版本的 Chromium 内核浏览器不起作用；<a href="https://github.com/sandboxie-plus/Sandboxie/issues/4302">issue #4302</a> 仍处于开启状态。</li>
+<li>不支持 <code>cmd.exe</code> 这类控制台应用程序。</li>
+<li>不要假定子窗口、所属窗口或其他未被处理的窗口也会获得显示亲和性。</li>
+</ul>
+<div id="configuration-and-runtime-changes"></div>
+
+<h2 id="_3">配置与运行时变更<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><em>CoverBoxedWindows</em> 是一项沙盒设置。当沙盒本身没有提供覆盖值时，正常模板与全局回退值可以共同决定其有效值。</p>
+<p>该值会在沙盒化进程初始化其 GUI 钩子时被缓存，并且会在每个符合条件的窗口创建时请求亲和性。更改设置不会更新已在运行的进程，也不会为已有窗口补加亲和性。更改后请重启受影响的沙盒化应用程序；通常不需要重启 SandMan、服务或驱动程序。</p>
+<h2 id="sandman">SandMan<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>请打开 <strong>沙盒选项 &gt; 安全选项 &gt; 沙盒保护</strong>，然后使用：</p>
+<blockquote>
+<p>阻止进程捕获在沙盒中的窗口的图像</p>
+</blockquote>
+<p>项目元数据将这项设置归类为实验性功能。</p>
+<div id="related-settings"></div>
+
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<ul>
+<li><a href="BlockScreenCapture.html">阻止屏幕截图</a> 限制沙盒化进程针对桌面或其沙盒之外的窗口发起的特定捕获尝试。</li>
+<li><a href="HideBordersFromCapture.html">从屏幕捕获中隐藏边框</a> 单独作用于 SandMan 的边框与标签叠加层。</li>
+</ul>
+<div id="version-history"></div>
+
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>该功能最初以 <code>IsProtectScreen</code> 之名在 Sandboxie Plus 1.13.2 / Classic 5.68.2 引入，并在 1.13.3 / 5.68.3 得到修复。它在 1.13.6 / 5.68.6 更名为 <code>CoverBoxedWindows</code>。</p>
 
 
 

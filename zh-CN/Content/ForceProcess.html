@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="ForceProcess 是 Sandboxie Ini 中的一项沙盒设置。它指定程序名称。如果这些程序中的任何一个在沙盒外启动，它们将被自动沙盒化到特定沙盒中。例如：">
+        <meta name="description" content="ForceProcess 是 Sandboxie Ini 中的一项沙盒设置，用于让匹配的程序自动在指定沙盒中启动。例如：">
       
       
       
@@ -7948,28 +7948,47 @@
 
 
 <h1 id="_1">强制进程<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>ForceProcess</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置。它指定程序名称。如果这些程序中的任何一个在沙盒外启动，它们将被自动沙盒化到特定沙盒中。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">iexplore.exe</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">firefox.exe</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">App*.exe</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">App?.exe</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">   </span><span class="k">[MailBox]</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">outlook.exe</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">   </span><span class="na">ForceProcess</span><span class="o">=</span><span class="s">cl?cke?.exe</span>
+<p><em>ForceProcess</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，用于让匹配的程序自动在指定沙盒中启动。例如：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ForceProcess</span><span class="o">=</span><span class="s">iexplore.exe</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">ForceProcess</span><span class="o">=</span><span class="s">firefox.exe</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">[MailBox]</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="na">ForceProcess</span><span class="o">=</span><span class="s">outlook.exe</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="na">ForceProcess</span><span class="o">=</span><span class="s">cl?cke?.exe</span>
 </span></code></pre></div>
+<p>前两条会把 Internet Explorer 与 Firefox 强制到 <code>DefaultBox</code> 中。其余条目则把 Outlook 以及 <code>clicker.exe</code>、<code>clicked.exe</code> 这类可执行文件名强制到 <code>MailBox</code> 中。</p>
+<p>不含 <code>*</code> 的条目按不区分大小写的方式与可执行文件名匹配，并可用 <code>?</code> 匹配单个字符。在当前运行时中，含 <code>*</code> 的条目改为按不区分大小写的模式与规范化后的完整可执行文件路径匹配。因此 <code>App*.exe</code> 这类仅含文件名的模式，语义与早期的仅按名称匹配并不相同；精确的可执行文件名已经足够时，优先使用精确名称。</p>
+<p><em>ForceProcess</em> 只在程序从沙盒外启动时生效。以沙盒内方式显式启动的程序，或由已在沙盒中的程序启动的程序，不会重新应用该设置。</p>
+<div id="immersive-applications"></div>
+
+<h2 id="_2">沉浸式应用程序<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>默认情况下，普通的 <em>ForceProcess</em> 或 <a href="ForceFolder.html">强制文件夹</a> 规则选定沙盒之后，如果 Sandboxie 判定所得进程属于沉浸式（immersive）/ AppContainer 应用程序，就会放弃该选择。下面的全局设置可以让这些强制规则对这类进程生效：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AllowForceImmersive</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p><code>AllowForceImmersive</code> 默认为 <code>n</code>，它不是按沙盒的设置，SandMan 也没有专门的控件。启用它并不保证对所有 AppContainer、UWP 或其它沉浸式应用程序都兼容。关于由此产生的启动行为与限制，参见 <a href="ForceFolder.html#immersive-applications">强制文件夹</a>。</p>
+<div id="rule-order"></div>
+
+<h2 id="_3">规则顺序<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>Sandboxie 会先拿可执行文件所在目录比对 <em>ForceFolder</em>，然后再比对 <em>ForceProcess</em>。针对工作目录与文档参数的 <em>ForceFolder</em> 检查发生得更晚，位于 <em>ForceProcess</em> 之后，因此 <em>ForceFolder</em> 并非在所有情况下都无条件优先。</p>
+<div id="user-interfaces"></div>
+
+<h2 id="_4">用户界面<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>在 SandMan 中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 强制沙盒化程序</strong>，用 <strong>强制沙盒化程序</strong> 维护列表。同一页面还提供 <strong>强制子进程</strong>、<strong>强制沙盒化目录</strong>、<strong>移除</strong> 与 <strong>显示模板</strong> 控件。</p>
+<p>Sandboxie Control（Classic）提供相关的 <a href="ProgramStartSettings.html#强制程序">沙盒设置 &gt; 程序启动 &gt; 强制程序</a>页面。</p>
+<div id="version-history"></div>
+
+<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p><code>AllowForceImmersive</code> 于 Sandboxie Plus 1.16.0 / Classic 5.71.0 引入。<em>ForceProcess</em> 早于当前的版本元数据，其中没有记录它的引入版本。</p>
+<div id="related-pages"></div>
+
+<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
-<li><code>*</code> 表示任意字符序列。</li>
-<li><code>?</code> 表示单个字符。</li>
+<li><a href="ForceFolder.html">强制文件夹</a></li>
+<li><a href="ProgramSettings.html#页面-1">程序设置</a></li>
+<li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
 </ul>
-<p>此示例指定 Internet Explorer（iexplore.exe）、Firefox（firefox.exe）、App*（Appga、App03 等）和 App?（App1、Appg、Appa 等）将被强制在沙盒 <em>DefaultBox</em> 中运行。Outlook.exe 和 cl?cke?（clicker、clicked 等）将被强制在沙盒 <em>MailBox</em> 中运行。</p>
-<p>注意：<em>ForceProcess</em> 设置只适用于以非沙盒化方式启动的程序。如果程序被专门启动到某个沙盒中，或由已在沙盒中的程序启动，则不会应用 <em>ForceProcess</em> 设置。</p>
-<p>另请参阅：<a href="ForceFolder.html">强制文件夹</a>。如果 <em>ForceFolder</em> 和 <em>ForceProcess</em> 都适用于某个正在启动的程序，则强制文件夹设置优先。</p>
-<p>相关 <a href="SandboxieControl.html">沙盒管理器</a> 设置：<a href="ProgramStartSettings.html#强制程序">沙盒设置 &gt; 程序启动 &gt; 强制程序</a></p>
-<p>另请参阅：<a href="ProgramSettings.html#页面-1">程序设置</a>。</p>
 
 
 
