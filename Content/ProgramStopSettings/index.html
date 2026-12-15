@@ -8015,12 +8015,13 @@
 <h2 id="when-cleanup-makes-the-sandbox-empty">When cleanup makes the sandbox empty<a class="headerlink" href="#when-cleanup-makes-the-sandbox-empty" title="Permanent link"></a></h2>
 <p>Leader or linger cleanup can indirectly lead to an <code>OnBoxTerminate</code> event by making the sandbox empty; neither setting directly executes the trigger. Once SandMan observes the normal transition to an empty box, the documented lifecycle can include <code>OnBoxTerminate</code>, recovery or <a href="../AutoDelete/">Auto Delete</a> handling, and <code>OnBoxDelete</code> before cleanup where applicable. See <a href="../SandManTriggers/">SandMan Triggers</a> for the detailed ordering.</p>
 <h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>
-<p>Open <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour</strong>. The relevant tabs are:</p>
+<p>Open <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour</strong>.</p>
+<p>In Sandboxie Plus 1.19.2 and later:</p>
 <ul>
-<li><strong>Lingering Programs</strong> for <code>LingerProcess</code> entries;</li>
-<li><strong>Leader Programs</strong> for <code>LeaderProcess</code> entries;</li>
-<li><strong>Stop Options</strong>, containing <strong>Don't stop lingering processes with windows</strong> and <strong>Use Linger Leniency</strong>.</li>
+<li>The combined list shows both <code>LeaderProcess</code> and <code>LingerProcess</code> entries. Select <strong>Add Program</strong>, then <strong>Leader Program</strong> or <strong>Lingering Program</strong> to add an entry. To change a local entry's role, edit its <strong>Type</strong>.</li>
+<li>Under <strong>Lingering cleanup options</strong> below the list, use <strong>Use linger leniency</strong> and <strong>Delay cleanup while a sandboxed program has a visible window</strong>. Neither option prevents Sandboxie from terminating the remaining programs when the last running leader exits.</li>
 </ul>
+<p>In older versions with the split layout, use <strong>Leader Programs</strong> and <strong>Lingering Programs</strong> for the separate lists and <strong>Stop Options</strong> for the cleanup checkboxes.</p>
 <p>The restart and global-termination exclusion controls described above are under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>.</p>
 <h2 id="sandboxie-control-classic">Sandboxie Control Classic<a class="headerlink" href="#sandboxie-control-classic" title="Permanent link"></a></h2>
 <p>Sandboxie Control retains its historical <strong>Program Stop</strong> pages:</p>

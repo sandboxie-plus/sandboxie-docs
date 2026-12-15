@@ -7954,7 +7954,7 @@
 </span></code></pre></div>
 <p>When automatic linger cleanup would otherwise occur, <code>LingerExemptWnds=y</code> prevents that cleanup while a remaining sandbox process has a visible top-level window. Setting it to <code>n</code> removes the visible-window exemption.</p>
 <p>This setting does not make a process a lingerer and does not independently trigger termination. <a href="../LingerProcess/">Linger Process</a> identifies configured linger candidates, while <code>LingerLeniency</code> controls separate startup and grace-period exemptions.</p>
-<p>Sandboxie Plus exposes the setting under <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour &gt; Stop Options</strong> as <strong>Don't stop lingering processes with windows</strong>. The checkbox is selected for the default <code>y</code> behavior.</p>
+<p>In Sandboxie Plus 1.19.2 and later, open <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour</strong>. Under <strong>Lingering cleanup options</strong>, look for <strong>Delay cleanup while a sandboxed program has a visible window</strong>. In older versions with the split layout, look for <strong>Don't stop lingering processes with windows</strong> under <strong>Stop Options</strong>. The checkbox is selected for the default <code>y</code> behavior.</p>
 <p>The value is read during linger-cleanup evaluation. For predictable behavior after changing related leader, linger, or leniency policy, restart or recreate the affected sandbox process tree.</p>
 <p>See <a href="../ProgramStopSettings/">Program Stop Settings</a> for the complete lifecycle overview.</p>
 
