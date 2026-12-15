@@ -41,8 +41,6 @@ _CoverBoxedWindows_ 是一项沙盒设置。当沙盒本身没有提供覆盖值
 
 该值会在沙盒化进程初始化其 GUI 钩子时被缓存，并且会在每个符合条件的窗口创建时请求亲和性。更改设置不会更新已在运行的进程，也不会为已有窗口补加亲和性。更改后请重启受影响的沙盒化应用程序；通常不需要重启 SandMan、服务或驱动程序。
 
-<div id="sandman"></div>
-
 ## SandMan
 
 请打开 **沙盒选项 > 安全选项 > 沙盒保护**，然后使用：
@@ -56,7 +54,7 @@ _CoverBoxedWindows_ 是一项沙盒设置。当沙盒本身没有提供覆盖值
 ## 相关设置
 
 - [阻止屏幕截图](BlockScreenCapture.md) 限制沙盒化进程针对桌面或其沙盒之外的窗口发起的特定捕获尝试。
-- [HideBordersFromCapture](HideBordersFromCapture.md) 单独作用于 SandMan 的边框与标签叠加层。
+- [从屏幕捕获中隐藏边框](HideBordersFromCapture.md) 单独作用于 SandMan 的边框与标签叠加层。
 
 <div id="version-history"></div>
 

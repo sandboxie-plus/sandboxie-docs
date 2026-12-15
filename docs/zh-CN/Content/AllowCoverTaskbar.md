@@ -1,6 +1,6 @@
-<div id="allowcovertaskbar"></div>
-
 # 允许覆盖任务栏
+
+<div id="allowcovertaskbar"></div>
 
 _AllowCoverTaskbar_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.14.2 起提供，默认关闭。
 

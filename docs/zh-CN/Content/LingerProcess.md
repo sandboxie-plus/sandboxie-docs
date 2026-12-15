@@ -39,6 +39,8 @@ LingerLeniency=n
 
 驻留列表在沙盒内的 SandboxieRpcSs 初始化时加载。更改列表或宽容策略之后，请重启或重建受影响的沙盒进程树，以获得可预期的行为。
 
-在 Sandboxie Plus 中，打开 **沙盒选项 > 程序控制 > 停止行为 > 驻留程序**。`LingerLeniency` 与可见窗口豁免位于 **停止选项** 下。Sandboxie Control（Classic）提供历史页面 [沙盒设置 > 程序停止 > 驻留程序](ProgramStopSettings.md#残留程序)，但不应假定它提供所有较新的 SandMan 控件。
+在 Sandboxie Plus 1.19.2 及更高版本中，打开 **沙盒选项 > 程序控制 > 停止行为**，选择 **添加程序 > Lingering Program**。列表下方的 **Lingering cleanup options** 提供 `LingerLeniency` 与可见窗口豁免。采用独立选项卡的旧版本可在 **停止行为 > 驻留程序** 中编辑列表，在 **停止选项** 中调整清理选项。
+
+Sandboxie Control（Classic）提供历史页面 [沙盒设置 > 程序停止 > 驻留程序](ProgramStopSettings.md#残留程序)，但不应假定它提供所有较新的 SandMan 控件。
 
 完整生命周期概述参见 [程序停止设置](ProgramStopSettings.md)。

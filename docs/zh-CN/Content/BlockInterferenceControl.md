@@ -1,6 +1,6 @@
-<div id="blockinterferencecontrol"></div>
-
 # 阻止界面干扰
+
+<div id="blockinterferencecontrol"></div>
 
 _BlockInterferenceControl_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.13.6 起提供。它默认关闭，目前标记为实验性。
 

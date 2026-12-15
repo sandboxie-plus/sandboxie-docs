@@ -1,6 +1,6 @@
-<div id="alertbeforestart"></div>
-
 # 启动前警报
+
+<div id="alertbeforestart"></div>
 
 *AlertBeforeStart* 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.14.1 与 Sandboxie Classic 5.69.1 起提供。它默认禁用。
 

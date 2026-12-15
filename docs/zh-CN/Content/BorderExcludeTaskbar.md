@@ -1,6 +1,6 @@
-<div id="borderexcludetaskbar"></div>
-
 # 边框排除任务栏
+
+<div id="borderexcludetaskbar"></div>
 
 _BorderExcludeTaskbar_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供，默认开启。
 

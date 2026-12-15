@@ -1,6 +1,6 @@
-<div id="openwndstation"></div>
+# 开放 Window Station
 
-# 打开 Window Station
+<div id="openwndstation"></div>
 
 `OpenWndStation` 为兼容性放宽 Sandboxie 常规的桌面与 Window Station 隔离路径。它是 [Sandboxie Ini](SandboxieIni.md) 中一项对整个沙盒生效的设置，默认禁用。它会改变 GUI 初始化、部分 API 钩子、令牌处理以及作业对象 UI 限制；它不会为沙盒创建独立的桌面。[^1][^2][^3]
 
@@ -73,7 +73,7 @@ OpenWndStation=y
 
 在 SandMan 中，打开 **沙盒选项（Sandbox Options） > 安全选项（Security Options） > 安全隔离（Security Isolation） > 桌面隔离（Desktop Isolation）**，使用：
 
-**打开 Window Station（通过减少桌面隔离提高兼容性）（Open Window Station (improves compatibility by reducing desktop isolation)）**
+**打开 Window Station（通过减少桌面隔离来提高兼容性）（Open Window Station (improves compatibility by reducing desktop isolation)）**
 
 勾选该复选框会写入 `OpenWndStation=y`。取消勾选会移除沙盒中的显式值，而不是写入 `n`，因此继承来的全局值或模板值可能因此生效。只有在没有任何继承值启用它时，未勾选状态才对应运行时的默认关闭状态。[^5]
 

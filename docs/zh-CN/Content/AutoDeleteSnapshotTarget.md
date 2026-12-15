@@ -1,6 +1,6 @@
-<div id="autodeletesnapshottarget"></div>
-
 # 自动删除快照目标
+
+<div id="autodeletesnapshottarget"></div>
 
 *AutoDeleteSnapshotTarget* 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.18.2 起可用。它选择 SandMan 在自动删除沙盒内容后要返回的保留快照状态。
 

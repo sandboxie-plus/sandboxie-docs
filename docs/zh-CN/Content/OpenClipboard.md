@@ -37,7 +37,7 @@ Sandboxie 的正常 [作业对象](JobObjects.md) 会独立限制剪贴板读取
 
 ## SandMan 界面
 
-在 Sandboxie Plus 中，该控件位于 **沙盒选项 > 常规选项 > 限制 > 阻止访问系统剪贴板**。勾选它会写入 `OpenClipboard=n`；取消勾选则会移除沙盒的直接设置值。尽管该标签只提到读取，但当有效设置为 `n` 时，标准钩子同样会拒绝剪贴板的写入与清空。
+在 Sandboxie Plus 中，该控件位于 **沙盒选项 > 常规选项 > 限制 > 阻止访问系统剪贴板**。勾选它会写入 `OpenClipboard=n`；取消勾选则会移除沙盒的直接设置值。尽管英文界面标签（**Block read access to the clipboard**）只提到读取，但当有效设置为 `n` 时，标准钩子同样会拒绝剪贴板的写入与清空。
 
 对于应用隔间，SandMan 会禁用该复选框。该复选框管理的是沙盒的直接设置值，可能不会显示从模板或 `GlobalSettings` 继承而来的有效值。
 

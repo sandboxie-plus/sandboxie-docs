@@ -679,7 +679,7 @@
 
 [开放窗口类](OpenWinClass.md)
 
-[打开 Window Station](OpenWndStation.md)
+[开放 Window Station](OpenWndStation.md)
 
 [开放 WPAD 端点](OpenWPADEndpoint.md)
 
