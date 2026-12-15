@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#boxgrouping" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -1375,7 +1375,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         存储与作用范围
@@ -1386,7 +1386,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         语法
@@ -1397,7 +1397,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         根层级与层级规范化
@@ -1408,7 +1408,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         排序
@@ -1431,7 +1431,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         移除、重命名与添加项
@@ -1447,7 +1447,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         树展开状态
@@ -1458,7 +1458,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         无运行时或隔离影响
@@ -1469,7 +1469,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         手动编辑与重载行为
@@ -1491,7 +1491,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         导出与备份行为
@@ -1502,7 +1502,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         版本历史
@@ -8140,10 +8140,12 @@
   
 
 
-<h1 id="boxgrouping">BoxGrouping<a class="headerlink" href="#boxgrouping" title="Permanent link"></a></h1>
+<div id="boxgrouping"></div>
+
+<h1 id="_1">沙盒分组<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><code>BoxGrouping</code> 是自 Sandboxie Plus 1.9.1 起提供的用户设置值。它保存每个用户的层级结构，供 SandMan 把沙盒组织成可视分组。</p>
 <p>沙盒组只是用户界面元数据。它们不会改变沙盒隔离或内容，同一组内的沙盒也不共享设置。可视嵌套不会产生配置继承，也不是父子沙盒关系。</p>
-<h2 id="_1">存储与作用范围<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">存储与作用范围<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>BoxGrouping</code> 保存在 <a href="../SandboxieIni/">Sandboxie Ini</a> 中，通常位于当前 Windows 用户的节里：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[UserSettings_12345678]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BoxGrouping</span><span class="o">=</span><span class="s">:Browsers,DefaultBox</span>
@@ -8151,7 +8153,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="na">BoxGrouping</span><span class="o">=</span><span class="s">Private:FirefoxBox</span>
 </span></code></pre></div>
 <p>它不是逐沙盒设置，不存放在 <code>[GlobalSettings]</code> 下，也不使用模板继承。每个 Windows 用户通常有各自的 <code>[UserSettings_xxxxxxxx]</code> 节，因此可能有不同的层级。便携配置则可能使用 <code>[UserSettings_Portable]</code>。</p>
-<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">语法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <p>一般形式为：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">BoxGrouping</span><span class="o">=</span><span class="s">&lt;parent&gt;:&lt;member1&gt;,&lt;member2&gt;,...</span>
 </span></code></pre></div>
@@ -8183,13 +8185,13 @@
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>DefaultBox
 </span></code></pre></div>
 <p>嵌套纯粹是组织性的。<code>Private</code> 不会向 <code>FirefoxBox</code> 传递设置或限制。</p>
-<h2 id="_3">根层级与层级规范化<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">根层级与层级规范化<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>空的父键表示根。例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">BoxGrouping</span><span class="o">=</span><span class="s">:DefaultBox,Browsers</span>
 </span></code></pre></div>
 <p>把 <code>DefaultBox</code> 和 <code>Browsers</code> 都放在顶层。SandMan 可能把该目标显示为 <code>[None]</code>；<code>[None]</code> 不是真正的具名组。</p>
 <p>SandMan 会把层级规范化为树状结构，其中每个项只应有一个父级。界面会阻止把组移动到自身或其某个后代中。手工编辑产生的畸形重复或循环数据可能被自动规范化；不应依赖确切的冲突解决方式。</p>
-<h2 id="_4">排序<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">排序<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p><code>BoxGrouping</code> 保存 SandMan 手动排序模式所用的成员顺序。其他生效的排序模式，例如按字母或按列排序，可能以不同顺序显示同一层级。</p>
 <p>该顺序是显示元数据，不控制沙盒或程序的执行顺序。</p>
 <h2 id="sandman">在 SandMan 中管理分组<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
@@ -8202,11 +8204,11 @@
 <li>拖放。</li>
 </ul>
 <p>移动沙盒只会改变其可视位置和存储顺序。它不会移动沙盒文件、重建沙盒、重启其进程或更改运行时策略。</p>
-<h3 id="_5">移除、重命名与添加项<a class="headerlink" href="#_5" title="Permanent link"></a></h3>
+<h3 id="_6">移除、重命名与添加项<a class="headerlink" href="#_6" title="Permanent link"></a></h3>
 <p>移除组不会删除其中的沙盒。<strong>移除组</strong> 只移除组织节点，并把它直属的沙盒与子组移到被移除组的父层级。若移除的是顶层组，其内容成为顶层项。</p>
 <p>通过 SandMan 重命名沙盒会更新它的组引用。重命名组会保留其内容并更新其父级关系。</p>
 <p>未被另行指派的新沙盒出现在根层。创建或导入时若选中了目标组，SandMan 可以把该沙盒放入那个组。复制沙盒目前会保留源沙盒的组成员关系。</p>
-<h2 id="_6">树展开状态<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">树展开状态<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <p>展开与折叠的树状态不存放在 <code>BoxGrouping</code> 中。SandMan 把它作为用户界面配置单独保存。</p>
 <p>当前启动行为可在 <strong>全局设置 &gt; 界面设置 &gt; 用户界面 &gt; 启动时的组状态</strong> 下选择，模式包括：</p>
 <ul>
@@ -8215,7 +8217,7 @@
 <li><strong>折叠所有组</strong>。</li>
 </ul>
 <p>简言之，<code>BoxGrouping</code> 保存成员关系、层级与手动同级顺序；树展开状态是另外的东西。</p>
-<h2 id="_7">无运行时或隔离影响<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<h2 id="_8">无运行时或隔离影响<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <p><code>BoxGrouping</code> 不影响：</p>
 <ul>
 <li>文件、注册表或进程隔离；</li>
@@ -8226,16 +8228,16 @@
 <li>执行顺序。</li>
 </ul>
 <p>无论沙盒出现在哪个组中，每个沙盒仍独立配置。可视层级不意味着策略层级：沙盒组不提供组级设置、组模板、共享限制或额外隔离。</p>
-<h2 id="_8">手动编辑与重载行为<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
+<h2 id="_9">手动编辑与重载行为<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
 <p>SandMan 通常自动管理 <code>BoxGrouping</code>。可以手动编辑，但畸形的图可能被规范化。在修订后的层级出现之前，SandMan 必须观察到或重新加载该配置变更。沙盒内的应用程序不需要重启，因为分组只是界面层面的。</p>
 <p>冒号和逗号是持久化格式中的结构分隔符。避免在手工创建的组名中使用 <code>:</code>，也不要使用逗号；SandMan 的界面会拒绝包含逗号的组名。界面还会拒绝组名中的括号和控制字符。</p>
 <h2 id="sandboxie-plus-classic">Sandboxie Plus 与 Classic<a class="headerlink" href="#sandboxie-plus-classic" title="Permanent link"></a></h2>
 <p>SandMan 使用 <code>BoxGrouping</code>。Sandboxie Control Classic 与传统的 <code>Start.exe</code> 沙盒选择器继续使用 <code>BoxDisplayOrder</code>。</p>
 <p><code>BoxDisplayOrder</code> 是旧式布局格式，对当前 SandMan 布局而言已被标记为由 <code>BoxGrouping</code> 取代。在没有 <code>BoxGrouping</code> 映射可用时，SandMan 可以使用旧式层级作为回退，但 Plus 与 Classic 不会持续同步这两种格式。Classic 仍会读取 <code>BoxDisplayOrder</code>，因此不应认为它完全过时。</p>
 <p>对应用户界面工作流参见 <a href="../SandboxMenu/">沙盒菜单</a> 与 <a href="../PlusMigrationGuide/">Sandboxie Plus 迁移指南</a>。</p>
-<h2 id="_9">导出与备份行为<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
+<h2 id="_10">导出与备份行为<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
 <p><code>BoxGrouping</code> 是用户界面配置，不是导出沙盒的固有元数据。只导出沙盒再导入的常规操作不会带上用户的分组层级。包含相应用户设置节的完整 <code>Sandboxie.ini</code> 备份才能保留它。</p>
-<h2 id="_10">版本历史<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
+<h2 id="_11">版本历史<a class="headerlink" href="#_11" title="Permanent link"></a></h2>
 <p>当前的 <code>BoxGrouping</code> 存储格式在 Sandboxie Plus 1.9.1 引入，属于沙盒分组配置存储的一次重做。分组功能本身早于该设置。后续版本增加或修复了嵌套分组、重命名、拖放、托盘层级、排序与展开状态的持久化。</p>
 
 

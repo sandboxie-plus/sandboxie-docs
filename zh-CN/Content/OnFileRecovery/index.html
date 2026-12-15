@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#onfilerecovery" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,16 +7947,18 @@
   
 
 
-<h1 id="onfilerecovery">OnFileRecovery<a class="headerlink" href="#onfilerecovery" title="Permanent link"></a></h1>
+<div id="onfilerecovery"></div>
+
+<h1 id="_1">文件恢复时<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><code>OnFileRecovery</code> 会在 SandMan 从沙盒存储中恢复每个文件之前，运行配置好的宿主侧检查器命令。它是 <a href="../SandboxieIni/">Sandboxie.ini</a> 中的一项设置，自 1.7.0 / 5.62.0 起引入。这是 SandMan 的功能，而不是 Sandboxie Control Classic 的触发器。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
 <div id="syntax"></div>
 
-<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>OnFileRecovery=&lt;command line&gt;</code></p>
 <p>每个条目指定一条检查器命令，而不是布尔开关。要使用多个检查器，请重复该设置。条目可以来自沙盒节、已启用的模板或 <code>[GlobalSettings]</code>。SandMan 会展开每条命令，并把该文件在沙盒存储中的物理路径（带引号）作为最后一个参数追加到末尾。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div id="usage"></div>
 
-<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnFileRecovery</span><span class="o">=</span><span class="s">"C:\Tools\scan.exe"</span><span class="w"> </span><span class="na">--check --box "%BoxName%"</span>
 </span></code></pre></div>
@@ -7968,7 +7970,7 @@
 <p>对可执行文件路径和含空格的参数加引号。命令会被直接启动，不经过隐式的 shell，并继承 SandMan 的环境与工作目录。需要解释器的脚本请显式指定解释器。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <div id="recovery-behavior"></div>
 
-<h2 id="_3">恢复行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">恢复行为<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>检查器在该文件被移动到宿主恢复目标位置之前运行，而不是在恢复完成之后。这适用于使用 SandMan 恢复引擎的操作，包括<a href="../QuickRecovery/">快速恢复</a>、恢复提示，以及从 SandMan 文件视图发起的恢复。它不保证覆盖外部的拖放，或其它绕过该引擎的路径。<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <p>对每个文件，检查器依次顺序运行。其结果按以下方式处理：<sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <table>
@@ -8002,7 +8004,7 @@
 <p>没有生效的 <code>OnFileRecovery</code> 条目时，本设置不会运行任何自定义检查器。不过，已安装的 <strong>FileChecker</strong> 附加组件会在配置的命令之前提供它自己的检查器；移除这些条目并不会禁用该附加组件的检查。<sup id="fnref6:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div id="host-side-execution-and-configuration-trust"></div>
 
-<h2 id="_4">宿主侧执行与配置信任<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">宿主侧执行与配置信任<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>检查器在宿主上运行，位于发起它的沙盒之外，并且会检查沙盒存储中的文件。请使用可信的检查器程序，并检查导入的配置、模板与全局设置中的命令。</p>
@@ -8015,7 +8017,7 @@
 <p>打开 <strong>沙盒选项（Sandbox Options） &gt; 高级选项（Advanced Options） &gt; 触发器（Triggers）</strong>，并为 <strong>文件恢复时（On File Recovery）</strong> 添加一个检查器。SandMan 接受一条命令行，并支持多个条目。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <div id="related-pages"></div>
 
-<h2 id="_5">相关页面<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandManTriggers/">SandMan 触发器</a>：共享的配置以及与其他触发器的比较。</li>
 <li><a href="../QuickRecovery/">快速恢复</a>：从沙盒中恢复文件。</li>

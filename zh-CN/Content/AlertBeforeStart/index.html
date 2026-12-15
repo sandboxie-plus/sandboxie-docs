@@ -29,7 +29,7 @@
     
     
       
-        <title>启动前警报 - Sandboxie 文档</title>
+        <title>AlertBeforeStart - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#alertbeforestart" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              启动前警报
+              AlertBeforeStart
             
           </span>
         </div>
@@ -7947,7 +7947,9 @@
   
 
 
-<h1 id="alertbeforestart">启动前警报<a class="headerlink" href="#alertbeforestart" title="Permanent link"></a></h1>
+<div id="alertbeforestart"></div>
+
+<h1 id="_1">启动前警报<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><em>AlertBeforeStart</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.14.1 与 Sandboxie Classic 5.69.1 起提供。它默认禁用。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">AlertBeforeStart</span><span class="o">=</span><span class="s">y</span>
@@ -7955,7 +7957,7 @@
 <p>启用后，<em>AlertBeforeStart</em> 会在非沙盒化的 <code>Start.exe</code> 实例于所选沙盒内重新启动自身之前请求确认。它为符合条件的宿主侧 <code>Start.exe</code> 启动增加了一个用户同意步骤；它不是针对每个沙盒化进程的确认提示，也不是安全边界。</p>
 <div id="covered-launch-paths"></div>
 
-<h2 id="_1">涵盖的启动路径<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">涵盖的启动路径<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p>确认适用于宿主侧的 <code>Start.exe</code> 沙盒入口路径。涵盖的示例包括：</p>
 <ul>
 <li><code>Start.exe /box:&lt;box&gt; program.exe</code>，以及使用所选或默认沙盒的常规宿主侧 <code>Start.exe</code> 启动；</li>
@@ -7967,7 +7969,7 @@
 <p>那些有意在沙盒之外启动初始程序的启动路径（例如当前的禁用强制与强制子进程绕过路径）不会让该初始进程触发这项确认。</p>
 <div id="in-sandbox-and-forced-launches"></div>
 
-<h2 id="_2">沙盒内启动与强制启动<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">沙盒内启动与强制启动<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <p>已经在沙盒内的 <code>Start.exe</code> 实例不会为常规的沙盒内启动重复这项确认。因此，该设置不涵盖本来就发生在沙盒内的普通进程创建，包括：</p>
 <ul>
 <li><code>CreateProcess</code> 子进程；</li>
@@ -7979,7 +7981,7 @@
 <p>直接的 <a href="../ForceProcess/">强制进程</a> 与 <a href="../ForceFolder/">强制文件夹</a> 启动同样不走这条 <code>Start.exe</code> 确认路径。启用 <em>AlertBeforeStart</em> 并不意味着所有强制程序都需要确认。强制程序与强制文件夹各自独立的行为参见 <a href="../ProgramStartSettings/">程序启动设置</a>。</p>
 <div id="confirmation-prompts"></div>
 
-<h2 id="_3">确认提示<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">确认提示<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>启用该设置后：</p>
 <ol>
 <li><code>Start.exe</code> 首先询问是否在所选沙盒中启动新程序。</li>
@@ -7994,16 +7996,16 @@
 <p>第二条警告使用的是表面父进程路径检查。它不是签名验证、受信任发布者验证、Sandboxie 二进制文件身份验证，也不是调用方沙盒状态校验。</p>
 <div id="silent-and-non-interactive-use"></div>
 
-<h2 id="_4">静默与非交互使用<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">静默与非交互使用<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p><code>/silent</code> 开关不会抑制 <em>AlertBeforeStart</em> 的确认对话框，<code>/hide_window</code> 同样不会。这些开关会影响 <code>Start.exe</code> 的其他界面行为，但不会绕过这些确认提示。</p>
 <p>该功能期待一个交互式确认对话框，并且没有超时。不应把它当作针对非交互式或服务式启动的确定性拒绝机制；当对话框无法得到回答时，Sandboxie 也不提供单独的日志记录或拒绝回退。</p>
 <div id="elevation"></div>
 
-<h2 id="_5">提升权限<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">提升权限<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <p>确认发生在沙盒化的 <code>Start.exe</code> 实例创建之前，也发生在最终目标程序的 UAC 或提升权限请求之前。<em>AlertBeforeStart</em> 不控制提升权限，也不是 UAC 或权限边界。</p>
 <div id="security-and-policy-limitations"></div>
 
-<h2 id="_6">安全与策略限制<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">安全与策略限制<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <p>该选项要求符合条件的沙盒启动先获得用户确认，从而减少宿主侧对 <code>Start.exe</code> 的不被察觉的使用。它不会：</p>
 <ul>
 <li>防止沙盒逃逸；</li>
@@ -8014,7 +8016,7 @@
 <p>确认警报不会覆盖常规沙盒策略。如果另一项策略拒绝了所请求的启动，选择 <strong>是</strong> 也不会授予权限。<a href="../BreakoutProcess/">分离沙盒进程</a> 与 <a href="../BreakoutFolder/">分离文件夹</a> 同样是彼此独立的机制。</p>
 <div id="sandbox-options"></div>
 
-<h2 id="_7">沙盒选项<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<h2 id="_8">沙盒选项<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <p>在 Sandboxie Plus 中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 启动限制</strong> 并使用：</p>
 <p><strong>在从外部源启动沙盒中的进程之前显示弹出警告</strong></p>
 <p>该复选框默认未勾选。其工具提示为：</p>
@@ -8024,7 +8026,7 @@
 <p>这里的“外部源”描述的是符合条件的宿主侧 <code>Start.exe</code> 启动路径。它不是一个经过正式认证的调用方类别。</p>
 <div id="scope-and-applying-changes"></div>
 
-<h2 id="_8">作用范围与应用更改<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
+<h2 id="_9">作用范围与应用更改<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
 <p>该设置可以逐沙盒配置、通过常规模板继承，或通过 <code>GlobalSettings</code> 回退值提供。没有文档化的按程序或按映像语法。</p>
 <p><code>Start.exe</code> 在每次符合条件的沙盒入口尝试时读取该设置。更改保存后，它会应用于下一次符合条件的调用；这个短时存在的启动器不会在两次启动之间缓存它。SandMan、SbieSvc 与已有的沙盒化程序不必仅因该选项发生变化而重启。如果你手动编辑 <code>Sandboxie.ini</code>，常规的配置重新加载要求仍然适用。</p>
 <div id="sandboxie-plus-and-classic"></div>
@@ -8034,11 +8036,11 @@
 <p>不要把这个设置与 <a href="../AlertProcess/">警报进程</a> 混淆。<em>AlertBeforeStart</em> 在符合条件的 <code>Start.exe</code> 沙盒入口之前请求确认，而 <em>AlertProcess</em> 是另一项警报功能，方向与范围都不同。</p>
 <div id="version-history"></div>
 
-<h2 id="_9">版本历史<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
+<h2 id="_10">版本历史<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
 <p><em>AlertBeforeStart</em> 在 Sandboxie Plus 1.14.1 与 Sandboxie Classic 5.69.1 中引入，默认禁用。SandMan 复选框在同一发布开发周期内加入。当前行为仍然沿用宿主侧 <code>Start.exe</code> 确认模型。</p>
 <div id="related-configuration"></div>
 
-<h2 id="_10">相关配置<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
+<h2 id="_11">相关配置<a class="headerlink" href="#_11" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 <li><a href="../StartCommandLine/">启动命令行</a></li>

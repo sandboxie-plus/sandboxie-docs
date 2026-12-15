@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#borderexcludetaskbar" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,19 +7947,21 @@
   
 
 
-<h1 id="borderexcludetaskbar">BorderExcludeTaskbar<a class="headerlink" href="#borderexcludetaskbar" title="Permanent link"></a></h1>
+<div id="borderexcludetaskbar"></div>
+
+<h1 id="_1">边框排除任务栏<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><em>BorderExcludeTaskbar</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供，默认开启。</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BorderExcludeTaskbar</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
 <p>这项设置只影响 Sandboxie Plus（SandMan）绘制的可视边框叠加层。它不会移动、缩放或裁剪被沙盒化的应用窗口。</p>
-<h2 id="_1">边框叠加层的行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">边框叠加层的行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p>Sandboxie Plus 把彩色边框，以及可选的沙盒名或别名标签，画在一个独立的叠加窗口中。启用 <em>BorderExcludeTaskbar</em> 后，SandMan 会从该叠加层中裁去各显示器工作区之外的排除区域。这些区域通常包括 Windows 任务栏，也可能包括其它已注册的应用栏或预留的桌面区域。</p>
 <p>裁剪逻辑根据每台显示器上报的显示器矩形和工作区矩形推导排除区域，因此能按显示器分别处理，也能兼顾多台显示器上的预留工作区。实际结果取决于 Windows 上报的信息；自动隐藏的任务栏、特殊的 shell 替代品和不常见的应用栏布局可能表现不同。</p>
 <p>使用置顶行为的沙盒化目标窗口不受这种边框叠加层裁剪的限制。这只是叠加层绘制的例外，并不代表该应用有权改变任务栏行为。</p>
 <p>彩色边框和沙盒标签画在同一个叠加层中，所以排除区域会同时作用于两者与预留工作区相交的部分，采用标签的边框模式也包括在内。</p>
 <p>只有在 Sandboxie Plus 显示可视沙盒边框或标签时，<em>BorderExcludeTaskbar</em> 才有意义。如果边框显示已关闭，就没有可供该设置裁剪的叠加层。参见 <a href="../BorderColor/">边框颜色</a>。</p>
-<h2 id="_2">配置与运行时行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">配置与运行时行为<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <p>这项设置可以按沙盒配置。全局配置中的值作为回退，默认开启。没有公开的逐程序语法。</p>
 <p>这是 SandMan 的叠加层行为，所以改动设置后不需要重启沙盒化应用。边框区域重建时改动就会生效。在聚焦窗口边框模式下，可能需要重新聚焦、移动或缩放目标窗口，改动后的排除效果才会显现。</p>
 <p>在当前 SandMan 布局中，请打开 <strong>沙盒选项 &gt; 常规选项 &gt; 沙盒边框（Box Border）</strong>，在 <strong>可见性（Visibility）</strong> 下找到 <strong>任务栏（Taskbar）</strong>：</p>
@@ -7990,9 +7992,9 @@
 <p class="admonition-title">Note</p>
 <p>旧版 SandMan 布局把边框控件放在 <strong>常规选项 &gt; 沙盒选项 &gt; 外观（Appearance）</strong> 下，可能不提供这个选择器。如果没有，请直接在 INI 文件中配置 <code>BorderExcludeTaskbar</code>。</p>
 </div>
-<h2 id="_3">版本历史<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">版本历史<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p><em>BorderExcludeTaskbar</em> 在 Sandboxie Plus 1.17.3 中引入。最初只配合全窗口边框行为，当前实现也适用于聚焦窗口边框模式。它的默认值始终是开启。</p>
-<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">相关设置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 <li><a href="../BorderColor/">边框颜色</a></li>

@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#blockinterferepower" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,7 +7947,9 @@
   
 
 
-<h1 id="blockinterferepower">BlockInterferePower<a class="headerlink" href="#blockinterferepower" title="Permanent link"></a></h1>
+<div id="blockinterferepower"></div>
+
+<h1 id="_1">阻止电源干扰<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><em>BlockInterferePower</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.13.2 起提供。它默认关闭，目前标记为实验性。</p>
 <p>例如：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
@@ -7958,14 +7960,14 @@
 <p>启用该设置期间，Sandboxie 会阻止对 <code>SetThreadExecutionState</code> 的调用，并且不会按标志做选择性放行。</p>
 <p>因此，使用 <code>ES_SYSTEM_REQUIRED</code>、<code>ES_DISPLAY_REQUIRED</code> 或 <code>ES_AWAYMODE_REQUIRED</code> 等标志的请求，无法再通过这个 API 让宿主系统或显示器保持活动。</p>
 <p>这一行为只限于 <code>SetThreadExecutionState</code>。<code>PowerSetRequest</code> 这类较新的电源请求机制不在其覆盖范围内。</p>
-<h2 id="_1">关机行为<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">关机行为<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p>该设置涉及两条与关机相关的路径：</p>
 <ul>
 <li><code>ShutdownBlockReasonCreate</code> 会被阻止，应用无法通过该 API 登记阻止关机的理由。</li>
 <li>对于被拦截的 <code>WM_QUERYENDSESSION</code> 消息，Sandboxie 直接返回成功，不调用应用原来的处理函数。这样应用就无法通过这条路径否决关机。</li>
 </ul>
 <p><em>BlockInterferePower</em> 并不会阻止 Windows 关机。在上述情况下，它削弱的是沙盒化应用阻止关机的能力。它通常不会阻止关机、重启或挂起相关的 API。</p>
-<h2 id="_2">限制<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">限制<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <p>这项设置并不覆盖所有电源管理机制。当前实现不会把该设置应用于：</p>
 <ul>
 <li><code>PowerCreateRequest</code></li>
@@ -7975,7 +7977,7 @@
 <li>电源计划相关 API</li>
 </ul>
 <p>其它关机和会话管理 API 也不应被假定为已在覆盖范围内。</p>
-<h2 id="_3">兼容性<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">兼容性<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>启用该设置后，使用上述 API 的应用行为可能改变。例如：</p>
 <ul>
 <li>使用 <code>SetThreadExecutionState</code> 的媒体播放器可能无法再让显示器或系统保持唤醒；</li>
@@ -7985,9 +7987,9 @@
 <li>应用无法再通过被拦截的 <code>WM_QUERYENDSESSION</code> 路径否决结束会话。</li>
 </ul>
 <p>这些影响只出现在使用上述机制的应用上。</p>
-<h2 id="_4">隔间模式<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">隔间模式<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p>该设置面向常规的安全隔离沙盒，在隔间模式下并不作为完整的功能提供支持。</p>
-<h2 id="_5">运行时与范围<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">运行时与范围<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <p>主要限制在沙盒化进程初始化时安装。进程启动之后再启用该设置，不会追溯安装这些限制。因此，改动该选项后应重启已有的沙盒化应用。</p>
 <p>个别路径可能会动态读取当前配置，但重启受影响的沙盒化应用才是可靠的生效方式。</p>
 <p>这些限制主要通过在沙盒化进程内部拦截用户态 API 来实现。不应把它们描述为由内核强制执行的保护，也不能认为它们覆盖了替代的、未被钩子的 API。</p>
@@ -7995,9 +7997,9 @@
 <p>该选项位于：</p>
 <p><strong>沙盒选项 &gt; 常规选项 &gt; 限制 &gt; 阻止沙盒化进程干扰电源操作（实验性）</strong></p>
 <p>默认不勾选。关闭安全隔离后，界面会禁用该选项。</p>
-<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">版本历史<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <p><em>BlockInterferePower</em> 在 Sandboxie Plus 1.13.2 中引入，之后在界面和配置持久化方面做过维护。它的默认值一直是关闭。</p>
-<h2 id="_7">相关设置<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<h2 id="_8">相关设置<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
 <li><a href="BlockInterferenceControl.html">BlockInterferenceControl</a></li>

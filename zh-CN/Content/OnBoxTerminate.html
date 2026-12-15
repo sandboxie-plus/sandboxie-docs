@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#onboxterminate" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,16 +7947,18 @@
   
 
 
-<h1 id="onboxterminate">OnBoxTerminate<a class="headerlink" href="#onboxterminate" title="Permanent link"></a></h1>
+<div id="onboxterminate"></div>
+
+<h1 id="_1">沙盒终止时<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><code>OnBoxTerminate</code> 通常会在 SandMan 观察到某个原本有活动进程的沙盒不再有任何活动进程时，运行配置好的宿主侧命令。它是 <a href="SandboxieIni.html">Sandboxie.ini</a> 中的一项设置，自 1.13.1 / 5.68.1 起提供。这是 SandMan 的功能，不是 Sandboxie Control Classic 的触发器。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup><sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div id="syntax"></div>
 
-<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><code>OnBoxTerminate=&lt;command line&gt;</code></p>
 <p>每个条目指定一条命令行。要配置多条命令，请重复该设置。条目可以来自沙盒配置节、已启用的模板或 <code>[GlobalSettings]</code>。没有任何有效条目时，不会运行终止触发的命令。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <div id="usage"></div>
 
-<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OnBoxTerminate</span><span class="o">=</span><span class="s">"C:\Tools\box-audit.exe"</span><span class="w"> </span><span class="na">--closed "%BoxName%"</span>
 </span></code></pre></div>
@@ -7965,19 +7967,19 @@
 <p>可执行文件路径以及含空格的参数要加引号。命令直接启动，不经过隐式 shell。要运行批处理脚本，请显式调用命令解释器，例如 <code>OnBoxTerminate=cmd.exe /c C:\Scripts\box-closed.cmd</code>。命令继承 SandMan 的环境与工作目录；请使用显式路径，不要假定某个特定的工作目录。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <div id="when-it-runs"></div>
 
-<h2 id="_3">运行时机<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">运行时机<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>正常的触发条件是从有一个或多个活动进程转变为活动进程数为零。它不会因为单个进程退出就触发，本身也不会终止任何东西。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <p>该转变可能来自最后一个进程自然退出，也可能来自 <strong>终止所有程序（Terminate All）</strong> 且所有进程确实消失之后。如果此后沙盒中又启动了进程并再次变为非活动状态，触发器可以再次运行。<a href="LingerProcess.html">驻留进程</a> 与 <a href="LeaderProcess.html">引导进程</a> 会影响进程退出的时机，但它们本身不是独立的触发条件。</p>
 <p>SandMan 在检查 <a href="NeverDelete.html">从不删除</a> 与 <a href="AutoDelete.html">自动删除</a> 之前运行这些命令。因此该触发不要求启用自动删除，从不删除也不会抑制它。如果满足自动删除条件，随后会进行恢复处理；如果清理继续进行，则接着在内容清理之前运行 <a href="OnBoxDelete.html"><code>OnBoxDelete</code></a>。<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <p>作为正常转变规则的一种例外，SandMan 的启动清理选项可以对一个活动进程数已经为零的沙盒调用同一个「沙盒已关闭」处理程序。这样即使刚刚并未观察到最后一个进程退出，也可能运行该触发器。活动进程数为零并不意味着沙盒中没有任何文件。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
 <div id="completion-and-failure-behavior"></div>
 
-<h2 id="_4">完成与失败行为<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">完成与失败行为<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p>SandMan 依次展开并运行命令，每运行一个受跟踪的进程都会等待其结束后再继续。等待所跟踪的是原始进程，而不是它可能启动的所有后代进程。运行时间很长的命令会延迟后续的沙盒关闭处理。<sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <p>退出码非零不会否决自动删除：启动器只报告进程完成，并不检查该退出码。如果命令无法启动，「沙盒已关闭」处理仍会继续。不要把本触发器当作清理的强制执行条件。如果后续操作失败，已经执行过的命令不会回滚。<sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <div id="host-side-execution-and-configuration-trust"></div>
 
-<h2 id="_5">宿主侧执行与配置信任<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">宿主侧执行与配置信任<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>命令在宿主上运行，位于触发该事件的那个沙盒之外。在启用或使用来自导入配置、模板和全局设置的触发器条目之前，请先检查它们。</p>
@@ -7989,7 +7991,7 @@
 <p>打开 <strong>沙盒选项（Sandbox Options） &gt; 高级选项（Advanced Options） &gt; 触发器（Triggers）</strong>，为 <strong>沙盒终止时（On Box Terminate）</strong> 添加一个 <strong>执行命令（Run Command）</strong> 条目。支持多个条目。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
 <div id="related-pages"></div>
 
-<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandManTriggers.html">SandMan 触发器</a>：共享的触发器配置与其它事件。</li>
 <li><a href="OnBoxDelete.html">OnBoxDelete</a>：内容清理之前的自动化。</li>

@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#runcommand" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,12 +7947,14 @@
   
 
 
-<h1 id="runcommand">RunCommand<a class="headerlink" href="#runcommand" title="Permanent link"></a></h1>
+<div id="runcommand"></div>
+
+<h1 id="_1">运行命令<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><code>RunCommand</code> 会在 SandMan 中为沙盒的 <strong>运行</strong> 菜单添加自定义条目。选中某个条目会在该沙盒中启动它配置的命令。定义条目并不会在沙盒启动时或沙盒的其他事件中自动启动程序。</p>
 <p>这是 SandMan 的菜单功能，而不是由驱动程序强制实施的执行规则。当前的 Sandboxie Control Classic 代码没有提供对应的自定义运行菜单使用方。</p>
 <div id="configuration-formats"></div>
 
-<h2 id="_1">配置格式<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">配置格式<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p>每一行 <code>RunCommand</code> 定义菜单中的一个条目。简单格式用第一个 <code>|</code> 把显示名称与命令行分隔开：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">RunCommand</span><span class="o">=</span><span class="s">Notepad|"C:\Windows\notepad.exe"</span>
@@ -7968,12 +7970,12 @@
 <p><code>Icon</code> 可以用 <code>path,index</code> 指定图标文件与索引，也可以只给索引以配合命令的可执行文件使用。未指定显式图标时，SandMan 会尝试使用命令可执行文件的图标。如果指定的图标无法加载，则使用回退图标。特殊索引 <code>-1</code> 会选择 SandMan 的 Internet 图标。</p>
 <div id="working-directory-and-sandbox-paths"></div>
 
-<h2 id="_2">工作目录与沙盒路径<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">工作目录与沙盒路径<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <p><code>WorkingDir</code> 是可选的。指定后，SandMan 会把它作为 <code>Start.exe</code> 启动器的工作目录传入；为空时，SandMan 不为该次启动设置工作目录。请使用适合所启动程序的路径。</p>
 <p>SandMan 能识别命令与工作目录字符串中的 <code>%BoxRoot%</code>，并在启动前把它替换为该沙盒的文件根路径。固定程序时可能会创建这样的路径。请不要把这种替换当作通用的环境变量展开。</p>
 <div id="global-sandbox-and-template-entries"></div>
 
-<h2 id="_3">全局、沙盒与模板条目<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">全局、沙盒与模板条目<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>条目可以放在 <code>[GlobalSettings]</code> 中以适用于所有沙盒，也可以放在单个沙盒的节中。适用的模板也可以提供条目。SandMan 构建某个沙盒的运行菜单时，会同时请求本地值、模板值和全局值。这些条目是合并的，而不是当作一个覆盖性取值：添加某个沙盒专属的条目不会替换同名的全局条目，因此可能出现重复的菜单动作。</p>
 <p>沙盒的 <strong>运行菜单</strong> 编辑器只显示它自己的条目，而不是来自全局设置与模板的完整有效列表。全局编辑器单独管理全局条目。由于有效列表可能合并来自沙盒、适用模板和全局设置的条目，请不要把不同配置来源的条目之间的相对顺序当作稳定的菜单顺序。</p>
 <div id="sandman-interface"></div>
@@ -7985,18 +7987,18 @@
 <p>运行菜单项也可以用来创建桌面快捷方式。<code>RunCommand</code> 值本身并不是 Windows <code>.lnk</code> 文件。</p>
 <div id="execution-and-changes"></div>
 
-<h2 id="_4">执行与更改<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">执行与更改<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p>选中自定义条目时，SandMan 会展开其命令与工作目录中的 <code>%BoxRoot%</code>，然后用所选沙盒和默认启动标志调用其常规的 <code>RunStart</code> 路径。该路径会为该沙盒调用 <code>Start.exe</code>。<code>RunCommand</code> 不会请求提升权限，也不会绕过该沙盒的常规限制。</p>
 <p>SandMan 在更新所选沙盒的菜单时，会依据配置重新构建运行菜单。保存更改后，如有必要请重新打开菜单；现有的沙盒化进程无需重启。如果你在 SandMan 之外编辑了 <code>Sandboxie.ini</code>，请先重新加载配置。</p>
 <p><code>RunCommand</code> 与 <code>StartCommand</code>、<code>StartSystemBox</code> 这类自动启动设置不同，也与宿主侧的 <a href="../SandManTriggers/">SandMan triggers</a>（如 <code>OnBoxDelete</code> 或 <code>OnBoxTerminate</code>）不同。另一个独立的 <code>CSbieUtils::RunCommand()</code> 辅助函数执行其他 SandMan 命令，并不是 <code>RunCommand=</code> 菜单条目的使用方。</p>
 <div id="version-history"></div>
 
-<h2 id="_5">版本历史<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <p>更新日志在 Sandboxie Plus 0.5.0 / Classic 5.45.0 这一对版本中记录了按沙盒自定义的运行菜单命令与进程固定功能。这确立的是 SandMan 界面上的里程碑，而不是 <code>RunCommand</code> 设置的原始引入日期——该设置当前的元数据中没有 <code>AddedVersion</code>。</p>
 <p>之后的里程碑包括 1.6.1 / 5.61.1 的全局运行菜单条目、1.8.0 / 5.63.0 的菜单文件夹，以及 1.9.0 / 5.64.0 的自定义图标。后续版本修复了运行菜单条目的工作目录处理。</p>
 <div id="related-pages"></div>
 
-<h2 id="_6">相关页面<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">相关页面<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>
 <li><a href="../StartCommandLine/">启动命令行</a></li>

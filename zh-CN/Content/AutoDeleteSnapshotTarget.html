@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#autodeletesnapshottarget" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -7947,12 +7947,14 @@
   
 
 
-<h1 id="autodeletesnapshottarget">AutoDeleteSnapshotTarget<a class="headerlink" href="#autodeletesnapshottarget" title="Permanent link"></a></h1>
+<div id="autodeletesnapshottarget"></div>
+
+<h1 id="_1">自动删除快照目标<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <p><em>AutoDeleteSnapshotTarget</em> 是 <a href="SandboxieIni.html">Sandboxie Ini</a> 中的一项沙盒设置，自 Sandboxie Plus 1.18.2 起可用。它选择 SandMan 在自动删除沙盒内容后要返回的保留快照状态。</p>
 <p>本设置不会启用自动删除，也不会删除选定的快照。它只在启用了 <a href="AutoDelete.html">自动删除</a> 且沙盒保留了快照时才有意义。</p>
 <div id="usage"></div>
 
-<h2 id="_1">用法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">AutoDelete</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">AutoDeleteSnapshotTarget</span><span class="o">=</span><span class="s">Current</span>
@@ -7960,7 +7962,7 @@
 <p>有效值为 <code>Current</code> 与 <code>Default</code>。<code>y</code>、<code>n</code> 这类布尔值无效。</p>
 <div id="restore-targets"></div>
 
-<h2 id="_2">恢复目标<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<h2 id="_3">恢复目标<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <h3 id="current">Current<a class="headerlink" href="#current" title="Permanent link"></a></h3>
 <p><code>AutoDeleteSnapshotTarget=Current</code> 会在自动删除后把沙盒返回到当前活动的快照状态。活动状态也可能是空沙盒状态。该状态之上的实时更改会被丢弃，而已保存的快照树会保留。</p>
 <h3 id="default">Default<a class="headerlink" href="#default" title="Permanent link"></a></h3>
@@ -7978,21 +7980,21 @@
 </div>
 <div id="default-and-invalid-values"></div>
 
-<h2 id="_3">默认值与无效值<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<h2 id="_4">默认值与无效值<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>当本设置缺失或无效时，并不存在单一固定的回退值。正常的同步自动清理返回活动状态，而异步或静默清理返回默认状态。包括 <code>y</code> 与 <code>n</code> 在内的无效值，沿用同样取决于上下文的旧有行为。需要可预测的行为时，请显式配置 <code>Current</code> 或 <code>Default</code>。</p>
 <div id="automatic-and-manual-deletion"></div>
 
-<h2 id="_4">自动删除与手动删除<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<h2 id="_5">自动删除与手动删除<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <p>本设置只影响 SandMan 的自动删除路径。如 <a href="AutoDelete.html">自动删除</a> 所控制，最后一个沙盒化进程终止时仍会触发自动清理。</p>
 <p>手动的 <strong>删除内容</strong> 操作使用其自身的快照行为，不使用本设置在当前状态与默认状态之间选择。显式请求删除所有快照同样会绕过本设置，并可能移除已保存的快照历史。</p>
 <p><em>AutoDeleteSnapshotTarget</em> 不控制创建或切换快照、选择默认快照、删除单个快照或合并快照。快照管理参见 <a href="../PlusContent/BoxSnapshots.html">沙盒快照（适用于 Sandboxie Plus）</a>。</p>
 <div id="recovery-behavior"></div>
 
-<h2 id="_5">恢复行为<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<h2 id="_6">恢复行为<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <p>在自动删除之前，Sandboxie 的常规恢复处理可能提供恢复符合条件文件的机会。本设置不会改变恢复文件夹、文件资格条件、<a href="AutoRecover.html">自动恢复</a> 或 <a href="QuickRecovery.html">快速恢复</a> 的过滤；它只选择删除后使用的保留状态。</p>
 <div id="sandbox-options"></div>
 
-<h2 id="_6">沙盒选项<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<h2 id="_7">沙盒选项<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
 <p>在 Sandboxie Plus 中，打开 <strong>沙盒选项 &gt; 文件选项 &gt; 沙盒删除选项</strong>。启用 <strong>当沙盒内最后一个进程终止后自动删除更改的内容</strong>，然后在 <strong>自动删除后，从以下快照恢复：</strong> 下选择目标：</p>
 <ul>
 <li><strong>当前快照</strong> 写入 <code>AutoDeleteSnapshotTarget=Current</code>。</li>
@@ -8001,7 +8003,7 @@
 <p>目标控件在启用自动删除时可用，且不要求已存在快照。此处 <strong>当前快照</strong> 可能表示空的活动状态。</p>
 <div id="applying-changes"></div>
 
-<h2 id="_7">应用更改<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<h2 id="_8">应用更改<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
 <p>SandMan 在自动删除开始时读取本设置。因此，已保存的更改会应用于下一次符合条件的自动删除；不需要重启 SandMan、重启沙盒化应用程序或重新创建快照。</p>
 <div id="sandboxie-plus-and-classic"></div>
 
@@ -8009,15 +8011,15 @@
 <p>这个快照目标选项属于 SandMan/Sandboxie Plus 的快照工作流。Sandboxie Classic 使用不同的删除路径，不提供此沙盒选项行为。</p>
 <div id="failure-behavior"></div>
 
-<h2 id="_8">失败行为<a class="headerlink" href="#_8" title="Permanent link"></a></h2>
+<h2 id="_9">失败行为<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
 <p>如果选定的目标已不存在、恢复其数据失败或内容无法删除，自动删除可能报告错误。该操作不承诺事务性回滚，自动或静默清理期间的每一次失败也不保证都会产生交互式对话框。</p>
 <div id="version-history"></div>
 
-<h2 id="_9">版本历史<a class="headerlink" href="#_9" title="Permanent link"></a></h2>
+<h2 id="_10">版本历史<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
 <p>Sandboxie Plus 1.18.2 引入了显式的 <code>Current</code> 与 <code>Default</code> 选项，使目标选择在各类自动清理实现之间保持一致。</p>
 <div id="related-configuration"></div>
 
-<h2 id="_10">相关配置<a class="headerlink" href="#_10" title="Permanent link"></a></h2>
+<h2 id="_11">相关配置<a class="headerlink" href="#_11" title="Permanent link"></a></h2>
 <ul>
 <li><a href="AutoDelete.html">自动删除</a></li>
 <li><a href="../PlusContent/BoxSnapshots.html">沙盒快照（适用于 Sandboxie Plus）</a></li>
