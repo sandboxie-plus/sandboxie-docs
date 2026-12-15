@@ -1,26 +1,44 @@
 # 驻留进程
 
-_LingerProcess_ 是 [Sandboxie Ini](SandboxieIni.md) 文件中的一个沙盒设置。它用于指定某些程序的名称，当这些程序成为特定沙盒中最后运行的程序时，会被自动终止。此设置适用于某些程序偶尔会启动 _辅助程序_ 来执行特定任务，而即使原程序已经结束，辅助程序仍然继续运行。例如：
+_LingerProcess_ 是 [Sandboxie Ini](SandboxieIni.md) 中一项可重复的按沙盒设置。它指定一些辅助程序或后台可执行文件，当沙盒中不再有普通的非驻留程序时，Sandboxie 可以把它们视为清理候选。
 
 ```ini
-   .
-   .
-   .
-   [DefaultBox]
-   LingerProcess=jusched.exe
+[DefaultBox]
+LingerProcess=helper.exe
+LingerProcess=updater.exe
 ```
 
-_jusched.exe_ 是 Sun Java 框架的一部分。当 Internet Explorer 启动 Java 框架时，偶尔会调用它。此 _LingerProcess_ 示例设置指定，如果 _jusched.exe_ 成为 DefaultBox 沙盒中最后一个运行的程序，则它会被终止。
+名称按精确、不区分大小写的方式匹配。当前的实现不做通配符匹配。
 
-如果某进程是沙盒中最先启动的进程，驻留进程不会终止该进程。
+匹配的进程不会被立即终止。只有当沙盒中剩余的相关进程全都是驻留程序，并且没有适用的豁免阻止清理时，才会考虑自动清理。Sandboxie 在内部也会把自己的一些服务或辅助进程当作驻留程序；这份实现清单可能会变化。
 
-例如，默认配置中将 Adobe Acrobat Reader 作为驻留进程，因为一般情况下在通过 Web 浏览器查看 PDF 文件时会启动该程序，而且即使浏览器关闭，该程序仍会继续运行。
+<div id="linger-leniency"></div>
+
+## 驻留宽容
+
+`LingerLeniency` 默认启用。启用期间，它会：
+
+1. 保留 SandboxieRpcSs 初始化时已经活动的、匹配配置的驻留程序；
+2. 对通过相关强制路径或 `Start.exe` 路径显式启动的、匹配配置的驻留程序给予豁免；
+3. 在自动清理之前，对最近启动的剩余进程施加当前的五秒宽限检查。
+
 ```ini
-   LingerProcess=acrord32.exe
+[DefaultBox]
+LingerLeniency=n
 ```
 
-然而，如果你手动在沙盒中启动 Adobe Acrobat Reader，例如通过 Sandboxie 开始菜单运行该程序，则驻留进程设置不会对该进程生效。
+把它设为 `n` 会禁用上述行为。因此该设置的范围比单纯的超时开关更宽，五秒的间隔也不能通过它配置。它不支持「沙盒中的第一个进程始终豁免」这样无条件的规则。
 
-相关 [沙盒管理器](SandboxieControl.md) 设置：[沙盒设置 -> 程序控制 -> 停止行为 -> 驻留进程](ProgramStopSettings.md#残留程序)
+`LingerLeniency` 于 Sandboxie Plus 1.0.7 / Classic 5.55.7 引入。Sandboxie Plus 1.13.4 / Classic 5.68.4 扩展了 `LingerLeniency=n`，使其同时禁用五秒宽限检查。
 
-另见：[程序设置](ProgramSettings.md#linger)。
+<div id="visible-windows"></div>
+
+## 可见窗口
+
+[窗口驻留豁免](LingerExemptWnds.md) 单独控制一个可见的顶层窗口是否会阻止原本符合条件的驻留清理。它并不会把该进程归类为驻留程序。
+
+驻留列表在沙盒内的 SandboxieRpcSs 初始化时加载。更改列表或宽容策略之后，请重启或重建受影响的沙盒进程树，以获得可预期的行为。
+
+在 Sandboxie Plus 中，打开 **沙盒选项 > 程序控制 > 停止行为 > 驻留程序**。`LingerLeniency` 与可见窗口豁免位于 **停止选项** 下。Sandboxie Control（Classic）提供历史页面 [沙盒设置 > 程序停止 > 驻留程序](ProgramStopSettings.md#残留程序)，但不应假定它提供所有较新的 SandMan 控件。
+
+完整生命周期概述参见 [程序停止设置](ProgramStopSettings.md)。
