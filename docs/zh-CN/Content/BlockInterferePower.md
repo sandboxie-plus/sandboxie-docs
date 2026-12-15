@@ -1,4 +1,6 @@
-# BlockInterferePower
+<div id="blockinterferepower"></div>
+
+# 阻止电源干扰
 
 _BlockInterferePower_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.13.2 起提供。它默认关闭，目前标记为实验性。
 

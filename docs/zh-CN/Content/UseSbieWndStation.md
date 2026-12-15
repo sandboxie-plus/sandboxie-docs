@@ -1,4 +1,6 @@
-# UseSbieWndStation
+<div id="usesbiewndstation"></div>
+
+# 使用 Sbie Window Station
 
 `UseSbieWndStation` 自 0.7.3 / 5.49.5 起可用，它让 Sandboxie 在应用程序的 `CreateWindowStationA/W` 调用失败时返回自己的占位 Window Station（窗口站）。这是 [Sandboxie Ini](SandboxieIni.md) 中的一项兼容性设置，默认启用，既支持作用于整个沙盒的写法，也支持按映像的写法。[^1][^2]
 

@@ -1,4 +1,6 @@
-# HideBordersFromCapture
+<div id="hidebordersfromcapture"></div>
+
+# 从屏幕捕获中隐藏边框
 
 _HideBordersFromCapture_ 是 [Sandboxie Ini](SandboxieIni.md) 中的一项沙盒设置，自 Sandboxie Plus 1.17.3 起提供。
 

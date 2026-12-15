@@ -1,3 +1,5 @@
+<div id="disableforcerules"></div>
+
 # 禁用强制规则
 
 `DisableForceRules` 是逐沙盒设置（v1.9.1 / 5.64.1 引入），禁用该沙盒的所有"强制"规则。设置后，驱动程序将跳过处理该沙盒中定义的 `ForceFolder`、`ForceProcess` 和 `ForceChildren` 条目，从而有效阻止基于这些规则的自动沙盒强制。
