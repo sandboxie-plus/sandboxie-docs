@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="LeaderProcess 是 Sandboxie Ini 配置文件中的一个沙盒设置。它用于指定在沙盒中被视为主要进程的程序名称。当这些程序退出时，沙盒中其他所有程序也会随之终止。例如：">
+        <meta name="description" content="LeaderProcess 是 Sandboxie Ini 中一项可重复的按沙盒设置。它用于指定 Sandboxie 应当共同视为沙盒主要程序的可执行映像。">
       
       
       
@@ -582,7 +582,7 @@
   <span class="md-ellipsis">
     
   
-    SandboxMenu
+    沙盒菜单
   
 
     
@@ -7948,16 +7948,18 @@
 
 
 <h1 id="_1">引导进程<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
-<p><em>LeaderProcess</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 配置文件中的一个沙盒设置。它用于指定在沙盒中被视为主要进程的程序名称。当这些程序退出时，沙盒中其他所有程序也会随之终止。例如：</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">LeaderProcess</span><span class="o">=</span><span class="s">iexplore.exe</span>
+<p><em>LeaderProcess</em> 是 <a href="../SandboxieIni/">Sandboxie Ini</a> 中一项可重复的按沙盒设置。它用于指定 Sandboxie 应当共同视为沙盒主要程序的可执行映像。</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">LeaderProcess</span><span class="o">=</span><span class="s">browser.exe</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">LeaderProcess</span><span class="o">=</span><span class="s">viewer.exe</span>
 </span></code></pre></div>
-<p><em>iexplore.exe</em> 是 Internet Explorer。</p>
-<p>相关的 <a href="../SandboxieControl/">沙盒管理器</a> 设置项：<a href="../ProgramStopSettings/#主导程序">沙盒设置 -&gt; 程序控制 -&gt; 停止行为 -&gt; 引导进程</a></p>
-<p>另请参见：<a href="../ProgramSettings/#leader">程序设置</a>。</p>
+<p>名称按精确、不区分大小写的方式匹配。当前实现不做通配符匹配。</p>
+<p>已配置的引导程序必须先被观测到正在运行。在一个或多个已配置的引导程序出现过之后，当不再有任何已配置的引导程序映像仍在运行时，Sandboxie 会请求终止沙盒中其余进程。以上述示例而言，只要 <code>viewer.exe</code> 仍在运行，<code>browser.exe</code> 退出就不会触发清理。</p>
+<p>由引导程序触发的清理会绕过针对驻留程序的可见窗口豁免、宽容豁免以及近期进程宽限检查。在尚未观测到任何匹配进程运行之前，仅配置了引导程序名称并不会生效。</p>
+<p>引导列表在沙盒内的 SandboxieRpcSs 初始化时加载。更改后请重启或重建受影响的沙盒进程树，以获得可预期的行为。</p>
+<p>在 Sandboxie Plus 1.19.2 及更高版本中，打开 <strong>沙盒选项 &gt; 程序控制 &gt; 停止行为</strong>，然后选择 <strong>添加程序 &gt; 引导程序</strong>。在使用旧版分栏布局的版本中，请使用 <strong>停止行为 &gt; 引导进程</strong>。</p>
+<p>Sandboxie Control Classic 提供历史页面 <a href="../ProgramStopSettings/#leader-programs">沙盒设置 &gt; 程序停止 &gt; 引导程序</a>。</p>
+<p>完整生命周期概述参见 <a href="../ProgramStopSettings/">程序停止设置</a>。</p>
 
 
 
