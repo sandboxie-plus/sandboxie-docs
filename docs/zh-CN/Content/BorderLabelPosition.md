@@ -1,6 +1,6 @@
-<div id="border-label-position"></div>
-
 # 边框标签位置
+
+<div id="border-label-position"></div>
 
 `BorderLabelPosition` 用于控制 [边框颜色](BorderColor.md)上沙盒名称标签所在的边及其位置。这是一项逐沙盒设置，自 1.19.1 版起提供。必须在 `BorderColor` 中启用标签。
 

@@ -1,6 +1,6 @@
-<div id="border-label-font"></div>
-
 # 边框标签字体
+
+<div id="border-label-font"></div>
 
 `BorderLabelFont` 用于选择 [边框颜色](BorderColor.md)上沙盒名称标签的字体。这是一项逐沙盒设置，自 1.19.1 版起提供。未设置或值为空时，使用 **Segoe UI Bold**，并沿用 `BorderColor` 的标签大小参考值。
 
