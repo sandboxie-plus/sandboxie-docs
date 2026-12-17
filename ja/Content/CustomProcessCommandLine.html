@@ -7950,8 +7950,10 @@
 <h1 id="custom-process-command-line">Custom Process Command Line<a class="headerlink" href="#custom-process-command-line" title="Permanent link"></a></h1>
 <p><code>CustomProcessCommandLine</code>, introduced in <strong>1.19.1 / 5.74.1</strong>, lets you add, remove or replace arguments that a sandboxed application sees at startup.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Sandboxie changes the command line inside the new process, not the executable Windows starts. By default, the application sees the same changes through <code>GetCommandLineW</code>, <code>GetCommandLineA</code> and the Process Environment Block (PEB).<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<p><code>CustomProcessCommandLine=&lt;selector&gt;,&lt;action&gt;[;&lt;field&gt;=&lt;value&gt;...]</code></p>
-<p><code>CustomProcessCommandLine=&lt;selector&gt;,Id=&lt;name&gt;;Disabled=y</code></p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;selector&gt;,&lt;action&gt;[</span><span class="c1">;&lt;field&gt;=&lt;value&gt;...]</span>
+</span></code></pre></div>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;selector&gt;,Id=&lt;name&gt;</span><span class="c1">;Disabled=y</span>
+</span></code></pre></div>
 <p>Use one line per rule in <code>Sandboxie.ini</code>. An enabled rule needs exactly one action. The second form suppresses a named rule without performing an action.</p>
 <ul>
 <li>The first comma separates the required selector from the fields. Later commas are part of the value.</li>
@@ -7961,8 +7963,8 @@
 </ul>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
 <p>To open a document in read-only mode whenever a particular viewer starts in <code>DefaultBox</code>, add this rule and restart the viewer:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--read-only</span><span class="c1">;At=Start</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--read-only</span><span class="c1">;At=Start</span>
 </span></code></pre></div>
 <p>If the original command line is <code>viewer.exe "My notes.txt"</code>, the viewer reads <code>viewer.exe --read-only "My notes.txt"</code>. The switch must be one the viewer understands. If it is already present, Sandboxie does not add a second copy or move the existing one.</p>
 <p>Use a sandbox section for one box or <code>[GlobalSettings]</code> for all boxes. Templates can also supply rules. Without a matching rule, this setting makes no change. Rules run once during process initialization, so editing the configuration does not change a running application.</p>
@@ -8058,9 +8060,9 @@
 <p>For either removal or replacement action, use <code>Occurrences=First|Last|All</code>. The default, <code>All</code>, processes non-overlapping matches from left to right. <code>Last</code> finds the rightmost match, including overlapping candidates. For example, <code>ReplaceSequence=a a;With=X;Occurrences=Last</code> changes <code>app.exe a a a</code> to <code>app.exe a X</code>, not <code>app.exe X a</code>.<sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <h2 id="variable-expansion">Variable Expansion<a class="headerlink" href="#variable-expansion" title="Permanent link"></a></h2>
 <p>By default, Sandboxie expands variables in <code>Add</code>, <code>Set</code> and the <code>With</code> part of either replacement action. It checks the process environment first, then tries <a href="ExpandableVariables.html">Sandboxie variables</a> for remaining references. Quote paths yourself because expansion does not add quotes.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile "%USERPROFILE%\My Profile"</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--label=%SANDBOX%</span><span class="c1">;Expand=n</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile "%USERPROFILE%\My Profile"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--label=%SANDBOX%</span><span class="c1">;Expand=n</span>
 </span></code></pre></div>
 <p>The first rule supplies an expanded path as one argument. The second passes the literal text <code>--label=%SANDBOX%</code>. Use <code>Expand=y</code> or <code>Expand=n</code> only with these four actions. Selectors, search patterns, conditions, IDs and placement anchors are never expanded.</p>
 <p>Expansion takes place after field parsing but before conditions. A semicolon introduced by expansion does not start another field. Unresolved variables can remain literal. A fatal expansion error discards all changes, even if a condition would later have skipped that rule.</p>
@@ -8150,14 +8152,14 @@
 </table>
 <h3 id="parent-name-conditions">Parent-Name Conditions<a class="headerlink" href="#parent-name-conditions" title="Permanent link"></a></h3>
 <p><code>IfParent</code> and <code>SkipParent</code> match the recorded parent's filename using case-insensitive wildcard patterns. They do not match paths, groups or special classifications. <code>ParentSameName=y</code> requires identical parent and child filenames, even in different directories. Use <code>ParentSameName=n</code> to require different names.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--preview</span><span class="c1">;IfParent=launcher.exe</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--preview</span><span class="c1">;IfParent=launcher.exe</span>
 </span></code></pre></div>
 <p>The rule adds <code>--preview</code> only when the recorded parent is named <code>launcher.exe</code>. If Sandboxie needs the parent name and cannot obtain it, it discards <strong>all</strong> command-line changes for that process, not just the conditional rule.<sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
 <h3 id="combining-conditions">Combining Conditions<a class="headerlink" href="#combining-conditions" title="Permanent link"></a></h3>
 <p>All positive conditions must match (AND), and any matching skip condition vetoes the action (OR). Sandboxie checks positive conditions first and stops checking as soon as the outcome is known.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--verbose</span><span class="c1">;If=Forced;If=NotEmpty;SkipArg=--quiet</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--verbose</span><span class="c1">;If=Forced;If=NotEmpty;SkipArg=--quiet</span>
 </span></code></pre></div>
 <p>This adds <code>--verbose</code> only to a forced process with at least one argument and no <code>--quiet</code> argument.</p>
 <h3 id="condition-source-and-matching">Condition Source and Matching<a class="headerlink" href="#condition-source-and-matching" title="Permanent link"></a></h3>
@@ -8223,19 +8225,19 @@
 </tbody>
 </table>
 <p>For example, this adds a flag in other boxes but suppresses it in <code>DefaultBox</code>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Add=--verbose</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Disabled=y</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Add=--verbose</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Disabled=y</span>
 </span></code></pre></div>
 <p>Use <code>Stop=y</code> to end processing after the action applies. A skipped duplicate, missing placement anchor or unsuccessful search does not stop later rules.</p>
 <h2 id="applied-id-conditions">Applied-ID Conditions<a class="headerlink" href="#applied-id-conditions" title="Permanent link"></a></h2>
 <p>Use <code>If=Id:&lt;name&gt;</code> to run an action only if a named rule has already applied, or <code>Skip=Id:&lt;name&gt;</code> to do the opposite. Give the dependent rule a different ID or leave it unnamed. A reference does not change the execution order.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Work</span><span class="c1">;Remove=--work</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Work</span><span class="c1">;If=Id:Work</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Personal</span><span class="c1">;Skip=Id:Work</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Work</span><span class="c1">;Remove=--work</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Work</span><span class="c1">;If=Id:Work</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Personal</span><span class="c1">;Skip=Id:Work</span>
 </span></code></pre></div>
 <p>With <code>app.exe --work</code>, the removal applies first and the result is <code>app.exe --profile Work</code>. With <code>app.exe</code>, nothing is removed, so the result is <code>app.exe --profile Personal</code>.</p>
 <p>Missing, disabled, skipped or not-yet-run rules do not count. An action can count even when the text stays the same, such as replacing an argument with itself. To match the literal argument <code>Id:Work</code>, use <code>IfArg=Id:Work</code>.</p>
@@ -8263,9 +8265,9 @@
 </tr>
 </tbody>
 </table>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--api-only</span><span class="c1">;UpdatePEB=n</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--visible</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--api-only</span><span class="c1">;UpdatePEB=n</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--visible</span>
 </span></code></pre></div>
 <p>For a launch of <code>app.exe</code>, the APIs return <code>app.exe --api-only --visible</code>, while the PEB contains <code>app.exe --visible</code>.</p>
 <p>Sandboxie evaluates conditions, IDs and <code>Stop</code> once using the full API result as it develops. If an applied rule uses <code>n</code> and none uses <code>KeepOriginal</code>, Sandboxie starts again with the original arguments and repeats only the applied <code>y</code> actions for the PEB. It searches for matches again but does not retest conditions. A replacement therefore cannot find an argument introduced solely by an omitted action.</p>
@@ -8319,9 +8321,9 @@
 </tbody>
 </table>
 <p>To use an argument as a condition after removing it, test the original input:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--role=worker</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--worker-mode</span><span class="c1">;IfArg=--role=worker;ConditionSource=Input</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--role=worker</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--worker-mode</span><span class="c1">;IfArg=--role=worker;ConditionSource=Input</span>
 </span></code></pre></div>
 <p>This changes <code>app.exe --role=worker</code> to <code>app.exe --worker-mode</code>. With the default <code>ConditionSource=Current</code>, the second rule would see no arguments and the result would be just <code>app.exe</code>.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
