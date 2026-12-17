@@ -4,9 +4,13 @@
 
 ## Syntax
 
-`CustomProcessCommandLine=<selector>,<action>[;<field>=<value>...]`
+```ini
+CustomProcessCommandLine=<selector>,<action>[;<field>=<value>...]
+```
 
-`CustomProcessCommandLine=<selector>,Id=<name>;Disabled=y`
+```ini
+CustomProcessCommandLine=<selector>,Id=<name>;Disabled=y
+```
 
 Use one line per rule in `Sandboxie.ini`. An enabled rule needs exactly one action. The second form suppresses a named rule without performing an action.
 
