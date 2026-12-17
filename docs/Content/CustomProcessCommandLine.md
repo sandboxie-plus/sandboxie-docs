@@ -1,322 +1,281 @@
 # Custom Process Command Line
 
-_CustomProcessCommandLine_ transforms the arguments of matching sandboxed processes.
-
-Rules use Sandboxie's normal process and ProcessGroup prefix. Sandboxie applications and
-programs launched from the Sandboxie installation directory are exempt.
-
-## Usage
-
-```ini
-[DefaultBox]
-
-CustomProcessCommandLine=app.exe,Add=--verbose
-```
+`CustomProcessCommandLine`, introduced in **1.19.1 / 5.74.1**, lets you add, remove or replace arguments that a sandboxed application sees at startup.[^1] Sandboxie changes the command line inside the new process, not the executable Windows starts. By default, the application sees the same changes through `GetCommandLineW`, `GetCommandLineA` and the Process Environment Block (PEB).[^2]
 
 ## Syntax
 
+`CustomProcessCommandLine=<selector>,<action>[;<field>=<value>...]`
+
+`CustomProcessCommandLine=<selector>,Id=<name>;Disabled=y`
+
+Use one line per rule in `Sandboxie.ini`. An enabled rule needs exactly one action. The second form suppresses a named rule without performing an action.
+
+- The first comma separates the required selector from the fields. Later commas are part of the value.
+- Separate fields with `;`. Write `;;` for a literal semicolon, even inside quotes. Only the first `=` in a field separates its name from its value.
+- Field names ignore case. Boolean fields accept `y`, `yes`, `true` or `1` and `n`, `no`, `false` or `0`. `UpdatePEB` has its own list of values.
+- Unknown fields, missing required values, repeated single-value options and options incompatible with the action invalidate the rule.[^3]
+
+## Usage
+
+To open a document in read-only mode whenever a particular viewer starts in `DefaultBox`, add this rule and restart the viewer:
+
 ```ini
-CustomProcessCommandLine=<selector>,<action>[;<condition-or-option>...]
+[DefaultBox]
+CustomProcessCommandLine=viewer.exe,Add=--read-only;At=Start
 ```
+
+If the original command line is `viewer.exe "My notes.txt"`, the viewer reads `viewer.exe --read-only "My notes.txt"`. The switch must be one the viewer understands. If it is already present, Sandboxie does not add a second copy or move the existing one.
+
+Use a sandbox section for one box or `[GlobalSettings]` for all boxes. Templates can also supply rules. Without a matching rule, this setting makes no change. Rules run once during process initialization, so editing the configuration does not change a running application.
 
 ## Selectors
 
-- `app.exe` or `app*.exe`: Match an image using the common Sandboxie process pattern.
-- `<Group>`: Match a configured ProcessGroup, including nested groups.
-- `*`: Match every process.
-- `!app.exe`: Negate the selector.
-- `<Special:Chrome>`, `<Special:Firefox>`, `<Special:Thunderbird>`,
-  `<Special:Browser>`, `<Special:Mail>`, or `<Special:Plugin>`: Match the
-  corresponding SpecialImage classification.
+Choose the process by **executable name**, not by its installation path or the text of the first command-line token. Argument matching options do not affect this choice.[^3]
+
+| Selector | Target |
+| --- | --- |
+| `viewer.exe`, `view*.exe` | A filename or a filename pattern. |
+| `<Viewers>` | Members of the named [ProcessGroup](ProcessGroup.md). |
+| `*` | All eligible processes. |
+| `!viewer.exe` | All eligible processes except the viewer. Prefix a selector with `!` to invert it. |
+| `<Special:Chrome>`, `<Special:Firefox>`, `<Special:Thunderbird>` | The corresponding Sandboxie image classification. |
+| `<Special:Browser>`, `<Special:Mail>`, `<Special:Plugin>` | Other web browsers, other mail clients or plugin containers, respectively. |
+
+The special classifications are distinct. For example, `<Special:Browser>` does not include processes classified as Chrome or Firefox.[^4] Sandboxie excludes its recognized components and executables under its installation directory, even with `*`.[^2]
 
 ## Actions
 
-- `Clear=Arguments`: Remove every argument while preserving the executable token.
-- `Set=<arguments>`: Replace the entire argument list.
-- `Remove=<pattern>`: Remove matching arguments.
-- `RemoveSequence=<sequence>`: Remove a contiguous sequence of matching arguments.
-- `Replace=<pattern>;With=<arguments>`: Replace matching arguments in place.
-- `ReplaceSequence=<sequence>;With=<arguments>`: Replace a contiguous sequence in place.
-- `Add=<arguments>`: Add arguments at the end by default.
+Choose an action based on how the application accepts its options. For example, `--mode=old` is one argument, but `--mode old` is two. Use a sequence to change both parts together.
 
-Every enabled rule must contain exactly one action. The executable token uses
-program-name quoting: quotes group spaces, and backslashes remain literal.
-Later arguments retain normal command-line backslash/quote escaping.
+| Action | Result |
+| --- | --- |
+| `Clear=Arguments` | Keep only the executable token. |
+| `Set=<arguments>` | Replace everything after the executable token. Use `Clear=Arguments` instead of an empty value. |
+| `Remove=<pattern>` | Delete matching arguments. |
+| `RemoveSequence=<sequence>` | Delete matching runs of consecutive arguments. |
+| `Replace=<pattern>;With=<arguments>` | Substitute one or more arguments for each match. |
+| `ReplaceSequence=<sequence>;With=<arguments>` | Substitute one or more arguments for each matching run. |
+| `Add=<arguments>` | Insert arguments without removing existing ones. |
 
-For `Add`, use `At=Start|End`, `Before=<pattern>`, or `After=<pattern>` to
-control placement. `Duplicate=Skip` is the default; `Duplicate=Allow` permits
-duplicates. `Remove`, `Replace`, `RemoveSequence`, and `ReplaceSequence` accept
-`Occurrences=First|Last|All` (default: `All`). `Last` selects only the rightmost
-match in the current argument list, before the action modifies it. For
-`RemoveSequence`, overlapping matches are included when locating the last match.
-With `Match=Pattern`, each element in a sequence is matched independently.
-Write the value as a normal command-line fragment; quote individual elements
-that contain spaces.
+### Argument fragments and quoting
 
-For example, `app.exe a a a b` with `RemoveSequence=a a;Occurrences=Last`
-becomes `app.exe a b`, removing the second and third `a` arguments.
+Write `Add`, `Set`, `With` and sequences as command-line fragments. Quote each argument that contains spaces. For example, `Set=--profile "Work files"` supplies two arguments, whereas `Set="--profile Work files"` supplies one.
+
+Sandboxie compares decoded arguments. For example, `Remove=Work files` matches the single quoted argument `"Work files"`. In contrast, `RemoveSequence=Work files` matches two consecutive arguments. The executable token follows separate quoting rules: quotes group spaces, but backslashes remain literal. No action edits that token.[^5]
+
+### Add placement and duplicates
+
+Use at most one placement option:
+
+- `At=End` appends the arguments (default).
+- `At=Start` inserts them immediately after the executable token.
+- `Before=<pattern>` or `After=<pattern>` inserts them next to the first matching argument. If there is no match, nothing is added.
+
+By default, `Duplicate=Skip` checks for the **entire sequence** anywhere in the current arguments. For example, `Add=--profile Work` still adds both arguments if only `--profile Personal` is present. Use `Duplicate=Allow` to allow another copy. Both duplicate and placement checks use the rule's argument matching options.
+
+### Removal and replacement occurrences
+
+For either removal or replacement action, use `Occurrences=First|Last|All`. The default, `All`, processes non-overlapping matches from left to right. `Last` finds the rightmost match, including overlapping candidates. For example, `ReplaceSequence=a a;With=X;Occurrences=Last` changes `app.exe a a a` to `app.exe a X`, not `app.exe X a`.[^5]
 
 ## Variable Expansion
 
-Add, Set, and With payloads expand process environment variables first, followed
-by unresolved Sandboxie variables such as %USER%, %SANDBOX%, and %SBIEHOME%.
-`Expand=y|n` controls both steps for each rule and defaults to `y`. Use `Expand=n`
-to keep the output payload literal. The option is valid only on Add, Set, Replace,
-and ReplaceSequence rules; for replacements it controls With, not the pattern.
-Invalid or repeated values, and explicit use on other actions, invalidate the rule.
-Quote expanded paths that may contain spaces; expansion does not add quoting or
-provide capture/template substitution.
-
-Existing rules that contain literal percent-delimited text in these payloads
-may need `Expand=n` after updating, because expansion is enabled by default.
-For example, quote a path in the rule itself so it remains one argument after
-expansion:
+By default, Sandboxie expands variables in `Add`, `Set` and the `With` part of either replacement action. It checks the process environment first, then tries [Sandboxie variables](ExpandableVariables.md) for remaining references. Quote paths yourself because expansion does not add quotes.[^6]
 
 ```ini
+[DefaultBox]
 CustomProcessCommandLine=app.exe,Add=--profile "%USERPROFILE%\My Profile"
+CustomProcessCommandLine=app.exe,Add=--label=%SANDBOX%;Expand=n
 ```
 
-Expansion occurs after rule parsing, so commas and semicolons in variable values
-remain payload text, not rule fields. Selectors, matching patterns, conditions,
-IDs, and Before/After anchors are not expanded. Payloads are prepared once and
-shared by API transformation and PEB replay.
+The first rule supplies an expanded path as one argument. The second passes the literal text `--label=%SANDBOX%`. Use `Expand=y` or `Expand=n` only with these four actions. Selectors, search patterns, conditions, IDs and placement anchors are never expanded.
 
-Failed driver-variable queries retain the original token, including unknown
-variables. The first failed status per payload is reported in Resource Access
-Monitor with a literal-fallback outcome, without arguments or expanded values.
-The driver collapses some underlying causes into the same status as unknown
-variables, so these failures cannot be classified more precisely here.
-
-Identifiable query buffer errors (`STATUS_BUFFER_TOO_SMALL` or
-`STATUS_BUFFER_OVERFLOW`) and local capacity/sizing failures discard the entire
-plan before API or PEB publication, not just the affected rule. Existing fatal
-preparation errors also discard the plan. A later fatal error overrides an earlier
-fallback status in that payload's diagnostic. `Expand=n` bypasses expansion queries
-and expansion-failure diagnostics; payloads without expansion attempts are not logged.
-
-The compatibility setting CustomChromiumFlags retains its existing literal
-payload behavior.
+Expansion takes place after field parsing but before conditions. A semicolon introduced by expansion does not start another field. Unresolved variables can remain literal. A fatal expansion error discards all changes, even if a condition would later have skipped that rule.
 
 ## Other Rule Fields
 
-- `If=<pattern>`: Apply only when the condition matches. Repeated fields use AND.
-- `Skip=<pattern>`: Skip when the condition matches. Repeated fields use OR.
-- `IfArg=<pattern>` / `SkipArg=<pattern>`: Match an argument without interpreting
-  reserved condition names. These still use the rule's Match and CaseSensitive
-  settings; for example, `IfArg=Empty` matches an argument literally named Empty
-  with the default exact mode.
-- `IfSequence=<sequence>` / `SkipSequence=<sequence>`: Match contiguous decoded
-  arguments together, using the same fragment quoting and matching rules as
-  RemoveSequence. For example, `IfSequence=--profile "Work profile"` tests the
-  option and its value together.
+Use conditions to limit when an action runs. Each row shows the positive and negative forms.
+
+| Require a match | Skip on a match | What to test |
+| --- | --- | --- |
+| `If=<condition>` | `Skip=<condition>` | A reserved condition below, or an argument pattern if the value is not reserved. |
+| `IfArg=<pattern>` | `SkipArg=<pattern>` | One argument, even when its text is a reserved condition. |
+| `IfSequence=<sequence>` | `SkipSequence=<sequence>` | Consecutive arguments, such as `--profile "Work files"`. |
+| `IfParent=<pattern>` | `SkipParent=<pattern>` | The immediate parent's executable name. |
 
 ### Argument-State Conditions
 
-These inspect the argument list selected by `ConditionSource`, except
-`InputArgCount`, which always uses the original input.
+`If=Empty` requires no arguments after the executable token. `If=NotEmpty` requires at least one. To look for the word `Empty` instead, use `IfArg=Empty`.
 
-| Condition | Meaning |
-| --- | --- |
-| `Empty` | No arguments after the executable name. |
-| `NotEmpty` | At least one argument after the executable name. |
-| `ArgCount>=2` | The selected argument count satisfies the comparison; this example requires at least two. By default, it counts arguments produced by preceding rules. |
-| `InputArgCount>=2` | The original argument count, before any rules ran, satisfies the comparison; this example requires at least two. |
+Compare counts with `=`, `<`, `<=`, `>` or `>=` followed by a nonnegative integer. `If=ArgCount>=2` requires at least two arguments in the selected list. `Skip=InputArgCount>8` skips the rule if the original launch had more than eight. Neither count includes the executable.
 
 ### Process-State Conditions
 
-| Condition | Meaning | Process flag |
-| --- | --- | --- |
-| `Forced` | Sandboxie recorded the process as forced into the sandbox by a forcing rule, such as `ForceProcess`, `ForceFolder` or `ForceChildren`. | `SBIE_FLAG_FORCED_PROCESS` |
-| `ForcedChild` | The process carries `ForceChildren` provenance, including descendants that inherit the flag from their parent. | `SBIE_FLAG_FORCED_CHILD_PROCESS` |
-| `ParentWasStartExe` | Its recorded parent was Sandboxie's `Start.exe`. | `SBIE_FLAG_PARENT_WAS_START_EXE` |
-| `DropRights` | Drop-rights mode is enabled for this process. This is distinct from the separate flag indicating that rights were actually dropped. | `SBIE_FLAG_DROP_RIGHTS` |
-| `FakeAdmin` | Fake-administrator mode is flagged; this does not test actual administrator privileges. | `SBIE_FLAG_FAKE_ADMIN` |
-| `OpenAllWinClass` | The broad all-window-classes-open flag is set. A specific window-class exception alone does not satisfy this condition. | `SBIE_FLAG_OPEN_ALL_WIN_CLASS` |
-| `AppCompartment` | Application Compartment / `NoSecurityIsolation` mode is flagged. | `SBIE_FLAG_APP_COMPARTMENT` |
-| `ProcessInAppPkg` | Sandboxie detected the process as being in an app package. This is separate from `AppCompartment` mode. | `SBIE_FLAG_PROCESS_IN_APP_PKG` |
-| `PCA` | The Program Compatibility Assistant job flag is set, not merely a general compatibility-mode setting. The process may be restarted outside that job. | `SBIE_FLAG_PROCESS_IN_PCA_JOB` |
+These names in `If` and `Skip` test process flags, not arguments. They do not change the process's privileges or sandbox mode.[^7]
 
-These conditions test the process flags queried at DLL initialization; they do
-not change sandbox settings or process privileges. All named conditions work
-with both `If=` and `Skip=` and their names are case-insensitive. They are
-reserved names, evaluated before argument matching.
+| Condition | What Sandboxie checks |
+| --- | --- |
+| `Forced` | Sandboxie forced the process into the sandbox. |
+| `ForcedChild` | **Always false in current upstream code.** `If=ForcedChild` prevents the action and `Skip=ForcedChild` never skips it. |
+| `ParentWasStartExe` | Sandboxie recorded Start.exe as the parent. |
+| `DropRights` | The drop-rights flag is set. This does not confirm a change in privileges. |
+| `FakeAdmin` | The process uses fake administrator mode. |
+| `OpenAllWinClass` | All window classes are open, not just an individual exception. |
+| `AppCompartment` | The process runs in application compartment mode. |
+| `ProcessInAppPkg` | Sandboxie detected an application package. This is separate from compartment mode. |
+| `PCA` | The process is flagged as running in a Program Compatibility Assistant job. |
 
-For example, `CustomProcessCommandLine=app.exe,Add=--restricted;If=DropRights`
-adds an argument only when `SBIE_FLAG_DROP_RIGHTS` is set.
-`CustomProcessCommandLine=app.exe,Add=--safe-mode;Skip=AppCompartment`
-skips the rule when `SBIE_FLAG_APP_COMPARTMENT` is set.
+### Parent-Name Conditions
+
+`IfParent` and `SkipParent` match the recorded parent's filename using case-insensitive wildcard patterns. They do not match paths, groups or special classifications. `ParentSameName=y` requires identical parent and child filenames, even in different directories. Use `ParentSameName=n` to require different names.
+
+```ini
+[DefaultBox]
+CustomProcessCommandLine=viewer.exe,Add=--preview;IfParent=launcher.exe
+```
+
+The rule adds `--preview` only when the recorded parent is named `launcher.exe`. If Sandboxie needs the parent name and cannot obtain it, it discards **all** command-line changes for that process, not just the conditional rule.[^7]
 
 ### Combining Conditions
 
-All positive spellings (`If`, `IfArg`, `IfSequence`) share an eight-condition
-limit and use AND. All skip spellings share another eight-condition limit and
-use OR. Preparing a condition must succeed: an allocation or pattern-preparation
-failure discards the private plan rather than being treated as a nonmatch.
+All positive conditions must match (AND), and any matching skip condition vetoes the action (OR). Sandboxie checks positive conditions first and stops checking as soon as the outcome is known.
 
 ```ini
-CustomProcessCommandLine=app.exe,Add=--restricted;If=Forced;If=DropRights;Skip=AppCompartment
+[DefaultBox]
+CustomProcessCommandLine=app.exe,Add=--verbose;If=Forced;If=NotEmpty;SkipArg=--quiet
 ```
 
-This requires both `Forced` and `DropRights` and skips the rule when `AppCompartment`
-is true. Conditions inspect state; they do not enable those modes.
-
-`Id:<name>` is a separate applied-rule predicate, not a process-state flag.
-See [Applied-ID Conditions](#applied-id-conditions).
+This adds `--verbose` only to a forced process with at least one argument and no `--quiet` argument.
 
 ### Condition Source and Matching
 
-`ConditionSource=Current` is the default. `ConditionSource=Input` evaluates
-argument-based conditions against the immutable argument list from before any
-rules ran. This includes argument/sequence matches, Empty, NotEmpty and ArgCount.
-InputArgCount always refers to the original count; process-flag and applied-ID
-conditions do not depend on ConditionSource. Actions always modify the current argument list.
-For example, a later rule can test an input argument that an earlier rule removed.
+`ConditionSource=Current` (default) tests the arguments left by earlier actions. `ConditionSource=Input` tests the original arguments instead. This affects argument and sequence conditions, `Empty`, `NotEmpty` and `ArgCount`. Actions always operate on the current arguments.
 
-The count excludes the executable token. Comparisons support `=`, `<`, `<=`,
-`>`, and `>=`.
+| Option | Argument comparison |
+| --- | --- |
+| `Match=Exact` | Match the entire decoded argument (default). |
+| `Match=Pattern` | Use Sandboxie wildcard patterns, one per argument in a sequence. |
+| `Match=Text` | Look for a substring within an argument. |
+| `CaseSensitive=y\|n` | Respect case by default. Use `n` to ignore case. |
 
-`Match=Exact` is the default. `Match=Pattern` uses the common Sandboxie pattern
-engine. `Match=Text` matches text within one decoded argument. Argument matching
-is case-sensitive by default; use `CaseSensitive=n` for case-insensitive matching.
-
-Use `;;` when an action or condition needs a literal semicolon.
+Even with `Match=Text`, removal and replacement affect the **whole argument**. For example, `Replace=old;With=new;Match=Text` changes `--mode=old` to `new`, not `--mode=new`. Parent names, process flags and rule IDs are independent of these argument options.
 
 ## Identity and Ordering
 
-- `Id=<name>` gives a rule a case-insensitive identity.
-- A more local sandbox rule with the same ID replaces an inherited rule.
-- `Disabled=y` with an ID suppresses the inherited rule.
-- `Order=0..9999` explicitly positions the rule.
-- `Stop=y` stops later rules after this rule successfully applies.
+Sandboxie chooses which rules to keep before deciding when to run them.[^8]
 
-Default orders are Clear/Set 100, Remove/RemoveSequence 200, Replace/ReplaceSequence 300, and Add 400.
-Rules with the same order retain their effective configuration sequence.
+1. Collect valid rules matching the process from the sandbox and its templates, then from `[GlobalSettings]`.
+2. Keep every unnamed rule. For each case-insensitive `Id=<name>`, keep only the first matching definition. If it has `Disabled=y`, remove it too. A failed condition does not bring back a later definition.
+3. Run the remaining rules in ascending `Order`, retaining collection order for ties. Use `Order=0` through `Order=9999` to override the defaults below.
+
+| Default order | Actions |
+| --- | --- |
+| 100 | `Clear`, `Set` |
+| 200 | `Remove`, `RemoveSequence` |
+| 300 | `Replace`, `ReplaceSequence` |
+| 400 | `Add` |
+
+For example, this adds a flag in other boxes but suppresses it in `DefaultBox`:
+
+```ini
+[GlobalSettings]
+CustomProcessCommandLine=app.exe,Id=Logging;Add=--verbose
+
+[DefaultBox]
+CustomProcessCommandLine=app.exe,Id=Logging;Disabled=y
+```
+
+Use `Stop=y` to end processing after the action applies. A skipped duplicate, missing placement anchor or unsuccessful search does not stop later rules.
 
 ## Applied-ID Conditions
 
-`If=Id:SomeID` is true only after an earlier effective rule with that ID has
-successfully reported its action applied. `Skip=Id:SomeID` suppresses the current
-rule after that same result. References compare IDs exactly and case-insensitively,
-independently of Match, CaseSensitive and ConditionSource.
-
-- Missing, disabled, condition-skipped and not-yet-executed IDs are false.
-- No-match removal/replacement and duplicate-skipped Add do not activate a gate.
-- Applied does not mean a net text change: Clear/Set and a matching same-value
-  Replace retain their existing successful-action reporting.
-- Rules run once by Order, then effective configuration order for ties.
-  References never reorder, defer or rerun rules. A reference to a later rule is
-  false; therefore a Skip referring to that later rule does not suppress anything.
-- Give the gate a lower Order when default action ordering would place a child
-  first. Defaults already place Remove before Add, but Add before Remove needs
-  an explicit override. Across inherited/template rules, explicit orders make
-  the dependency unambiguous.
-- Children keep their own IDs or no IDs. Repeating the gate ID would invoke
-  override handling, not create group membership.
-- Stop=y still stops all subsequent rules, including dependent children.
-- The Id: prefix is reserved in generic If/Skip conditions. To match an argument
-  literally named Id:SomeID, use `IfArg=Id:SomeID` / `SkipArg=Id:SomeID`.
-
-For example, the first rule consumes an input marker and activates two children;
-when the marker is absent, only the alternative Add runs:
+Use `If=Id:<name>` to run an action only if a named rule has already applied, or `Skip=Id:<name>` to do the opposite. Give the dependent rule a different ID or leave it unnamed. A reference does not change the execution order.
 
 ```ini
-CustomProcessCommandLine=app.exe,Id=SafeProfile;Order=100;Remove=--safe-profile
-CustomProcessCommandLine=app.exe,Order=200;Add=--disable-plugins;If=Id:SafeProfile
-CustomProcessCommandLine=app.exe,Order=200;Add=--verbose;If=Id:SafeProfile
-CustomProcessCommandLine=app.exe,Add=--normal-mode;Skip=Id:SafeProfile
+[DefaultBox]
+CustomProcessCommandLine=app.exe,Id=Work;Remove=--work
+CustomProcessCommandLine=app.exe,Add=--profile Work;If=Id:Work
+CustomProcessCommandLine=app.exe,Add=--profile Personal;Skip=Id:Work
 ```
 
-These results are local to the current transformation. If a later action or
-publication fails, the entire plan, including its internal gate results, is
-discarded; no applied state is carried into another process or transformation.
+With `app.exe --work`, the removal applies first and the result is `app.exe --profile Work`. With `app.exe`, nothing is removed, so the result is `app.exe --profile Personal`.
+
+Missing, disabled, skipped or not-yet-run rules do not count. An action can count even when the text stays the same, such as replacing an argument with itself. To match the literal argument `Id:Work`, use `IfArg=Id:Work`.
 
 ## PEB Publication
 
-`UpdatePEB=y|n|KeepOriginal` controls each rule's contribution to the PEB command
-line. The default is `y`:
+Some programs read the command line directly from the PEB instead of calling a command-line API. Use `UpdatePEB` to control what those programs see.[^9]
 
-| Value | Effect when the rule's action applies |
+| Value | Effect when the action applies |
 | --- | --- |
-| `y` | Include the action in the PEB result. |
-| `n` | Omit the action from the PEB result, but retain it in the API result. |
-| `KeepOriginal` | Preserve the entire original PEB command line, overriding all other rules' PEB modes. |
-
-`GetCommandLineW` and `GetCommandLineA` still expose the full transformed result.
-Conditions, `ConditionSource=Current|Input`, applied-ID gates, ordering and `Stop`
-are evaluated once using that full state, including actions marked `n`.
-Skipped, disabled and duplicate-skipped rules do not affect PEB publication.
-
-When an applied rule uses `n`, the PEB result starts from the original arguments
-and replays only applied `y` actions in order. Each action rematches against
-that independent state; conditions and ID gates are not re-evaluated. For
-example, a replacement targeting an argument introduced only by an `n` action
-will not find that argument in the PEB result.
+| `UpdatePEB=y` | Include the action in both the API and PEB results (default). |
+| `UpdatePEB=n` | Include the action in the API result only. |
+| `UpdatePEB=KeepOriginal` | Leave the entire PEB command line unchanged, overriding every other rule's PEB choice. |
 
 ```ini
+[DefaultBox]
 CustomProcessCommandLine=app.exe,Add=--api-only;UpdatePEB=n
 CustomProcessCommandLine=app.exe,Add=--visible
 ```
 
-The API result contains both added arguments; the PEB result contains only
-`--visible`. With `UpdatePEB=KeepOriginal` on either applied rule, the PEB retains
-the original command line instead. An action can apply without a net text
-change, so such a rule can still control publication. If preparing either
-result fails, neither result is published.
+For a launch of `app.exe`, the APIs return `app.exe --api-only --visible`, while the PEB contains `app.exe --visible`.
 
-`CustomChromiumFlags` actions retain their existing behavior and participate in
-PEB publication with the default `y` mode.
+Sandboxie evaluates conditions, IDs and `Stop` once using the full API result as it develops. If an applied rule uses `n` and none uses `KeepOriginal`, Sandboxie starts again with the original arguments and repeats only the applied `y` actions for the PEB. It searches for matches again but does not retest conditions. A replacement therefore cannot find an argument introduced solely by an omitted action.
 
 ## Notes
 
-- All effective sandbox, template, and global rules are collected before execution.
-- Conditions inspect the command line produced by earlier ordered rules unless ConditionSource=Input is selected.
-- Invalid rules are ignored without partially modifying the command line.
-- The final command line is published only after the complete plan succeeds.
-- `CustomChromiumFlags` uses the same transformation path.
+- These rules do not change how Windows chose the executable or how Sandboxie decided where to run it. Do not rely on argument rewriting to enforce access restrictions.
+- For processes classified as Chrome, [CustomChromiumFlags](CustomChromiumFlags.md) supplies a compatibility action before ordinary rules are collected. It inserts literal flags at the start, allows duplicates and uses order 400. It skips processes whose original arguments match `--type=*`.[^8]
 
 ## Limits and Diagnostics
 
-- Up to 128 valid selector-matching rules are retained, including generated
-  compatibility rules, before ID overrides are resolved. Later matching rules
-  are ignored at the limit; rules for unrelated images do not consume slots.
-- Positive and skip conditions have separate eight-condition limits, shared across
-  the generic, argument-only and sequence spellings.
-- A parsed command line or argument fragment supports up to 512 tokens,
-  including its executable token (or the internal fragment placeholder).
-- Explicit options on enabled rules must be valid for the action, even at defaults:
-  `Occurrences` is only for removal/replacement actions; `Duplicate` is only for Add.
-- With Resource Access Monitor active and process monitoring enabled,
-  reason-only `CustomProcessCommandLine:` trace messages report invalid or
-  oversized rules, relevant-rule overflow, token limits and discarded plans.
-  They contain no rule text or argument values and are not persistent popup logs.
-- Invalid or oversized individual rules are ignored. Preparation, action or
-  publication failure discards the private plan and keeps the original command
-  line. This includes argument-pattern preparation failures during actions,
-  not just during conditions. Ordinary no-match and unchanged results are not
-  reported as failures.
-- If Add would insert inside an unterminated quoted argument, the entire plan
-  is discarded and the original command line is kept. This applies to appending
-  at the end or after that argument; no closing quote is synthesized.
+- Sandboxie collects up to **128** valid rules matching the process, including the Chromium compatibility action. This limit applies before duplicate IDs and disabled entries are removed. Later rules are ignored.
+- Each rule allows up to **eight positive conditions** (including `ParentSameName`) and **eight skip conditions**.
+- A parsed command line or fragment can contain up to **512 tokens**, including the executable token or an internal placeholder for it.[^3]
+
+An invalid or oversized rule is ignored individually. In contrast, a fatal error while preparing, evaluating or applying rules, or preparing either output, leaves both command lines unchanged. For example, Sandboxie will not append an argument inside an unclosed quote. Discarding the changes does not itself prevent the program from starting.
+
+Look for `CustomProcessCommandLine:` in the monitor trace. Messages distinguish ignored rules, the rule limit, expansion failures and discarded changes. Expansion messages indicate whether some variables stayed literal or the entire result was discarded.[^8][^9]
 
 ## Examples
 
+Each row is a separate rule for a sandbox section.
+
+| Goal | Rule |
+| --- | --- |
+| Replace a single option | `CustomProcessCommandLine=app.exe,Replace=--mode=old;With=--mode=new` |
+| Change only the last matching option and value | `CustomProcessCommandLine=app.exe,ReplaceSequence=--profile old;With=--profile new;Occurrences=Last` |
+| Remove an option with its following value | `CustomProcessCommandLine=ping.exe,RemoveSequence=-w *;Match=Pattern` |
+| Insert a switch before the first text file | `CustomProcessCommandLine=viewer.exe,Add=--read-only;Before=*.txt;Match=Pattern` |
+| Supply defaults only when no arguments are present | `CustomProcessCommandLine=app.exe,Set=--mode clean;If=Empty` |
+| Clear the list unless the launch supplied more than eight arguments | `CustomProcessCommandLine=app.exe,Clear=Arguments;Skip=InputArgCount>8` |
+
+To use an argument as a condition after removing it, test the original input:
+
 ```ini
-CustomProcessCommandLine=<Special:Chrome>,Add=--disable-background-networking;Skip=--type=*;Match=Pattern
-CustomProcessCommandLine=app.exe,Clear=Arguments;Skip=InputArgCount>8
-CustomProcessCommandLine=ping.exe,RemoveSequence=-w *;Match=Pattern
-CustomProcessCommandLine=app.exe,Set="--mode clean";If=Empty
-CustomProcessCommandLine=app.exe,Add=--box=%SANDBOX%;Expand=y
-CustomProcessCommandLine=app.exe,Add=--literal=%SANDBOX%;Expand=n
-CustomProcessCommandLine=<Browsers>,Remove=--bad-flag
-CustomProcessCommandLine=app.exe,Replace=--mode=old;With=--mode=new
-CustomProcessCommandLine=app.exe,Remove=--verbose;Occurrences=Last
-CustomProcessCommandLine=app.exe,ReplaceSequence=--profile old;With=--profile new;Occurrences=Last
-CustomProcessCommandLine=app.exe,Add=--work;IfSequence=--profile "Work profile"
-CustomProcessCommandLine=app.exe,Add=--literal;IfArg=Empty
+[DefaultBox]
 CustomProcessCommandLine=app.exe,Remove=--role=worker
 CustomProcessCommandLine=app.exe,Add=--worker-mode;IfArg=--role=worker;ConditionSource=Input
-CustomProcessCommandLine=app.exe,Replace=--mode=*;With=--mode=new;Match=Pattern;Occurrences=Last
-CustomProcessCommandLine=firefox.exe,Add="-P SSH01";If=-no-remote;Skip=-contentproc
-CustomProcessCommandLine=*,Id=CommonMode;Order=400;Add=--common-mode
-CustomProcessCommandLine=app.exe,Id=CommonMode;Disabled=y
 ```
+
+This changes `app.exe --role=worker` to `app.exe --worker-mode`. With the default `ConditionSource=Current`, the second rule would see no arguments and the result would be just `app.exe`.
+
+## Version history
+
+- **Changed in 1.19.2 / 5.74.2:** Added `IfParent`, `SkipParent` and `ParentSameName`. Earlier versions of the setting ignore a rule containing one of these unknown fields.[^10]
+
+## Related Settings
+
+- [CustomChromiumFlags](CustomChromiumFlags.md)
+- [ProcessGroup](ProcessGroup.md)
+- [Expandable Variables](ExpandableVariables.md)
+
+[^1]: [Release 1.19.1 / 5.74.1](https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1), [DLL build](https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/SboxDll.vcxproj#L625) and [startup hooks](https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/kernel.c#L183-L218).
+[^2]: [Process exclusions, PEB update and command-line hooks](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/kernel.c#L183-L218).
+[^3]: [Limits](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L23-L28), [selectors, fields and validation](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L185-L597).
+[^4]: [Special image classifications and group matching](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/config.c#L141-L164).
+[^5]: [Argument parsing and matching](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L600-L928) and [action implementation](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1189-L1412).
+[^6]: [Environment and Sandboxie variable expansion](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/custom.c#L1167-L1256) and [rule preparation](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1651-L1680).
+[^7]: [Parent lookup, process flags and condition evaluation](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L969-L1159).
+[^8]: [Chromium compatibility and configuration sources](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1443-L1511), [collection, overrides and sorting](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1563-L1650).
+[^9]: [Action results, stopping and selective PEB updates](https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1693-L1785).
+[^10]: Compare the [1.19.1 parser](https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/cmdline.c#L349-L531) with the [1.19.2 parent fields](https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.2/Sandboxie/core/dll/cmdline.c#L404-L443) and [release record](https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.2).

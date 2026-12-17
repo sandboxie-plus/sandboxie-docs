@@ -260,6 +260,8 @@
 
 [Disable Key Filter](DisableKeyFilter.md)
 
+[Disable Mitigation Clearing](DisableMitigationClearing.md)
+
 [Disable Object Filter](DisableObjectFilter.md)
 
 [Disable Resource Monitor](DisableResourceMonitor.md)
@@ -331,6 +333,8 @@
 [Fake App Container Token](FakeAppContainerToken.md)
 
 [Fake Process Mitigations](FakeProcessMitigations.md)
+
+[Fake Service Parent](FakeServiceParent.md)
 
 [FAQ Email](FAQEmail.md)
 
