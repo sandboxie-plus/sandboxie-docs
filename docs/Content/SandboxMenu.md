@@ -49,7 +49,7 @@ Related [Sandboxie Ini](SandboxieIni.md) setting: [FileRootPath](FileRootPath.md
 
 ### Set Layout and Groups
 
-In Sandboxie Control Classic, the _Set Layout and Groups_ command permits ordering sandboxes within a hierarchy of groups when displayed in menus and lists. Classic stores this layout using the legacy `BoxDisplayOrder` setting. This organization does not affect how programs behave within a sandbox.
+In Sandboxie Control Classic, the _Set Layout and Groups_ command permits ordering sandboxes within a hierarchy of groups when displayed in menus and lists. Classic stores this layout using the legacy [`BoxDisplayOrder`](BoxDisplayOrder.md) setting. This organization does not affect how programs behave within a sandbox.
 
 Current SandMan manages groups directly in its main sandbox tree and stores the per-user hierarchy using [`BoxGrouping`](BoxGrouping.md). Each sandbox remains independently configured; grouping does not provide setting inheritance or additional isolation.
 

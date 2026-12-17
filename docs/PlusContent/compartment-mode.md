@@ -57,7 +57,7 @@ In SandMan, the checkbox **Disable Security Filtering (not recommended)** appear
 
 Sandboxie loads built-in `TemplateAppCPaths` rules for Application Compartment processes. Since Sandboxie Plus 1.8.0, the built-in path rules for this mode are maintained in that dedicated template. These rules provide box-type-specific path policy; they do not disable all resource isolation.
 
-Normal NT directory-object namespace isolation remains a separate setting. Advanced Application Compartment configurations can instead use `UseAlternateIpcNaming=y`, which gives Sandboxie-redirected named kernel objects a sandbox-specific name suffix rather than using the normal separate directory-object namespace. This does not rename every IPC mechanism. See [NT Namespace Isolation](../Content/NtNamespaceIsolation.md#alternate-ipc-naming).
+Normal NT directory-object namespace isolation remains a separate setting. Advanced Application Compartment configurations can instead use [`UseAlternateIpcNaming`](../Content/UseAlternateIpcNaming.md), which gives Sandboxie-redirected named kernel objects a sandbox-specific name suffix rather than using the normal separate directory-object namespace. This does not rename every IPC mechanism. See [NT Namespace Isolation](../Content/NtNamespaceIsolation.md#alternate-ipc-naming).
 
 ## Job Object limits
 

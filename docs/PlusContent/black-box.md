@@ -11,6 +11,6 @@ The base can be Standard, [Security Hardened](security-mode.md), or [Application
 
 SandMan can display the combined encrypted/confidential presentation independently of the underlying base mode, including for an existing box configured with both settings. The wizard still chooses the border color from the selected base type, rather than inherently changing it to black. Colors and icons are not enforcement guarantees; see [Box Presentation](../Content/BoxPresentation.md).
 
-Additional controls, including mounted-root protection, [ProtectAdminOnly](../Content/ProtectAdminOnly.md), `DenyHostAccess` exceptions, and [ProtectHostImages](../Content/ProtectHostImages.md), have their own scope and defaults.
+Additional controls, including mounted-root protection, [ProtectAdminOnly](../Content/ProtectAdminOnly.md), [`DenyHostAccess`](../Content/DenyHostAccess.md) exceptions, and [ProtectHostImages](../Content/ProtectHostImages.md), have their own scope and defaults.
 
 Black Box does not mean that every communication or data-transfer path is blocked. Normal Sandboxie file, registry, IPC, network, clipboard, GUI, and other policies continue to determine which operations are permitted while the box is running.

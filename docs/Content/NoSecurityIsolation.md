@@ -36,8 +36,8 @@ This does not prevent a process from belonging to a Job Object created or assign
 
 Application Compartment relaxes three specific Sandboxie path-policy defaults:
 
-- the normal `AlwaysCloseForBoxed` behavior is not applied;
-- the normal `DontOpenForBoxed` behavior is not applied;
+- the normal [`AlwaysCloseForBoxed`](AlwaysCloseForBoxed.md) behavior is not applied;
+- the normal [`DontOpenForBoxed`](DontOpenForBoxed.md) behavior is not applied;
 - `ProtectHostImages` is not applied.
 
 These changes do not mean that every resource rule is ignored. Other configured access rules, built-in template rules, and active filtering layers can still affect access.

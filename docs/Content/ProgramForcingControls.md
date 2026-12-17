@@ -6,7 +6,7 @@ Automatic forcing determines how a **new process start** is handled when a progr
 
 Sandboxie considers whether a process is already associated with a sandbox path, then evaluates configured force rules for boxes enabled for the current user and session. Each box can contribute [Force Folder](ForceFolder.md), [Force Process](ForceProcess.md), and [Force Children](ForceChildren.md) rules; there is no single global destination box. [Disable Force Rules](DisableForceRules.md) excludes a box from the force data built for those rules.
 
-For normal configured rules, the existing detailed order is: executable-directory `ForceFolder` → `ForceProcess` / configured `ForceChildren` → working-directory `ForceFolder` → document-argument `ForceFolder`. The linked setting pages cover matching syntax and exceptions.
+For normal configured rules, the existing detailed order is: executable-directory `ForceFolder` -> `ForceProcess` / configured `ForceChildren` -> working-directory `ForceFolder` -> document-argument `ForceFolder`. The linked setting pages cover matching syntax and exceptions.
 
 If normal forcing has not selected a box, the driver checks global `AlertFolder` and then `AlertProcess` entries. An ordinary alert-list match reports or denies an unsandboxed start; it does **not** select a sandbox. Other independent paths, including Mark-of-the-Web forcing, may be evaluated later. A successful normal force selection does not also pass through this ordinary alert-list branch.
 
@@ -15,8 +15,8 @@ If normal forcing has not selected a box, the driver checks global `AlertFolder`
 | `DisableForceRules=y` | One box | Configuration | Excludes that box from normal force-data participation. |
 | **Pause Forcing Programs** | Windows session | Temporary, timed state | Skips assignment for a matching normal force rule while active. |
 | `AlertFolder` / `AlertProcess` | Global | Configuration | Matches starts outside sandboxes for notification or denial; does not select a box. |
-| `StartRunAlertDenied=y` | Global | Configuration | Makes normal alert-list matches deny the start. |
-| `AllowForceSystem=y` | Global | Configuration | Removes a default identity-based exclusion from the main force/alert evaluation; a rule must still match. |
+| [`StartRunAlertDenied=y`](StartRunAlertDenied.md) | Global | Configuration | Makes normal alert-list matches deny the start. |
+| [`AllowForceSystem=y`](AllowForceSystem.md) | Global | Configuration | Removes a default identity-based exclusion from the main force/alert evaluation; a rule must still match. |
 
 These mechanisms are not substitutes for one another. SandMan may also retain unchecked individual force entries as disabled UI entries; those are neither active forcing rules nor the same as `DisableForceRules` or the session pause.
 
@@ -32,7 +32,7 @@ AlertProcess=example.exe
 
 [Alert Folder](AlertFolder.md) tests the executable's own path/directory at process start. Unlike `ForceFolder`, it does not inspect the working directory or document argument for its alert match. Ordinary folder entries match recursively under that folder; wildcard entries use pattern matching. [Alert Process](AlertProcess.md) matches ordinary entries as image names; an entry containing `*` is treated as a case-insensitive pattern against the normalized executable path. Neither list watches arbitrary file access or activity after launch.
 
-By default, `StartRunAlertDenied=n`: a normal alert-list match can generate [SBIE1301](SBIE1301.md) without this mechanism blocking the start. With `StartRunAlertDenied=y`, a normal alert-list match instead denies the start. `AlertStartRunAccessDenied` defaults to `y` and controls whether that denial reports [SBIE1308](SBIE1308.md); it does not control the denial itself. This global alert policy is separate from a sandbox's **Start/Run Access** restrictions.
+By default, `StartRunAlertDenied=n`: a normal alert-list match can generate [SBIE1301](SBIE1301.md) without this mechanism blocking the start. With `StartRunAlertDenied=y`, a normal alert-list match instead denies the start. [AlertStartRunAccessDenied](AlertStartRunAccessDenied.md) defaults to `y` and controls whether that denial reports [SBIE1308](SBIE1308.md); it does not control the denial itself. This global alert policy is separate from a sandbox's **Start/Run Access** restrictions.
 
 SandMan exposes the lists under **Global Settings > Program Control > Program Alerts**, with **Add Program** and **Add Folder**. **Prevent the listed programs from starting on this system** maps to `StartRunAlertDenied`; **Issue message 1308 when a program fails to start** maps to `AlertStartRunAccessDenied` for this global path.
 
@@ -48,17 +48,10 @@ A skipped force match retains its paused-force status: `StartRunAlertDenied` doe
 
 ## System service identities
 
-`AllowForceSystem` is an advanced, manual global Boolean that defaults to `n`. The default guard skips the main force-rule, alert-rule, and Mark-of-the-Web evaluation for target processes running as `S-1-5-18` (LocalSystem), `S-1-5-19` (LocalService), or `S-1-5-20` (NetworkService). A process with one of these identities whose parent is identified as DcomLaunch is an explicit compatibility exception to this guard; this does not generalize to every SYSTEM-parented process.
-
-```ini
-[GlobalSettings]
-AllowForceSystem=y
-```
-
-Enabling it permits those identities to participate in normal evaluation; it does not automatically force every service or change other processing outside this gate. The setting was added in Sandboxie Plus 1.16.0 / Classic 5.71.0. No dedicated current SandMan control was identified for it.
+[AllowForceSystem](AllowForceSystem.md) lets service identities participate in normal forcing and alert evaluation. [AllowForceImmersive](AllowForceImmersive.md) controls a separate check after a force rule selects an immersive application. Both are manual global options, off by default. The settings catalog dates both to 1.16.0, corresponding to 1.16.0 / 5.71.0.
 
 ## Notifications, lifecycle, and limits
 
-In the same global **Program Alerts** area, **Issue message 1301 when forced processes has been disabled** maps to `NotifyForceProcessDisabled`, and **Issue message 1321 when a process has been forced into a sandbox** maps to `NotifyForceProcessEnabled`. Both default to `n`. The first reports a skipped force match during a temporary pause; the second reports successful forced assignment. Neither notification setting enables, disables, or pauses forcing. See [Notification Settings](NotificationSettings.md).
+In the same global **Program Alerts** area, **Issue message 1301 when forced processes has been disabled** maps to [NotifyForceProcessDisabled](NotifyForceProcessDisabled.md), and **Issue message 1321 when a process has been forced into a sandbox** maps to [NotifyForceProcessEnabled](NotifyForceProcessEnabled.md). Both default to `n`. The first reports a skipped force match during a temporary pause; the second reports successful forced assignment. Neither notification setting enables, disables, or pauses forcing. See [Notification Settings](NotificationSettings.md).
 
 Force and alert configuration affects subsequent process-start decisions after configuration is applied or reloaded. The session pause is live driver state and expires according to its duration. These controls do not retroactively move, terminate, or suspend processes; disable file or registry isolation or Sandboxie itself; replace sandbox Start/Run restrictions; or grant elevation. A Windows reboot is not normally required solely for these controls.

@@ -22,15 +22,11 @@ Cleanup can fail after some content has changed; it is not a transaction with gu
 
 ## Automatic definition removal
 
-`AutoRemove=y` is a separate box setting. SandMan consults it when content-cleanup completion is handled and then attempts to remove the definition. It does not start cleanup on box close by itself: with `AutoDelete=n`, closing the last process alone does not remove the box. A later manual SandMan cleanup can nevertheless reach the same removal transition.
-
-The New Box Wizard's **Remove after use** option writes **both** `AutoDelete=y` and `AutoRemove=y`. With ordinary cleanup that leaves storage empty, this pairs content cleanup with definition removal. Snapshot-retaining cleanup may leave storage present, in which case the underlying removal operation refuses to remove the definition.
-
-Do not treat cleanup and removal as an all-or-nothing transaction. A failed queued cleanup job does not reach the `BoxCleaned` completion transition; the non-queued waiting path can attempt the `AutoRemove` transition even when its cleanup progress reports an error. The underlying ordinary removal still rejects a box whose storage is not empty. Check the actual result before assuming the definition or data is gone.
+[AutoRemove](AutoRemove.md) requests removal after cleanup, including eligible manual cleanup. It does not start cleanup itself. The wizard's **Remove after use** pairs it with [AutoDelete](AutoDelete.md). Remaining storage, including retained snapshots, can prevent removal.
 
 ## Protection settings
 
-`NeverDelete=y` blocks automatic content cleanup and is checked by the ordinary full-cleanup and queued cleanup paths. `NeverRemove=y` guards the normal manual SandMan **Remove Sandbox** action. They protect different operations and are not filesystem access controls.
+`NeverDelete=y` blocks automatic content cleanup and is checked by the ordinary full-cleanup and queued cleanup paths. [`NeverRemove=y`](NeverRemove.md) guards the normal manual SandMan **Remove Sandbox** action. They protect different operations and are not filesystem access controls.
 
 In **Sandbox Options > File Options > Box Delete options**, the tri-state **Protect this sandbox from deletion or emptying** checkbox maps as follows:
 

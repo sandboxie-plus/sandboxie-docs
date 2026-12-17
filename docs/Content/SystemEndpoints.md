@@ -4,14 +4,6 @@ Sandboxie permits some IPC and RPC communication with Windows system services wh
 
 They do not generically open LSA, SAM, or WPAD. Generic IPC reachability, normal Windows access checks, and unrelated Sandboxie restrictions remain separate.
 
-Typical configuration is:
-
-```ini
-OpenLsaEndpoint=y
-OpenSamEndpoint=y
-OpenWPADEndpoint=y
-```
-
 All three settings are box-wide Boolean options, default to disabled, and are not executable-qualified. They can be inherited through the normal effective Sandboxie configuration, including templates.
 
 ## IPC reachability and endpoint filtering
@@ -40,21 +32,7 @@ request allowed or denied
 
 ## OpenLsaEndpoint
 
-```ini
-OpenLsaEndpoint=y
-```
-
-The default is `n` (disabled).
-
-Sandboxie handles the following fixed endpoint directly in SbieDrv:
-
-```text
-\RPC Control\LSARPC_ENDPOINT
-```
-
-By default, Sandboxie applies a deny-list to selected sensitive LSA RPC operations. The filter covers operations that modify policy or security state, auditing configuration, accounts and trusted domains, account rights and privileges, quotas and system-access state, and private-data state. It does not universally block LSA queries or enumerations.
-
-`OpenLsaEndpoint` disables Sandboxie's specialized filter for sensitive operations on `LSARPC_ENDPOINT`. It does not grant unrestricted access to LSA or disable normal Windows access checks.
+[`OpenLsaEndpoint`](OpenLsaEndpoint.md) relaxes the fixed LSA operation filter, not the separate password filter.
 
 ### Security history
 
@@ -62,45 +40,17 @@ The LSA endpoint filter was introduced in Sandboxie Plus 0.5.4 / Classic 5.46.0 
 
 ## OpenSamEndpoint
 
-```ini
-OpenSamEndpoint=y
-```
-
-The default is `n` (disabled).
-
-Sandboxie also handles this fixed endpoint directly in SbieDrv:
-
-```text
-\RPC Control\samss lpc
-```
-
-The normal SAM request filter covers sensitive mutation categories such as user and account creation or deletion, group and alias changes, membership changes, password changes, account attributes and policies, and security changes. It does not mean that every SAM request is denied.
-
-`OpenSamEndpoint` disables Sandboxie's SAM endpoint request filter. It does not by itself expose all SAM data, bypass Windows access checks, or provide host credentials.
-
-The filter and its compatibility setting were introduced in Sandboxie Plus 0.7.0 / Classic 5.48.0 after a security issue involving elevated sandboxed processes modifying account or password state.
+[`OpenSamEndpoint`](OpenSamEndpoint.md) relaxes the SAMR operation filter. It is not a general switch for all interfaces sharing the port.
 
 ### Chromium elevation services
 
-The current Chromium elevation compatibility template combines settings in this pattern:
-
-```ini
-SandboxService=<service>
-RunServiceAsSystem=<service>
-OpenSamEndpoint=y
-```
-
-`SandboxService` places the elevation service in Sandboxie's sandboxed-service model, `RunServiceAsSystem` supplies the required source identity for that service, and `OpenSamEndpoint` removes the SAM filter required by the compatibility flow. `OpenSamEndpoint` alone does not implement DPAPI compatibility or grant access to host credentials. See [Sandboxed Services](SandboxedServices.md).
+The Chromium elevation template combines the SAM exception with sandboxed service and identity settings. See [`OpenSamEndpoint`](OpenSamEndpoint.md) for the combination. The exception alone does not provide DPAPI compatibility.
 
 ## OpenWPADEndpoint
 
-```ini
-OpenWPADEndpoint=y
-```
+[`OpenWPADEndpoint`](OpenWPADEndpoint.md) asks the service to omit the WPAD message filter during dynamic registration. It is not a proxy or Internet permission.
 
-The default is `n` (disabled). The setting was introduced in Sandboxie Plus 1.15.0 / Classic 5.70.0.
-
-This setting concerns the dynamic RPC endpoint associated with Windows Web Proxy Auto-Discovery and `WinHttpAutoProxySvc`. Unlike the fixed LSA and SAM endpoints, the WPAD endpoint is discovered and registered at runtime:
+The normal lookup and registration sequence is:
 
 ```text
 SbieDll
@@ -121,10 +71,6 @@ registers endpoint + filter with SbieDrv
 driver applies the message filter
 ```
 
-Sandboxie normally registers this endpoint with a filter for selected sensitive operations related to proxy configuration, policy, and credentials. With `OpenWPADEndpoint=y`, the endpoint is registered without that specialized filter.
-
-`OpenWPADEndpoint` therefore allows WPAD operations that Sandboxie would otherwise filter. It does not provide unrestricted network, proxy, WinHTTP, or Internet access.
-
 ## Fixed and dynamic implementations
 
 The settings have conceptually similar effects but use different implementation paths:
@@ -133,7 +79,7 @@ The settings have conceptually similar effects but use different implementation 
 | --- | --- | --- |
 | `OpenLsaEndpoint` | Fixed endpoint filtered directly in SbieDrv | Skips the specialized LSA operation filter |
 | `OpenSamEndpoint` | Fixed endpoint filtered directly in SbieDrv | Skips the specialized SAM request filter |
-| `OpenWPADEndpoint` | Dynamic endpoint resolved through SbieDll and SbieSvc, then registered with SbieDrv | Registers WPAD without its specialized message filter |
+| `OpenWPADEndpoint` | Dynamic endpoint resolved through SbieDll and SbieSvc, then registered with SbieDrv | Requests WPAD registration without its specialized message filter |
 
 ## BlockPassword relationship
 

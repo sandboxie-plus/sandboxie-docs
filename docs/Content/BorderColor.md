@@ -65,18 +65,7 @@ The displayed text can be affected by the sandbox alias and global alias-display
 
 ## BorderInsideMaximized
 
-_BorderInsideMaximized_ controls how an outside border or outside-positioned label is placed for maximized or arranged (snapped) windows. It is enabled by default.
-
-When enabled, SandMan draws the overlay inside such a window when its outside placement would otherwise extend beyond the application frame. This changes only the border overlay placement; it does not alter the application window's size or position.
-
-To disable the automatic inside placement:
-
-```ini
-[DefaultBox]
-BorderInsideMaximized=n
-```
-
-The setting metadata lists _BorderInsideMaximized_ as added in version 1.18.1, while the feature is described in the Sandboxie Plus 1.18.2 / Classic 5.73.2 release notes.
+[Border Inside Maximized](BorderInsideMaximized.md) moves outside borders and labels inside maximized or snapped windows by default. The application window itself does not move.
 
 ## SandMan interface
 

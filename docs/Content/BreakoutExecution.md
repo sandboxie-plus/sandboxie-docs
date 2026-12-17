@@ -22,7 +22,7 @@ The host request contains the path, not an unchanged copy of the original Shell 
 
 ## Explorer compatibility bridge
 
-`BreakoutDocumentProcess` is an image-aware Boolean compatibility setting, disabled by default. The Windows Explorer template sets `BreakoutDocumentProcess=explorer.exe,y` because Explorer can initiate the relevant document launch through process creation rather than the usual intercepted `ShellExecuteExW` route. For that image, Sandboxie checks the command-line remainder against `BreakoutDocument` rules during a future process creation attempt. This is an Explorer compatibility bridge, not another general-purpose breakout list; normally it does not need manual configuration. It was added in Sandboxie Plus 1.15.1 / Classic 5.70.1.
+[BreakoutDocumentProcess](BreakoutDocumentProcess.md) lets Explorer use document breakout rules when opening a document through process creation rather than the normal Shell interception. The Windows Explorer template supplies the entry.
 
 ## Configuration and applying changes
 

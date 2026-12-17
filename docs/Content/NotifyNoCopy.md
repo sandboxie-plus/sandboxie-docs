@@ -15,9 +15,9 @@ This is a [Yes Or No Setting](YesOrNoSettings.md), not a path list. It applies t
 
 When enabled, Sandboxie issues a message after an explicit file migration rule matches:
 
-- SBIE2113 when [CopyEmpty](CopyEmpty.md) selects a copy without the host file contents.
-- SBIE2114 when [DontCopy](DontCopy.md) selects non-copy with [CopyBlockDenyWrite](CopyBlockDenyWrite.md) enabled, the deny-write mode for initial migration.
-- SBIE2115 when _DontCopy_ selects non-copy with deny-write disabled, the reduced-access retry mode for initial migration.
+- [SBIE2113](SBIE2113.md) when [CopyEmpty](CopyEmpty.md) selects a copy without the host file contents.
+- [SBIE2114](SBIE2114.md) when [DontCopy](DontCopy.md) selects non-copy with [CopyBlockDenyWrite](CopyBlockDenyWrite.md) enabled, the deny-write mode for initial migration.
+- [SBIE2115](SBIE2115.md) when _DontCopy_ selects non-copy with deny-write disabled, the reduced-access retry mode for initial migration.
 
 The message includes the file name, sandbox name, and host file size. It is generated when the migration code selects the matching _CopyEmpty_ or _DontCopy_ rule, not merely when a sandboxed program reads the file.
 

@@ -34,4 +34,4 @@ The "No by default" entries describe the exclusion of ordinary `OpenFilePath` an
 
 `ReadIpcPath` refers here to its `$:...` target-process rules. These permit limited read access to another process and use a separate policy from generic named IPC-object matching; see [Read IPC Path](ReadIpcPath.md).
 
-When `AlwaysCloseForBoxed` is active (the default outside Application Compartment mode), a negated program selector such as `!program.exe` on `ClosedFilePath`, `ClosedKeyPath`, or `ClosedIpcPath` does not exempt an executable loaded from inside the sandbox. Setting `AlwaysCloseForBoxed=n` restores normal selector matching. Sandboxie components have an additional exception for negated `ClosedIpcPath` entries.
+When [`AlwaysCloseForBoxed`](AlwaysCloseForBoxed.md) is active (the default outside Application Compartment mode), a negated program selector such as `!program.exe` on `ClosedFilePath`, `ClosedKeyPath`, or `ClosedIpcPath` does not exempt an executable loaded from inside the sandbox. Setting `AlwaysCloseForBoxed=n` restores normal selector matching. Sandboxie components have an additional exception for negated `ClosedIpcPath` entries.

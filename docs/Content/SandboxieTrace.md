@@ -26,54 +26,23 @@ Combinations such as `AD` are supported, and lowercase combinations such as `ad`
 
 ### FileTrace
 
-In resource mode, `FileTrace` records file, directory, volume, and device activity:
-
-```ini
-FileTrace=A
-FileTrace=D
-FileTrace=AD
-FileTrace=I
-FileTrace=*
-```
-
-`A` selects successful or allowed activity, `D` selects failed or denied activity, and `I` selects the ignored-device class. `*` requests broad file-resource tracing.
-
-The same legacy setting name also has a separate advanced SbieDll file-API tracing use:
-
-```ini
-FileTrace=y
-FileTrace=program.exe,y
-```
-
-This form adds detailed file API-call records and can be limited to an executable. Treat the resource-filter and image-qualified Boolean forms as distinct diagnostic uses of the same legacy name rather than as one combined syntax.
+[FileTrace](FileTrace.md) traces file, directory, volume and device access.
 
 ### KeyTrace, PipeTrace, and IpcTrace
 
-These settings support allowed/successful and denied/failed resource filters:
-
-```ini
-KeyTrace=AD
-PipeTrace=AD
-IpcTrace=AD
-```
-
-* `KeyTrace` records registry-key operations.
-* `PipeTrace` records named-pipe and mailslot operations.
-* `IpcTrace` records access to other IPC objects and process-to-process operations.
-
-`I` does not currently have a meaningful role for these settings.
+[KeyTrace](KeyTrace.md) covers the registry, [PipeTrace](PipeTrace.md) covers named pipes and mailslots, and [IpcTrace](IpcTrace.md) covers other IPC objects and process access. Only `IpcTrace` also requests RPC diagnostics.
 
 ### GuiTrace
 
-`GuiTrace` is a legacy setting. Its direct GUI tracing implementation belongs to the old Windows XP-era Win32k hook path; modern supported Windows versions do not provide an equivalent implementation through this option. GUI- and window-class-related events can still appear through other monitor mechanisms, but enabling `GuiTrace` on Windows 10 or Windows 11 should not be expected to reproduce the historical GUI trace.
+[GuiTrace](GuiTrace.md) is a legacy GUI resource filter for the Windows XP Win32k hook path.
 
 ### ClsidTrace
 
-`ClsidTrace` adds detailed COM operation records. The current runtime treats an explicit non-empty legacy value as enabled, rather than interpreting `A`, `D`, and `I` as resource filters. Use the SandMan checkbox where available, or remove the explicit entry to disable manually configured tracing.
+[ClsidTrace](ClsidTrace.md) adds detailed COM operation records for sandboxed processes.
 
 ### NetFwTrace
 
-`NetFwTrace` is marked disabled in the current settings metadata. Limited user-mode network diagnostic remnants remain, but the old WFP/firewall logging path is not a functional, complete firewall trace. A **Network Firewall** trace checkbox may still be visible in SandMan; it should not be treated as a general WFP packet or firewall-decision logger. Remove an explicit entry rather than relying on `NetFwTrace=n` as a manual disable form.
+[NetFwTrace](NetFwTrace.md) enables selected DLL firewall and BindIP diagnostics in sandboxed programs.
 
 ## Troubleshooting a denied resource
 
@@ -112,114 +81,53 @@ Do not use broad `Open*` wildcards as a generic troubleshooting method. A trace 
 
 ### ApiTrace
 
-`ApiTrace` records calls that pass through Sandboxie's common SbieDll hook mechanism:
-
-```ini
-ApiTrace=y
-ApiTrace=program.exe,y
-```
-
-It is image-aware, but it does not trace every Windows API used by an application. The output appears as API-call records in the monitor. Because this option can be high-volume and intrusive, enable it only while troubleshooting and restart affected processes after changing it.
+[ApiTrace](ApiTrace.md) records calls through Sandboxie's common DLL hooks for selected sandboxed processes.
 
 ### ApiTraceDll
 
-`ApiTraceDll` extends `ApiTrace` by adding trace-only hooks for named exports in selected modules. Multiple entries are supported:
-
-```ini
-ApiTraceDll=kernel32.dll
-ApiTraceDll=user32.dll
-```
-
-Use module base names rather than full paths. Module matching is case-insensitive. Not every export is guaranteed to be traceable.
+[ApiTraceDll](ApiTraceDll.md) adds trace-only hooks for named exports in selected modules when [ApiTrace](ApiTrace.md) is enabled.
 
 ### ApiSkipTrace
 
-`ApiSkipTrace` excludes matching function-name prefixes, primarily from the additional export coverage requested with `ApiTraceDll`:
-
-```ini
-ApiSkipTrace=Nt
-```
-
-Multiple entries are supported. Prefix matching is case-sensitive. This is not a universal suppression rule for Sandboxie's normal hooks.
-
-For installation diagnostics rather than call records, see [Hook Trace](HookTrace.md).
+[ApiSkipTrace](ApiSkipTrace.md) excludes function-name prefixes from extra export hooks requested with [ApiTraceDll](ApiTraceDll.md).
 
 ## Syscall and internal tracing
 
 ### CallTrace
 
-`CallTrace` is driver syscall tracing, not generic Windows API tracing:
-
-```ini
-CallTrace=A
-CallTrace=D
-CallTrace=AD
-CallTrace=*
-```
-
-`A` broadly records intercepted calls that reach the trace path. `D` adds calls that return a non-success NTSTATUS. These letters should not be interpreted as a universal allowed-versus-denied classification. SandMan's **Syscall Trace** checkbox writes `CallTrace=*`.
+[CallTrace](CallTrace.md) records intercepted system calls in the driver, unlike the DLL API records from [ApiTrace](ApiTrace.md).
 
 ### CallTraceEx
 
-`CallTraceEx` requests a separate advanced syscall-tracing mechanism based on Windows process instrumentation callbacks. Any configured non-empty value currently requests it. It is intended for modern Windows, is not supported across every architecture or configuration, and has no dedicated SandMan checkbox.
+[CallTraceEx](CallTraceEx.md) requests process instrumentation callbacks for advanced syscall diagnostics, separately from driver [CallTrace](CallTrace.md).
 
 ### SbieTrace
 
-`SbieTrace` enables selected diagnostics for interaction between SbieDll and other Sandboxie core components. Its output appears as Debug-type records. It is not a complete internal execution trace.
+[SbieTrace](SbieTrace.md) logs selected interactions between SbieDll and other Sandboxie components.
 
 ### DebugTrace
 
-`DebugTrace` captures application `OutputDebugString` output into the monitor while preserving the application's normal debug-output call. It should not be treated as lossless capture of arbitrarily long strings.
+[DebugTrace](DebugTrace.md) captures application debug strings in the sandbox monitor.
 
 ### ErrorTrace
 
-`ErrorTrace` records nonzero Win32 last-error assignments observed through the currently hooked path. It can be extremely noisy and does not cover every Windows error or every NTSTATUS.
+[ErrorTrace](ErrorTrace.md) records nonzero Win32 last-error assignments in sandboxed processes.
 
 ## DNS tracing
 
-`DnsTrace` records the intercepted Winsock service-lookup path used by Sandboxie's DNS compatibility and filtering layer. It can show request names, IPv4 and IPv6 results, lookup errors or completion, and responses affected by `NetworkDnsFilter` when that feature is configured.
-
-It does not trace every DNS API, capture DNS packets, or cover applications that use their own direct resolver. Queried hostnames and returned addresses may appear in the Trace Log, so review trace output before sharing it. `DnsTrace` does not enable `NetworkDnsFilter`.
-
-The current runtime treats an explicit non-empty legacy value as enabled. Use SandMan's control where available, or remove the entry to disable it manually rather than relying on `DnsTrace=n`.
-
-`DnsTrace` was introduced in Sandboxie Plus 1.14.0 and Sandboxie Classic 5.69.0.
+[DnsTrace](DnsTrace.md) records intercepted Winsock lookups. It does not capture packets or enable DNS filtering.
 
 ## Stack traces
 
-`MonitorStackTrace` is an effectively global monitor option and is disabled by default. When enabled before the monitor buffer is created, stack addresses are attached to records that pass through the common monitor path:
-
-```ini
-[GlobalSettings]
-MonitorStackTrace=y
-```
-
-Not every diagnostic source is guaranteed to include a stack, and stacks may be incomplete or contain frames that cannot be symbolized. SandMan resolves symbols asynchronously and may use or install DbgHelp and symbol support. Stack capture and symbol resolution add diagnostic cost, and symbol downloads can involve network access.
-
-SandMan exposes this setting through **Show Stack Trace** in the Trace Log. Changing it does not rebuild an active monitor buffer. For reliable activation or deactivation:
-
-1. Change **Show Stack Trace**.
-2. Stop Trace Logging.
-3. Start Trace Logging again.
-
-A service or driver restart is not normally required. `MonitorStackTrace` was introduced in Sandboxie Plus 1.9.6 and Sandboxie Classic 5.64.6.
+[MonitorStackTrace](MonitorStackTrace.md) adds stack addresses where available. Stop and start monitoring after changing **Show Stack Trace**.
 
 ## Monitor buffer size
 
-`TraceBufferPages` controls the allocation size of the shared trace/monitor buffer. The current configured default is `256`, and the value is read when monitoring starts:
-
-```ini
-[GlobalSettings]
-TraceBufferPages=2560
-```
-
-The example requests a larger buffer; it does not represent a documented byte or MiB conversion. A larger value can reduce overflow at the cost of additional memory. If the buffer cannot accept more records, events can be dropped and Sandboxie can report a monitor-buffer overflow.
-
-Changing the setting while monitoring is active does not resize the current buffer. Stop and restart Trace Logging or the Resource Access Monitor after changing it.
+[TraceBufferPages](TraceBufferPages.md) trades memory for capacity. It applies when a new monitor buffer is created.
 
 ## Related monitor controls
 
-`DisableResourceMonitor=y` suppresses many normal user-mode and resource-monitor submissions for the affected sandbox or process. It does not guarantee that every explicitly enabled driver trace is suppressed.
+[DisableResourceMonitor](DisableResourceMonitor.md) suppresses many ordinary monitor submissions for a sandbox. Explicit driver traces may still appear.
 
 `MonitorAdminOnly` restricts activation of the shared monitor to administrators and is effectively global for the monitor-control check. See [Monitor Admin Only](MonitorAdminOnly.md).
 
@@ -241,9 +149,9 @@ Explicitly enabled trace settings may install hooks or perform process-side work
 
 ## Version history
 
-* `ApiTrace`, `ApiTraceDll`, and `ApiSkipTrace` were added to settings metadata in version 1.13.0.
+* `ApiTrace`, `ApiTraceDll`, and `ApiSkipTrace` belong to the advanced API tracing feature introduced in 1.13.0 / 5.68.0.
 * `DnsTrace` was introduced in Sandboxie Plus 1.14.0 and Sandboxie Classic 5.69.0.
-* `CallTraceEx` was added in version 1.14.3.
+* The settings catalog lists `CallTraceEx` from 1.14.3.
 * `HookTrace` was introduced in Sandboxie Plus 1.15.5 and Sandboxie Classic 5.70.5.
 
 ## Related pages

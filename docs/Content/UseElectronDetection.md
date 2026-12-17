@@ -44,7 +44,7 @@ False negatives are possible when:
 - The files are stored outside the checked directories.
 - Relevant Chromium components appear only later at runtime.
 
-Disabling _UseElectronDetection_ disables only this early file-layout check. Sandboxie's independent `DynamicImageDetection` mechanism may still classify a process later if Chromium-related modules are loaded.
+Disabling _UseElectronDetection_ disables only this early file-layout check. Sandboxie's independent [`DynamicImageDetection`](DynamicImageDetection.md) mechanism may still classify a process later if Chromium-related modules are loaded.
 
 Classification is performed separately for each process. Child processes run their own classification logic rather than simply inheriting the parent process's in-memory classification.
 
@@ -62,17 +62,17 @@ The checkbox is labeled **Use heuristics to identify Electron/Chromium based pro
 
 ## Diagnostics
 
-Sandboxie also has a separate command-line-based diagnostic that may report `SBIE2189` when a process appears Chromium-based but does not have Chrome classification. This diagnostic is not the same algorithm as _UseElectronDetection_, and the setting does not directly emit the message.
+Sandboxie also has a separate command-line-based diagnostic that may report [`SBIE2189`](SBIE2189.md) when a process appears Chromium-based but does not have Chrome classification. This diagnostic is not the same algorithm as _UseElectronDetection_, and the setting does not directly emit the message.
 
 After user confirmation, the troubleshooter may offer to add an image-qualified `SpecialImage=chrome,<program>` entry for the affected executable.
 
 ## Version history
 
-_UseElectronDetection_ was introduced in Sandboxie Plus 1.17.4 and is enabled by default. In configuration metadata it replaced the older _UseElectronWorkaround_ setting, which was removed in the same release. The older setting used a different compatibility mechanism and is not an alias for _UseElectronDetection_.
+_UseElectronDetection_ was introduced in Sandboxie Plus 1.17.4 and is enabled by default. In configuration metadata it replaced the older [_UseElectronWorkaround_](UseElectronWorkaround.md) setting, which was removed in the same release. The older setting used a different compatibility mechanism and is not an alias for _UseElectronDetection_.
 
 ## Related configuration
 
 - [Sandboxie Ini](SandboxieIni.md)
 - [Special Image Classification](SpecialImage.md)
 - [Custom Chromium Flags](CustomChromiumFlags.md)
-- `DynamicImageDetection`
+- [Dynamic Image Detection](DynamicImageDetection.md)

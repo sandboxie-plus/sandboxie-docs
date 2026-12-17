@@ -19,33 +19,7 @@ Sandboxie retains operational exceptions for components and Windows processes ne
 
 ## DenyHostAccess
 
-`DenyHostAccess` supplies program-specific rules for the same process/thread protection path. It can be used independently of `ConfidentialBox`.
-
-```ini
-[DefaultBox]
-DenyHostAccess=monitor.exe,y
-DenyHostAccess=audiodg.exe,n
-```
-
-The general syntax is:
-
-```ini
-DenyHostAccess=[host-program-or-group,]y|n
-```
-
-- `y` denies the matching unsandboxed host program.
-- `y` applies the access restriction to the matching unsandboxed host program, subject to the operational exceptions described above.
-- `n` exempts the matching program from this particular protection check. It does not grant rights that Windows or other checks would otherwise deny.
-- With no program prefix, the value supplies the box-wide default. `DenyHostAccess=y` is therefore equivalent to a default deny rule.
-- Program selectors use Sandboxie's [program-name matching](ProgramNamePrefix.md), including wildcards, and can refer to configured process groups.
-
-Without `ConfidentialBox`, `DenyHostAccess` is evaluated when a host process requests rights outside Sandboxie's normally permitted access subset, which differs for process and thread handles. Requests containing only rights within the applicable subset do not trigger this particular restriction.
-
-In the object-filter path, a matching deny rule restricts the requested access mask for handle creation or duplication rather than directly rejecting the operation. If the operation succeeds, the resulting handle may have no usable access rights. Independent Windows access checks or protected-process restrictions may still cause the operation to fail.
-
-With `ConfidentialBox`, the same check also covers read-only and query requests, and the default becomes deny for host programs. An explicit `DenyHostAccess=program.exe,n` entry can create a compatibility exception. The built-in **Less Confidential Box** template currently uses such an exception for `audiodg.exe`.
-
-The operational exceptions described above still apply. `DenyHostAccess` is not a general filesystem rule and does not block the named executable from every form of interaction with the sandbox.
+[Deny Host Access](DenyHostAccess.md) sets rules for individual host programs. In a confidential box, even read-only requests are checked and denial is the default. A narrow exception such as `DenyHostAccess=audiodg.exe,n` can restore compatibility. Outside a confidential box, the rule covers only requests for restricted rights. The operational exceptions above still apply.
 
 ## Related settings
 

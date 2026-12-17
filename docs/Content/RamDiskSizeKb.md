@@ -27,6 +27,8 @@ When enabled with an empty size field, SandMan suggests `2097152` KiB (2 GiB). T
 
 ## Important Notes
 
+[SBIE2238](SBIE2238.md) reports a missing or insufficient configured RAM disk size.
+
 - **Shared Capacity**: RAM-backed boxes use one shared backend. Space consumed by one box reduces available filesystem space there for others; this setting does not configure an independent capacity for each box.
 
 - **Creation Minimum**: New backend creation requires at least `102400` KiB (100 MiB). The service's absent-value fallback is `0`; missing or zero effective values, and values below the threshold, do not proceed to normal new creation. Exactly `102400` passes this minimum check, but does not guarantee successful creation.

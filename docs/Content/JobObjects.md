@@ -37,53 +37,11 @@ These settings do not by themselves remove process grouping or disable resource 
 
 ## `NoAddProcessToJob`
 
-```ini
-NoAddProcessToJob=y
-```
-
-`NoAddProcessToJob` is a box-wide Boolean setting. Its default is absent or `n`.
-
-When enabled, affected sandboxed processes are not assigned to Sandboxie's root Job Object. Consequently:
-
-- the root Job's GUI restrictions do not apply to those processes;
-- [Process Memory Limit](ProcessMemoryLimit.md), [Total Memory Limit](TotalMemoryLimit.md), [Process Number Limit](ProcessNumberLimit.md), and [CPU Rate Limit](CpuRateLimit.md) do not apply through that root Job;
-- collective termination through the root Job is not available as the normal mechanism;
-- sandboxed applications can use their own Job Objects without those Jobs being nested beneath Sandboxie's root Job.
-
-This setting does not disable Sandboxie. File-system, registry, IPC, network, token, GUI, and other independent restrictions remain governed by their own settings and implementation.
-
-`NoAddProcessToJob` has been available since Sandboxie Plus 0.3.5 and Sandboxie Classic 5.42.1.
+[NoAddProcessToJob](NoAddProcessToJob.md) keeps sandboxed processes out of Sandboxie's root Job Object.
 
 ## `AllowBoxedJobs`
 
-```ini
-AllowBoxedJobs=y
-```
-
-`AllowBoxedJobs` is a box-wide Boolean setting. Its current default is absent or `n`.
-
-Unlike `NoAddProcessToJob`, this setting does not remove a process from Sandboxie's root Job Object. On Windows 8, Windows Server 2012, and later versions that support nested Job Objects, it permits sandboxed applications to create and use real additional Job Objects nested beneath Sandboxie's root Job.
-
-With `AllowBoxedJobs=n`:
-
-- named Job Objects used by sandboxed applications are still handled inside Sandboxie's object-namespace model;
-- Sandboxie prevents real assign and terminate control over boxed Job Objects;
-- assignment requests can be compatibility-simulated instead of creating a real nested assignment;
-- related compatibility handling is used for Job completion-port and process-creation Job-list operations.
-
-With `AllowBoxedJobs=y` on a supported Windows version:
-
-- real nested Job assignment is allowed;
-- assign and terminate access can be granted for boxed Jobs where permitted by the sandbox object rules;
-- Sandboxie's root Job remains present;
-- the root Job's configured resource limits remain active;
-- Sandboxie's object-namespace isolation continues to apply.
-
-While Sandboxie's root Job is in use, `AllowBoxedJobs=y` does not allow application-owned nested Jobs to add or replace Job Object UI restrictions. Requests by sandboxed applications to set `JobObjectBasicUIRestrictions` are ignored for compatibility and report success, while any UI restrictions already applied by Sandboxie's root Job remain unchanged.
-
-Sandboxie enforces these decisions through both its user-mode API handling and driver-level Job Object access checks.
-
-`AllowBoxedJobs` has been available since Sandboxie Plus 0.8.5 and Sandboxie Classic 5.50.5.
+[AllowBoxedJobs](AllowBoxedJobs.md) permits real nested application Jobs while retaining Sandboxie's root Job Object.
 
 ## Comparison
 
@@ -114,13 +72,7 @@ Sandboxie's root Job Object can carry the settings documented on these pages:
 
 ## `TerminateJobObject`
 
-```ini
-TerminateJobObject=y
-```
-
-`TerminateJobObject` is a box-wide Boolean setting introduced in Sandboxie Plus 1.15.4 and Sandboxie Classic 5.70.4. Its default is absent or `n`, and it currently has no dedicated SandMan control.
-
-When enabled, eligible host-side **Terminate All** handling can first attempt to terminate Sandboxie's root Job Object. Sandboxie's process service still enumerates and terminates remaining sandboxed processes afterward, so Job termination is not the sole cleanup mechanism. The option does not guarantee that every termination request uses a Job, particularly when the sandbox has no usable root Job Object.
+[TerminateJobObject](TerminateJobObject.md) asks the service to terminate the sandbox's root Job before stopping remaining processes individually.
 
 ## Application Compartment and related settings
 
@@ -162,7 +114,7 @@ SandMan provides the current dedicated controls for `NoAddProcessToJob` and `All
 
 Job assignment decisions are made during process initialization. Restart affected sandboxed processes after changing `NoAddProcessToJob` or `AllowBoxedJobs`.
 
-Resource limits and GUI restrictions are configured when Sandboxie creates its root Job Object. If that Job still contains active processes, Sandboxie reuses it. To ensure newly configured Job settings are applied, allow the sandbox to become empty so Sandboxie can create a fresh Job Object when the next process starts. A Windows restart is not normally required.
+Resource limits and GUI restrictions are configured when Sandboxie creates its root Job Object. If that Job still contains active processes, Sandboxie reuses it. To apply newly configured Job settings, allow the sandbox to become empty so Sandboxie can create a fresh Job Object when the next process starts. A Windows restart is not normally required.
 
 ## Version history
 

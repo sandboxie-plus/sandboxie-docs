@@ -73,7 +73,7 @@ This distinction means that `EnableObjectFiltering=n` is not equivalent to the p
 
 ## Host-to-sandbox protection
 
-The callback also implements a separate check when an unsandboxed host process requests a handle to a sandboxed process or thread. This path supports settings such as `DenyHostAccess`, `ProtectAdminOnly`, and `NotifyBoxProtected`, as well as the additional process protection of a Confidential Box.
+The callback also implements a separate check when an unsandboxed host process requests a handle to a sandboxed process or thread. This path supports settings such as [`DenyHostAccess`](DenyHostAccess.md), `ProtectAdminOnly`, and `NotifyBoxProtected`, as well as the additional process protection of a Confidential Box.
 
 The host-to-sandbox check is separate from a sandboxed process's outbound filter state. Setting `DisableObjectFilter=y` in the target sandbox does not by itself disable this protection while the global callback layer remains active. The path retains operational exceptions for Sandboxie and Windows components required to manage or run the sandbox.
 

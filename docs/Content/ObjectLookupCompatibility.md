@@ -8,29 +8,11 @@ Some Sandboxie path-processing operations need the name associated with an open 
 
 ## UseDriverObjLookup
 
-In a standard sandbox, `UseDriverObjLookup=y` makes Sandboxie's internal object-name helper ask the Sandboxie driver to resolve a handle's name instead of using its normal user-mode `NtQueryObject` lookup:
-
-```ini
-[DefaultBox]
-UseDriverObjLookup=y
-```
-
-This is an opt-in workaround for specific handle and I/O conditions under which an object-name query can hang, notably a synchronous pipe handle with a pending read. It is not a general performance option or a guarantee against every object-lookup problem. The driver resolves the supplied handle's name using its own object-name path, with special handling for some file objects. If that lookup fails, the helper returns the failure; it does not retry the native `NtQueryObject` path.
-
-Application Compartment does not enable this driver-assisted helper path, even if `UseDriverObjLookup=y` is configured. Its `Obj_GetObjectName` calls continue to use the native path.
+[`UseDriverObjLookup`](UseDriverObjLookup.md) switches the internal name helper to a driver lookup in standard sandboxes, not in Application Compartment.
 
 ## UseObjectNameForKeys
 
-When a registry operation supplies a `RootDirectory` key handle and a relative name, Sandboxie obtains the root key's full name before appending the relative part. By default, `Key_GetName` obtains that root name through `NtQueryKey(KeyNameInformation)`. `UseObjectNameForKeys=y` instead sends this root-handle lookup through `Obj_GetObjectName`:
-
-```ini
-[DefaultBox]
-UseObjectNameForKeys=y
-```
-
-The option does not replace all `NtQueryKey` calls or change registry access rules. When an operation has no root handle, this choice is not involved in constructing its path.
-
-The alternative was retained for compatibility after an earlier `NtQueryObject`-based root lookup was reverted: it had addressed a case where `NtQueryKey` could fail for some keys, but caused problems on Windows 10 version 1803 and older. That is historical context, not a recommendation to enable it on a particular Windows version today.
+[`UseObjectNameForKeys`](UseObjectNameForKeys.md) selects the object-name helper instead of the native registry query for a root key handle.
 
 ## How the settings interact
 
@@ -47,7 +29,7 @@ Neither setting requires the other to be enabled. A failed selected lookup is re
 
 These are box-wide yes/no settings, not executable-qualified or process-group rules. The effective value can come from the box, `[GlobalSettings]`, or an applicable enabled template. Sandboxie reads each value while initializing its DLL in a sandboxed process, so restart affected sandboxed processes after changing it. A driver, service, or Windows restart is not normally required for the new process to read the changed configuration.
 
-SandMan has no dedicated checkbox for either setting and does not list them among the built-in advanced-option suggestions. Its **Sandbox Options > Advanced Options > Miscellaneous > Add Option** field accepts a manually entered option name; the examples above also show the direct `Sandboxie.ini` form.
+SandMan has no dedicated checkbox for either setting and does not list them among the built-in advanced-option suggestions. Its **Sandbox Options > Advanced Options > Miscellaneous > Add Option** field accepts a manually entered option name; the setting references show the direct `Sandboxie.ini` forms.
 
 ## Version history
 

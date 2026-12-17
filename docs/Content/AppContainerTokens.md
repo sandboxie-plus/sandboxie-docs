@@ -34,15 +34,7 @@ Sandboxie can separately detect a process token that really is an AppContainer t
 
 ### FakeAppContainerToken {#fakeappcontainertoken}
 
-```ini
-FakeAppContainerToken=program.exe,n
-```
-
-Since 1.18.8, this image-aware setting is evaluated again in the standard-box process-attribute path. Its runtime default is `y`, which suppresses the two attributes listed above. With `n`, Sandboxie forwards them to Windows, allowing native AppContainer process attributes to participate in child creation. Application Compartment always forwards them through this branch and does not consult the setting.
-
-This controls process-creation attributes, not the separate profile-SID hook, `CreateAppContainerToken` substitute, or direct LowBox-token hook. Setting it to `n` does not disable all AppContainer compatibility handling or guarantee that every child runs with a native AppContainer token.
-
-In 1.18.6 and 1.18.7, the configuration test in this path was commented out, so changing the value did not affect attribute suppression. The setting's historical introduction version in metadata is 1.8.2; that is distinct from its renewed effect in 1.18.8.
+[FakeAppContainerToken](FakeAppContainerToken.md) controls whether a standard sandbox suppresses AppContainer process attributes.
 
 ## Caller-supplied tokens during child creation
 
@@ -50,53 +42,25 @@ In 1.18.6 and 1.18.7, the configuration test in this path was commented out, so 
 
 ### DropAppContainerToken
 
-```ini
-DropAppContainerToken=browser.exe,n
-```
-
-When this setting is effective and the `hToken` supplied to `CreateProcessInternalW` is an AppContainer token, Sandboxie clears that token argument (`hToken = NULL`) and emits **Dropped AppContainer Token** to its trace path. The child is then created without that caller-supplied token argument; no existing token object is rewritten.
-
-The runtime default is `y` in a standard sandbox and `n` in Application Compartment. The setting is image-aware: `browser.exe` in the example selects the sandboxed **caller** making the child-creation request, not the child executable. With `n`, this particular setting does not drop an AppContainer token supplied by `browser.exe`.
-
-In a standard sandbox, the driver normally still applies `Token_ReplacePrimary()` to the child after creation. Dropping a caller-supplied AppContainer token and applying Sandboxie's normal restricted primary token are separate stages.
-
-In Application Compartment, native AppContainer handling is otherwise allowed more directly and the normal restricted-primary-token replacement is bypassed. Explicitly setting `DropAppContainerToken=program.exe,y` can therefore remove a Windows token restriction that would otherwise apply to the child. This reduces token isolation; it does not automatically grant elevation.
+[DropAppContainerToken](DropAppContainerToken.md) discards an AppContainer token supplied by the caller when creating a child.
 
 ### UnRestrictAppContainerToken
 
-```ini
-UnRestrictAppContainerToken=program.exe,y
-```
-
-This image-aware setting controls the standard-box `CreateAppContainerToken` substitute path. Since 1.18.8, its runtime default is `n` for all images, including `msedge.exe`, so Sandboxie creates the restricted compatibility substitute. With `y`, Sandboxie instead calls `NtDuplicateToken` and returns a primary-token duplicate of the `TokenHandle` supplied to that hook. The supplied token may already be restricted; `y` does not guarantee a full or unrestricted user token. It preserves more of that supplied token than Sandboxie's restricted substitute path.
-
-In 1.18.6 and 1.18.7, `msedge.exe` had a runtime default of `y` for compatibility. The 1.18.8 broad-group change made the restricted substitute usable for Edge again, and this default exception was removed. An explicit `UnRestrictAppContainerToken=msedge.exe,y` still selects the duplicate path. Application Compartment does not install the substitute hook, so this setting is not a normal control for that mode.
+[UnRestrictAppContainerToken](UnRestrictAppContainerToken.md) selects a duplicate of the supplied token instead of the restricted compatibility token.
 
 ### KeepBroadGroupsInAppContainerToken {#keepbroadgroupsinappcontainertoken}
 
-```ini
-KeepBroadGroupsInAppContainerToken=program.exe,n
-```
-
-Introduced in 1.18.8, this image-aware setting defaults to `y`. It applies when the standard-box `CreateAppContainerToken` hook constructs its restricted substitute (`UnRestrictAppContainerToken=n`). Sandboxie leaves Everyone, Users, Authenticated Users, and INTERACTIVE out of the list of groups to disable. Their existing state in the source token is retained; the setting does not re-enable groups that were already disabled there. Other groups are passed to the restriction operation, and `DISABLE_MAX_PRIVILEGE` still applies.
-
-Setting it to `n` restores the earlier behavior of passing every queried group to `CreateRestrictedToken` for disabling. That behavior could prevent a child from opening resources such as `\KnownDlls`. This is a compatibility/debugging choice, not a general recommendation to change the default. It does not control the duplicate path selected by `UnRestrictAppContainerToken=y` or the separate direct LowBox-token hook.
+[KeepBroadGroupsInAppContainerToken](KeepBroadGroupsInAppContainerToken.md) keeps four common groups out of the list Sandboxie disables in its AppContainer substitute.
 
 ### NeutralizeLowBoxToken {#neutralizelowboxtoken}
 
-```ini
-NeutralizeLowBoxToken=program.exe,n
-```
-
-Since 1.18.8, Sandboxie also hooks direct `NtCreateLowBoxToken` calls in standard sandboxes on Windows 8.1 and later. This image-aware setting defaults to `y`: the hook returns a primary-token duplicate of `ExistingTokenHandle` instead of creating the requested native LowBox token with its package SID and capabilities. The supplied token may already be restricted.
-
-With `n`, the hook forwards the original call and its arguments to Windows. Windows access checks and failures still apply. Application Compartment does not install this hook. This setting is separate from `UnRestrictAppContainerToken`, `KeepBroadGroupsInAppContainerToken`, and process-attribute suppression; changing one does not configure the others.
+[NeutralizeLowBoxToken](NeutralizeLowBoxToken.md) substitutes a duplicate token for a native LowBox token in standard sandboxes.
 
 ### Other child-token compatibility paths
 
 `DropChildProcessToken` defaults to `n` and can clear any caller-supplied child token for a selected calling image. The same clearing behavior is hardcoded for images classified as Acrobat Reader or plugin containers. A separate Firefox branch can clear a token for child command lines containing `-sandboxingKind`. These are distinct paths; the old Flash-specific condition is commented out. See [Drop Child Process Token](DropChildProcessToken.md) for the setting's scope.
 
-`DeprecatedTokenHacks` is still queried for a legacy Chromium/Edge compatibility branch, but only outside Application Compartment mode and when `OriginalToken` is disabled. When enabled, this branch can clear the caller-supplied token for a child process if the calling process is classified as Chrome and the child command line contains `--service-sandbox-type`. It does not control `FakeAppContainerToken` or act as a blanket switch for every historical token workaround.
+[DeprecatedTokenHacks](DeprecatedTokenHacks.md) selects a separate legacy Chrome/Edge workaround for service-sandbox children.
 
 ## Existing boxes and AppContainer permissions {#existing-boxes-and-appcontainer-permissions}
 
@@ -120,7 +84,7 @@ No dedicated current SandMan controls were identified for the token settings on 
 
 These paths are selected during SbieDll initialization, AppContainer API hooking, or child-process creation. Changes do not rebuild tokens already assigned to running processes. Restart affected sandboxed process trees after changing the settings; a Windows reboot or routine service/driver restart is not normally required.
 
-Current setting metadata lists `DropAppContainerToken` as added in 1.7.2, `FakeAppContainerToken` in 1.8.2, `UnRestrictAppContainerToken` in 1.8.4, and `DropChildProcessToken` in 1.15.6. The renewed `FakeAppContainerToken` check, uniform `UnRestrictAppContainerToken=n` default, `KeepBroadGroupsInAppContainerToken`, `NeutralizeLowBoxToken`, and `fixboxdacls` command are 1.18.8 changes.
+Current setting metadata lists `UnRestrictAppContainerToken` in 1.8.4 and `DropChildProcessToken` in 1.15.6. The renewed `FakeAppContainerToken` check, uniform `UnRestrictAppContainerToken=n` default, `KeepBroadGroupsInAppContainerToken`, `NeutralizeLowBoxToken`, and `fixboxdacls` command are 1.18.8 changes.
 
 ## Related pages
 

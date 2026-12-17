@@ -67,6 +67,6 @@ offscreen windows or insufficient visible space can prevent a fully visible
 label.
 
 The `BorderColor` label modes `in` and `out` apply relative to the chosen edge.
-`BorderInsideMaximized` is independent and can still move an outside border and
+[`BorderInsideMaximized`](BorderInsideMaximized.md) is independent and can still move an outside border and
 label inside a maximized or snapped window, even with `fixed` movement. See
 [Border Label Font](BorderLabelFont.md) for font selection.

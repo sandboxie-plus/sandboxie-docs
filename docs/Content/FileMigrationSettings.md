@@ -1,5 +1,7 @@
 # File Migration Settings
 
+SandMan can display [migration progress](SBIE2198.md) during longer copies. This internal notification is separate from messages explaining the migration decision.
+
 ## Sandboxie Plus
 
 SandMan > Sandbox Options > General Options > File Migration
@@ -35,7 +37,7 @@ When no explicit migration rule matches and host contents need to be migrated, S
 
 If no effective _CopyLimitKb_ value is configured, the runtime consumer falls back to `-1`. SandMan's 80 MiB display fallback and Classic's 48 MiB UI/accessor fallback are different; see [CopyLimitKb](CopyLimitKb.md) for their configuration behavior.
 
-[CopyLimitSilent](CopyLimitSilent.md) controls message [SBIE2102](SBIE2102.md) when the size decision prevents migration and no usable prompt reply is returned; it does not change the decision itself. An explicit negative prompt reply does not emit SBIE2102 through this path. [NotifyNoCopy](NotifyNoCopy.md) separately controls messages SBIE2113, SBIE2114, and SBIE2115 when explicit _CopyEmpty_ or _DontCopy_ modes are selected, including during a _CopyNewer_ refresh.
+[CopyLimitSilent](CopyLimitSilent.md) controls message [SBIE2102](SBIE2102.md) when the size decision prevents migration and no usable prompt reply is returned; it does not change the decision itself. An explicit negative prompt reply does not emit SBIE2102 through this path. [NotifyNoCopy](NotifyNoCopy.md) separately controls messages [SBIE2113](SBIE2113.md), [SBIE2114](SBIE2114.md), and [SBIE2115](SBIE2115.md) when explicit _CopyEmpty_ or _DontCopy_ modes are selected, including during a _CopyNewer_ refresh.
 
 ## Applying changes
 

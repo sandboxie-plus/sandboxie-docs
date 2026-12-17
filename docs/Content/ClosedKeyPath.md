@@ -20,7 +20,7 @@ The value specified for _ClosedKeyPath_ can include wildcards, although for regi
 
 **Note:** For a new hooked registry open/create, a winning Closed rule is checked before the normal sandbox-copy path. The existence of a sandbox copy does not by itself bypass the rule. Already-open handles are separate; changing the rule does not imply revocation of a handle that was previously granted.
 
-**Note:** Unlike the ordinary eligibility restriction on [OpenKeyPath](OpenKeyPath.md), Closed rules can apply even when the executable resides inside the sandbox. When `AlwaysCloseForBoxed` is active, a negated program selector does not provide its usual exemption to an executable inside the sandbox; this qualifies the example above.
+**Note:** Unlike the ordinary eligibility restriction on [OpenKeyPath](OpenKeyPath.md), Closed rules can apply even when the executable resides inside the sandbox. When [`AlwaysCloseForBoxed`](AlwaysCloseForBoxed.md) is active, a negated program selector does not provide its usual exemption to an executable inside the sandbox; this qualifies the example above.
 
 Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > Registry Access > Blocked Access](ResourceAccessSettings.md#registry-access-blocked-access)
 

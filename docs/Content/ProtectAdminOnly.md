@@ -19,7 +19,7 @@ This setting does not require ordinary sandboxed applications to run as administ
 
 ## Confidential-process behavior
 
-The same setting is consulted when [ConfidentialBox](ConfidentialBox.md) or `DenyHostAccess` would otherwise block a host process from opening a sandboxed process or thread. With `ProtectAdminOnly=y`, a non-administrative session leader is not exempt from that denial; an administrative session leader can be exempt. Other implementation-required system and Sandboxie exceptions remain separate.
+The same setting is consulted when [ConfidentialBox](ConfidentialBox.md) or [`DenyHostAccess`](DenyHostAccess.md) would otherwise block a host process from opening a sandboxed process or thread. With `ProtectAdminOnly=y`, a non-administrative session leader is not exempt from that denial; an administrative session leader can be exempt. Other implementation-required system and Sandboxie exceptions remain separate.
 
 ## SandMan configuration
 

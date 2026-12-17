@@ -29,19 +29,7 @@ Disabling this setting does not disable every IPC restriction or every form of I
 
 ## Alternate IPC naming
 
-`UseAlternateIpcNaming` is a separate advanced naming mode introduced for Application Compartment boxes:
-
-```ini
-[DefaultBox]
-NoSecurityIsolation=y
-UseAlternateIpcNaming=y
-```
-
-Instead of placing Sandboxie-redirected named kernel objects below the normal separate NT directory-object namespace, Sandboxie derives a sandbox-specific suffix and appends it to redirected object names. In this mode, SbieDll does not install its normal directory-object namespace hooks because the redirected names use existing namespaces.
-
-The setting changes Sandboxie's naming strategy for redirected named kernel objects. It does not rename every IPC protocol or every Sandboxie service endpoint.
-
-`UseAlternateIpcNaming` is intended for Application Compartment boxes. The project warns that using it with a standard isolated box can result in the driver blocking access. It is not an alias for `NtNamespaceIsolation=n`, although alternate naming avoids the normal separate directory-object namespace path.
+[Use Alternate IPC Naming](UseAlternateIpcNaming.md) uses a sandbox-specific suffix for redirected object names instead of a separate directory-object namespace. It is intended for Application Compartment boxes, not an alias for `NtNamespaceIsolation=n`. Using it in a standard isolated box can result in blocked access.
 
 ## Version history
 

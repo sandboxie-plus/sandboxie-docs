@@ -22,16 +22,7 @@ Merely storing a shortcut in a forced folder does not force a target program loc
 
 ## Immersive applications
 
-By default, after a normal _ForceFolder_ or _ForceProcess_ rule selects a sandbox, Sandboxie discards that selection if it identifies the resulting process as an immersive/AppContainer application. In the ordinary unsandboxed-parent case, this check does not terminate the process; the process continues without being forced into the selected sandbox by this path. Other independent launch policies can still affect the result.
-
-The advanced global setting `AllowForceImmersive` enables these force rules for such processes:
-
-```ini
-[GlobalSettings]
-AllowForceImmersive=y
-```
-
-The default is `n`. This setting is global rather than per sandbox, and SandMan does not currently provide a dedicated control for it. Enabling the setting does not guarantee compatibility with every AppContainer, UWP, or other immersive application.
+By default, Sandboxie discards a normal force-rule selection for an immersive application. [Allow Force Immersive](AllowForceImmersive.md) changes this behavior globally. Other launch policies still apply.
 
 ## Rule order
 
@@ -45,7 +36,7 @@ Sandboxie Control Classic provides the related [Sandbox Settings > Program Start
 
 ## Version history
 
-`AllowForceImmersive` was added in Sandboxie Plus 1.16.0 / Classic 5.71.0. _ForceFolder_ predates the current version metadata and has no introduction version recorded there.
+_ForceFolder_ predates the current version metadata and has no introduction version recorded there.
 
 ## Related pages
 

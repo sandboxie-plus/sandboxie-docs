@@ -38,11 +38,11 @@ Other drives appear under their own letters. Windows may also maintain files ass
 
 ## Drive identity in the sandbox
 
-`UseVolumeSerialNumbers` defaults to `n`. With `y`, a known drive letter is followed by the Windows filesystem volume serial when one can be read: `drive\C` becomes, for example, `drive\C~1234-ABCD`. The letter remains part of the name; if the serial is unavailable or zero, no suffix is added. This helps distinguish removable volumes that reuse a letter, but is not a guarantee against every collision or a security boundary. It does not use a physical disk's firmware serial, hide disk identity, or change the `share` layout.
+[`UseVolumeSerialNumbers`](UseVolumeSerialNumbers.md) adds the filesystem serial to the drive letter when available. It does not change the network-share layout.
 
 ## Volumes without drive letters
 
-`UseVolumeGuidWhenNoLetter` defaults to `n`. For a volume mounted in directories but not assigned a drive letter, the default layout uses the first mounted directory as the box location for that volume and maps its other mount points there. With `y`, Sandboxie can instead use a folder of the form `drive\{volume-guid}` and map the mounted directories to it. A normal drive-letter mapping still takes precedence; the GUID setting is not a new layout for all drives. Its result depends on the volume and mount points Windows exposes.
+[`UseVolumeGuidWhenNoLetter`](UseVolumeGuidWhenNoLetter.md) can use a GUID folder for a volume mounted only through directories. A drive letter still takes precedence.
 
 ## Changing roots or layout
 
@@ -52,7 +52,7 @@ Recovery path mapping uses the layout currently recognized for the box; content 
 
 ## Verbose volume checks
 
-`EnableVerboseChecks` defaults to `n`. Its metadata and historical changelog describe an optional warning (`SBIE2227`) about short-name (8.3) creation on the containing volume. In the current implementation, the hive-mounted handler passes the **registry** root, not the file root, to a DOS-path conversion before the volume check. The normal `KeyRootPath` cannot pass that conversion, so the 8.3 test and warning are not reached for ordinary boxes even with `EnableVerboseChecks=y`. Do not rely on this option as a working check of the file-container volume. If the test is reached through an unusual configuration, it queries the volume's short-name-creation state, not whether particular 8.3 names already exist.
+[`EnableVerboseChecks`](EnableVerboseChecks.md) requests the historical [`SBIE2227`](SBIE2227.md) check. The service passes the registry root where a volume path is needed, so ordinary boxes do not reach it.
 
 ## Applying changes
 

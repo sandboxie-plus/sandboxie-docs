@@ -30,7 +30,7 @@ Root protection applies to the mounted root path. It is not a universal data-flo
 
 ## Confidential-box protection
 
-[ConfidentialBox](../Content/ConfidentialBox.md) is an independent runtime setting. It restricts unsandboxed host processes from obtaining handles to sandboxed processes and threads, subject to documented operational exceptions. `DenyHostAccess` supplies per-program allow or deny rules for the same protection path.
+[ConfidentialBox](../Content/ConfidentialBox.md) is an independent runtime setting. It restricts unsandboxed host processes from obtaining handles to sandboxed processes and threads, subject to documented operational exceptions. [`DenyHostAccess`](../Content/DenyHostAccess.md) supplies per-program allow or deny rules for the same protection path.
 
 The New Box Wizard's **Black Box** option combines encrypted backing storage with `ConfidentialBox=y` while retaining the selected base box type. Enabling **Encrypt sandbox content** on an existing sandbox does not, by itself, enable every confidential-box or image-protection setting.
 

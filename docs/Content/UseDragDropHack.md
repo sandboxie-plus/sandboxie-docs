@@ -30,7 +30,7 @@ This is a compatibility bridge for the covered file-drop path, not a promise tha
 
 ## Conditions and limitations
 
-The `RegisterDragDrop` and `RevokeDragDrop` hooks are installed only when Sandboxie's OLE initialization runs and its COM-proxy path is active. `DisableComProxy=y` or open-COM mode bypasses that hook-installation branch, even if `UseDragDropHack=y` is configured.
+The `RegisterDragDrop` and `RevokeDragDrop` hooks are installed only when Sandboxie's OLE initialization runs and its COM-proxy path is active. [`DisableComProxy=y`](DisableComProxy.md) or open-COM mode bypasses that hook-installation branch, even if `UseDragDropHack=y` is configured.
 
 With `OpenWinClass=*`, Sandboxie also does not install this workaround: the property and window-procedure hooks it needs are not available in that mode. A rule opening only particular window classes is not the same all-classes condition. This does not mean that `OpenWinClass=*` disables every form of drag and drop. See [Open Win Class](OpenWinClass.md) for the broader window-access setting.
 

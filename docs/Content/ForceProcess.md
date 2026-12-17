@@ -20,14 +20,7 @@ _ForceProcess_ applies only when a program starts outside a sandbox. It is not r
 
 ## Immersive applications
 
-By default, after a normal _ForceProcess_ or [ForceFolder](ForceFolder.md) rule selects a sandbox, Sandboxie discards that selection if it identifies the resulting process as an immersive/AppContainer application. The global setting below enables these force rules for such processes:
-
-```ini
-[GlobalSettings]
-AllowForceImmersive=y
-```
-
-`AllowForceImmersive` defaults to `n`, is not a per-sandbox setting, and has no dedicated SandMan control. Enabling it does not guarantee compatibility with every AppContainer, UWP, or other immersive application. See [Force Folder](ForceFolder.md#immersive-applications) for the resulting launch behavior and limitations.
+By default, Sandboxie discards a normal force-rule selection for an immersive application. [Allow Force Immersive](AllowForceImmersive.md) changes this behavior globally. Other launch policies still apply.
 
 ## Rule order
 
@@ -41,7 +34,7 @@ Sandboxie Control Classic provides the related [Sandbox Settings > Program Start
 
 ## Version history
 
-`AllowForceImmersive` was added in Sandboxie Plus 1.16.0 / Classic 5.71.0. _ForceProcess_ predates the current version metadata and has no introduction version recorded there.
+_ForceProcess_ predates the current version metadata and has no introduction version recorded there.
 
 ## Related pages
 

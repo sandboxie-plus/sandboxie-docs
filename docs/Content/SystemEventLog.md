@@ -8,6 +8,8 @@ For more information about the System Event Log, see [Event Viewer in Wikipedia]
 
 If any Sandboxie messages are issued due to an error which prevents successful initialization, [Sandboxie Control](SandboxieControl.md) will display a flashing exclamation mark icon. Right-click the flashing icon and select _Show Errors_ to view any related messages.
 
-_Messages From Sandboxie_ are not stored in the _Windows Event Log_, a workaround is available to [store the logs in a flat file](MessagesFromSandboxie.md#log-messages-to-a-file).
+[Log Message Events](LogMessageEvents.md) can forward eligible popup messages to this log. The service skips [SBIE1399](SBIE1399.md), [SBIE2198](SBIE2198.md) and [SBIE2199](SBIE2199.md) before both event logging and [file logging](MessagesFromSandboxie.md#log-messages-to-a-file).
+
+For a service startup failure reported directly to Windows, see [SBIE9234](SBIE9234.md).
 
 See also: [SBIE Messages](SBIEMessages.md).

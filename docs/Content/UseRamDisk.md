@@ -61,6 +61,8 @@ The control is normally enabled for an empty box when ImDisk is ready. The servi
 
 ## Memory and failure considerations
 
+If the RAM disk cannot be mounted, check for a [missing ImDisk driver](SBIE2232.md), a [driver communication error](SBIE2233.md) or a [mount timeout](SBIE2240.md).
+
 RAM-disk capacity is the virtual backing capacity. Memory for data is committed progressively as the backing is populated, rather than allocating the entire configured capacity as permanently resident physical RAM. Windows manages this committed virtual memory; do not assume that paging, page-file use, or host-storage I/O is excluded.
 
 If required RAM backing cannot be acquired during sandbox initialization, an error is logged and that startup path cannot complete; it does not fall back to the ordinary directory root. Later allocation or resource failures are different: do not rely on clean transactional rollback or a predictable application-visible error. Monitor system memory resources as well as free space on the shared volume.

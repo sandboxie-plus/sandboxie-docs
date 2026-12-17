@@ -15,6 +15,9 @@ For example, the [SBIE1304](SBIE1304.md) message shown above has the detail _osk
 Clicking the _Close_ button closes the window.
 
 ## Log Messages To A File
+
+The service excludes [process start](SBIE1399.md), [migration progress](SBIE2198.md) and [recovery](SBIE2199.md) notifications from this file. These internal records are not ordinary message text.
+
 It's possible to log _Messages From Sandboxie_ to a file with a simple configuration inside the registry:
 ```cmd
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Services\SbieSvc" /t REG_SZ /v LogFile /d "2;C:\Windows\System32\LogFiles\Sandboxie.log" /f

@@ -18,7 +18,7 @@ When a program prefix is used, current setting metadata requires the drive or de
 
 When a matching existing regular file needs to be migrated, Sandboxie opens the host file to obtain its file information, creates the corresponding sandbox file, and sets the content length to zero. The host file remains unchanged. The sandboxed program can then work with the empty sandbox copy and write new content to it.
 
-The rule is selected before [CopyLimitKb](CopyLimitKb.md), so it creates an empty copy regardless of the host file's size. [CopyLimitSilent](CopyLimitSilent.md) does not affect this rule. If [NotifyNoCopy](NotifyNoCopy.md) is enabled, the migration attempt produces message SBIE2113 to report that the contents were discarded.
+The rule is selected before [CopyLimitKb](CopyLimitKb.md), so it creates an empty copy regardless of the host file's size. [CopyLimitSilent](CopyLimitSilent.md) does not affect this rule. If [NotifyNoCopy](NotifyNoCopy.md) is enabled, the migration attempt produces message [SBIE2113](SBIE2113.md) to report that the contents were discarded.
 
 If _CopyEmpty_ is absent or no entry matches, Sandboxie uses another matching migration rule or its normal size-based decision. When rules overlap, [DontCopy](DontCopy.md) takes priority over [CopyAlways](CopyAlways.md), and _CopyAlways_ takes priority over _CopyEmpty_. [CopyNewer](CopyNewer.md) is evaluated separately for an existing sandbox copy; it does not change how the initial empty copy is selected.
 

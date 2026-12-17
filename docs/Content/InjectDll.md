@@ -19,7 +19,7 @@ The applicable SbieDll build selects one setting list, not the Windows architect
 | x86 | `InjectDll` |
 | x86 on x64 Windows | `InjectDll` |
 | Native x64 | `InjectDll64` |
-| Native ARM64 | `InjectDllARM64` |
+| Native ARM64 | [`InjectDllARM64`](InjectDllARM64.md) |
 | x86 emulation on ARM64 | `InjectDll` |
 | x64 on ARM64 using Sandboxie's ARM64EC-specific build | `InjectDll64` |
 

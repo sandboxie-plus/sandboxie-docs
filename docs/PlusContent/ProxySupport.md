@@ -16,44 +16,15 @@ The rule list contains fields for the program, proxy address, port, authenticati
 
 ## NetworkUseProxy syntax
 
-The general syntax is:
-
-```ini
-NetworkUseProxy=[process,]Address=<proxy-address>;Port=<port>[;Auth=Yes|No][;Login=<user>][;Password=<password>|;EncryptedPW=<value>][;Bypass=<address-or-range>,...]
-```
-
-For example, this rule applies to every process in the sandbox:
-
-```ini
-NetworkUseProxy=*,Address=192.0.2.10;Port=1080;Auth=No
-```
-
-This rule applies only to `browser.exe` and uses username/password authentication:
-
-```ini
-NetworkUseProxy=browser.exe,Address=proxy.example;Port=1080;Auth=Yes;Login=user;EncryptedPW=<value>
-```
-
-SandMan normally creates and serializes these entries, including the stored password value. Users generally do not need to construct `EncryptedPW` manually.
-
-The proxy address may be an IPv4 address, an IPv6 address, or a hostname. When a hostname identifies the SOCKS server, Sandboxie resolves it locally while initializing the proxy configuration. Using a hostname for the proxy server does not hide that DNS lookup.
+[`NetworkUseProxy`](../Content/NetworkUseProxy.md) defines a SOCKS5 server, optional authentication and destination exceptions. It requires an active certificate with advanced network support. Use the setting reference for complete syntax and examples.
 
 ## Application matching
 
-A rule may apply to all processes in a sandbox by using `*`, or to a specific executable. An exact executable match takes priority over a global rule. For the same address family and specificity, the first applicable valid rule is used.
-
-Repeated rules do not provide failover, round-robin selection, or load balancing. Use separate executable-specific rules when different applications in the same sandbox need different proxies.
+Sandboxie selects a proxy per program and address family. Program-specific choices outrank box-wide defaults; repeated entries are not a failover list.
 
 ## IPv4 and IPv6
 
-Proxy selection is address-family aware:
-
-- An IPv4 destination requires an applicable IPv4 proxy endpoint.
-- An IPv6 destination requires an applicable IPv6 proxy endpoint.
-
-An IPv4 proxy endpoint is not automatically used for IPv6 destinations, or vice versa. If a valid proxy configuration exists but no proxy endpoint is available for the destination's address family, Sandboxie fails the connection instead of connecting directly to the original destination.
-
-A proxy hostname that resolves to both IPv4 and IPv6 addresses can provide an endpoint for each family.
+Sandboxie needs a matching proxy endpoint for each destination family. A dual-stack hostname can supply both. A missing family does not trigger a direct retry when a valid rule was selected.
 
 ## Authentication and credentials
 
@@ -63,21 +34,11 @@ Proxy credentials stored in Sandboxie configuration should be treated as configu
 
 ## Bypass addresses
 
-The optional `Bypass` field accepts destination IP addresses and IP ranges separated by commas:
-
-```ini
-NetworkUseProxy=*,Address=192.0.2.10;Port=1080;Auth=No;Bypass=127.0.0.1,192.168.0.0-192.168.255.255
-```
-
-Destinations matching a bypass entry are connected without using the SOCKS proxy. Localhost destinations are also not redirected through the proxy. This intentional direct-routing behavior matters when proxy-only connectivity is expected.
-
-Bypass handling does not override independent Sandboxie network-blocking rules. A separately blocked destination remains subject to that policy.
+Localhost and destinations listed in `Bypass` connect directly, subject to separate network policy. See [`NetworkUseProxy`](../Content/NetworkUseProxy.md) for address and range examples.
 
 ## Failure behavior
 
-After Sandboxie selects a valid proxy rule, failure to connect to the proxy, authentication or SOCKS negotiation failure, destination rejection, or absence of a proxy endpoint for the required address family does not cause it to retry the original destination directly. The application receives a connection failure; the exact Winsock error can vary by failure path.
-
-However, an entirely invalid proxy configuration may result in proxying not being enabled, allowing connections to continue normally. Proxy configuration alone must therefore not be treated as an unconditional fail-closed privacy mechanism. If direct connections must be prevented, apply separate network-layer restrictions in addition to the proxy rules.
+After proxy selection, a failed connection, authentication or negotiation is reported to the application rather than retried directly. In contrast, if no valid rule matches, proxying may never start. Apply independent network restrictions when direct traffic must be prevented.
 
 ## Security and privacy limitations
 
@@ -91,15 +52,11 @@ For stronger control over direct traffic, combine proxy configuration with appro
 
 ### NetworkProxyResolveHostnames
 
-`NetworkProxyResolveHostnames` exists in the current setting metadata, but the standard build does not currently enable its implementation and SandMan does not expose the control. It should not be relied on for remote DNS resolution or preventing DNS leaks.
+[`NetworkProxyResolveHostnames`](../Content/NetworkProxyResolveHostnames.md) is inactive in standard builds. Do not rely on it for remote DNS.
 
 ### UseProxyThreads
 
-`UseProxyThreads=y` is an experimental compatibility mode that is disabled by default. It creates a local TCP relay for each proxied connection inside the sandboxed process: the application connects to the local relay, and a worker thread connects to the SOCKS proxy and relays the data.
-
-This setting is intended for rare compatibility cases, not performance, privacy, or stronger network enforcement. The current runtime reads it only for Developer or Eternal certificates, and SandMan exposes its checkbox only under the same condition. Setting it manually does not enable the mode for ordinary certificates.
-
-The relay uses a separate worker connection and should not be treated as providing the same source-address binding guarantees as the normal proxy path.
+[`UseProxyThreads`](../Content/UseProxyThreads.md) is an experimental local relay for rare compatibility cases. It requires a Developer or Eternal certificate and may change source-address binding behavior.
 
 ## Interaction with binding and network policy
 

@@ -57,7 +57,7 @@ See [Enable Object Filtering](EnableObjectFiltering.md) for the global default, 
 
 ## Host-to-sandbox protection
 
-The callback has a separate path for an unsandboxed host process requesting a handle to a sandboxed process or thread. This path supports [Confidential Box](ConfidentialBox.md) and settings including `DenyHostAccess` and `ProtectAdminOnly`.
+The callback has a separate path for an unsandboxed host process requesting a handle to a sandboxed process or thread. This path supports [Confidential Box](ConfidentialBox.md) and settings including [`DenyHostAccess`](DenyHostAccess.md) and `ProtectAdminOnly`.
 
 Host-to-sandbox protection is evaluated separately and before the outbound `DisableObjectFilter` exception. Enabling `DisableObjectFilter` in the target sandbox therefore does not by itself allow host processes unrestricted access to that sandbox's processes while the global callback layer remains active.
 

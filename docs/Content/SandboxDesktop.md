@@ -129,7 +129,7 @@ The clipboard is associated with a Window Station, but Sandboxie also implements
 
 The settings on this page are implemented primarily through SbieDll USER32, ADVAPI, and NTMARTA hooks, SbieSvc/GuiServer behavior, and driver token adjustments. Separate Win32k hook and filter mechanisms are outside this page.
 
-`NoSandboxieDesktop` is a separate, broader debugging and compatibility option that can bypass Sandboxie's normal desktop proxy and bootstrap.
+[NoSandboxieDesktop](NoSandboxieDesktop.md) is a separate, broader debugging and compatibility option that can bypass Sandboxie's normal desktop proxy and bootstrap. The Insider-only [UseSandboxDesktop](UseSandboxDesktop.md) control is not evidence of a separate runtime desktop.
 
 Secure-desktop and UAC behavior use a separate flow. See [Prompt On Secure Desktop](PromptOnSecureDesktop.md) and [Use Sandboxie UAC](UseSandboxieUAC.md).
 

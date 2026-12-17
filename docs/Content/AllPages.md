@@ -42,6 +42,8 @@
 
 [Allow Cover Taskbar](AllowCoverTaskbar.md)
 
+[Allow Force Immersive](AllowForceImmersive.md)
+
 [Allow Force System](AllowForceSystem.md)
 
 [Allow Network Access](AllowNetworkAccess.md)
@@ -50,9 +52,13 @@
 
 [Allow Spooler Print To File](AllowSpoolerPrintToFile.md)
 
+[Always Close For Boxed](AlwaysCloseForBoxed.md)
+
 [Always Show Reminder](AlwaysShowReminder.md)
 
-[Always Use Win32k Hooks](AlwaysUseWin32kHooks.md)
+~~[Always Use Win32k Hooks](AlwaysUseWin32kHooks.md)~~ (removed in 1.0.11 / 5.55.11)
+
+[Anonymous Logon](AnonymousLogon.md)
 
 [API Skip Trace](ApiSkipTrace.md)
 
@@ -132,15 +138,25 @@
 
 [Border Exclude Taskbar](BorderExcludeTaskbar.md)
 
+[Border Inside Maximized](BorderInsideMaximized.md)
+
 [Border Label Font](BorderLabelFont.md)
 
 [Border Label Position](BorderLabelPosition.md)
 
 [Box Alias](BoxAlias.md)
 
+[Box Alias Disabled](BoxAliasDisabled.md)
+
+[Box Alias Display Mode](BoxAliasDisplayMode.md)
+
+[Box Display Order](BoxDisplayOrder.md)
+
 [Box Encryption](../PlusContent/BoxEncryption.md)
 
 [Box Grouping](BoxGrouping.md)
+
+[Box Icon](BoxIcon.md)
 
 [Box Name Title](BoxNameTitle.md)
 
@@ -200,6 +216,8 @@
 
 [Copy Block Deny Write](CopyBlockDenyWrite.md)
 
+[Copy Device Groups](CopyDeviceGroups.md)
+
 [Copy Empty](CopyEmpty.md)
 
 [Copy Limit Kb](CopyLimitKb.md)
@@ -220,6 +238,8 @@
 
 [Custom Chromium Flags](CustomChromiumFlags.md)
 
+[Custom Color](CustomColor.md)
+
 [Custom Locale/LangID](CustomLCID.md)
 
 [Custom Process Command Line](CustomProcessCommandLine.md)
@@ -227,6 +247,8 @@
 ### D
 
 [Debug Trace](DebugTrace.md)
+
+[Default Box](DefaultBox.md)
 
 [Default Folder](DefaultFolder.md)
 
@@ -240,6 +262,8 @@
 
 [Delete V2](Delete-V2.md)
 
+[Deny Host Access](DenyHostAccess.md)
+
 [Deprecated Token Hacks](DeprecatedTokenHacks.md)
 
 [Deprecated/Obsolete/Removed Sandboxie Ini Settings](DeprecatedSandboxieIniSettings.md)
@@ -251,6 +275,8 @@
 [Disable Boxed WinSxS](DisableBoxedWinSxS.md)
 
 [Disable CHPE](DisableCHPE.md)
+
+[Disable COM Proxy](DisableComProxy.md)
 
 [Disable Custom Title Optimization](DisableCustomTitleOpt.md)
 
@@ -286,6 +312,10 @@
 
 [Don't Copy](DontCopy.md)
 
+[Dont Open For Boxed](DontOpenForBoxed.md)
+
+[Double Click Action](DblClickAction.md)
+
 [Drop Admin Rights](DropAdminRights.md)
 
 [Drop App Container Token](DropAppContainerToken.md)
@@ -293,6 +323,8 @@
 [Drop Child Process Token](DropChildProcessToken.md)
 
 [Drop ConHost Integrity](DropConHostIntegrity.md)
+
+[Dynamic Image Detection](DynamicImageDetection.md)
 
 ### E
 
@@ -464,11 +496,17 @@
 
 [Inject Dll 64](InjectDll64.md)
 
+[Inject DLL ARM64](InjectDllARM64.md)
+
 [Internet Explorer Tips](InternetExplorerTips.md)
 
 [Ipc Root Path](IpcRootPath.md)
 
 [IPC Trace](IpcTrace.md)
+
+~~[Is Block Capture](IsBlockCapture.md)~~ (renamed to BlockScreenCapture)
+
+~~[Is Protect Screen](IsProtectScreen.md)~~ (renamed to CoverBoxedWindows)
 
 [Is Shadow](IsShadow.md)
 
@@ -483,6 +521,8 @@
 ### K
 
 [Keep Broad Groups In AppContainer Token](KeepBroadGroupsInAppContainerToken.md)
+
+[Keep Logon Session](KeepLogonSession.md)
 
 [Keep Token Integrity](KeepTokenIntegrity.md)
 
@@ -571,6 +611,8 @@
 [No Security Isolation](NoSecurityIsolation.md)
 
 [No System Call Hooks](NoSysCallHooks.md)
+
+[Note](Note.md)
 
 [No UAC Proxy](NoUACProxy.md)
 
@@ -661,6 +703,8 @@
 ### P
 
 [Paper Analogy](PaperAnalogy.md)
+
+[Pin To Tray](PinToTray.md)
 
 [Pipe Trace](PipeTrace.md)
 
@@ -784,6 +828,8 @@
 
 [Sandbox Hierarchy](SandboxHierarchy.md)
 
+[Sandboxie All Group](SandboxieAllGroup.md)
+
 [Sandbox Menu](SandboxMenu.md)
 
 [Sandbox Roots and Volume Layout](SandboxRootsVolumeLayout.md)
@@ -875,6 +921,12 @@
 
 [SBIE1204](SBIE1204.md)
 
+[SBIE1205](SBIE1205.md)
+
+[SBIE1206](SBIE1206.md)
+
+[SBIE1207](SBIE1207.md)
+
 [SBIE1211](SBIE1211.md)
 
 [SBIE1212](SBIE1212.md)
@@ -893,6 +945,8 @@
 
 [SBIE1224](SBIE1224.md)
 
+[SBIE1231](SBIE1231.md)
+
 [SBIE1241](SBIE1241.md)
 
 ~~[SBIE1242](SBIE1242.md)~~ (obsolete since Sandboxie 0.9.0 / 5.51.0)
@@ -902,6 +956,8 @@
 ~~[SBIE1303](SBIE1303.md)~~ (obsolete since Sandboxie 5.31.4)
 
 ~~[SBIE1304](SBIE1304.md)~~ (obsolete)
+
+[SBIE1305](SBIE1305.md)
 
 [SBIE1306](SBIE1306.md)
 
@@ -920,6 +976,20 @@
 [SBIE1313](SBIE1313.md)
 
 [SBIE1314](SBIE1314.md)
+
+[SBIE1316](SBIE1316.md)
+
+[SBIE1317](SBIE1317.md)
+
+[SBIE1318](SBIE1318.md)
+
+[SBIE1319](SBIE1319.md)
+
+[SBIE1320](SBIE1320.md)
+
+[SBIE1321](SBIE1321.md)
+
+[SBIE1399](SBIE1399.md)
 
 [SBIE1401](SBIE1401.md)
 
@@ -943,6 +1013,16 @@
 
 [SBIE1412](SBIE1412.md)
 
+[SBIE1413](SBIE1413.md)
+
+[SBIE1414](SBIE1414.md)
+
+[SBIE1415](SBIE1415.md)
+
+[SBIE1416](SBIE1416.md)
+
+[SBIE2101](SBIE2101.md)
+
 [SBIE2102](SBIE2102.md)
 
 [SBIE2103](SBIE2103.md)
@@ -953,11 +1033,37 @@
 
 [SBIE2111](SBIE2111.md)
 
+[SBIE2112](SBIE2112.md)
+
+[SBIE2113](SBIE2113.md)
+
+[SBIE2114](SBIE2114.md)
+
+[SBIE2115](SBIE2115.md)
+
+[SBIE2180](SBIE2180.md)
+
+[SBIE2181](SBIE2181.md)
+
+[SBIE2189](SBIE2189.md)
+
 [SBIE2191](SBIE2191.md)
 
 [SBIE2192](SBIE2192.md)
 
 ~~[SBIE2193](SBIE2193.md)~~ (obsolete since Sandboxie 1.0.14 / 5.55.14)
+
+[SBIE2194](SBIE2194.md)
+
+[SBIE2195](SBIE2195.md)
+
+[SBIE2196](SBIE2196.md)
+
+[SBIE2198](SBIE2198.md)
+
+[SBIE2199](SBIE2199.md)
+
+[SBIE2201](SBIE2201.md)
 
 [SBIE2202](SBIE2202.md)
 
@@ -999,7 +1105,49 @@
 
 [SBIE2223](SBIE2223.md)
 
+[SBIE2224](SBIE2224.md)
+
 [SBIE2225](SBIE2225.md)
+
+[SBIE2226](SBIE2226.md)
+
+[SBIE2227](SBIE2227.md)
+
+[SBIE2230](SBIE2230.md)
+
+[SBIE2231](SBIE2231.md)
+
+[SBIE2232](SBIE2232.md)
+
+[SBIE2233](SBIE2233.md)
+
+[SBIE2234](SBIE2234.md)
+
+[SBIE2235](SBIE2235.md)
+
+[SBIE2236](SBIE2236.md)
+
+[SBIE2237](SBIE2237.md)
+
+[SBIE2238](SBIE2238.md)
+
+[SBIE2239](SBIE2239.md)
+
+[SBIE2240](SBIE2240.md)
+
+[SBIE2241](SBIE2241.md)
+
+[SBIE2242](SBIE2242.md)
+
+[SBIE2243](SBIE2243.md)
+
+[SBIE2244](SBIE2244.md)
+
+[SBIE2246](SBIE2246.md)
+
+[SBIE2301](SBIE2301.md)
+
+[SBIE2302](SBIE2302.md)
 
 [SBIE2303](SBIE2303.md)
 
@@ -1039,6 +1187,8 @@
 
 [SBIE2323](SBIE2323.md)
 
+[SBIE2325](SBIE2325.md)
+
 [SBIE2326](SBIE2326.md)
 
 [SBIE2327](SBIE2327.md)
@@ -1047,11 +1197,23 @@
 
 [SBIE2329](SBIE2329.md)
 
+[SBIE2330](SBIE2330.md)
+
 [SBIE2331](SBIE2331.md)
 
 [SBIE2332](SBIE2332.md)
 
 [SBIE2334](SBIE2334.md)
+
+[SBIE2335](SBIE2335.md)
+
+[SBIE2336](SBIE2336.md)
+
+[SBIE2337](SBIE2337.md)
+
+[SBIE2338](SBIE2338.md)
+
+[SBIE2360](SBIE2360.md)
 
 [SBIE3207](SBIE3207.md)
 
@@ -1089,6 +1251,8 @@
 
 [SBIE9208](SBIE9208.md)
 
+[SBIE9234](SBIE9234.md)
+
 [SBIE9251](SBIE9251.md)
 
 [SBIE9252](SBIE9252.md)
@@ -1123,6 +1287,8 @@
 
 [Special Image](SpecialImage.md)
 
+~~[Start Command](StartCommand.md)~~ (superseded by StartProgram)
+
 [Start Command Line](StartCommandLine.md)
 
 [Start Program](StartProgram.md)
@@ -1132,6 +1298,8 @@
 [Start Service](StartService.md)
 
 [Start System Box](StartSystemBox.md)
+
+[Strict Bind IP](StrictBindIP.md)
 
 [Strip System Privileges](StripSystemPrivileges.md)
 
@@ -1154,6 +1322,8 @@
 [Taskbar Unique](TaskbarUnique.md)
 
 [Technical Aspects](TechnicalAspects.md)
+
+[Template](Template.md)
 
 [Template Architecture](TemplateArchitecture.md)
 
@@ -1233,11 +1403,15 @@
 
 [Use Chrome Secure Preferences Hack](UseChromeSecurePreferencesHack.md)
 
+[Use Create Token](UseCreateToken.md)
+
 [Use Drag Drop Hack](UseDragDropHack.md)
 
 [Use Driver Obj Lookup](UseDriverObjLookup.md)
 
 [Use Electron Detection](UseElectronDetection.md)
+
+~~[Use Electron Workaround](UseElectronWorkaround.md)~~ (removed in 1.17.4 / 5.72.4)
 
 [Use Fake Shell Dispatch](UseFakeShellDispatch.md)
 
@@ -1263,6 +1437,8 @@
 
 [Use Rule Specificity](UseRuleSpecificity.md)
 
+[Use Sandbox Desktop](UseSandboxDesktop.md)
+
 [Use Sandboxie UAC](UseSandboxieUAC.md)
 
 [Use Sbie Desk Hack](UseSbieDeskHack.md)
@@ -1272,6 +1448,8 @@
 [Use Security Mode](UseSecurityMode.md)
 
 [Use Shell Notify Icon Proxy](UseShellNotifyIconProxy.md)
+
+~~[Use Vivaldi Workaround](UseVivaldiWorkaround.md)~~ (removed in 1.4.2 / 5.59.2)
 
 [Use Volume Guid When No Letter](UseVolumeGuidWhenNoLetter.md)
 

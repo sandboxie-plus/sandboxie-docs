@@ -65,7 +65,7 @@ SpecialImage=none,example.exe
 
 ## Dynamic detection
 
-`DynamicImageDetection` is enabled by default and is separate from the early _UseElectronDetection_ heuristic. If a process remains unclassified, Sandboxie's loader can later assign a classification when characteristic modules are loaded. This can also happen after an initial _SpecialImage=none_ match.
+[`DynamicImageDetection`](DynamicImageDetection.md) is enabled by default and is separate from the early _UseElectronDetection_ heuristic. If a process remains unclassified, Sandboxie's loader can later assign a classification when characteristic modules are loaded. This can also happen after an initial _SpecialImage=none_ match.
 
 ## Applying changes
 

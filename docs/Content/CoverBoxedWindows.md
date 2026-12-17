@@ -50,4 +50,4 @@ The project metadata classifies this setting as experimental.
 
 ## Version history
 
-The feature was introduced as `IsProtectScreen` in Sandboxie Plus 1.13.2 / Classic 5.68.2 and received fixes in 1.13.3 / 5.68.3. It was renamed to `CoverBoxedWindows` in 1.13.6 / 5.68.6.
+The feature was introduced as [`IsProtectScreen`](IsProtectScreen.md) in Sandboxie Plus 1.13.2 / Classic 5.68.2 and received fixes in 1.13.3 / 5.68.3. It was renamed to `CoverBoxedWindows` in 1.13.6 / 5.68.6.

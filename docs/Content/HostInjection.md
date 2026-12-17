@@ -25,18 +25,7 @@ Sandboxie associates the process with an effective configuration so it can selec
 
 ## `HostInjectProcess`
 
-The setting accepts an executable-name pattern and an optional Windows service name:
-
-```ini
-HostInjectProcess=program.exe
-HostInjectProcess=program.exe|ServiceName
-```
-
-The executable portion is matched case-insensitively against the base image name, not a full path. Sandboxie's normal pattern wildcards can be used, and multiple entries can be configured.
-
-The optional value after `|` is the service name used for service lifecycle and restart handling. It is not an alternative process selector and does not participate in the driver's executable match. A service name without an executable pattern is therefore not useful configuration.
-
-Host-injection settings can enter a box's effective configuration through normal configuration and template inheritance. If multiple enabled boxes provide a matching rule, the process is associated with one matching configuration; Sandboxie does not merge host-DLL lists from several boxes. Avoid competing matches in multiple boxes. `GlobalSettings` may participate through normal configuration fallback, but it does not itself become the process's sandbox.
+[HostInjectProcess](HostInjectProcess.md) matches a host executable by name. An optional service suffix identifies a service for lifecycle handling, not another process match. Avoid competing box rules.
 
 ## Host injection flow
 
@@ -73,9 +62,9 @@ Use the setting that matches the target process architecture:
 
 | Target process architecture | Setting |
 | --- | --- |
-| x86 | `HostInjectDll` |
-| x64 | `HostInjectDll64` |
-| Native ARM64 | `HostInjectDllARM64` |
+| x86 | [HostInjectDll](HostInjectDll.md) |
+| x64 | [HostInjectDll64](HostInjectDll64.md) |
+| Native ARM64 | [HostInjectDllARM64](HostInjectDllARM64.md) |
 
 The target process and corresponding SbieDll architecture select the list; the operating system architecture alone does not. Entries are repeatable, are loaded in configuration order, and are not generically deduplicated. This mapping should not be read as a guarantee of full ARM64EC or CHPE compatibility.
 
@@ -83,13 +72,7 @@ After loading a configured DLL, Sandboxie checks for an optional `InjectDllMain`
 
 ## DLL path requirements
 
-Current host-injection entries use a leading backslash to resolve the DLL relative to the Sandboxie installation directory:
-
-```ini
-HostInjectDll=\SboxHostDll.dll
-```
-
-The same form applies to the other architecture-specific settings. The current host loader rejects arbitrary absolute paths, entries containing `..`, and entries that do not identify a `.dll`. Ordinary relative paths should not be used as public `HostInjectDll*` syntax.
+All three host lists require installation-relative DLL names with a leading backslash. Do not use arbitrary absolute paths or `..` components.
 
 ## Relationship to `InjectDll`
 
@@ -144,7 +127,7 @@ Host injection does not grant `SYSTEM`, elevate the target by itself, bypass Win
 
 ## Failure behavior
 
-Failure of the service-side process injection can produce a Sandboxie injection error such as `SBIE2335`. Invalid host-DLL entries may be skipped, and a missing DLL or one built for the wrong architecture may fail to load. There is no single guaranteed recovery outcome for every target and injection stage: the target may continue or fail according to where the error occurs.
+Failure of the service-side process injection can produce a Sandboxie injection error such as [`SBIE2335`](SBIE2335.md). Invalid host-DLL entries may be skipped, and a missing DLL or one built for the wrong architecture may fail to load. There is no single guaranteed recovery outcome for every target and injection stage: the target may continue or fail according to where the error occurs.
 
 For the Office token hook, failure to find a suitable host-side replacement retains the original `OpenProcessToken` result.
 

@@ -47,26 +47,7 @@ Sandboxie periodically refreshes the state and addresses of a selected named ada
 
 ## StrictBindIP
 
-*StrictBindIP* was added in Sandboxie Plus 1.16.7 and is enabled by default. It is relevant only when *BindAdapter* or *BindAdapterIP* has initialized the binding subsystem.
-
-```ini
-StrictBindIP=[process,]y|n
-```
-
-Examples:
-
-```ini
-StrictBindIP=y
-StrictBindIP=browser.exe,n
-```
-
-With the default `y` value, supported intercepted Winsock operations normally fail when the selected binding is unavailable or when the operation uses an address family for which no binding is configured. A common observable error is `WSAEADDRNOTAVAIL`, although applications should not rely on one error value for every socket path.
-
-With `StrictBindIP=n`, a normal intercepted path that cannot use the configured address may continue unbound, allowing Windows to choose another local address and route. This may send traffic through a different interface, so the compatibility fallback should be enabled only when that behavior is acceptable.
-
-Connection and datagram paths such as `connect`, `WSAConnect`, `ConnectEx`, `sendto`, `WSASendTo`, `recvfrom`, and `WSARecvFrom` are among the operations handled by the binding code. Explicit application calls to `bind` and other socket paths are not all handled identically. Treat *StrictBindIP* as compatibility behavior within the user-mode interception layer, not as an absolute network policy.
-
-Sandboxie Plus does not currently provide a dedicated *StrictBindIP* checkbox. Configure it in `Sandboxie.ini` when a non-default value is required.
+[Strict Bind IP](StrictBindIP.md) is enabled by default once adapter binding is active. If the requested address or address family is unavailable, supported operations normally fail rather than continue unbound. Disabling it can let Windows choose another route. This user-mode check is not an absolute network policy.
 
 ## Security and privacy limitations
 

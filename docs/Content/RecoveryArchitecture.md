@@ -18,6 +18,8 @@ Repeatable [`RecoverFolder`](RecoverFolder.md) entries identify locations or pat
 
 ## Automatic and Immediate Recovery
 
+[SBIE2199](SBIE2199.md) tells the manager about a recovery candidate. It does not confirm that the file was recovered.
+
 [`AutoRecover=y`](AutoRecover.md) initializes process-side detection using the effective `RecoverFolder` and [`AutoRecoverIgnore`](AutoRecoverIgnore.md) entries. A candidate must match a recoverable location and not match an ignore entry. Sandboxie reports an eligible, non-empty sandboxed file after the relevant file activity; this is not a promise of a prompt at the exact instant of creation. Detection does not itself move the file.
 
 SandMan receives the recovery event and can open a dialog or present a notification. Its notification preference and temporary suppression can affect what the user sees. Automatic detection applies `AutoRecoverIgnore` regardless of the Quick Recovery ignore option.

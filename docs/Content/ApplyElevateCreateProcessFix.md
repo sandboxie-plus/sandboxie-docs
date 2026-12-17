@@ -48,7 +48,7 @@ Sandboxie evaluates the effective rule when an applicable `CreateProcess` failur
 
 The setting was introduced in Sandboxie Plus 0.8.0 / Classic 5.50.0 when the previously automatic compatibility behavior became opt-in. A dedicated SandMan checkbox was added in Sandboxie Plus 1.4.2 / Classic 5.59.2.
 
-The 1.4.2 / 5.59.2 changelog also announced message `SBIE2226` for processes that need this setting. The current implementation retains the message text but does not actively emit it, so users should not rely on receiving that notification.
+The 1.4.2 / 5.59.2 changelog also announced message [`SBIE2226`](SBIE2226.md) for processes that need this setting. The current implementation retains the message text but does not actively emit it, so users should not rely on receiving that notification.
 
 ## Related pages
 

@@ -1,18 +1,23 @@
 # Sandboxie Logon
 
-Sandboxie normally substitutes the identity represented by a sandboxed process's access token as part of its [token isolation](IsolationMechanism.md). The default path uses the Windows Anonymous Logon identity. The optional *SandboxieLogon* setting uses a virtual SID associated with the sandbox instead.
+Sandboxie normally substitutes the identity represented by a sandboxed process's access token as part of its [token isolation](IsolationMechanism.md). The default path uses the Windows Anonymous Logon identity. The optional *SandboxieLogon* setting uses a virtual SID associated with the sandbox instead. The original option dates to 0.2.2 / 5.41.2.
 
 This behavior is part of access-token isolation, not Windows user-account management. It does not create a local or domain account, sign a user in to Windows, create a separate interactive login, or give the sandbox its own user profile or password.
 
-## SandboxieLogon
+## Syntax
 
 ```ini
+SandboxieLogon=(y|n)
+```
+
+## Usage
+
+```ini
+[DefaultBox]
 SandboxieLogon=y
 ```
 
-```ini
-SandboxieLogon=n
-```
+## SandboxieLogon
 
 *SandboxieLogon* is a box-wide Boolean setting and defaults to `n`. It does not support executable-qualified matching at runtime. Like other box settings, it can be inherited through normal Sandboxie configuration and templates.
 
@@ -22,44 +27,11 @@ The virtual SID can give a sandbox a distinguishable identity for Windows access
 
 ## AnonymousLogon
 
-```ini
-AnonymousLogon=y
-```
-
-```ini
-AnonymousLogon=n
-```
-
-*AnonymousLogon* is a box-wide Boolean setting and defaults to `y`. There is no dedicated SandMan control for it, so it is an advanced manual configuration setting. It does not support executable-qualified matching at runtime.
-
-When the anonymous identity path is active and no sandbox-specific SID is used, Sandboxie substitutes the Windows **ANONYMOUS LOGON** SID (`S-1-5-7`) as the token user. On relevant current Windows paths, Sandboxie may also use the anonymous authentication LUID as part of token construction.
-
-The normal configuration is:
-
-```ini
-SandboxieLogon=n
-AnonymousLogon=y
-```
-
-Enabling *SandboxieLogon* causes the box-specific Sandboxie SID to be used in place of the normal anonymous user identity. These are therefore alternative roles in the normal token-construction path, rather than two independent user-identity substitutions applied one after the other.
-
-*AnonymousLogon* changes the identity represented in the sandbox token. It does not by itself guarantee anonymous network authentication. SSPI, stored or explicitly supplied credentials, SMB, browsers, Windows Credential Manager, and other application or Windows authentication mechanisms can have behavior beyond this token-user substitution.
+[AnonymousLogon](AnonymousLogon.md) uses the Windows anonymous SID for the sandbox token user when no sandbox-specific SID is supplied.
 
 ## KeepLogonSession
 
-```ini
-KeepLogonSession=y
-```
-
-```ini
-KeepLogonSession=n
-```
-
-*KeepLogonSession* is a box-wide Boolean setting, defaults to `n`, and has no dedicated SandMan control. It does not support executable-qualified matching at runtime.
-
-Despite its name, this setting does not preserve every property of the original Windows logon session. Sandboxie normally restricts token groups during token construction. With *KeepLogonSession* enabled, Sandboxie preserves the token group marked with `SE_GROUP_LOGON_ID` instead of applying the normal disabling or deny-only treatment to that logon SID group.
-
-The implementation has not been shown to preserve or restore the token's `AuthenticationId`, `TokenOrigin`, `TokenSessionId`, LSA credentials, DPAPI state, SSPI context, or network credentials.
+[KeepLogonSession](KeepLogonSession.md) preserves the logon SID group, not the entire Windows logon session.
 
 ## Token user and logon SID
 
@@ -100,7 +72,7 @@ Essential token-construction or assignment failures cause process startup to fai
 
 ## Version history
 
-- The original *SandboxieLogon* mechanism dates to the Sandboxie Plus 0.2.2 / Classic 5.41.2 era.
+- The original *SandboxieLogon* mechanism used a Windows account rather than the modern per-box SID.
 - Sandboxie Plus 1.2.0 / Classic 5.57 introduced the modern per-box SID behavior and temporarily enabled it by default.
 - Sandboxie Plus 1.2.7 / Classic 5.57.7 changed the default back to disabled.
 - Sandboxie Plus 1.4.0 / Classic 5.59 added the SandMan interface.

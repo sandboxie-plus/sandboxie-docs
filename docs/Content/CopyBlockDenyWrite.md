@@ -18,7 +18,7 @@ The **do not copy** decision can come from a matching [DontCopy](DontCopy.md) ru
 
 Matching [CopyAlways](CopyAlways.md) and [CopyEmpty](CopyEmpty.md) rules select copy modes instead, so _CopyBlockDenyWrite_ does not act on those outcomes. When [CopyNewer](CopyNewer.md) initiates a refresh, this setting can affect the refresh migration's result. A failed refresh does not necessarily deny the subsequent open of the already-existing sandbox copy.
 
-[CopyLimitSilent](CopyLimitSilent.md) only controls message SBIE2102 for a size-based refusal; it does not change the migration decision. For an explicit _DontCopy_ rule, enabling [NotifyNoCopy](NotifyNoCopy.md) produces SBIE2114 when this setting is `y`, or SBIE2115 when it is `n`. These messages describe the selected mode, not the final result of opening an existing copy after a refresh attempt.
+[CopyLimitSilent](CopyLimitSilent.md) only controls message SBIE2102 for a size-based refusal; it does not change the migration decision. For an explicit _DontCopy_ rule, enabling [NotifyNoCopy](NotifyNoCopy.md) produces [SBIE2114](SBIE2114.md) when this setting is `y`, or [SBIE2115](SBIE2115.md) when it is `n`. These messages describe the selected mode, not the final result of opening an existing copy after a refresh attempt.
 
 In SandMan, open Sandbox Options > General Options > File Migration. The checkbox is phrased in the opposite direction: **When a file cannot be migrated, open it in read-only mode instead**. Clearing that checkbox enables `CopyBlockDenyWrite=y`.
 

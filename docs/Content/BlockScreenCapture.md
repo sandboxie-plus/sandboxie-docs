@@ -56,4 +56,4 @@ These controls are independent and operate in different directions.
 
 ## Version history
 
-The feature was introduced as `IsBlockCapture` in Sandboxie Plus 1.13.4 / Classic 5.68.4. It was renamed to `BlockScreenCapture` in 1.13.6 / 5.68.6, which also included Windows 7 and KeePass compatibility fixes.
+The feature was introduced as [`IsBlockCapture`](IsBlockCapture.md) in Sandboxie Plus 1.13.4 / Classic 5.68.4. It was renamed to `BlockScreenCapture` in 1.13.6 / 5.68.6, which also included Windows 7 and KeePass compatibility fixes.

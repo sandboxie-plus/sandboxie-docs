@@ -41,7 +41,7 @@ Read [How To Use Win Dbg](HowToUseWinDbg.md) to identify problems with Sandboxie
 
 ## Configuration architecture
 
-- [Template Architecture](TemplateArchitecture.md)
+- [Template Architecture](TemplateArchitecture.md), including [Template](Template.md) and [Template Reject](TemplateReject.md)
 - [All Pages](AllPages.md), including individual configuration settings
 
 ## Messages and internals

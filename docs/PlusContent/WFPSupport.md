@@ -4,16 +4,7 @@ Sandboxie can enforce network policy through Windows Filtering Platform (WFP) ca
 
 ## Enabling WFP
 
-Enable the global WFP component in [Sandboxie.ini](../Content/SandboxieIni.md):
-
-```ini
-[GlobalSettings]
-NetworkEnableWFP=y
-```
-
-The default is `n`. Sandboxie's WFP callouts are registered globally, rather than once per box. The driver maps traffic back to tracked sandboxed processes and applies the appropriate sandbox policy where applicable.
-
-Current builds can load or unload the WFP component during configuration reconfiguration, so a Windows reboot or driver reload is not required solely to toggle `NetworkEnableWFP`. Restart affected sandboxed processes after changing this global mode so their SbieDll network path is initialized consistently for either WFP or user-mode filtering. Do not assume already-running processes automatically switch enforcement paths completely.
+[`NetworkEnableWFP`](../Content/NetworkEnableWFP.md) is a global switch, off by default. Enabling it registers the driver's callouts; the policy still depends on the sandbox and program.
 
 ## WFP enforcement path
 
@@ -35,25 +26,7 @@ This is a `NetworkAccess` rule contributed by the `BlockPorts` template, not the
 
 ## AllowNetworkAccess
 
-`AllowNetworkAccess` is a separate image-aware Boolean access gate:
-
-```ini
-AllowNetworkAccess=y
-AllowNetworkAccess=n
-AllowNetworkAccess=program.exe,y
-AllowNetworkAccess=program.exe,n
-```
-
-It can also be supplied globally and overridden where applicable:
-
-```ini
-[GlobalSettings]
-AllowNetworkAccess=n
-```
-
-Under WFP, a tracked process without a runtime Internet-access exemption gets a blanket BlockInternet state when its effective `AllowNetworkAccess` value is `n`. That blanket state is applied instead of evaluating its normal `NetworkAccess` rule list. Thus `AllowNetworkAccess=n` is not equivalent to `NetworkAccess=*,Block`, and a `NetworkAccess=program.exe,Allow` rule does not necessarily lift it. An applicable `AllowNetworkAccess=...,y` choice or runtime exemption is the relevant way to avoid the blanket gate.
-
-SandMan may generate process-group configuration for its Internet Access choices. Interactive decisions described in [Prompt For Internet Access](../Content/PromptForInternetAccess.md) can grant a process-instance runtime exception; that approval is not a persistent `NetworkAccess` rule.
+[`AllowNetworkAccess`](../Content/AllowNetworkAccess.md) defaults to `y`. Under WFP, `n` applies a blanket block instead of the usual `NetworkAccess` list unless the process has a runtime exemption. An ordinary Allow rule does not cancel that block.
 
 ## User-mode filtering
 
@@ -73,7 +46,7 @@ The rule editor is at **Sandbox Options > Network Options > Network Firewall**. 
 
 ## Applying changes and failures
 
-`NetworkEnableWFP` was introduced in Sandboxie Plus 0.9.0a; `AllowNetworkAccess` was also introduced in 0.9.0a. `NetworkAccess` and WFP rule state can be rebuilt for existing tracked WFP processes through Sandboxie's configuration update path, so not every rule edit requires a process restart. Changing `NetworkEnableWFP` itself switches the enforcement architecture; restart affected sandboxed applications to rebuild the SbieDll-side mode consistently. A reboot is not normally required.
+`NetworkAccess` and WFP rule state can be rebuilt for existing tracked WFP processes through Sandboxie's configuration update path, so not every rule edit requires a process restart. Changing `NetworkEnableWFP` itself switches the enforcement architecture; restart affected sandboxed applications to rebuild the SbieDll-side mode consistently. A reboot is not normally required.
 
 If WFP rule loading fails while rebuilding a process's rule set, Sandboxie can set a more restrictive blanket Internet block for that process rather than allowing traffic by default. Required WFP initialization failures can also prevent normal process setup or filtering. This does not establish a fail-closed guarantee for every possible WFP failure.
 

@@ -6,22 +6,7 @@ It is not a complete clone or full virtualization of the Windows SCM. Sandboxie 
 
 ## SandboxService
 
-`SandboxService` selects services that should use Sandboxie's sandboxed-service model:
-
-```ini
-SandboxService=ServiceName
-```
-
-Multiple entries are supported:
-
-```ini
-SandboxService=ServiceOne
-SandboxService=ServiceTwo
-```
-
-The default is an empty list. Service names are matched exactly and case-insensitively. Wildcards, negation, and executable-qualified forms are not supported.
-
-`SandboxService` does not select SYSTEM identity by itself. It only affects whether the matching service is handled as a sandboxed service.
+[SandboxService](SandboxService.md) routes named services through Sandboxie's sandboxed service model. It does not select the service identity.
 
 ## What makes a service sandboxed
 
@@ -68,67 +53,27 @@ This division allows a sandboxed process to use familiar SCM APIs without implyi
 
 ## RunServiceAsSystem
 
-`RunServiceAsSystem` selects a SYSTEM source identity for named sandboxed services:
-
-```ini
-RunServiceAsSystem=ServiceName
-```
-
-Multiple entries are supported. The default is an empty list. Matching is exact and case-insensitive; wildcards, negation, and executable-qualified forms are not supported.
-
-`RunServiceAsSystem` changes the source identity used to launch a matching sandboxed service. It does not by itself move a host service into the sandbox. The service must separately be classified as sandboxed, for example through `SandboxService`.
+[RunServiceAsSystem](RunServiceAsSystem.md) selects the SYSTEM source token for named sandboxed services. It does not change how the service is classified.
 
 ## RunServicesAsSystem
 
-The broad form is:
-
-```ini
-RunServicesAsSystem=y
-```
-
-Its default is `n` (disabled). When enabled, the service-start path can select SYSTEM identity broadly for sandboxed services, subject to current special-case logic.
-
-The historical metadata wording that refers to RpcSs and DcomLaunch is not a complete description of current executable behavior. The setting is neither limited to those two names nor an unconditional guarantee that every sandboxed service will use SYSTEM regardless of special cases.
+[RunServicesAsSystem](RunServicesAsSystem.md) selects a SYSTEM source token broadly for sandboxed services.
 
 ### Selective and broad forms
 
-`RunServiceAsSystem=<name>` targets only named services. `RunServicesAsSystem=y` enables broader SYSTEM-source selection, so services not named by the selective setting can still use the broad path where current logic permits. Adding a selective entry does not cancel the global setting for other services.
-
-The selective form is useful when only particular services require the SYSTEM source identity.
+Named entries do not cancel broad selection for other services. Prefer the selective form when only specific services require SYSTEM.
 
 ## RunRpcssAsSystem
 
-`RunRpcssAsSystem` controls the source identity used when SbieSvc starts the sandbox-associated RpcSs process:
-
-```ini
-RunRpcssAsSystem=y
-```
-
-The default is `n`. An explicit `y` makes SbieSvc duplicate its SYSTEM source token for the sandboxed RpcSs launch. The resulting `SandboxieRpcSs` process remains associated with the sandbox; this setting does not start or adopt the unsandboxed host RpcSs service.
-
-> [!WARNING]
-> Starting sandboxed RpcSs from a SYSTEM source token increases the consequences of access that remains open to that process. Use this compatibility option only when required. It does not, by itself, remove RpcSs from the sandbox.
+[RunRpcssAsSystem](RunRpcssAsSystem.md) starts the sandbox-associated RpcSs process from a SYSTEM source token.
 
 ### Application Compartment and OriginalToken
 
-Current service-launch logic can select the same SYSTEM-source path automatically when both of the following are true:
-
-1. the caller is in Application Compartment mode or `OriginalToken=y` is configured; and
-2. either `MsiInstallerExemptions=y` or `RunServicesAsSystem=y` is enabled.
-
-Application Compartment alone therefore does not automatically make sandboxed RpcSs use a SYSTEM source token.
-
-Sandboxed DcomLaunch is started through the sandboxed RpcSs/server flow. The explicit token-source decision above is made for the RpcSs launch; it should not be generalized into a separate, identical DcomLaunch token-selection rule.
+In either mode, `MsiInstallerExemptions=y` or `RunServicesAsSystem=y` also selects the SYSTEM source for RpcSs. This is not a separate DcomLaunch rule.
 
 ### SandMan control
 
-The control is under **Sandbox Options > Security Options > Advanced Security** with the label:
-
-> Start the sandboxed RpcSs as a SYSTEM process (not recommended)
-
-SandMan loads this checkbox from the explicit `RunRpcssAsSystem` value. In Application Compartment mode, it disables the direct control when either broad `RunServicesAsSystem` behavior or `MsiInstallerExemptions` already causes the automatic runtime condition described above.
-
-For binding resolution, endpoint filtering, timeout behavior, and sandboxed RpcSs startup architecture, see [RPC Compatibility](RpcCompatibility.md).
+See [the RpcSs checkbox](RunRpcssAsSystem.md#sandman-control) for its automatic disablement in Application Compartment.
 
 ## What "as SYSTEM" means
 
@@ -217,16 +162,7 @@ Restart the affected sandboxed service or process after changing service identit
 
 ## SandMan configuration
 
-The broad setting is exposed under **Sandbox Options > Security Options > Advanced Security** with the label:
-
-> Do not start sandboxed services using a system token (recommended)
-
-The checkbox has inverted semantics relative to `RunServicesAsSystem`:
-
-- when selected, broad `RunServicesAsSystem=y` behavior is disabled;
-- when cleared, SandMan can write `RunServicesAsSystem=y`.
-
-`SandboxService` and `RunServiceAsSystem` have no dedicated current SandMan controls; they are manual or template settings. The New Box Wizard does not expose these controls.
+The [broad service checkbox](RunServicesAsSystem.md#sandman-control) uses inverted wording. `SandboxService` and `RunServiceAsSystem` have no dedicated current SandMan controls; they are manual or template settings. The New Box Wizard does not expose these controls.
 
 ## Sandboxie Plus and Classic
 
@@ -239,7 +175,7 @@ The runtime is implemented in shared Sandboxie components. SandMan provides the 
 | `RunServicesAsSystem` | Sandboxie Plus 0.5.4 / Classic 5.46.0 |
 | `RunServiceAsSystem` | Sandboxie Plus 0.5.4b / Classic 5.46.1 |
 | `SandboxService` | Sandboxie Plus 0.5.5 / Classic 5.46.4 |
-| `RunRpcssAsSystem` | Sandboxie Plus 0.9.7 |
+| `RunRpcssAsSystem` | 0.9.7 / 5.52.1 |
 | Chromium elevation and DPAPI compatibility work | Sandboxie Plus 1.18.0 / Classic 5.73.0 era |
 | Selective Chromium elevation template | Sandboxie Plus 1.18.1 / Classic 5.73.1 |
 

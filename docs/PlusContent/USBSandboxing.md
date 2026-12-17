@@ -12,25 +12,7 @@ Qualification is not based only on a drive letter, the removable-media attribute
 
 ## Configuration
 
-USB Drive Sandboxing is global configuration and is disabled by default. Automatic maintenance requires an active applicable [Support Certificate](supporter-certificate.md).
-
-```ini
-[GlobalSettings]
-ForceUsbDrives=y
-UsbSandbox=USB_Box
-```
-
-`ForceUsbDrives=y` enables SandMan's automatic maintenance of USB forced-folder rules. When the setting is false or absent, SandMan does not rebuild the USB forced-folder list. It is not a low-level USB blocking policy. `UsbSandbox` names the sandbox that receives the generated rules; if it is absent, SandMan uses `USB_Box`.
-
-If the designated sandbox does not exist, SandMan attempts to create it. A sandbox created by this operation is a normal sandbox, not a special USB security type. SandMan currently adds these settings to a sandbox that it creates successfully:
-
-```ini
-UseFileDeleteV2=y
-UseRegDeleteV2=y
-UseVolumeSerialNumbers=y
-```
-
-If creation fails, SandMan cannot update the missing sandbox's forced-folder rules. `UseVolumeSerialNumbers` controls how that sandbox stores paths and is separate from the volume serial numbers used for USB exclusions.
+[`ForceUsbDrives`](../Content/ForceUsbDrives.md) enables automatic maintenance with an active [Support Certificate](supporter-certificate.md). It is off by default. [`UsbSandbox`](../Content/UsbSandbox.md) selects the destination (default `USB_Box`). SandMan attempts to create a missing destination as a normal sandbox.
 
 ## Generated `ForceFolder` rules
 
@@ -45,17 +27,7 @@ The resulting rules affect programs launched from the forced locations according
 
 ## Excluding volumes
 
-`DisabledForceVolume` is a repeatable global setting that excludes specific volumes from automatic USB sandboxing:
-
-```ini
-[GlobalSettings]
-DisabledForceVolume=1234-ABCD
-DisabledForceVolume=5678-EF90
-```
-
-Each value is the Windows volume serial number formatted by SandMan as `XXXX-XXXX` in uppercase hexadecimal. It is not a drive letter, volume GUID path, USB hardware ID, or physical drive firmware serial number.
-
-Because an exclusion follows the Windows volume serial, changing a drive letter normally does not invalidate it. Reformatting or recreating the filesystem can change that serial, so the stored exclusion might no longer match.
+Use [`DisabledForceVolume`](../Content/DisabledForceVolume.md) to omit volumes by filesystem serial rather than drive letter. This setting is independent of the target sandbox's file layout.
 
 ## SandMan interface
 

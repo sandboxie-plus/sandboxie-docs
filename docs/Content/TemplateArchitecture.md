@@ -35,23 +35,7 @@ Local templates can be enabled manually like official templates. `Template_Local
 
 ## Selecting templates
 
-Enable a template for a sandbox with its name after `Template=`:
-
-```ini
-[DefaultBox]
-Template=Example
-```
-
-A section can contain multiple `Template=` entries. Sandboxie processes each selected template and merges its settings into that section's effective configuration. A template can also be selected globally:
-
-```ini
-[GlobalSettings]
-Template=Example
-```
-
-Global selection contributes settings to the global effective configuration. It does not make a separate permanent copy of the template definition in every sandbox section.
-
-`TemplateReject=Name` belongs in `[GlobalSettings]`. It records compatibility-template selection state so a detected template is treated as rejected/configured instead of remaining a pending recommendation. A value in an individual sandbox section is not consulted for this purpose. It does not subtract settings from an explicitly selected `Template=Name`; normal template merging still applies to that selection.
+[`Template`](Template.md) selects one or more templates by name for a sandbox or globally. [`TemplateReject`](TemplateReject.md) records a declined global recommendation in SandMan; it does not undo an explicit selection.
 
 ## How templates are merged
 
@@ -104,20 +88,7 @@ SandMan's modern compatibility checker evaluates `Tmpl.ScanScript` first when a 
 
 ## Software updater blocking
 
-The shipped `[DefaultTemplates]` list includes `Template=BlockSoftwareUpdaters`. Its `[Template_BlockSoftwareUpdaters]` section supplies maintained `SoftwareUpdater` patterns to effective configuration. This default template is already included; users do not need to select it as an optional App Template to obtain those definitions.
-
-The maintained rules use an originating application image followed by an updater executable or path pattern:
-
-```ini
-SoftwareUpdater=starting_image.exe,updater_path\updater_image.exe
-
-SoftwareUpdater=firefox.exe,*\mozilla firefox\updater.exe
-SoftwareUpdater=msedge.exe,*\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe
-```
-
-`BlockSoftwareUpdaters` is a separate runtime gate, queried with a default of `y`. When the gate is enabled, Sandboxie skips this updater check if the executable of the process creating the child is inside the sandbox or its true image path matches an open file rule. Otherwise, if the child process matches a `SoftwareUpdater` rule, Sandboxie blocks its creation with `ERROR_ACCESS_DENIED` and reports **Blocked start of an updater** to its monitor path. With `BlockSoftwareUpdaters=n`, the default template and its patterns may still be present in effective configuration, but this process-creation blocker does not enforce them.
-
-`BlockSoftwareUpdaters` was introduced in 0.5.5, removed in 1.0.11, and reintroduced in 1.14.4. It is active in the current runtime. This mechanism covers matching updater process creations; it does not guarantee that every software update, installer, or network-based update path is blocked.
+The shipped `[DefaultTemplates]` list includes `Template=BlockSoftwareUpdaters`, which supplies [`SoftwareUpdater`](SoftwareUpdater.md) patterns. The separate [`BlockSoftwareUpdaters`](BlockSoftwareUpdaters.md) switch controls enforcement. Turning it off does not remove the inherited patterns.
 
 ## SandMan and applying changes
 

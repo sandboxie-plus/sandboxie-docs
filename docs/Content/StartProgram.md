@@ -10,7 +10,7 @@ _StartProgram_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It prov
    StartProgram=%ProgramFiles%\Google\Chrome\Application\chrome.exe
 ```
 
-The example specifies that Google Chrome (chrome.exe) will be forced to run sandboxed in the sandbox _DefaultBox_.
+This starts Chrome when `DefaultBox` starts. It does not force later launches into the sandbox. For the older Start.exe command form, see [Start Command](StartCommand.md).
 
 **Technical Details**
 

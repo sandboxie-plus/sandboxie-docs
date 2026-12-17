@@ -6,14 +6,7 @@ Normally, these changes leave the original host data untouched. Direct-access ru
 
 ## Settings
 
-The filesystem and registry schemes are selected independently in [Sandboxie.ini](SandboxieIni.md):
-
-```ini
-UseFileDeleteV2=y
-UseRegDeleteV2=y
-```
-
-`UseFileDeleteV2` selects the V2 filesystem scheme; `UseRegDeleteV2` selects the V2 registry scheme. Set either option to `n` to select V1 for that subsystem. The options can be set for a box or inherited from `[GlobalSettings]`; an explicit box-level `n` can override a global `y`.
+[`UseFileDeleteV2`](UseFileDeleteV2.md) selects the filesystem scheme and [`UseRegDeleteV2`](UseRegDeleteV2.md) selects the registry scheme. They can be inherited from `[GlobalSettings]` or overridden independently in a box.
 
 ## Version 1
 
@@ -30,9 +23,7 @@ V2 keeps path state separately from ordinary sandbox file and registry objects:
 | Filesystem | `UseFileDeleteV2=y` | `FilePaths.dat` |
 | Registry | `UseRegDeleteV2=y` | `RegPaths.dat` |
 
-For the filesystem, `FilePaths.dat` records deleted-path state and relocation mappings. A deletion can mark a path in this metadata, and path lookups can recognize a deleted parent. Relocation mappings help Sandboxie continue to present underlying host content at a renamed sandbox-visible location, notably when a host-backed folder is renamed inside the box. Not every rename needs such a mapping.
-
-For the registry, `RegPaths.dat` records deletion state for **both keys and values**, as well as key relocation mappings. Registry V2 provides the relocation handling used by Sandboxie's supported sandboxed `NtRenameKey` path. Neither data file is an INI setting or a file intended for manual editing.
+The filesystem file records deleted paths and folder relocations. The registry file records deleted keys and values and key relocations.
 
 The two files are sandbox content. Do not manually edit or remove them from a non-empty box to change its scheme or reset individual deletions. Their absence in a newly initialized V2 box does not, by itself, mean V2 is disabled; Sandboxie can create a missing state file as needed.
 

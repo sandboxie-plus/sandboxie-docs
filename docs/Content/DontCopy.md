@@ -29,7 +29,7 @@ _DontCopy_ is evaluated before [CopyLimitKb](CopyLimitKb.md), so the file size a
 
 Please note that the rule is consulted only for an existing regular host file when its contents would otherwise be migrated. It does not govern directories, new files, or create/overwrite/delete operations for which Sandboxie does not need to copy the host contents.
 
-If [NotifyNoCopy](NotifyNoCopy.md) is enabled, a matching migration attempt produces SBIE2115 for the reduced-access mode or SBIE2114 for the deny-write mode. During a refresh, these messages describe the migration decision, not necessarily the result of opening the existing sandbox copy.
+If [NotifyNoCopy](NotifyNoCopy.md) is enabled, a matching migration attempt produces [SBIE2115](SBIE2115.md) for the reduced-access mode or [SBIE2114](SBIE2114.md) for the deny-write mode. During a refresh, these messages describe the migration decision, not necessarily the result of opening the existing sandbox copy.
 
 Copy rules can be managed in SandMan under Sandbox Options > General Options > File Migration. Choose **Don't copy** for this rule type.
 

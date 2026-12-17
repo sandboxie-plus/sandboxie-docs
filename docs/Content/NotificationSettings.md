@@ -24,31 +24,25 @@ NotifyForceProcessEnabled=y
 
 | Setting | Default | Scope | Trigger or message | Applying changes / UI notes |
 | --- | --- | --- | --- | --- |
-| `AlwaysShowReminder` | `n` | Global | Support/reminder dialog scheduling; not an SBIE event message | See [Support reminder](#support-reminder). |
-| `NotifyBoxProtected` | `n` | Protected box | SBIE1318 when a host process is denied access to a protected sandboxed process | Event-time; SandMan checkbox, which currently changes only this setting. |
+| [AlwaysShowReminder](AlwaysShowReminder.md) | `n` | Global | Support/reminder dialog scheduling; not an SBIE event message | See [Support reminder](#support-reminder). |
+| [NotifyBoxProtected](NotifyBoxProtected.md) | `n` | Protected box | [SBIE1318](SBIE1318.md) when a host process is denied access to a protected sandboxed process | Event-time; SandMan checkbox, which currently changes only this setting. |
 | `NotifyDirectDiskAccess` | `n` | Box | [SBIE1313](SBIE1313.md) for certain denied attempts to open a disk device directly; not every denied disk-access request | Cached for the sandboxed process. See [Notify Direct Disk Access](NotifyDirectDiskAccess.md) for exceptions. |
-| `NotifyForceProcessDisabled` | `n` | Global | [SBIE1301](SBIE1301.md) when a process that matches a force rule is not forced because forcing is temporarily disabled | Event-time; global Program Alerts checkbox. |
-| `NotifyForceProcessEnabled` | `n` | Global | SBIE1321 when a process matches forcing and is assigned to a sandbox | Event-time; global Program Alerts checkbox. |
-| `NotifyImageLoadDenied` | `y` | Box | SBIE1305 when [Protect Host Images](ProtectHostImages.md) blocks a boxed image or DLL from being mapped into a protected host-image process | Event-time; SandMan checkbox. |
+| [NotifyForceProcessDisabled](NotifyForceProcessDisabled.md) | `n` | Global | [SBIE1301](SBIE1301.md) when a process that matches a force rule is not forced because forcing is temporarily disabled | Event-time; global Program Alerts checkbox. |
+| [NotifyForceProcessEnabled](NotifyForceProcessEnabled.md) | `n` | Global | [SBIE1321](SBIE1321.md) when a process matches forcing and is assigned to a sandbox | Event-time; global Program Alerts checkbox. |
+| [NotifyImageLoadDenied](NotifyImageLoadDenied.md) | `y` | Box | [SBIE1305](SBIE1305.md) when [Protect Host Images](ProtectHostImages.md) blocks a boxed image or DLL from being mapped into a protected host-image process | Event-time; SandMan checkbox. |
 | `NotifyInternetAccessDenied` | `y` | Box | [SBIE1307](SBIE1307.md) when Sandboxie's Internet-access policy denies a process; normally once per affected process | Cached for the process. See [Notify Internet Access Denied](NotifyInternetAccessDenied.md). |
-| `NotifyMsiInstaller` | `y` | Box | SBIE2194 when an MSI installer starts without the recommended [Msi Installer Exemptions](MsiInstallerExemptions.md) behavior enabled | Evaluated during process startup. No dedicated SandMan checkbox was found. |
-| `NotifyNoCopy` | `n` | Box | SBIE2113, SBIE2114, or SBIE2115 for the documented file-migration cases | Cached for the process. See [Notify No Copy](NotifyNoCopy.md). |
+| [NotifyMsiInstaller](NotifyMsiInstaller.md) | `y` | Box | [SBIE2194](SBIE2194.md) when an MSI installer starts without the recommended [Msi Installer Exemptions](MsiInstallerExemptions.md) behavior enabled | Evaluated during process startup. No dedicated SandMan checkbox was found. |
+| `NotifyNoCopy` | `n` | Box | [SBIE2113](SBIE2113.md), [SBIE2114](SBIE2114.md), or [SBIE2115](SBIE2115.md) for the documented file-migration cases | Cached for the process. See [Notify No Copy](NotifyNoCopy.md). |
 | `NotifyProcessAccessDenied` | `n` | Box | [SBIE2111](SBIE2111.md) for supported explicit process or thread access requests denied by Sandboxie's protection paths | Cached for the process. See [Notify Process Access Denied](NotifyProcessAccessDenied.md). |
-| `NotifyRootProtected` | `n` | Global | SBIE1317 when access to a protected sandbox root by another process or box is denied | Read when the denial occurs. There is no functioning dedicated SandMan checkbox for this setting. |
+| [NotifyRootProtected](NotifyRootProtected.md) | `n` | Global | [SBIE1317](SBIE1317.md) when access to a protected sandbox root by another process or box is denied | Read when the denial occurs. There is no functioning dedicated SandMan checkbox for this setting. |
 | `NotifyStartRunAccessDenied` | `y` | Box | [SBIE1308](SBIE1308.md) when the box's Start/Run restriction mechanism denies the relevant operation; normally once per affected process | Cached for the process. See [Notify Start Run Access Denied](NotifyStartRunAccessDenied.md). |
-| `AlertStartRunAccessDenied` | `y` | Global | [SBIE1308](SBIE1308.md) from the separate global program-alert denial path | Event-time; global Program Alerts checkbox; independent of `NotifyStartRunAccessDenied`. |
+| [AlertStartRunAccessDenied](AlertStartRunAccessDenied.md) | `y` | Global | [SBIE1308](SBIE1308.md) from the separate global program-alert denial path | Event-time; global Program Alerts checkbox; independent of `NotifyStartRunAccessDenied`. |
 
 ## Policy, generation, and presentation
 
 A notification setting controls message generation only. It does not disable the underlying disk, network, process, launch, image-loading, or sandbox-protection rule. Likewise, `NotifyForceProcessDisabled` and `NotifyForceProcessEnabled` report decisions made by the force mechanism; they do not switch forcing on or off.
 
 After a component generates an SBIE message, SandMan or Sandboxie Control Classic decides how to present it. SandMan's general popup and message-log options are under **Global Settings > General Config > Notifications**. Suppressing a popup is different from disabling generation of the source message.
-
-The SandMan checkbox **Issue message 1318/1317 when a host process tries to access a sandboxed process/the box root** is broader than its current configuration handling: it reads and writes `NotifyBoxProtected`, which controls SBIE1318. `NotifyRootProtected` separately controls SBIE1317 and has no functioning dedicated checkbox in the current interface.
-
-`NotifyImageLoadDenied` is similarly separate from enforcement. Turning its message off does not disable [Protect Host Images](ProtectHostImages.md), and the message is specific to image mapping denied by that protection rather than every failed DLL load.
-
-`NotifyMsiInstaller` does not report every MSI launch. It produces its warning when the installer starts without the recommended [Msi Installer Exemptions](MsiInstallerExemptions.md) behavior enabled. It is separate from other MSI or COM failure messages.
 
 ## Applying changes
 
@@ -79,7 +73,7 @@ Restarting the affected process tree remains the most predictable approach when 
 
 ## Support reminder
 
-`AlwaysShowReminder` is a global setting that affects the scheduling of Sandboxie's support/reminder dialog. It defaults to `n` and does not generate an SBIE event message or participate in allow/deny policy.
+[AlwaysShowReminder](AlwaysShowReminder.md) affects reminder scheduling, not SBIE message generation or access policy.
 
 ## User-interface availability
 
