@@ -84,6 +84,8 @@ See [Feature Comparison](../Content/FeatureComparison.md) for the project's curr
 
 ## Related pages
 
+- [SBIE2360: SOCKS5 proxy injection failure](../Content/SBIE2360.md)
+
 - [WFP Support](WFPSupport.md)
 - [Bind Adapter](../Content/BindAdapter.md)
 - [Bind Adapter IP](../Content/BindAdapterIP.md)

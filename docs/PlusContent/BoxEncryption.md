@@ -63,6 +63,10 @@ Encrypted storage, root protection, and confidential-process protection address 
 
 Encrypted sandbox support and `UseFileImage` were introduced in Sandboxie Plus 1.11.0 / Classic 5.66.0. Confidential process protection predates encrypted images; `ConfidentialBox` and `DenyHostAccess` were introduced in Sandboxie Plus 1.3.3 / Classic 5.58.3.
 
+## Mount errors
+
+If the image cannot be opened, see [SBIE2241](../Content/SBIE2241.md). Distinguish an [unsupported cipher](../Content/SBIE2242.md) from an [incorrect password](../Content/SBIE2243.md) or a [missing password](../Content/SBIE2244.md). For other ImBox errors, see [SBIE2246](../Content/SBIE2246.md).
+
 ## Related pages
 
 - [Use File Image](../Content/UseFileImage.md)
