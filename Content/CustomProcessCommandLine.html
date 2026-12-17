@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="CustomProcessCommandLine transforms the arguments of matching sandboxed processes.">
+        <meta name="description" content="CustomProcessCommandLine, introduced in 1.19.1 / 5.74.1, lets you add, remove or replace arguments that a sandboxed application sees at startup.1 Sandboxie changes the command line inside the new process, not the executable Windows starts. By default, the application sees the same changes through GetCommandLineW, GetCommandLineA and the Process Environment Block (PEB).2">
       
       
       
@@ -7948,353 +7948,427 @@
 
 
 <h1 id="custom-process-command-line">Custom Process Command Line<a class="headerlink" href="#custom-process-command-line" title="Permanent link"></a></h1>
-<p><em>CustomProcessCommandLine</em> transforms the arguments of matching sandboxed processes.</p>
-<p>Rules use Sandboxie's normal process and ProcessGroup prefix. Sandboxie applications and
-programs launched from the Sandboxie installation directory are exempt.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--verbose</span>
-</span></code></pre></div>
+<p><code>CustomProcessCommandLine</code>, introduced in <strong>1.19.1 / 5.74.1</strong>, lets you add, remove or replace arguments that a sandboxed application sees at startup.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Sandboxie changes the command line inside the new process, not the executable Windows starts. By default, the application sees the same changes through <code>GetCommandLineW</code>, <code>GetCommandLineA</code> and the Process Environment Block (PEB).<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;selector&gt;,&lt;action&gt;[</span><span class="c1">;&lt;condition-or-option&gt;...]</span>
+<p><code>CustomProcessCommandLine=&lt;selector&gt;,&lt;action&gt;[;&lt;field&gt;=&lt;value&gt;...]</code></p>
+<p><code>CustomProcessCommandLine=&lt;selector&gt;,Id=&lt;name&gt;;Disabled=y</code></p>
+<p>Use one line per rule in <code>Sandboxie.ini</code>. An enabled rule needs exactly one action. The second form suppresses a named rule without performing an action.</p>
+<ul>
+<li>The first comma separates the required selector from the fields. Later commas are part of the value.</li>
+<li>Separate fields with <code>;</code>. Write <code>;;</code> for a literal semicolon, even inside quotes. Only the first <code>=</code> in a field separates its name from its value.</li>
+<li>Field names ignore case. Boolean fields accept <code>y</code>, <code>yes</code>, <code>true</code> or <code>1</code> and <code>n</code>, <code>no</code>, <code>false</code> or <code>0</code>. <code>UpdatePEB</code> has its own list of values.</li>
+<li>Unknown fields, missing required values, repeated single-value options and options incompatible with the action invalidate the rule.<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+</ul>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>To open a document in read-only mode whenever a particular viewer starts in <code>DefaultBox</code>, add this rule and restart the viewer:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--read-only</span><span class="c1">;At=Start</span>
 </span></code></pre></div>
+<p>If the original command line is <code>viewer.exe "My notes.txt"</code>, the viewer reads <code>viewer.exe --read-only "My notes.txt"</code>. The switch must be one the viewer understands. If it is already present, Sandboxie does not add a second copy or move the existing one.</p>
+<p>Use a sandbox section for one box or <code>[GlobalSettings]</code> for all boxes. Templates can also supply rules. Without a matching rule, this setting makes no change. Rules run once during process initialization, so editing the configuration does not change a running application.</p>
 <h2 id="selectors">Selectors<a class="headerlink" href="#selectors" title="Permanent link"></a></h2>
-<ul>
-<li><code>app.exe</code> or <code>app*.exe</code>: Match an image using the common Sandboxie process pattern.</li>
-<li><code>&lt;Group&gt;</code>: Match a configured ProcessGroup, including nested groups.</li>
-<li><code>*</code>: Match every process.</li>
-<li><code>!app.exe</code>: Negate the selector.</li>
-<li><code>&lt;Special:Chrome&gt;</code>, <code>&lt;Special:Firefox&gt;</code>, <code>&lt;Special:Thunderbird&gt;</code>,
-  <code>&lt;Special:Browser&gt;</code>, <code>&lt;Special:Mail&gt;</code>, or <code>&lt;Special:Plugin&gt;</code>: Match the
-  corresponding SpecialImage classification.</li>
-</ul>
-<h2 id="actions">Actions<a class="headerlink" href="#actions" title="Permanent link"></a></h2>
-<ul>
-<li><code>Clear=Arguments</code>: Remove every argument while preserving the executable token.</li>
-<li><code>Set=&lt;arguments&gt;</code>: Replace the entire argument list.</li>
-<li><code>Remove=&lt;pattern&gt;</code>: Remove matching arguments.</li>
-<li><code>RemoveSequence=&lt;sequence&gt;</code>: Remove a contiguous sequence of matching arguments.</li>
-<li><code>Replace=&lt;pattern&gt;;With=&lt;arguments&gt;</code>: Replace matching arguments in place.</li>
-<li><code>ReplaceSequence=&lt;sequence&gt;;With=&lt;arguments&gt;</code>: Replace a contiguous sequence in place.</li>
-<li><code>Add=&lt;arguments&gt;</code>: Add arguments at the end by default.</li>
-</ul>
-<p>Every enabled rule must contain exactly one action. The executable token uses
-program-name quoting: quotes group spaces, and backslashes remain literal.
-Later arguments retain normal command-line backslash/quote escaping.</p>
-<p>For <code>Add</code>, use <code>At=Start|End</code>, <code>Before=&lt;pattern&gt;</code>, or <code>After=&lt;pattern&gt;</code> to
-control placement. <code>Duplicate=Skip</code> is the default; <code>Duplicate=Allow</code> permits
-duplicates. <code>Remove</code>, <code>Replace</code>, <code>RemoveSequence</code>, and <code>ReplaceSequence</code> accept
-<code>Occurrences=First|Last|All</code> (default: <code>All</code>). <code>Last</code> selects only the rightmost
-match in the current argument list, before the action modifies it. For
-<code>RemoveSequence</code>, overlapping matches are included when locating the last match.
-With <code>Match=Pattern</code>, each element in a sequence is matched independently.
-Write the value as a normal command-line fragment; quote individual elements
-that contain spaces.</p>
-<p>For example, <code>app.exe a a a b</code> with <code>RemoveSequence=a a;Occurrences=Last</code>
-becomes <code>app.exe a b</code>, removing the second and third <code>a</code> arguments.</p>
-<h2 id="variable-expansion">Variable Expansion<a class="headerlink" href="#variable-expansion" title="Permanent link"></a></h2>
-<p>Add, Set, and With payloads expand process environment variables first, followed
-by unresolved Sandboxie variables such as %USER%, %SANDBOX%, and %SBIEHOME%.
-<code>Expand=y|n</code> controls both steps for each rule and defaults to <code>y</code>. Use <code>Expand=n</code>
-to keep the output payload literal. The option is valid only on Add, Set, Replace,
-and ReplaceSequence rules; for replacements it controls With, not the pattern.
-Invalid or repeated values, and explicit use on other actions, invalidate the rule.
-Quote expanded paths that may contain spaces; expansion does not add quoting or
-provide capture/template substitution.</p>
-<p>Existing rules that contain literal percent-delimited text in these payloads
-may need <code>Expand=n</code> after updating, because expansion is enabled by default.
-For example, quote a path in the rule itself so it remains one argument after
-expansion:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile "%USERPROFILE%\My Profile"</span>
-</span></code></pre></div>
-<p>Expansion occurs after rule parsing, so commas and semicolons in variable values
-remain payload text, not rule fields. Selectors, matching patterns, conditions,
-IDs, and Before/After anchors are not expanded. Payloads are prepared once and
-shared by API transformation and PEB replay.</p>
-<p>Failed driver-variable queries retain the original token, including unknown
-variables. The first failed status per payload is reported in Resource Access
-Monitor with a literal-fallback outcome, without arguments or expanded values.
-The driver collapses some underlying causes into the same status as unknown
-variables, so these failures cannot be classified more precisely here.</p>
-<p>Identifiable query buffer errors (<code>STATUS_BUFFER_TOO_SMALL</code> or
-<code>STATUS_BUFFER_OVERFLOW</code>) and local capacity/sizing failures discard the entire
-plan before API or PEB publication, not just the affected rule. Existing fatal
-preparation errors also discard the plan. A later fatal error overrides an earlier
-fallback status in that payload's diagnostic. <code>Expand=n</code> bypasses expansion queries
-and expansion-failure diagnostics; payloads without expansion attempts are not logged.</p>
-<p>The compatibility setting CustomChromiumFlags retains its existing literal
-payload behavior.</p>
-<h2 id="other-rule-fields">Other Rule Fields<a class="headerlink" href="#other-rule-fields" title="Permanent link"></a></h2>
-<ul>
-<li><code>If=&lt;pattern&gt;</code>: Apply only when the condition matches. Repeated fields use AND.</li>
-<li><code>Skip=&lt;pattern&gt;</code>: Skip when the condition matches. Repeated fields use OR.</li>
-<li><code>IfArg=&lt;pattern&gt;</code> / <code>SkipArg=&lt;pattern&gt;</code>: Match an argument without interpreting
-  reserved condition names. These still use the rule's Match and CaseSensitive
-  settings; for example, <code>IfArg=Empty</code> matches an argument literally named Empty
-  with the default exact mode.</li>
-<li><code>IfSequence=&lt;sequence&gt;</code> / <code>SkipSequence=&lt;sequence&gt;</code>: Match contiguous decoded
-  arguments together, using the same fragment quoting and matching rules as
-  RemoveSequence. For example, <code>IfSequence=--profile "Work profile"</code> tests the
-  option and its value together.</li>
-</ul>
-<h3 id="argument-state-conditions">Argument-State Conditions<a class="headerlink" href="#argument-state-conditions" title="Permanent link"></a></h3>
-<p>These inspect the argument list selected by <code>ConditionSource</code>, except
-<code>InputArgCount</code>, which always uses the original input.</p>
+<p>Choose the process by <strong>executable name</strong>, not by its installation path or the text of the first command-line token. Argument matching options do not affect this choice.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <table>
 <thead>
 <tr>
-<th>Condition</th>
-<th>Meaning</th>
+<th>Selector</th>
+<th>Target</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Empty</code></td>
-<td>No arguments after the executable name.</td>
+<td><code>viewer.exe</code>, <code>view*.exe</code></td>
+<td>A filename or a filename pattern.</td>
 </tr>
 <tr>
-<td><code>NotEmpty</code></td>
-<td>At least one argument after the executable name.</td>
+<td><code>&lt;Viewers&gt;</code></td>
+<td>Members of the named <a href="ProcessGroup.html">ProcessGroup</a>.</td>
 </tr>
 <tr>
-<td><code>ArgCount&gt;=2</code></td>
-<td>The selected argument count satisfies the comparison; this example requires at least two. By default, it counts arguments produced by preceding rules.</td>
+<td><code>*</code></td>
+<td>All eligible processes.</td>
 </tr>
 <tr>
-<td><code>InputArgCount&gt;=2</code></td>
-<td>The original argument count, before any rules ran, satisfies the comparison; this example requires at least two.</td>
+<td><code>!viewer.exe</code></td>
+<td>All eligible processes except the viewer. Prefix a selector with <code>!</code> to invert it.</td>
+</tr>
+<tr>
+<td><code>&lt;Special:Chrome&gt;</code>, <code>&lt;Special:Firefox&gt;</code>, <code>&lt;Special:Thunderbird&gt;</code></td>
+<td>The corresponding Sandboxie image classification.</td>
+</tr>
+<tr>
+<td><code>&lt;Special:Browser&gt;</code>, <code>&lt;Special:Mail&gt;</code>, <code>&lt;Special:Plugin&gt;</code></td>
+<td>Other web browsers, other mail clients or plugin containers, respectively.</td>
 </tr>
 </tbody>
 </table>
+<p>The special classifications are distinct. For example, <code>&lt;Special:Browser&gt;</code> does not include processes classified as Chrome or Firefox.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> Sandboxie excludes its recognized components and executables under its installation directory, even with <code>*</code>.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="actions">Actions<a class="headerlink" href="#actions" title="Permanent link"></a></h2>
+<p>Choose an action based on how the application accepts its options. For example, <code>--mode=old</code> is one argument, but <code>--mode old</code> is two. Use a sequence to change both parts together.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Clear=Arguments</code></td>
+<td>Keep only the executable token.</td>
+</tr>
+<tr>
+<td><code>Set=&lt;arguments&gt;</code></td>
+<td>Replace everything after the executable token. Use <code>Clear=Arguments</code> instead of an empty value.</td>
+</tr>
+<tr>
+<td><code>Remove=&lt;pattern&gt;</code></td>
+<td>Delete matching arguments.</td>
+</tr>
+<tr>
+<td><code>RemoveSequence=&lt;sequence&gt;</code></td>
+<td>Delete matching runs of consecutive arguments.</td>
+</tr>
+<tr>
+<td><code>Replace=&lt;pattern&gt;;With=&lt;arguments&gt;</code></td>
+<td>Substitute one or more arguments for each match.</td>
+</tr>
+<tr>
+<td><code>ReplaceSequence=&lt;sequence&gt;;With=&lt;arguments&gt;</code></td>
+<td>Substitute one or more arguments for each matching run.</td>
+</tr>
+<tr>
+<td><code>Add=&lt;arguments&gt;</code></td>
+<td>Insert arguments without removing existing ones.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="argument-fragments-and-quoting">Argument fragments and quoting<a class="headerlink" href="#argument-fragments-and-quoting" title="Permanent link"></a></h3>
+<p>Write <code>Add</code>, <code>Set</code>, <code>With</code> and sequences as command-line fragments. Quote each argument that contains spaces. For example, <code>Set=--profile "Work files"</code> supplies two arguments, whereas <code>Set="--profile Work files"</code> supplies one.</p>
+<p>Sandboxie compares decoded arguments. For example, <code>Remove=Work files</code> matches the single quoted argument <code>"Work files"</code>. In contrast, <code>RemoveSequence=Work files</code> matches two consecutive arguments. The executable token follows separate quoting rules: quotes group spaces, but backslashes remain literal. No action edits that token.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h3 id="add-placement-and-duplicates">Add placement and duplicates<a class="headerlink" href="#add-placement-and-duplicates" title="Permanent link"></a></h3>
+<p>Use at most one placement option:</p>
+<ul>
+<li><code>At=End</code> appends the arguments (default).</li>
+<li><code>At=Start</code> inserts them immediately after the executable token.</li>
+<li><code>Before=&lt;pattern&gt;</code> or <code>After=&lt;pattern&gt;</code> inserts them next to the first matching argument. If there is no match, nothing is added.</li>
+</ul>
+<p>By default, <code>Duplicate=Skip</code> checks for the <strong>entire sequence</strong> anywhere in the current arguments. For example, <code>Add=--profile Work</code> still adds both arguments if only <code>--profile Personal</code> is present. Use <code>Duplicate=Allow</code> to allow another copy. Both duplicate and placement checks use the rule's argument matching options.</p>
+<h3 id="removal-and-replacement-occurrences">Removal and replacement occurrences<a class="headerlink" href="#removal-and-replacement-occurrences" title="Permanent link"></a></h3>
+<p>For either removal or replacement action, use <code>Occurrences=First|Last|All</code>. The default, <code>All</code>, processes non-overlapping matches from left to right. <code>Last</code> finds the rightmost match, including overlapping candidates. For example, <code>ReplaceSequence=a a;With=X;Occurrences=Last</code> changes <code>app.exe a a a</code> to <code>app.exe a X</code>, not <code>app.exe X a</code>.<sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<h2 id="variable-expansion">Variable Expansion<a class="headerlink" href="#variable-expansion" title="Permanent link"></a></h2>
+<p>By default, Sandboxie expands variables in <code>Add</code>, <code>Set</code> and the <code>With</code> part of either replacement action. It checks the process environment first, then tries <a href="ExpandableVariables.html">Sandboxie variables</a> for remaining references. Quote paths yourself because expansion does not add quotes.<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile "%USERPROFILE%\My Profile"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--label=%SANDBOX%</span><span class="c1">;Expand=n</span>
+</span></code></pre></div>
+<p>The first rule supplies an expanded path as one argument. The second passes the literal text <code>--label=%SANDBOX%</code>. Use <code>Expand=y</code> or <code>Expand=n</code> only with these four actions. Selectors, search patterns, conditions, IDs and placement anchors are never expanded.</p>
+<p>Expansion takes place after field parsing but before conditions. A semicolon introduced by expansion does not start another field. Unresolved variables can remain literal. A fatal expansion error discards all changes, even if a condition would later have skipped that rule.</p>
+<h2 id="other-rule-fields">Other Rule Fields<a class="headerlink" href="#other-rule-fields" title="Permanent link"></a></h2>
+<p>Use conditions to limit when an action runs. Each row shows the positive and negative forms.</p>
+<table>
+<thead>
+<tr>
+<th>Require a match</th>
+<th>Skip on a match</th>
+<th>What to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>If=&lt;condition&gt;</code></td>
+<td><code>Skip=&lt;condition&gt;</code></td>
+<td>A reserved condition below, or an argument pattern if the value is not reserved.</td>
+</tr>
+<tr>
+<td><code>IfArg=&lt;pattern&gt;</code></td>
+<td><code>SkipArg=&lt;pattern&gt;</code></td>
+<td>One argument, even when its text is a reserved condition.</td>
+</tr>
+<tr>
+<td><code>IfSequence=&lt;sequence&gt;</code></td>
+<td><code>SkipSequence=&lt;sequence&gt;</code></td>
+<td>Consecutive arguments, such as <code>--profile "Work files"</code>.</td>
+</tr>
+<tr>
+<td><code>IfParent=&lt;pattern&gt;</code></td>
+<td><code>SkipParent=&lt;pattern&gt;</code></td>
+<td>The immediate parent's executable name.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="argument-state-conditions">Argument-State Conditions<a class="headerlink" href="#argument-state-conditions" title="Permanent link"></a></h3>
+<p><code>If=Empty</code> requires no arguments after the executable token. <code>If=NotEmpty</code> requires at least one. To look for the word <code>Empty</code> instead, use <code>IfArg=Empty</code>.</p>
+<p>Compare counts with <code>=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code> followed by a nonnegative integer. <code>If=ArgCount&gt;=2</code> requires at least two arguments in the selected list. <code>Skip=InputArgCount&gt;8</code> skips the rule if the original launch had more than eight. Neither count includes the executable.</p>
 <h3 id="process-state-conditions">Process-State Conditions<a class="headerlink" href="#process-state-conditions" title="Permanent link"></a></h3>
+<p>These names in <code>If</code> and <code>Skip</code> test process flags, not arguments. They do not change the process's privileges or sandbox mode.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
 <table>
 <thead>
 <tr>
 <th>Condition</th>
-<th>Meaning</th>
-<th>Process flag</th>
+<th>What Sandboxie checks</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Forced</code></td>
-<td>Sandboxie recorded the process as forced into the sandbox by a forcing rule, such as <code>ForceProcess</code>, <code>ForceFolder</code> or <code>ForceChildren</code>.</td>
-<td><code>SBIE_FLAG_FORCED_PROCESS</code></td>
+<td>Sandboxie forced the process into the sandbox.</td>
 </tr>
 <tr>
 <td><code>ForcedChild</code></td>
-<td>The process carries <code>ForceChildren</code> provenance, including descendants that inherit the flag from their parent.</td>
-<td><code>SBIE_FLAG_FORCED_CHILD_PROCESS</code></td>
+<td><strong>Always false in current upstream code.</strong> <code>If=ForcedChild</code> prevents the action and <code>Skip=ForcedChild</code> never skips it.</td>
 </tr>
 <tr>
 <td><code>ParentWasStartExe</code></td>
-<td>Its recorded parent was Sandboxie's <code>Start.exe</code>.</td>
-<td><code>SBIE_FLAG_PARENT_WAS_START_EXE</code></td>
+<td>Sandboxie recorded Start.exe as the parent.</td>
 </tr>
 <tr>
 <td><code>DropRights</code></td>
-<td>Drop-rights mode is enabled for this process. This is distinct from the separate flag indicating that rights were actually dropped.</td>
-<td><code>SBIE_FLAG_DROP_RIGHTS</code></td>
+<td>The drop-rights flag is set. This does not confirm a change in privileges.</td>
 </tr>
 <tr>
 <td><code>FakeAdmin</code></td>
-<td>Fake-administrator mode is flagged; this does not test actual administrator privileges.</td>
-<td><code>SBIE_FLAG_FAKE_ADMIN</code></td>
+<td>The process uses fake administrator mode.</td>
 </tr>
 <tr>
 <td><code>OpenAllWinClass</code></td>
-<td>The broad all-window-classes-open flag is set. A specific window-class exception alone does not satisfy this condition.</td>
-<td><code>SBIE_FLAG_OPEN_ALL_WIN_CLASS</code></td>
+<td>All window classes are open, not just an individual exception.</td>
 </tr>
 <tr>
 <td><code>AppCompartment</code></td>
-<td>Application Compartment / <code>NoSecurityIsolation</code> mode is flagged.</td>
-<td><code>SBIE_FLAG_APP_COMPARTMENT</code></td>
+<td>The process runs in application compartment mode.</td>
 </tr>
 <tr>
 <td><code>ProcessInAppPkg</code></td>
-<td>Sandboxie detected the process as being in an app package. This is separate from <code>AppCompartment</code> mode.</td>
-<td><code>SBIE_FLAG_PROCESS_IN_APP_PKG</code></td>
+<td>Sandboxie detected an application package. This is separate from compartment mode.</td>
 </tr>
 <tr>
 <td><code>PCA</code></td>
-<td>The Program Compatibility Assistant job flag is set, not merely a general compatibility-mode setting. The process may be restarted outside that job.</td>
-<td><code>SBIE_FLAG_PROCESS_IN_PCA_JOB</code></td>
+<td>The process is flagged as running in a Program Compatibility Assistant job.</td>
 </tr>
 </tbody>
 </table>
-<p>These conditions test the process flags queried at DLL initialization; they do
-not change sandbox settings or process privileges. All named conditions work
-with both <code>If=</code> and <code>Skip=</code> and their names are case-insensitive. They are
-reserved names, evaluated before argument matching.</p>
-<p>For example, <code>CustomProcessCommandLine=app.exe,Add=--restricted;If=DropRights</code>
-adds an argument only when <code>SBIE_FLAG_DROP_RIGHTS</code> is set.
-<code>CustomProcessCommandLine=app.exe,Add=--safe-mode;Skip=AppCompartment</code>
-skips the rule when <code>SBIE_FLAG_APP_COMPARTMENT</code> is set.</p>
+<h3 id="parent-name-conditions">Parent-Name Conditions<a class="headerlink" href="#parent-name-conditions" title="Permanent link"></a></h3>
+<p><code>IfParent</code> and <code>SkipParent</code> match the recorded parent's filename using case-insensitive wildcard patterns. They do not match paths, groups or special classifications. <code>ParentSameName=y</code> requires identical parent and child filenames, even in different directories. Use <code>ParentSameName=n</code> to require different names.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">viewer.exe,Add=--preview</span><span class="c1">;IfParent=launcher.exe</span>
+</span></code></pre></div>
+<p>The rule adds <code>--preview</code> only when the recorded parent is named <code>launcher.exe</code>. If Sandboxie needs the parent name and cannot obtain it, it discards <strong>all</strong> command-line changes for that process, not just the conditional rule.<sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
 <h3 id="combining-conditions">Combining Conditions<a class="headerlink" href="#combining-conditions" title="Permanent link"></a></h3>
-<p>All positive spellings (<code>If</code>, <code>IfArg</code>, <code>IfSequence</code>) share an eight-condition
-limit and use AND. All skip spellings share another eight-condition limit and
-use OR. Preparing a condition must succeed: an allocation or pattern-preparation
-failure discards the private plan rather than being treated as a nonmatch.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--restricted</span><span class="c1">;If=Forced;If=DropRights;Skip=AppCompartment</span>
+<p>All positive conditions must match (AND), and any matching skip condition vetoes the action (OR). Sandboxie checks positive conditions first and stops checking as soon as the outcome is known.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--verbose</span><span class="c1">;If=Forced;If=NotEmpty;SkipArg=--quiet</span>
 </span></code></pre></div>
-<p>This requires both <code>Forced</code> and <code>DropRights</code> and skips the rule when <code>AppCompartment</code>
-is true. Conditions inspect state; they do not enable those modes.</p>
-<p><code>Id:&lt;name&gt;</code> is a separate applied-rule predicate, not a process-state flag.
-See <a href="#applied-id-conditions">Applied-ID Conditions</a>.</p>
+<p>This adds <code>--verbose</code> only to a forced process with at least one argument and no <code>--quiet</code> argument.</p>
 <h3 id="condition-source-and-matching">Condition Source and Matching<a class="headerlink" href="#condition-source-and-matching" title="Permanent link"></a></h3>
-<p><code>ConditionSource=Current</code> is the default. <code>ConditionSource=Input</code> evaluates
-argument-based conditions against the immutable argument list from before any
-rules ran. This includes argument/sequence matches, Empty, NotEmpty and ArgCount.
-InputArgCount always refers to the original count; process-flag and applied-ID
-conditions do not depend on ConditionSource. Actions always modify the current argument list.
-For example, a later rule can test an input argument that an earlier rule removed.</p>
-<p>The count excludes the executable token. Comparisons support <code>=</code>, <code>&lt;</code>, <code>&lt;=</code>,
-<code>&gt;</code>, and <code>&gt;=</code>.</p>
-<p><code>Match=Exact</code> is the default. <code>Match=Pattern</code> uses the common Sandboxie pattern
-engine. <code>Match=Text</code> matches text within one decoded argument. Argument matching
-is case-sensitive by default; use <code>CaseSensitive=n</code> for case-insensitive matching.</p>
-<p>Use <code>;;</code> when an action or condition needs a literal semicolon.</p>
-<h2 id="identity-and-ordering">Identity and Ordering<a class="headerlink" href="#identity-and-ordering" title="Permanent link"></a></h2>
-<ul>
-<li><code>Id=&lt;name&gt;</code> gives a rule a case-insensitive identity.</li>
-<li>A more local sandbox rule with the same ID replaces an inherited rule.</li>
-<li><code>Disabled=y</code> with an ID suppresses the inherited rule.</li>
-<li><code>Order=0..9999</code> explicitly positions the rule.</li>
-<li><code>Stop=y</code> stops later rules after this rule successfully applies.</li>
-</ul>
-<p>Default orders are Clear/Set 100, Remove/RemoveSequence 200, Replace/ReplaceSequence 300, and Add 400.
-Rules with the same order retain their effective configuration sequence.</p>
-<h2 id="applied-id-conditions">Applied-ID Conditions<a class="headerlink" href="#applied-id-conditions" title="Permanent link"></a></h2>
-<p><code>If=Id:SomeID</code> is true only after an earlier effective rule with that ID has
-successfully reported its action applied. <code>Skip=Id:SomeID</code> suppresses the current
-rule after that same result. References compare IDs exactly and case-insensitively,
-independently of Match, CaseSensitive and ConditionSource.</p>
-<ul>
-<li>Missing, disabled, condition-skipped and not-yet-executed IDs are false.</li>
-<li>No-match removal/replacement and duplicate-skipped Add do not activate a gate.</li>
-<li>Applied does not mean a net text change: Clear/Set and a matching same-value
-  Replace retain their existing successful-action reporting.</li>
-<li>Rules run once by Order, then effective configuration order for ties.
-  References never reorder, defer or rerun rules. A reference to a later rule is
-  false; therefore a Skip referring to that later rule does not suppress anything.</li>
-<li>Give the gate a lower Order when default action ordering would place a child
-  first. Defaults already place Remove before Add, but Add before Remove needs
-  an explicit override. Across inherited/template rules, explicit orders make
-  the dependency unambiguous.</li>
-<li>Children keep their own IDs or no IDs. Repeating the gate ID would invoke
-  override handling, not create group membership.</li>
-<li>Stop=y still stops all subsequent rules, including dependent children.</li>
-<li>The Id: prefix is reserved in generic If/Skip conditions. To match an argument
-  literally named Id:SomeID, use <code>IfArg=Id:SomeID</code> / <code>SkipArg=Id:SomeID</code>.</li>
-</ul>
-<p>For example, the first rule consumes an input marker and activates two children;
-when the marker is absent, only the alternative Add runs:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=SafeProfile</span><span class="c1">;Order=100;Remove=--safe-profile</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Order=200</span><span class="c1">;Add=--disable-plugins;If=Id:SafeProfile</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Order=200</span><span class="c1">;Add=--verbose;If=Id:SafeProfile</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--normal-mode</span><span class="c1">;Skip=Id:SafeProfile</span>
-</span></code></pre></div>
-<p>These results are local to the current transformation. If a later action or
-publication fails, the entire plan, including its internal gate results, is
-discarded; no applied state is carried into another process or transformation.</p>
-<h2 id="peb-publication">PEB Publication<a class="headerlink" href="#peb-publication" title="Permanent link"></a></h2>
-<p><code>UpdatePEB=y|n|KeepOriginal</code> controls each rule's contribution to the PEB command
-line. The default is <code>y</code>:</p>
+<p><code>ConditionSource=Current</code> (default) tests the arguments left by earlier actions. <code>ConditionSource=Input</code> tests the original arguments instead. This affects argument and sequence conditions, <code>Empty</code>, <code>NotEmpty</code> and <code>ArgCount</code>. Actions always operate on the current arguments.</p>
 <table>
 <thead>
 <tr>
-<th>Value</th>
-<th>Effect when the rule's action applies</th>
+<th>Option</th>
+<th>Argument comparison</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>y</code></td>
-<td>Include the action in the PEB result.</td>
+<td><code>Match=Exact</code></td>
+<td>Match the entire decoded argument (default).</td>
 </tr>
 <tr>
-<td><code>n</code></td>
-<td>Omit the action from the PEB result, but retain it in the API result.</td>
+<td><code>Match=Pattern</code></td>
+<td>Use Sandboxie wildcard patterns, one per argument in a sequence.</td>
 </tr>
 <tr>
-<td><code>KeepOriginal</code></td>
-<td>Preserve the entire original PEB command line, overriding all other rules' PEB modes.</td>
+<td><code>Match=Text</code></td>
+<td>Look for a substring within an argument.</td>
+</tr>
+<tr>
+<td><code>CaseSensitive=y\|n</code></td>
+<td>Respect case by default. Use <code>n</code> to ignore case.</td>
 </tr>
 </tbody>
 </table>
-<p><code>GetCommandLineW</code> and <code>GetCommandLineA</code> still expose the full transformed result.
-Conditions, <code>ConditionSource=Current|Input</code>, applied-ID gates, ordering and <code>Stop</code>
-are evaluated once using that full state, including actions marked <code>n</code>.
-Skipped, disabled and duplicate-skipped rules do not affect PEB publication.</p>
-<p>When an applied rule uses <code>n</code>, the PEB result starts from the original arguments
-and replays only applied <code>y</code> actions in order. Each action rematches against
-that independent state; conditions and ID gates are not re-evaluated. For
-example, a replacement targeting an argument introduced only by an <code>n</code> action
-will not find that argument in the PEB result.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--api-only</span><span class="c1">;UpdatePEB=n</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--visible</span>
+<p>Even with <code>Match=Text</code>, removal and replacement affect the <strong>whole argument</strong>. For example, <code>Replace=old;With=new;Match=Text</code> changes <code>--mode=old</code> to <code>new</code>, not <code>--mode=new</code>. Parent names, process flags and rule IDs are independent of these argument options.</p>
+<h2 id="identity-and-ordering">Identity and Ordering<a class="headerlink" href="#identity-and-ordering" title="Permanent link"></a></h2>
+<p>Sandboxie chooses which rules to keep before deciding when to run them.<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<ol>
+<li>Collect valid rules matching the process from the sandbox and its templates, then from <code>[GlobalSettings]</code>.</li>
+<li>Keep every unnamed rule. For each case-insensitive <code>Id=&lt;name&gt;</code>, keep only the first matching definition. If it has <code>Disabled=y</code>, remove it too. A failed condition does not bring back a later definition.</li>
+<li>Run the remaining rules in ascending <code>Order</code>, retaining collection order for ties. Use <code>Order=0</code> through <code>Order=9999</code> to override the defaults below.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Default order</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td><code>Clear</code>, <code>Set</code></td>
+</tr>
+<tr>
+<td>200</td>
+<td><code>Remove</code>, <code>RemoveSequence</code></td>
+</tr>
+<tr>
+<td>300</td>
+<td><code>Replace</code>, <code>ReplaceSequence</code></td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>Add</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example, this adds a flag in other boxes but suppresses it in <code>DefaultBox</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Add=--verbose</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Logging</span><span class="c1">;Disabled=y</span>
 </span></code></pre></div>
-<p>The API result contains both added arguments; the PEB result contains only
-<code>--visible</code>. With <code>UpdatePEB=KeepOriginal</code> on either applied rule, the PEB retains
-the original command line instead. An action can apply without a net text
-change, so such a rule can still control publication. If preparing either
-result fails, neither result is published.</p>
-<p><code>CustomChromiumFlags</code> actions retain their existing behavior and participate in
-PEB publication with the default <code>y</code> mode.</p>
+<p>Use <code>Stop=y</code> to end processing after the action applies. A skipped duplicate, missing placement anchor or unsuccessful search does not stop later rules.</p>
+<h2 id="applied-id-conditions">Applied-ID Conditions<a class="headerlink" href="#applied-id-conditions" title="Permanent link"></a></h2>
+<p>Use <code>If=Id:&lt;name&gt;</code> to run an action only if a named rule has already applied, or <code>Skip=Id:&lt;name&gt;</code> to do the opposite. Give the dependent rule a different ID or leave it unnamed. A reference does not change the execution order.</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=Work</span><span class="c1">;Remove=--work</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Work</span><span class="c1">;If=Id:Work</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--profile Personal</span><span class="c1">;Skip=Id:Work</span>
+</span></code></pre></div>
+<p>With <code>app.exe --work</code>, the removal applies first and the result is <code>app.exe --profile Work</code>. With <code>app.exe</code>, nothing is removed, so the result is <code>app.exe --profile Personal</code>.</p>
+<p>Missing, disabled, skipped or not-yet-run rules do not count. An action can count even when the text stays the same, such as replacing an argument with itself. To match the literal argument <code>Id:Work</code>, use <code>IfArg=Id:Work</code>.</p>
+<h2 id="peb-publication">PEB Publication<a class="headerlink" href="#peb-publication" title="Permanent link"></a></h2>
+<p>Some programs read the command line directly from the PEB instead of calling a command-line API. Use <code>UpdatePEB</code> to control what those programs see.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect when the action applies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UpdatePEB=y</code></td>
+<td>Include the action in both the API and PEB results (default).</td>
+</tr>
+<tr>
+<td><code>UpdatePEB=n</code></td>
+<td>Include the action in the API result only.</td>
+</tr>
+<tr>
+<td><code>UpdatePEB=KeepOriginal</code></td>
+<td>Leave the entire PEB command line unchanged, overriding every other rule's PEB choice.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--api-only</span><span class="c1">;UpdatePEB=n</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--visible</span>
+</span></code></pre></div>
+<p>For a launch of <code>app.exe</code>, the APIs return <code>app.exe --api-only --visible</code>, while the PEB contains <code>app.exe --visible</code>.</p>
+<p>Sandboxie evaluates conditions, IDs and <code>Stop</code> once using the full API result as it develops. If an applied rule uses <code>n</code> and none uses <code>KeepOriginal</code>, Sandboxie starts again with the original arguments and repeats only the applied <code>y</code> actions for the PEB. It searches for matches again but does not retest conditions. A replacement therefore cannot find an argument introduced solely by an omitted action.</p>
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link"></a></h2>
 <ul>
-<li>All effective sandbox, template, and global rules are collected before execution.</li>
-<li>Conditions inspect the command line produced by earlier ordered rules unless ConditionSource=Input is selected.</li>
-<li>Invalid rules are ignored without partially modifying the command line.</li>
-<li>The final command line is published only after the complete plan succeeds.</li>
-<li><code>CustomChromiumFlags</code> uses the same transformation path.</li>
+<li>These rules do not change how Windows chose the executable or how Sandboxie decided where to run it. Do not rely on argument rewriting to enforce access restrictions.</li>
+<li>For processes classified as Chrome, <a href="CustomChromiumFlags.html">CustomChromiumFlags</a> supplies a compatibility action before ordinary rules are collected. It inserts literal flags at the start, allows duplicates and uses order 400. It skips processes whose original arguments match <code>--type=*</code>.<sup id="fnref3:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
 </ul>
 <h2 id="limits-and-diagnostics">Limits and Diagnostics<a class="headerlink" href="#limits-and-diagnostics" title="Permanent link"></a></h2>
 <ul>
-<li>Up to 128 valid selector-matching rules are retained, including generated
-  compatibility rules, before ID overrides are resolved. Later matching rules
-  are ignored at the limit; rules for unrelated images do not consume slots.</li>
-<li>Positive and skip conditions have separate eight-condition limits, shared across
-  the generic, argument-only and sequence spellings.</li>
-<li>A parsed command line or argument fragment supports up to 512 tokens,
-  including its executable token (or the internal fragment placeholder).</li>
-<li>Explicit options on enabled rules must be valid for the action, even at defaults:
-  <code>Occurrences</code> is only for removal/replacement actions; <code>Duplicate</code> is only for Add.</li>
-<li>With Resource Access Monitor active and process monitoring enabled,
-  reason-only <code>CustomProcessCommandLine:</code> trace messages report invalid or
-  oversized rules, relevant-rule overflow, token limits and discarded plans.
-  They contain no rule text or argument values and are not persistent popup logs.</li>
-<li>Invalid or oversized individual rules are ignored. Preparation, action or
-  publication failure discards the private plan and keeps the original command
-  line. This includes argument-pattern preparation failures during actions,
-  not just during conditions. Ordinary no-match and unchanged results are not
-  reported as failures.</li>
-<li>If Add would insert inside an unterminated quoted argument, the entire plan
-  is discarded and the original command line is kept. This applies to appending
-  at the end or after that argument; no closing quote is synthesized.</li>
+<li>Sandboxie collects up to <strong>128</strong> valid rules matching the process, including the Chromium compatibility action. This limit applies before duplicate IDs and disabled entries are removed. Later rules are ignored.</li>
+<li>Each rule allows up to <strong>eight positive conditions</strong> (including <code>ParentSameName</code>) and <strong>eight skip conditions</strong>.</li>
+<li>A parsed command line or fragment can contain up to <strong>512 tokens</strong>, including the executable token or an internal placeholder for it.<sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
 </ul>
+<p>An invalid or oversized rule is ignored individually. In contrast, a fatal error while preparing, evaluating or applying rules, or preparing either output, leaves both command lines unchanged. For example, Sandboxie will not append an argument inside an unclosed quote. Discarding the changes does not itself prevent the program from starting.</p>
+<p>Look for <code>CustomProcessCommandLine:</code> in the monitor trace. Messages distinguish ignored rules, the rule limit, expansion failures and discarded changes. Expansion messages indicate whether some variables stayed literal or the entire result was discarded.<sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup><sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup></p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;Special:Chrome&gt;,Add=--disable-background-networking</span><span class="c1">;Skip=--type=*;Match=Pattern</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Clear=Arguments</span><span class="c1">;Skip=InputArgCount&gt;8</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">ping.exe,RemoveSequence=-w *</span><span class="c1">;Match=Pattern</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="na">CustomProcessCommandLine=app.exe,Set</span><span class="o">=</span><span class="s">"--mode clean"</span><span class="c1">;If=Empty</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--box=%SANDBOX%</span><span class="c1">;Expand=y</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--literal=%SANDBOX%</span><span class="c1">;Expand=n</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">&lt;Browsers&gt;,Remove=--bad-flag</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Replace=--mode=old</span><span class="c1">;With=--mode=new</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--verbose</span><span class="c1">;Occurrences=Last</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,ReplaceSequence=--profile old</span><span class="c1">;With=--profile new;Occurrences=Last</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--work</span><span class="c1">;IfSequence=--profile "Work profile"</span>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--literal</span><span class="c1">;IfArg=Empty</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--role=worker</span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--worker-mode</span><span class="c1">;IfArg=--role=worker;ConditionSource=Input</span>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Replace=--mode=*</span><span class="c1">;With=--mode=new;Match=Pattern;Occurrences=Last</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="na">CustomProcessCommandLine=firefox.exe,Add</span><span class="o">=</span><span class="s">"-P SSH01"</span><span class="c1">;If=-no-remote;Skip=-contentproc</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">*,Id=CommonMode</span><span class="c1">;Order=400;Add=--common-mode</span>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Id=CommonMode</span><span class="c1">;Disabled=y</span>
+<p>Each row is a separate rule for a sandbox section.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replace a single option</td>
+<td><code>CustomProcessCommandLine=app.exe,Replace=--mode=old;With=--mode=new</code></td>
+</tr>
+<tr>
+<td>Change only the last matching option and value</td>
+<td><code>CustomProcessCommandLine=app.exe,ReplaceSequence=--profile old;With=--profile new;Occurrences=Last</code></td>
+</tr>
+<tr>
+<td>Remove an option with its following value</td>
+<td><code>CustomProcessCommandLine=ping.exe,RemoveSequence=-w *;Match=Pattern</code></td>
+</tr>
+<tr>
+<td>Insert a switch before the first text file</td>
+<td><code>CustomProcessCommandLine=viewer.exe,Add=--read-only;Before=*.txt;Match=Pattern</code></td>
+</tr>
+<tr>
+<td>Supply defaults only when no arguments are present</td>
+<td><code>CustomProcessCommandLine=app.exe,Set=--mode clean;If=Empty</code></td>
+</tr>
+<tr>
+<td>Clear the list unless the launch supplied more than eight arguments</td>
+<td><code>CustomProcessCommandLine=app.exe,Clear=Arguments;Skip=InputArgCount&gt;8</code></td>
+</tr>
+</tbody>
+</table>
+<p>To use an argument as a condition after removing it, test the original input:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Remove=--role=worker</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">CustomProcessCommandLine</span><span class="o">=</span><span class="s">app.exe,Add=--worker-mode</span><span class="c1">;IfArg=--role=worker;ConditionSource=Input</span>
 </span></code></pre></div>
+<p>This changes <code>app.exe --role=worker</code> to <code>app.exe --worker-mode</code>. With the default <code>ConditionSource=Current</code>, the second rule would see no arguments and the result would be just <code>app.exe</code>.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.19.2 / 5.74.2:</strong> Added <code>IfParent</code>, <code>SkipParent</code> and <code>ParentSameName</code>. Earlier versions of the setting ignore a rule containing one of these unknown fields.<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></li>
+</ul>
+<h2 id="related-settings">Related Settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<ul>
+<li><a href="CustomChromiumFlags.html">CustomChromiumFlags</a></li>
+<li><a href="ProcessGroup.html">ProcessGroup</a></li>
+<li><a href="ExpandableVariables.html">Expandable Variables</a></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.1">Release 1.19.1 / 5.74.1</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/SboxDll.vcxproj#L625">DLL build</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/kernel.c#L183-L218">startup hooks</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/kernel.c#L183-L218">Process exclusions, PEB update and command-line hooks</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L23-L28">Limits</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L185-L597">selectors, fields and validation</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/config.c#L141-L164">Special image classifications and group matching</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L600-L928">Argument parsing and matching</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1189-L1412">action implementation</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/custom.c#L1167-L1256">Environment and Sandboxie variable expansion</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1651-L1680">rule preparation</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L969-L1159">Parent lookup, process flags and condition evaluation</a>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1443-L1511">Chromium compatibility and configuration sources</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1563-L1650">collection, overrides and sorting</a>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:8" title="Jump back to footnote 8 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/cmdline.c#L1693-L1785">Action results, stopping and selective PEB updates</a>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>Compare the <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.1/Sandboxie/core/dll/cmdline.c#L349-L531">1.19.1 parser</a> with the <a href="https://github.com/sandboxie-plus/Sandboxie/blob/v1.19.2/Sandboxie/core/dll/cmdline.c#L404-L443">1.19.2 parent fields</a> and <a href="https://github.com/sandboxie-plus/Sandboxie/releases/tag/v1.19.2">release record</a>.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
