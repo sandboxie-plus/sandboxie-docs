@@ -29,7 +29,7 @@ Check the consent mode and any prompt in the **AI Agent Session Window**. In **L
 
 If the agent reports that the offline documentation pack is missing, check for `docs.7z` next to `SandMan.exe` in the Sandboxie Plus installation folder. A missing pack affects documentation lookup, not the agent connection itself. [^8]
 
-1. Sign in to GitHub and open a recent successful run on the [Sandboxie CI workflow page](https://github.com/sandboxie-plus/Sandboxie/actions/workflows/main.yml). Use the run for your installed build if it is still available.
+1. Sign in to GitHub and open a recent successful run on the [Sandboxie CI workflow page](https://github.com/sandboxie-plus/Sandboxie/actions/workflows/main.yml?query=branch%3Amaster+-event%3Apull_request). Use the run for your installed build if it is still available.
 2. Under **Artifacts**, download **Assets** (`Assets.zip`). If the ZIP does not contain `docs.7z`, try another recent successful run. [^9]
 3. Extract `docs.7z` from the ZIP and copy it next to `SandMan.exe`. Leave `docs.7z` itself packed. [^8]
 4. If **Options > AI Agent Connection (MCP)** is already on, turn it off and back on to load the pack. Ask the agent to look up a Sandboxie setting to check that it works. [^8]
