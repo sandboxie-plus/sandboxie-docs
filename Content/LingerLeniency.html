@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="LingerLeniency delays or exempts some processes from automatic linger cleanup. It was introduced in 1.0.7 / 5.55.7.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="lingerleniency">LingerLeniency<a class="headerlink" href="#lingerleniency" title="Permanent link"></a></h1>
-<p>See <a href="ProgramStopSettings.html#lingerleniency">LingerLeniency</a></p>
+<p><code>LingerLeniency</code> delays or exempts some processes from automatic linger cleanup. It was introduced in 1.0.7 / 5.55.7.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">LingerLeniency</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>y</code>. SandboxieRpcSs applies the following exceptions:</p>
+<ol>
+<li>Configured lingerers already active when SandboxieRpcSs initializes are preserved.</li>
+<li>Configured lingerers explicitly started through the relevant forced or <code>Start.exe</code> paths are exempted.</li>
+<li>Recently started remaining processes receive the current five-second grace check before automatic linger cleanup.</li>
+</ol>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">LingerLeniency</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>This removes the leniency checks, not the independent <a href="LingerExemptWnds.html">LingerExemptWnds</a> exemption. Leader-triggered cleanup ignores both. The grace period is not configurable. Restart the box to refresh the initial classification.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.13.4 / 5.68.4:</strong> <code>n</code> also removes the five-second grace check.</li>
+</ul>
+<p>See also: <a href="ProgramStopSettings.html">Program Stop Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

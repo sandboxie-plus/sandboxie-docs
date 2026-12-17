@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="See Manifest compatibility during process creation">
+        <meta name="description" content="ExternalManifestHack selects the dummy-manifest workaround by the sandboxed parent creating a process.">
       
       
       
@@ -7948,7 +7948,21 @@
 
 
 <h1 id="externalmanifesthack">ExternalManifestHack<a class="headerlink" href="#externalmanifesthack" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedLoaderCompatibility/#manifest-compatibility-during-process-creation">Manifest compatibility during process creation</a></p>
+<p><code>ExternalManifestHack</code> selects the dummy-manifest workaround by the sandboxed parent creating a process.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ExternalManifestHack</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ExternalManifestHack</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Omit the program for a box-wide value. A matching parent rule set to <code>n</code> still lets Sandboxie check the child rule.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ExternalManifestHack</span><span class="o">=</span><span class="s">parent.exe,y</span>
+</span></code></pre></div>
+<p>The workaround is off by default. Here the selector refers to the <strong>already-running sandboxed parent</strong> that creates the child, not to the child. If the parent matches an enabled <code>ExternalManifestHack</code> rule, the workaround is selected before the child-oriented <a href="../PreferExternalManifest/">PreferExternalManifest</a> check. Therefore these two executable-qualified settings are not interchangeable. The parent-oriented option was added for an Edge compatibility case following Windows 11 KB5014019; the old Edge template entries are currently commented out and should not be treated as active defaults.</p>
+<p>The current image-aware lookup also accepts wildcard patterns and configured process groups. Use executable-qualified rules only for applications that need the workaround; a specific matching value can take precedence over a general value.</p>
+<p>The workaround can substitute an <code>asInvoker</code> manifest and minimal configuration or empty files during child creation. It does not edit the original manifest. After reloading the configuration, the change affects subsequent launches only.</p>
+<p>In SandMan, use <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous &gt; Add Option</strong>. There is no dedicated checkbox.</p>
+<p>See <a href="../AdvancedLoaderCompatibility/">Advanced Loader and SxS Compatibility</a>.</p>
 
 
 

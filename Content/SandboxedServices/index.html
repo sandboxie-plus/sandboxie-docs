@@ -8238,15 +8238,7 @@
 <p>Sandboxie can intercept and emulate selected Windows Service Control Manager (SCM) operations so that certain services run as processes associated with a sandbox. This is a combination of SbieDll API interception, sandboxed service configuration and state, privileged operations performed by SbieSvc, and access to the real Windows SCM when a host-service operation is required.</p>
 <p>It is not a complete clone or full virtualization of the Windows SCM. Sandboxie selectively intercepts and emulates SCM operations, keeps sandboxed-service configuration and state in the sandbox, and uses SbieSvc for privileged operations or communication with the real SCM.</p>
 <h2 id="sandboxservice">SandboxService<a class="headerlink" href="#sandboxservice" title="Permanent link"></a></h2>
-<p><code>SandboxService</code> selects services that should use Sandboxie's sandboxed-service model:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">ServiceName</span>
-</span></code></pre></div>
-<p>Multiple entries are supported:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">ServiceOne</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">ServiceTwo</span>
-</span></code></pre></div>
-<p>The default is an empty list. Service names are matched exactly and case-insensitively. Wildcards, negation, and executable-qualified forms are not supported.</p>
-<p><code>SandboxService</code> does not select SYSTEM identity by itself. It only affects whether the matching service is handled as a sandboxed service.</p>
+<p><a href="../SandboxService/">SandboxService</a> routes named services through Sandboxie's sandboxed service model. It does not select the service identity.</p>
 <h2 id="what-makes-a-service-sandboxed">What makes a service sandboxed<a class="headerlink" href="#what-makes-a-service-sandboxed" title="Permanent link"></a></h2>
 <p>Sandboxie can classify a service as sandboxed when, among other internal paths:</p>
 <ul>
@@ -8257,22 +8249,22 @@
 <p>The built-in cases are implementation details and should not be treated as a general list of services supported by <code>SandboxService</code>.</p>
 <h2 id="starting-a-sandboxed-service">Starting a sandboxed service<a class="headerlink" href="#starting-a-sandboxed-service" title="Permanent link"></a></h2>
 <p>When an intercepted <code>StartService</code> request targets a service classified as boxed, Sandboxie does not simply ask the host SCM to start the existing host instance. At a high level, the flow is:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sandboxed StartService request
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>       |
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>       v
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Sandboxie classifies service as boxed
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>       |
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>       v
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>virtual state -&gt; START_PENDING
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>       |
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>       v
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>SbieSvc launches service executable through Sandboxie
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>       |
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>       v
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>service process becomes associated with the box
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>       |
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>       v
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>sandboxed service state -&gt; RUNNING
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sandboxed StartService request
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>       |
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       v
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Sandboxie classifies service as boxed
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>       |
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>       v
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>virtual state -&gt; START_PENDING
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>       |
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>       v
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>SbieSvc launches service executable through Sandboxie
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>       |
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>       v
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>service process becomes associated with the box
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>       |
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>       v
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>sandboxed service state -&gt; RUNNING
 </span></code></pre></div>
 <p>The diagram summarizes Sandboxie's state handling rather than specifying exact Windows SCM timing.</p>
 <p>An already running host service is not automatically moved into the sandbox, terminated, or adopted as the sandboxed instance. Whether a service supports a separate sandboxed instance depends on that service. If the service is missing or cannot be started through the sandboxed-service path, the operation fails rather than deliberately falling back to starting the real host service.</p>
@@ -8280,44 +8272,17 @@
 <p>SbieDll intercepts service open, create, start, query, and dispatcher paths. Service configuration created inside a sandbox can be stored through virtualized registry state, and Sandboxie maintains synthetic handles or service state where required. SbieSvc performs privileged actions and communicates with the real SCM when an operation is intended for a host service.</p>
 <p>This division allows a sandboxed process to use familiar SCM APIs without implying that every SCM behavior is fully virtualized.</p>
 <h2 id="runserviceassystem">RunServiceAsSystem<a class="headerlink" href="#runserviceassystem" title="Permanent link"></a></h2>
-<p><code>RunServiceAsSystem</code> selects a SYSTEM source identity for named sandboxed services:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">ServiceName</span>
-</span></code></pre></div>
-<p>Multiple entries are supported. The default is an empty list. Matching is exact and case-insensitive; wildcards, negation, and executable-qualified forms are not supported.</p>
-<p><code>RunServiceAsSystem</code> changes the source identity used to launch a matching sandboxed service. It does not by itself move a host service into the sandbox. The service must separately be classified as sandboxed, for example through <code>SandboxService</code>.</p>
+<p><a href="../RunServiceAsSystem/">RunServiceAsSystem</a> selects the SYSTEM source token for named sandboxed services. It does not change how the service is classified.</p>
 <h2 id="runservicesassystem">RunServicesAsSystem<a class="headerlink" href="#runservicesassystem" title="Permanent link"></a></h2>
-<p>The broad form is:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">RunServicesAsSystem</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>Its default is <code>n</code> (disabled). When enabled, the service-start path can select SYSTEM identity broadly for sandboxed services, subject to current special-case logic.</p>
-<p>The historical metadata wording that refers to RpcSs and DcomLaunch is not a complete description of current executable behavior. The setting is neither limited to those two names nor an unconditional guarantee that every sandboxed service will use SYSTEM regardless of special cases.</p>
+<p><a href="../RunServicesAsSystem/">RunServicesAsSystem</a> selects a SYSTEM source token broadly for sandboxed services.</p>
 <h3 id="selective-and-broad-forms">Selective and broad forms<a class="headerlink" href="#selective-and-broad-forms" title="Permanent link"></a></h3>
-<p><code>RunServiceAsSystem=&lt;name&gt;</code> targets only named services. <code>RunServicesAsSystem=y</code> enables broader SYSTEM-source selection, so services not named by the selective setting can still use the broad path where current logic permits. Adding a selective entry does not cancel the global setting for other services.</p>
-<p>The selective form is useful when only particular services require the SYSTEM source identity.</p>
+<p>Named entries do not cancel broad selection for other services. Prefer the selective form when only specific services require SYSTEM.</p>
 <h2 id="runrpcssassystem">RunRpcssAsSystem<a class="headerlink" href="#runrpcssassystem" title="Permanent link"></a></h2>
-<p><code>RunRpcssAsSystem</code> controls the source identity used when SbieSvc starts the sandbox-associated RpcSs process:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">RunRpcssAsSystem</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>The default is <code>n</code>. An explicit <code>y</code> makes SbieSvc duplicate its SYSTEM source token for the sandboxed RpcSs launch. The resulting <code>SandboxieRpcSs</code> process remains associated with the sandbox; this setting does not start or adopt the unsandboxed host RpcSs service.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Starting sandboxed RpcSs from a SYSTEM source token increases the consequences of access that remains open to that process. Use this compatibility option only when required. It does not, by itself, remove RpcSs from the sandbox.</p>
-</div>
+<p><a href="../RunRpcssAsSystem/">RunRpcssAsSystem</a> starts the sandbox-associated RpcSs process from a SYSTEM source token.</p>
 <h3 id="application-compartment-and-originaltoken">Application Compartment and OriginalToken<a class="headerlink" href="#application-compartment-and-originaltoken" title="Permanent link"></a></h3>
-<p>Current service-launch logic can select the same SYSTEM-source path automatically when both of the following are true:</p>
-<ol>
-<li>the caller is in Application Compartment mode or <code>OriginalToken=y</code> is configured; and</li>
-<li>either <code>MsiInstallerExemptions=y</code> or <code>RunServicesAsSystem=y</code> is enabled.</li>
-</ol>
-<p>Application Compartment alone therefore does not automatically make sandboxed RpcSs use a SYSTEM source token.</p>
-<p>Sandboxed DcomLaunch is started through the sandboxed RpcSs/server flow. The explicit token-source decision above is made for the RpcSs launch; it should not be generalized into a separate, identical DcomLaunch token-selection rule.</p>
+<p>In either mode, <code>MsiInstallerExemptions=y</code> or <code>RunServicesAsSystem=y</code> also selects the SYSTEM source for RpcSs. This is not a separate DcomLaunch rule.</p>
 <h3 id="sandman-control">SandMan control<a class="headerlink" href="#sandman-control" title="Permanent link"></a></h3>
-<p>The control is under <strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong> with the label:</p>
-<blockquote>
-<p>Start the sandboxed RpcSs as a SYSTEM process (not recommended)</p>
-</blockquote>
-<p>SandMan loads this checkbox from the explicit <code>RunRpcssAsSystem</code> value. In Application Compartment mode, it disables the direct control when either broad <code>RunServicesAsSystem</code> behavior or <code>MsiInstallerExemptions</code> already causes the automatic runtime condition described above.</p>
-<p>For binding resolution, endpoint filtering, timeout behavior, and sandboxed RpcSs startup architecture, see <a href="../RpcCompatibility/">RPC Compatibility</a>.</p>
+<p>See <a href="../RunRpcssAsSystem/#sandman-control">the RpcSs checkbox</a> for its automatic disablement in Application Compartment.</p>
 <h2 id="what-as-system-means">What "as SYSTEM" means<a class="headerlink" href="#what-as-system-means" title="Permanent link"></a></h2>
 <p>For this service-start path, Sandboxie obtains a source token from SbieSvc, which runs as LocalSystem, duplicates a primary token, adjusts its session, and uses it to launch the sandboxed service process. Sandboxie also applies its service-side privilege stripping by default where applicable.</p>
 <p>"Run as SYSTEM" therefore describes the source identity used to start the sandboxed service. It does not mean an unrestricted LocalSystem process running outside the sandbox.</p>
@@ -8332,25 +8297,25 @@
 <p><a href="../MsiInstallerExemptions/">Msi Installer Exemptions</a> can alter MSIServer handling, and CryptSvc has current special-case behavior. These mechanisms are related to service identity but are not general replacements for the settings documented here.</p>
 <h2 id="chromium-elevation-template">Chromium elevation template<a class="headerlink" href="#chromium-elevation-template" title="Permanent link"></a></h2>
 <p>The current <code>Chromium_Elevation</code> template uses this pattern:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">OpenSamEndpoint</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftEdgeElevationService</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftEdgeElevationService</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftEdgeDevElevationService</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftEdgeDevElevationService</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftCopilotElevationService</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftCopilotElevationService</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">GoogleChromeElevationService</span>
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">GoogleChromeElevationService</span>
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">GoogleChromeDevElevationService</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">GoogleChromeDevElevationService</span>
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">BraveElevationService</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">BraveElevationService</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">OpenSamEndpoint</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftEdgeElevationService</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftEdgeElevationService</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftEdgeDevElevationService</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftEdgeDevElevationService</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">MicrosoftCopilotElevationService</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">MicrosoftCopilotElevationService</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">GoogleChromeElevationService</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">GoogleChromeElevationService</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">GoogleChromeDevElevationService</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">GoogleChromeDevElevationService</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">BraveElevationService</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">BraveElevationService</span>
 </span></code></pre></div>
 <p>The template supplies three separate parts of the compatibility flow:</p>
 <dl>
@@ -8381,16 +8346,7 @@
 <p><code>RunServiceAsSystem</code> and <code>RunServicesAsSystem</code> are relevant when the service process is started. Changing either setting does not retroactively replace an already assigned service token.</p>
 <p>Restart the affected sandboxed service or process after changing service identity settings. Recreate the sandboxed process tree when a clean configuration test is required. A SandMan, SbieSvc, or driver restart is not normally required.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
-<p>The broad setting is exposed under <strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong> with the label:</p>
-<blockquote>
-<p>Do not start sandboxed services using a system token (recommended)</p>
-</blockquote>
-<p>The checkbox has inverted semantics relative to <code>RunServicesAsSystem</code>:</p>
-<ul>
-<li>when selected, broad <code>RunServicesAsSystem=y</code> behavior is disabled;</li>
-<li>when cleared, SandMan can write <code>RunServicesAsSystem=y</code>.</li>
-</ul>
-<p><code>SandboxService</code> and <code>RunServiceAsSystem</code> have no dedicated current SandMan controls; they are manual or template settings. The New Box Wizard does not expose these controls.</p>
+<p>The <a href="../RunServicesAsSystem/#sandman-control">broad service checkbox</a> uses inverted wording. <code>SandboxService</code> and <code>RunServiceAsSystem</code> have no dedicated current SandMan controls; they are manual or template settings. The New Box Wizard does not expose these controls.</p>
 <h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
 <p>The runtime is implemented in shared Sandboxie components. SandMan provides the current <code>RunServicesAsSystem</code> control, while <code>SandboxService</code> and <code>RunServiceAsSystem</code> remain manual or template settings. This does not imply equivalent current controls in Sandboxie Control Classic.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
@@ -8416,7 +8372,7 @@
 </tr>
 <tr>
 <td><code>RunRpcssAsSystem</code></td>
-<td>Sandboxie Plus 0.9.7</td>
+<td>0.9.7 / 5.52.1</td>
 </tr>
 <tr>
 <td>Chromium elevation and DPAPI compatibility work</td>

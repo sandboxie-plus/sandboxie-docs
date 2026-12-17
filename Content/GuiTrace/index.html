@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="GuiTrace is a legacy GUI resource filter for the Windows XP Win32k hook path.">
       
       
       
@@ -7948,13 +7948,25 @@
 
 
 <h1 id="guitrace">GuiTrace<a class="headerlink" href="#guitrace" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxieTrace/#guitrace">GuiTrace</a></p>
+<p><code>GuiTrace</code> is a legacy GUI resource filter for the Windows XP Win32k hook path.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">GuiTrace</span><span class="o">=</span><span class="s">A|D|AD|*</span>
+</span></code></pre></div>
+<p>The historical filter selects successful (<code>A</code>) or failed (<code>D</code>) operations, or both (<code>AD</code> or <code>*</code>). No filter is selected by default.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Current supported Windows versions do not use that XP hook path. The SandMan checkbox can still write <code>GuiTrace=*</code>, but other GUI and window-class events in the monitor do not establish that this legacy trace is active.</p>
+</div>
+<p>See also: <a href="../SandboxieTrace/">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

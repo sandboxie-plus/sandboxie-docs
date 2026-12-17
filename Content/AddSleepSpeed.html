@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="AddSleepSpeed increases the logical speed of sandboxed programs by adjusting SleepEx delays. It requires UseChangeSpeed and was introduced in 1.14.0 / 5.69.0.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="addsleepspeed">AddSleepSpeed<a class="headerlink" href="#addsleepspeed" title="Permanent link"></a></h1>
-<p>See <a href="ProcessSpeedSettings.html#sleep-functions">Sleep Functions</a></p>
+<p><code>AddSleepSpeed</code> increases the logical speed of sandboxed programs by adjusting <code>SleepEx</code> delays. It requires <a href="UseChangeSpeed.html">UseChangeSpeed</a> and was introduced in 1.14.0 / 5.69.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AddSleepSpeed</span><span class="o">=</span><span class="s">&lt;integer&gt;</span>
+</span></code></pre></div>
+<p>Use a small positive decimal integer. Both this factor and <a href="LowSleepSpeed.html">LowSleepSpeed</a> default to <code>1</code>; a literal <code>0</code> also falls back to <code>1</code>. Despite the original release note, <code>AddSleepSpeed=0</code> does not skip sleep calls in the current implementation.</p>
+<p>Sandboxie does not hook <code>Sleep</code> separately. It is affected only if Windows routes it through the intercepted <code>SleepEx</code>. Synchronization waits such as <code>WaitForSingleObject</code> are not affected.</p>
+<p>The requested interval is <code>milliseconds * LowSleepSpeed / AddSleepSpeed</code>. Multiplication can overflow in 32 bits, division can truncate to zero, and scaling may change special values such as <code>INFINITE</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseChangeSpeed</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">AddSleepSpeed</span><span class="o">=</span><span class="s">2</span>
+</span></code></pre></div>
+<p>With <code>LowSleepSpeed</code> at <code>1</code>, a 1000 ms request becomes 500 ms. Actual elapsed time also depends on scheduling, timer resolution and alertable sleep behavior.</p>
+<p>See also: <a href="ProcessSpeedSettings.html">Process Speed Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

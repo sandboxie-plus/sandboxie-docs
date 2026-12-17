@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="AlwaysUseWin32kHooks was a per-program Win32k hook override. It was introduced in 1.0.3 / 5.55.3.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="alwaysusewin32khooks">AlwaysUseWin32kHooks<a class="headerlink" href="#alwaysusewin32khooks" title="Permanent link"></a></h1>
-<p>See <a href="Win32kHooks.html#advanced-and-experimental-controls">Advanced and experimental controls</a></p>
+<p><code>AlwaysUseWin32kHooks</code> was a per-program Win32k hook override. It was introduced in 1.0.3 / 5.55.3.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AlwaysUseWin32kHooks</span><span class="o">=</span><span class="s">&lt;program&gt;,y</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is historical syntax from the release notes. Current builds do not read this key.</p>
+</div>
+<p>Use <a href="UseWin32kHooks.html">UseWin32kHooks</a> for current process selection. The global <a href="EnableWin32kHooks.html">EnableWin32kHooks</a> switch controls availability separately.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Removed in 1.0.11 / 5.55.11:</strong> The old override no longer selects hooks.</li>
+</ul>
+<p>See <a href="Win32kHooks.html">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

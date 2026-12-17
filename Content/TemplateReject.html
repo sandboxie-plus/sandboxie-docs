@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="TemplateReject records that a compatibility template was declined in SandMan. It affects recommendations, not the sandbox&#x27;s effective rules.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="templatereject">TemplateReject<a class="headerlink" href="#templatereject" title="Permanent link"></a></h1>
-<p>See <a href="TemplateArchitecture.html#selecting-templates">Selecting templates</a></p>
+<p><code>TemplateReject</code> records that a compatibility template was declined in SandMan. It affects recommendations, not the sandbox's effective rules.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">TemplateReject</span><span class="o">=</span><span class="s">&lt;name&gt;</span>
+</span></code></pre></div>
+<p>Use one entry per template in <code>[GlobalSettings]</code>, omitting the <code>Template_</code> prefix. Matching is case-insensitive. Without an entry the template is not marked rejected by this list. Box-local values do not count.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">TemplateReject</span><span class="o">=</span><span class="s">Example</span>
+</span></code></pre></div>
+<p>If SandMan detects the Example template, it counts the recommendation as configured instead of pending. Saving an unchecked item in the global compatibility list records its rejection and removes its global selection. Checking it reverses that choice.</p>
+<p>Manually adding a rejection does not cancel an existing <a href="Template.html"><code>Template</code></a> selection, disable a default template, or remove rules from another box.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>See <a href="TemplateArchitecture.html">Template Architecture</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1167-L1218">Driver template merge order</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

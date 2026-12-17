@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OverrideOsBuild changes the Windows build reported by selected version APIs. It was introduced in 0.7.2 / 5.49.0.">
       
       
       
@@ -7948,13 +7948,34 @@
 
 
 <h1 id="overrideosbuild">OverrideOsBuild<a class="headerlink" href="#overrideosbuild" title="Permanent link"></a></h1>
-<p>See <a href="AdvancedLoaderCompatibility.html#overrideosbuild"><code>OverrideOsBuild</code></a></p>
+<p><code>OverrideOsBuild</code> changes the Windows build reported by selected version APIs. It was introduced in 0.7.2 / 5.49.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OverrideOsBuild</span><span class="o">=</span><span class="s">&lt;build&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OverrideOsBuild</span><span class="o">=</span><span class="s">&lt;program&gt;,&lt;build&gt;</span>
+</span></code></pre></div>
+<p>Supply a decimal build number. An absent or zero value leaves the normal version queries in place.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OverrideOsBuild</span><span class="o">=</span><span class="s">legacyapp.exe,7601</span>
+</span></code></pre></div>
+<p>For a box-wide value, use <code>OverrideOsBuild=7601</code>. The current parser uses <code>_wtoi()</code>; a full version string such as <code>10.0.19045.6216</code> is <strong>not</strong> valid build-number syntax. It would be parsed as the initial number <code>10</code>. When the parsed build is nonzero, SbieDll hooks <code>RtlGetVersion</code>, <code>GetVersionExW</code>, and <code>GetVersionExA</code> for that process.</p>
+<p>Sandboxie reports the configured build number through those hooks and derives a corresponding major/minor version and service-pack level. For example, build <code>7601</code> maps to Windows 7 SP1 (<code>6.1</code>), <code>9200</code> to Windows 8 (<code>6.2</code>), <code>9600</code> to Windows 8.1 (<code>6.3</code>), and builds above <code>9600</code> to major/minor <code>10.0</code>. This does not change the actual OS, available APIs, product edition, or build revision. It also does not cover every version-detection method; <code>VerifyVersionInfoW</code> is not hooked by this mechanism.</p>
+<p>The executable selector is matched against the sandboxed process whose version-query APIs are hooked. Normal box, global, and enabled-template lookup applies, with a matching image-specific value preferred over a general value.</p>
+<p>Restart the affected programs after reloading the configuration. Existing processes are not changed.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Fixed in 1.0.3 / 5.55.3:</strong> Corrected a <code>GetVersionExW</code> issue that affected this override.</li>
+</ul>
+<p>See <a href="AdvancedLoaderCompatibility.html">Advanced Loader and SxS Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

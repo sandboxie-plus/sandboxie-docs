@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UnrestrictedToken duplicates the preliminary token instead of restricting or reconstructing it. It was introduced in 0.2.1 / 5.41.1.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="unrestrictedtoken">UnrestrictedToken<a class="headerlink" href="#unrestrictedtoken" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedTokenSettings/#unrestrictedtoken">UnrestrictedToken</a></p>
+<p><code>UnrestrictedToken</code> duplicates the preliminary token instead of restricting or reconstructing it. It was introduced in 0.2.1 / 5.41.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UnrestrictedToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>UnrestrictedToken=n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UnrestrictedToken</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The example skips the heavy token-restriction or reconstruction stage, causing Sandboxie to duplicate the token received from the earlier stage.</p>
+<p>That token may already have been modified by preliminary filtering. Enabling <em>UnrestrictedToken</em> alone does not restore groups, privileges, or other properties removed earlier.</p>
+<p>This setting does not disable file-system or registry virtualization and isolation, IPC controls, network restrictions, or other independent sandbox mechanisms.</p>
+<p>See <a href="../AdvancedTokenSettings/">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

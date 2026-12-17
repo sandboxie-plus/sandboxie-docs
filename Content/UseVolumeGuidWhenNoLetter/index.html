@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseVolumeGuidWhenNoLetter selects a GUID-based sandbox folder for volumes without drive letters. This option was introduced in 1.13.1 / 5.68.1.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="usevolumeguidwhennoletter">UseVolumeGuidWhenNoLetter<a class="headerlink" href="#usevolumeguidwhennoletter" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxRootsVolumeLayout/#volumes-without-drive-letters">Volumes without drive letters</a></p>
+<p><code>UseVolumeGuidWhenNoLetter</code> selects a GUID-based sandbox folder for volumes without drive letters. This option was introduced in 1.13.1 / 5.68.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseVolumeGuidWhenNoLetter</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch, off by default. Set it before starting sandboxed programs. Sandboxie reads it when initializing file handling.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseVolumeGuidWhenNoLetter</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>For a volume mounted in directories but not assigned a drive letter, the default layout uses the first mounted directory as the box location for that volume and maps its other mount points there. With <code>y</code>, Sandboxie can instead use a folder of the form <code>drive\{volume-guid}</code> and map the mounted directories to it. A normal drive-letter mapping still takes precedence; the GUID setting is not a new layout for all drives. Its result depends on the volume and mount points Windows exposes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Use an empty sandbox. Changing the layout does not move existing files. Restart affected processes so they agree on the layout.</p>
+</div>
+<p>See <a href="../SandboxRootsVolumeLayout/">Sandbox Roots and Volume Layout</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

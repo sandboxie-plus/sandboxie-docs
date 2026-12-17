@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="AutoRemove asks SandMan to remove a sandbox definition after content cleanup. The settings catalog lists this option from 1.7.1.">
       
       
       
@@ -7948,13 +7948,32 @@
 
 
 <h1 id="autoremove">AutoRemove<a class="headerlink" href="#autoremove" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxRemoval/#automatic-definition-removal">Automatic definition removal</a></p>
+<p><code>AutoRemove</code> asks SandMan to remove a sandbox definition after content cleanup. The settings catalog lists this option from 1.7.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AutoRemove</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. SandMan checks the box directly at cleanup completion, without global or template fallback. This does not start cleanup. With <a href="../AutoDelete/">AutoDelete</a> off, closing the last process alone does not remove the box, but a later manual cleanup can still trigger removal.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AutoDelete</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">AutoRemove</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The New Box Wizard's <strong>Remove after use</strong> option writes <strong>both</strong> <code>AutoDelete=y</code> and <code>AutoRemove=y</code>. With ordinary cleanup that leaves storage empty, this pairs content cleanup with definition removal. Snapshot-retaining cleanup may leave storage present, in which case the underlying removal operation refuses to remove the definition.</p>
+<p>Do not treat cleanup and removal as an all-or-nothing transaction. A failed queued cleanup job does not reach the <code>BoxCleaned</code> completion transition; the non-queued waiting path can attempt the <code>AutoRemove</code> transition even when its cleanup progress reports an error. The underlying ordinary removal still rejects a box whose storage is not empty. Check the actual result before assuming the definition or data is gone.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The automatic path does not check <a href="../NeverRemove/">NeverRemove</a>. Do not enable automatic removal if you need to keep the definition.</p>
+</div>
+<p>See also: <a href="../SandboxRemoval/">Sandbox Deletion and Removal Lifecycle</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

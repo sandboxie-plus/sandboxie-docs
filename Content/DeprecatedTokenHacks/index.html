@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DeprecatedTokenHacks enables a legacy child-token workaround for Chromium-based callers. It was introduced in 1.8.2 / 5.63.2.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="deprecatedtokenhacks">DeprecatedTokenHacks<a class="headerlink" href="#deprecatedtokenhacks" title="Permanent link"></a></h1>
-<p>See <a href="../AppContainerTokens/#other-child-token-compatibility-paths">Other child-token compatibility paths</a></p>
+<p><code>DeprecatedTokenHacks</code> enables a legacy child-token workaround for Chromium-based callers. It was introduced in 1.8.2 / 5.63.2.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DeprecatedTokenHacks</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">DeprecatedTokenHacks</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use <code>y</code> or <code>n</code> for the box, or add a <a href="../ProgramNamePrefix/">program name prefix</a> to select the sandboxed caller, not the child executable.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DeprecatedTokenHacks</span><span class="o">=</span><span class="s">msedge.exe,y</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. The example opts Edge into the check, not every child into a token change.</p>
+<p><code>DeprecatedTokenHacks</code> is still queried for a legacy Chromium/Edge compatibility branch, but only outside Application Compartment mode and when <code>OriginalToken</code> is disabled. When enabled, this branch can clear the caller-supplied token for a child process if the calling process is classified as Chrome and the child command line contains <code>--service-sandbox-type</code>. It does not control <code>FakeAppContainerToken</code> or act as a blanket switch for every historical token workaround.</p>
+<p>See <a href="../AppContainerTokens/">AppContainer Token Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

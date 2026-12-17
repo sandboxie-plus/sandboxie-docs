@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NotifyRootProtected reports SBIE1317 when Sandboxie denies another process or box access to a protected sandbox root.">
       
       
       
@@ -7948,13 +7948,26 @@
 
 
 <h1 id="notifyrootprotected">NotifyRootProtected<a class="headerlink" href="#notifyrootprotected" title="Permanent link"></a></h1>
-<p>See <a href="../NotificationSettings/#reference">Reference</a></p>
+<p><code>NotifyRootProtected</code> reports <a href="../SBIE1317/">SBIE1317</a> when Sandboxie denies another process or box access to a protected sandbox root.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NotifyRootProtected</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. The driver reads this global setting at the denial. It does not enable root protection or report access to process objects. The SandMan box protection checkbox only writes <a href="../NotifyBoxProtected/">NotifyBoxProtected</a>, so configure this separately.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NotifyRootProtected</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>A subsequent protected-root denial can generate SBIE1317. Access remains denied whether this message is enabled or not.</p>
+<p>See also: <a href="../NotificationSettings/">Notification Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoSandboxieRpcSs suppresses the special startup path for the sandbox&#x27;s RpcSs and DcomLaunch processes. The setting catalog lists it from 1.5.0 / 5.60.0.1">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="nosandboxierpcss">NoSandboxieRpcSs<a class="headerlink" href="#nosandboxierpcss" title="Permanent link"></a></h1>
-<p>See <a href="../RpcCompatibility/#sandboxed-rpcss-startup">Sandboxed RpcSs startup</a></p>
+<p><code>NoSandboxieRpcSs</code> suppresses the special startup path for the sandbox's RpcSs and DcomLaunch processes. The setting catalog lists it from 1.5.0 / 5.60.0.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoSandboxieRpcSs</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This internal compatibility setting defaults to <code>n</code>. With <code>y</code>, the helper returns before starting RpcSs for the endpoint mapper or DcomLaunch for the activation request from RpcSs. It does not stop existing services, disable host RPC, or disable <a href="../RpcPortBinding/"><code>RpcPortBinding</code></a>.</p>
+<p>Applications that need these sandboxed services may fail to initialize. This is not a general RPC blocking option or a supported way to change service identity. See <a href="../SandboxedServices/">Sandboxed Services</a>.</p>
+<p>See <a href="../RpcCompatibility/">RPC Compatibility</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/install/SbieSettings.ini#L3641-L3651">Upstream setting catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

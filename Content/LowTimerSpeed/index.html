@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="LowTimerSpeed reduces the logical speed of sandboxed programs by adjusting GUI and multimedia timing. It requires UseChangeSpeed and was introduced in 1.14.0 / 5.69.0.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="lowtimerspeed">LowTimerSpeed<a class="headerlink" href="#lowtimerspeed" title="Permanent link"></a></h1>
-<p>See <a href="../ProcessSpeedSettings/#timer-functions">Timer Functions</a></p>
+<p><code>LowTimerSpeed</code> reduces the logical speed of sandboxed programs by adjusting GUI and multimedia timing. It requires <a href="../UseChangeSpeed/">UseChangeSpeed</a> and was introduced in 1.14.0 / 5.69.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">LowTimerSpeed</span><span class="o">=</span><span class="s">&lt;integer&gt;</span>
+</span></code></pre></div>
+<p>Use a small positive decimal integer. Both this factor and <a href="../AddTimerSpeed/">AddTimerSpeed</a> default to <code>1</code>; a literal <code>0</code> also falls back to <code>1</code>.</p>
+<p><code>SetTimer</code> and <code>timeSetEvent</code> scale requested intervals. <code>timeGetTime</code> scales a clock relative to its own initial reference, not the <code>GetTickCount</code> reference. Timer hooks require GUI initialization and are skipped in Application Compartment or with <code>NoSandboxieDesktop=y</code>.</p>
+<p>Intervals use <code>LowTimerSpeed / AddTimerSpeed</code>, while the clock uses the reciprocal. Intervals are calculated with 64-bit intermediates but can still wrap when narrowed.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseChangeSpeed</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">LowTimerSpeed</span><span class="o">=</span><span class="s">2</span>
+</span></code></pre></div>
+<p>With <code>AddTimerSpeed</code> at <code>1</code>, requested intervals roughly double and <code>timeGetTime</code> advances half as fast. Windows timer limits, resolution, message processing and scheduling still affect delivery. Changing factors does not reprogram existing timers.</p>
+<p>See also: <a href="../ProcessSpeedSettings/">Process Speed Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoSandboxieDesktop skips Sandboxie&#x27;s normal desktop proxy and GUI bootstrap for a box. It was introduced in 0.4.5 / 5.44.1.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="nosandboxiedesktop">NoSandboxieDesktop<a class="headerlink" href="#nosandboxiedesktop" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxDesktop/#win32k-and-other-desktop-options">Win32k and other desktop options</a></p>
+<p><code>NoSandboxieDesktop</code> skips Sandboxie's normal desktop proxy and GUI bootstrap for a box. It was introduced in 0.4.5 / 5.44.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoSandboxieDesktop</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide debugging option defaults to <code>n</code> and does not support a program name.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoSandboxieDesktop</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>SbieSvc skips its desktop setup for the process, and SbieDll disables proxy use and skips selected GUI compatibility hooks. This can change GUI behavior and weaken normal desktop isolation. It does not assign a dedicated desktop to the sandbox.</p>
+<p>Application Compartment independently skips these paths. <a href="../OpenWndStation/">OpenWndStation</a> is a different control with its own token and Job Object effects. Restart the affected sandboxed processes after changes.</p>
+<p>See <a href="../SandboxDesktop/">Sandbox Desktop and Window Station</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

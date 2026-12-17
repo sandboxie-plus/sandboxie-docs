@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="SandMan can display migration progress during longer copies. This internal notification is separate from messages explaining the migration decision.">
       
       
       
@@ -7948,6 +7948,7 @@
 
 
 <h1 id="file-migration-settings">File Migration Settings<a class="headerlink" href="#file-migration-settings" title="Permanent link"></a></h1>
+<p>SandMan can display <a href="SBIE2198.html">migration progress</a> during longer copies. This internal notification is separate from messages explaining the migration decision.</p>
 <h2 id="sandboxie-plus">Sandboxie Plus<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
 <p>SandMan &gt; Sandbox Options &gt; General Options &gt; File Migration</p>
 <p>Sandboxie normally lets a sandboxed program read a host file without first copying it. When the program requests an operation that needs to change an existing file, Sandboxie migrates the file into the sandbox and applies the change to that sandbox copy. The host file remains unchanged.</p>
@@ -7969,7 +7970,7 @@
 <h2 id="normal-size-decision">Normal size decision<a class="headerlink" href="#normal-size-decision" title="Permanent link"></a></h2>
 <p>When no explicit migration rule matches and host contents need to be migrated, Sandboxie compares the host file size with <a href="CopyLimitKb.html">CopyLimitKb</a>. A file strictly smaller than the configured threshold is selected for full-content migration; setting the limit to <code>-1</code> disables the size limit. For a file that reaches or exceeds the threshold, SandMan can prompt the user according to <a href="PromptForFileMigration.html">PromptForFileMigration</a>. Approval selects a copy attempt, not guaranteed copy success. If migration is not approved, <a href="CopyBlockDenyWrite.html">CopyBlockDenyWrite</a> makes the initial migration-dependent open either fail with access denied or retry host access without write and delete rights. That retry can still fail.</p>
 <p>If no effective <em>CopyLimitKb</em> value is configured, the runtime consumer falls back to <code>-1</code>. SandMan's 80 MiB display fallback and Classic's 48 MiB UI/accessor fallback are different; see <a href="CopyLimitKb.html">CopyLimitKb</a> for their configuration behavior.</p>
-<p><a href="CopyLimitSilent.html">CopyLimitSilent</a> controls message <a href="SBIE2102.html">SBIE2102</a> when the size decision prevents migration and no usable prompt reply is returned; it does not change the decision itself. An explicit negative prompt reply does not emit SBIE2102 through this path. <a href="NotifyNoCopy.html">NotifyNoCopy</a> separately controls messages SBIE2113, SBIE2114, and SBIE2115 when explicit <em>CopyEmpty</em> or <em>DontCopy</em> modes are selected, including during a <em>CopyNewer</em> refresh.</p>
+<p><a href="CopyLimitSilent.html">CopyLimitSilent</a> controls message <a href="SBIE2102.html">SBIE2102</a> when the size decision prevents migration and no usable prompt reply is returned; it does not change the decision itself. An explicit negative prompt reply does not emit SBIE2102 through this path. <a href="NotifyNoCopy.html">NotifyNoCopy</a> separately controls messages <a href="SBIE2113.html">SBIE2113</a>, <a href="SBIE2114.html">SBIE2114</a>, and <a href="SBIE2115.html">SBIE2115</a> when explicit <em>CopyEmpty</em> or <em>DontCopy</em> modes are selected, including during a <em>CopyNewer</em> refresh.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>The size limit, silent flag, deny-write choice, notification flag, and migration-rule lists are initialized per process. Start new affected sandboxed processes after changing them. <em>PromptForFileMigration</em> is different: after configuration is reloaded, later qualifying decisions in an already-running process can observe its changed value.</p>
 
@@ -7978,6 +7979,9 @@
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DisableWin32Hook removes matching calls from the driver-wide Win32k hook selection. It was introduced in 1.0.4 / 5.55.4.">
       
       
       
@@ -7948,13 +7948,31 @@
 
 
 <h1 id="disablewin32hook">DisableWin32Hook<a class="headerlink" href="#disablewin32hook" title="Permanent link"></a></h1>
-<p>See <a href="Win32kHooks.html#advanced-and-experimental-controls">Advanced and experimental controls</a></p>
+<p><code>DisableWin32Hook</code> removes matching calls from the driver-wide Win32k hook selection. It was introduced in 1.0.4 / 5.55.4.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DisableWin32Hook</span><span class="o">=</span><span class="s">&lt;name-or-pattern&gt;</span>
+</span></code></pre></div>
+<p>The driver reads <code>[SysCallPresets]</code> and global entries, not box-specific lists. Repeat the setting for more names. Match the <code>win32u.dll</code> export without <code>Nt</code>, preserving case. Wildcards <code>*</code> and <code>?</code> are supported.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableWin32Hook</span><span class="o">=</span><span class="s">GdiDdDDI*</span>
+</span></code></pre></div>
+<p>This example excludes the graphics family normally hooked for Chromium. It can break GPU acceleration and is not recommended for routine use.</p>
+<p>The driver checks the stability blacklist before either pattern list. It compares the strongest matching enable and disable patterns; disabling wins ties. Without a match it selects names beginning with <code>GdiDdDDI</code>. Reloading approvals alone does not rebuild this table.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Changing the hook set can disrupt mediation or cause a system crash. Keep the shipped selection unless diagnosing a specific issue.</p>
+</div>
+<p>See <a href="Win32kHooks.html">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

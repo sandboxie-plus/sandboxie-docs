@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="FakeAppContainerToken controls whether a standard sandbox suppresses AppContainer process attributes. It was introduced in 1.8.2 / 5.63.2.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="fakeappcontainertoken">FakeAppContainerToken<a class="headerlink" href="#fakeappcontainertoken" title="Permanent link"></a></h1>
-<p>See <a href="../AppContainerTokens/#fakeappcontainertoken">FakeAppContainerToken</a></p>
+<p><code>FakeAppContainerToken</code> controls whether a standard sandbox suppresses AppContainer process attributes. It was introduced in 1.8.2 / 5.63.2.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">FakeAppContainerToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">FakeAppContainerToken</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use <code>y</code> or <code>n</code> for the box, or add a <a href="../ProgramNamePrefix/">program name prefix</a> to select the sandboxed caller, not the child executable.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">FakeAppContainerToken</span><span class="o">=</span><span class="s">program.exe,n</span>
+</span></code></pre></div>
+<p>Since 1.18.8 / 5.73.8, this image-aware setting is evaluated again in the standard-box process-attribute path. Its runtime default is <code>y</code>, which suppresses <code>PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES</code> and <code>PROC_THREAD_ATTRIBUTE_ALL_APPLICATION_PACKAGES_POLICY</code>. With <code>n</code>, Sandboxie forwards them to Windows, allowing native AppContainer process attributes to participate in child creation. Application Compartment always forwards them through this branch and does not consult the setting.</p>
+<p>This controls process-creation attributes, not the separate profile-SID hook, <code>CreateAppContainerToken</code> substitute, or direct LowBox-token hook. Setting it to <code>n</code> does not disable all AppContainer compatibility handling or guarantee that every child runs with a native AppContainer token.</p>
+<p>Earlier builds could suppress these attributes without consulting the setting. The 1.18.8 / 5.73.8 release restored the check.</p>
+<p>See <a href="../AppContainerTokens/">AppContainer Token Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

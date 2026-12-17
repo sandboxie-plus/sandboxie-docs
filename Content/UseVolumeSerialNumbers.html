@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseVolumeSerialNumbers distinguishes different volumes that use the same letter by adding the filesystem serial to the sandbox&#x27;s drive folder. This option was introduced in 0.8.0 / 5.50.0.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="usevolumeserialnumbers">UseVolumeSerialNumbers<a class="headerlink" href="#usevolumeserialnumbers" title="Permanent link"></a></h1>
-<p>See <a href="SandboxRootsVolumeLayout.html#drive-identity-in-the-sandbox">Drive identity in the sandbox</a></p>
+<p><code>UseVolumeSerialNumbers</code> distinguishes different volumes that use the same letter by adding the filesystem serial to the sandbox's drive folder. This option was introduced in 0.8.0 / 5.50.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseVolumeSerialNumbers</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch, off by default. Set it before starting sandboxed programs. Sandboxie reads it when initializing file handling.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseVolumeSerialNumbers</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>A known drive letter is followed by the Windows filesystem volume serial when one can be read: <code>drive\C</code> becomes, for example, <code>drive\C~1234-ABCD</code>. The letter remains part of the name; if the serial is unavailable or zero, no suffix is added. This helps distinguish removable volumes that reuse a letter, but is not a guarantee against every collision or a security boundary. It does not use a physical disk's firmware serial, hide disk identity, or change the <code>share</code> layout.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Use an empty sandbox. Changing the layout does not move existing files. Restart affected processes so they agree on the layout.</p>
+</div>
+<p>See <a href="SandboxRootsVolumeLayout.html">Sandbox Roots and Volume Layout</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="EnableMiniDump installs a crash handler in matching sandboxed processes. It is off by default and available since 1.0.5 / 5.55.5.">
       
       
       
@@ -7948,13 +7948,32 @@
 
 
 <h1 id="enableminidump">EnableMiniDump<a class="headerlink" href="#enableminidump" title="Permanent link"></a></h1>
-<p>See <a href="../CrashAndDebuggerDiagnostics/#enableminidump">EnableMiniDump</a></p>
+<p><code>EnableMiniDump</code> installs a crash handler in matching sandboxed processes. It is off by default and available since 1.0.5 / 5.55.5.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">y|n</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use <code>y</code> for all eligible programs in the box or name just the program being diagnosed. <a href="../MiniDumpFlags/">MiniDumpFlags</a> selects how much information is saved.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span></code></pre></div>
+<p>Restart <code>program.exe</code> to install the handler. For matching sandboxed processes, Sandboxie installs a process-local unhandled-exception dump handler that uses Windows DbgHelp <code>MiniDumpWriteDump</code> support. A dump is produced only for crashes that reach this top-level unhandled-exception path. The setting does not guarantee a dump for every crash or termination method, and it does not automatically cover unboxed SandMan, SbieSvc, SbieDrv, or every Sandboxie component.</p>
+<p>Dump files are written inside the sandbox as:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;sandbox root&gt;\&lt;image-name&gt;.&lt;runtime counter&gt;.dmp
+</span></code></pre></div>
+<p>The crashing sandboxed process writes the file with its current permissions.</p>
+<p>Review dumps for sensitive process data before sharing them.</p>
+<p>See also: <a href="../CrashAndDebuggerDiagnostics/">Crash and Debugger Diagnostics</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseWin32kHooks selects sandboxed applications for Win32k hooks when driver support is available. It was introduced in 1.0.11 / 5.55.11.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="usewin32khooks">UseWin32kHooks<a class="headerlink" href="#usewin32khooks" title="Permanent link"></a></h1>
-<p>See <a href="../Win32kHooks/#per-process-hook-selection">Per-process hook selection</a></p>
+<p><code>UseWin32kHooks</code> selects sandboxed applications for Win32k hooks when driver support is available. It was introduced in 1.0.11 / 5.55.11.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseWin32kHooks</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseWin32kHooks</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use a <a href="../ProgramNamePrefix/">program name prefix</a> to override the box choice for a matching executable.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseWin32kHooks</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span></code></pre></div>
+<p>The process setting requires global <code>EnableWin32kHooks=y</code>. A value without an executable qualifier can set the behavior for the box, while a qualified entry can target a particular executable.</p>
+<p>When no applicable <code>UseWin32kHooks</code> value is present, the current default is enabled only for processes Sandboxie classifies with its Google Chrome/Chromium image type. Current templates and application-detection logic can classify other browser or Electron processes into that type. This classification is maintained by the project and should not be treated as a fixed list of applications.</p>
+<p>In SandMan, <code>UseWin32kHooks</code> is available through the per-process advanced option editor under <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous</strong>. Its description notes that global Win32k hook support must be enabled first. It is not a dedicated normal checkbox.</p>
+<p>The process must be marked hookable on Windows build 14393 or later. Application Compartment and <a href="../NoSysCallHooks/">NoSysCallHooks</a> skip this path. Restart the application to apply the new choice.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.16.6 / 5.71.6:</strong> The default temporarily covered all processes.</li>
+<li><strong>Changed in 1.16.7 / 5.71.7:</strong> Compatibility problems prompted a return to selective activation.</li>
+</ul>
+<p>See <a href="../Win32kHooks/">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

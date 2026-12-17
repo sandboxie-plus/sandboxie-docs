@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseDriverObjLookup uses the driver to look up object names from handles in a standard sandbox. Introduced in 1.10.3 / 5.65.3.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="usedriverobjlookup">UseDriverObjLookup<a class="headerlink" href="#usedriverobjlookup" title="Permanent link"></a></h1>
-<p>See <a href="ObjectLookupCompatibility.html#usedriverobjlookup">UseDriverObjLookup</a></p>
+<p><code>UseDriverObjLookup</code> uses the driver to look up object names from handles in a standard sandbox. Introduced in 1.10.3 / 5.65.3.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseDriverObjLookup</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide workaround defaults to <code>n</code>. It can be inherited from global settings or a template. In a standard sandbox, <code>UseDriverObjLookup=y</code> makes Sandboxie's internal object-name helper ask the Sandboxie driver to resolve a handle's name instead of using its normal user-mode <code>NtQueryObject</code> lookup.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseDriverObjLookup</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This is an opt-in workaround for specific handle and I/O conditions under which an object-name query can hang, notably a synchronous pipe handle with a pending read. It is not a general performance option or a guarantee against every object-lookup problem. The driver resolves the supplied handle's name using its own object-name path, with special handling for some file objects. If that lookup fails, the helper returns the failure; it does not retry the native <code>NtQueryObject</code> path.</p>
+<p>Application Compartment does not enable this driver-assisted helper path, even if <code>UseDriverObjLookup=y</code> is configured. Its <code>Obj_GetObjectName</code> calls continue to use the native path.</p>
+<p>For registry root handles, this only applies when <a href="UseObjectNameForKeys.html"><code>UseObjectNameForKeys</code></a> selects the helper. Restart affected programs after changes.</p>
+<p>See <a href="ObjectLookupCompatibility.html">Object Lookup Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

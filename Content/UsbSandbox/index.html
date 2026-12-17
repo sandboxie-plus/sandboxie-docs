@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UsbSandbox selects the target sandbox for SandMan&#x27;s global USB drive rules. Introduced in 1.12.0 / 5.67.0.">
       
       
       
@@ -7948,13 +7948,36 @@
 
 
 <h1 id="usbsandbox">UsbSandbox<a class="headerlink" href="#usbsandbox" title="Permanent link"></a></h1>
-<p>See <a href="../../PlusContent/USBSandboxing/#configuration">Configuration</a></p>
+<p><code>UsbSandbox</code> selects the target sandbox for SandMan's global USB drive rules. Introduced in 1.12.0 / 5.67.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UsbSandbox</span><span class="o">=</span><span class="s">&lt;box-name&gt;</span>
+</span></code></pre></div>
+<p>Use a sandbox name in <code>[GlobalSettings]</code>. If omitted, SandMan uses <code>USB_Box</code>. This choice has no effect unless <a href="../ForceUsbDrives/"><code>ForceUsbDrives</code></a> is enabled and the certificate is active.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ForceUsbDrives</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UsbSandbox</span><span class="o">=</span><span class="s">USB_Box</span>
+</span></code></pre></div>
+<p>If the designated sandbox does not exist, SandMan attempts to create it. A sandbox created by this operation is a normal sandbox, not a special USB security type. SandMan currently adds these settings to a sandbox that it creates successfully:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">UseFileDeleteV2</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">UseRegDeleteV2</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">UseVolumeSerialNumbers</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>If creation fails, SandMan cannot update the missing sandbox's forced-folder rules. <a href="../UseVolumeSerialNumbers/"><code>UseVolumeSerialNumbers</code></a> controls how that sandbox stores paths and is separate from the volume serial numbers used for USB exclusions.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Choose a dedicated box. SandMan replaces its direct <code>ForceFolder</code> list on refresh. Changing the target does not remove generated rules from the former box.</p>
+</div>
+<p>See <a href="../../PlusContent/USBSandboxing/">USB Drive Sandboxing</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

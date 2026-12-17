@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoSysCallHooks skips low-level syscall-stub setup for new processes in the box. It was introduced in 0.4.5 / 5.44.1.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="nosyscallhooks">NoSysCallHooks<a class="headerlink" href="#nosyscallhooks" title="Permanent link"></a></h1>
-<p>See <a href="../HookAndLoaderCompatibility/#nosyscallhooks">NoSysCallHooks</a></p>
+<p><code>NoSysCallHooks</code> skips low-level syscall-stub setup for new processes in the box. It was introduced in 0.4.5 / 5.44.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoSysCallHooks</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoSysCallHooks</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p><code>NoSysCallHooks</code> is a box-wide Boolean option, disabled by default. When enabled, Sandboxie skips the low-level syscall-stub initialization for newly started processes in that box. It also skips selected SbieDll secure hooks for <code>NtOpenProcess</code>, <code>NtOpenThread</code>, and <code>NtDuplicateObject</code>, and the related WoW64 syscall fix-up. Application Compartment mode independently skips the low-level path and those selected secure hooks.</p>
+<p>This does <strong>not</strong> disable every Sandboxie hook or the rest of process injection. Other SbieDll hooks and independent driver controls still have their own initialization paths. Use this option only for a diagnosed compatibility problem; it is not a way to turn off all API interception while keeping otherwise unchanged sandbox behavior.</p>
+<p>Reload the configuration and restart affected programs. Existing hooks and loader state are not rebuilt.</p>
+<p>See <a href="../HookAndLoaderCompatibility/">Hook and Loader Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UnstrippedToken skips selected group restrictions. Whether it also preserves integrity depends on the construction path. It was introduced in 1.0.6 / 5.55.6.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="unstrippedtoken">UnstrippedToken<a class="headerlink" href="#unstrippedtoken" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedTokenSettings/#unstrippedtoken">UnstrippedToken</a></p>
+<p><code>UnstrippedToken</code> skips selected group restrictions. Whether it also preserves integrity depends on the construction path. It was introduced in 1.0.6 / 5.55.6.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UnstrippedToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>UnstrippedToken=n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UnstrippedToken</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The example skips selected stripping operations, but the exact preserved properties depend on the token-construction path.</p>
+<h3 id="modern-token-construction-path">Modern token-construction path<a class="headerlink" href="#modern-token-construction-path" title="Permanent link"></a></h3>
+<p>On the modern <code>Token_CreateToken</code> path, enabling <em>UnstrippedToken</em> skips the normal group-restriction transformations and integrity-level replacement. Normal token-user substitution still occurs, and privileges are still reduced to the modern path's restricted privilege set, which normally retains <code>SeChangeNotifyPrivilege</code>.</p>
+<p>It therefore does not preserve every token component.</p>
+<h3 id="legacy-filtering-path">Legacy filtering path<a class="headerlink" href="#legacy-filtering-path" title="Permanent link"></a></h3>
+<p>On the legacy path, integrity handling occurs before the <em>UnstrippedToken</em> early return. Later group stripping and restriction steps are skipped. Consequently, the setting does not imply <em>KeepTokenIntegrity</em> uniformly across both implementations.</p>
+<p><em>UnstrippedToken</em> acts later and more narrowly than <em>UnfilteredToken</em>, is less comprehensive than <em>UnrestrictedToken</em>, and is not an alias for either one. The modern behavior is the most relevant to current normal configurations, but the legacy distinction still exists under other configurations or platform conditions.</p>
+<p>See <a href="../AdvancedTokenSettings/">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

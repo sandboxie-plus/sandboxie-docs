@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="AllowBoxedJobs permits real nested application Jobs while retaining Sandboxie&#x27;s root Job Object. It was introduced in 0.8.5 / 5.50.5.">
       
       
       
@@ -7948,13 +7948,48 @@
 
 
 <h1 id="allowboxedjobs">AllowBoxedJobs<a class="headerlink" href="#allowboxedjobs" title="Permanent link"></a></h1>
-<p>See <a href="../JobObjects/#allowboxedjobs"><code>AllowBoxedJobs</code></a></p>
+<p><code>AllowBoxedJobs</code> permits real nested application Jobs while retaining Sandboxie's root Job Object. It was introduced in 0.8.5 / 5.50.5.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AllowBoxedJobs</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. Windows 8, Windows Server 2012 or later is required for nested Jobs. This is a box-wide switch, not an exception for a single program.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AllowBoxedJobs</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Restart affected programs to apply the setting. Unlike <a href="../NoAddProcessToJob/">NoAddProcessToJob</a>, it retains the root Job and its resource limits.</p>
+<p>With <code>AllowBoxedJobs=n</code>:</p>
+<ul>
+<li>named Job Objects used by sandboxed applications are still handled inside Sandboxie's object-namespace model;</li>
+<li>Sandboxie prevents real assign and terminate control over boxed Job Objects;</li>
+<li>assignment requests can be compatibility-simulated instead of creating a real nested assignment;</li>
+<li>related compatibility handling is used for Job completion-port and process-creation Job-list operations.</li>
+</ul>
+<p>With <code>AllowBoxedJobs=y</code> on a supported Windows version:</p>
+<ul>
+<li>real nested Job assignment is allowed;</li>
+<li>assign and terminate access can be granted for boxed Jobs where permitted by the sandbox object rules;</li>
+<li>Sandboxie's root Job remains present;</li>
+<li>the root Job's configured resource limits remain active;</li>
+<li>Sandboxie's object-namespace isolation continues to apply.</li>
+</ul>
+<p>While Sandboxie's root Job is in use, <code>AllowBoxedJobs=y</code> does not allow application-owned nested Jobs to add or replace Job Object UI restrictions. Requests by sandboxed applications to set <code>JobObjectBasicUIRestrictions</code> are ignored for compatibility and report success, while any UI restrictions already applied by Sandboxie's root Job remain unchanged.</p>
+<p>Sandboxie enforces these decisions through both its user-mode API handling and driver-level Job Object access checks.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.1.1 / 5.56.1:</strong> The default changed to <code>y</code>.</li>
+<li><strong>Changed in 1.1.3 / 5.56.3:</strong> Compatibility problems led to restoring <code>n</code>.</li>
+</ul>
+<p>See also: <a href="../JobObjects/">Job Objects</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

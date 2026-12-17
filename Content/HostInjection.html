@@ -8241,36 +8241,30 @@
 <p>A host-injected process remains an external host process. This path does not add it to the normal Sandboxie Job Object, expose it as a normal sandboxed process, or initialize the normal file, registry, IPC, network, GUI, and thread handling used by sandboxed programs. Its primary token is not replaced by the reduced sandbox token.</p>
 <p>Sandboxie associates the process with an effective configuration so it can select the relevant host-injection DLL entries. This internal association is not a normal sandbox identity. If a process is selected by a normal sandbox or force rule, it is handled as a sandboxed process instead; host-injection matching applies only when the process has not already been assigned to the normal sandbox execution path.</p>
 <h2 id="hostinjectprocess"><code>HostInjectProcess</code><a class="headerlink" href="#hostinjectprocess" title="Permanent link"></a></h2>
-<p>The setting accepts an executable-name pattern and an optional Windows service name:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">program.exe</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">program.exe|ServiceName</span>
-</span></code></pre></div>
-<p>The executable portion is matched case-insensitively against the base image name, not a full path. Sandboxie's normal pattern wildcards can be used, and multiple entries can be configured.</p>
-<p>The optional value after <code>|</code> is the service name used for service lifecycle and restart handling. It is not an alternative process selector and does not participate in the driver's executable match. A service name without an executable pattern is therefore not useful configuration.</p>
-<p>Host-injection settings can enter a box's effective configuration through normal configuration and template inheritance. If multiple enabled boxes provide a matching rule, the process is associated with one matching configuration; Sandboxie does not merge host-DLL lists from several boxes. Avoid competing matches in multiple boxes. <code>GlobalSettings</code> may participate through normal configuration fallback, but it does not itself become the process's sandbox.</p>
+<p><a href="HostInjectProcess.html">HostInjectProcess</a> matches a host executable by name. An optional service suffix identifies a service for lifecycle handling, not another process match. Avoid competing box rules.</p>
 <h2 id="host-injection-flow">Host injection flow<a class="headerlink" href="#host-injection-flow" title="Permanent link"></a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>host process starts
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>        |
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        v
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>normal sandbox and force rules are evaluated
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        |
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        v
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>HostInjectProcess matches the executable
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        |
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        v
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Sandboxie marks the process for host injection
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        |
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        v
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>SbieSvc performs the low-level SbieDll bootstrap
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        |
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        v
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>SbieDll enters host-injection loader mode
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        |
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        v
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>matching HostInjectDll* entries are loaded
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        |
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        v
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>host compatibility DLL initializes
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>host process starts
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        |
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        v
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>normal sandbox and force rules are evaluated
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        |
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        v
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>HostInjectProcess matches the executable
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        |
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        v
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Sandboxie marks the process for host injection
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        |
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        v
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>SbieSvc performs the low-level SbieDll bootstrap
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        |
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        v
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>SbieDll enters host-injection loader mode
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        |
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        v
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>matching HostInjectDll* entries are loaded
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        |
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        v
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>host compatibility DLL initializes
 </span></code></pre></div>
 <p>The driver evaluates the process-start configuration and coordinates the host-injection decision. SbieSvc carries out the process-injection request. SbieDll then runs its minimal host loader rather than the full sandbox initialization, and the loaded host DLL supplies the application-specific compatibility behavior.</p>
 <h2 id="hostinjectdll-architecture-variants"><code>HostInjectDll</code> architecture variants<a class="headerlink" href="#hostinjectdll-architecture-variants" title="Permanent link"></a></h2>
@@ -8285,35 +8279,32 @@
 <tbody>
 <tr>
 <td>x86</td>
-<td><code>HostInjectDll</code></td>
+<td><a href="HostInjectDll.html">HostInjectDll</a></td>
 </tr>
 <tr>
 <td>x64</td>
-<td><code>HostInjectDll64</code></td>
+<td><a href="HostInjectDll64.html">HostInjectDll64</a></td>
 </tr>
 <tr>
 <td>Native ARM64</td>
-<td><code>HostInjectDllARM64</code></td>
+<td><a href="HostInjectDllARM64.html">HostInjectDllARM64</a></td>
 </tr>
 </tbody>
 </table>
 <p>The target process and corresponding SbieDll architecture select the list; the operating system architecture alone does not. Entries are repeatable, are loaded in configuration order, and are not generically deduplicated. This mapping should not be read as a guarantee of full ARM64EC or CHPE compatibility.</p>
 <p>After loading a configured DLL, Sandboxie checks for an optional <code>InjectDllMain</code> export or the applicable decorated form. When present, the callback receives access to the SbieDll instance or context used by the injection mechanism. The export is optional for a configured DLL; <code>SboxHostDll.dll</code> uses it for initialization. See <a href="SBIEDLLAPI.html">SBIE DLL API</a> for the existing public callback guidance.</p>
 <h2 id="dll-path-requirements">DLL path requirements<a class="headerlink" href="#dll-path-requirements" title="Permanent link"></a></h2>
-<p>Current host-injection entries use a leading backslash to resolve the DLL relative to the Sandboxie installation directory:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">HostInjectDll</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
-</span></code></pre></div>
-<p>The same form applies to the other architecture-specific settings. The current host loader rejects arbitrary absolute paths, entries containing <code>..</code>, and entries that do not identify a <code>.dll</code>. Ordinary relative paths should not be used as public <code>HostInjectDll*</code> syntax.</p>
+<p>All three host lists require installation-relative DLL names with a leading backslash. Do not use arbitrary absolute paths or <code>..</code> components.</p>
 <h2 id="relationship-to-injectdll">Relationship to <code>InjectDll</code><a class="headerlink" href="#relationship-to-injectdll" title="Permanent link"></a></h2>
 <p><a href="InjectDll.html"><code>InjectDll</code></a> and <a href="InjectDll64.html"><code>InjectDll64</code></a> load additional DLLs into normal sandboxed processes. Those DLLs run under the process's effective sandbox token and Sandboxie restrictions, and their accepted path forms differ from host injection.</p>
 <p><code>HostInjectDll*</code> instead loads a DLL into an external process selected by <code>HostInjectProcess</code>. The process retains its existing identity and does not enter the normal sandbox path. The current host loader accepts only the Sandboxie-installation-relative form described above.</p>
 <p>SandMan has no dedicated editor for <code>HostInjectProcess</code> or <code>HostInjectDll*</code>; they are normally supplied by a compatibility template or manual INI configuration. <strong>Sandbox Options &gt; Advanced Options &gt; Dlls &amp;&amp; Extensions</strong> manages supported <code>InjectDll*</code> add-on entries, not host-injection settings.</p>
 <h2 id="microsoft-office-click-to-run">Microsoft Office Click-to-Run<a class="headerlink" href="#microsoft-office-click-to-run" title="Permanent link"></a></h2>
 <p>The current shipped configuration uses host injection for Microsoft Office Click-to-Run compatibility:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">HostInjectDll</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">HostInjectDll64</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">HostInjectDllARM64</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">OfficeClicktoRun.exe|ClickToRunSvc</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">HostInjectDll</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">HostInjectDll64</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">HostInjectDllARM64</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">OfficeClicktoRun.exe|ClickToRunSvc</span>
 </span></code></pre></div>
 <p>Here, <code>OfficeClicktoRun.exe</code> selects the process, <code>ClickToRunSvc</code> identifies the Windows service for lifecycle handling, and the setting for the target architecture loads <code>SboxHostDll.dll</code>. The Office compatibility template also supplies related IPC rules for Click-to-Run and App-V communication.</p>
 <p>The compatibility template is detected separately through the presence of the <code>ClickToRunSvc</code> service. Template detection or activation supplies the configuration; runtime matching still uses the <code>OfficeClicktoRun.exe</code> executable pattern.</p>
@@ -8332,7 +8323,7 @@
 <p>Host injection does not grant <code>SYSTEM</code>, elevate the target by itself, bypass Windows service security, or represent a sandbox escape. It is a deliberate compatibility mechanism for loading trusted code into a selected external process. Protected Process and PPL restrictions are not bypassed, so a target that Sandboxie cannot normally open or manipulate may not be injectable.</p>
 <p><code>ProtectHostImages</code> is a separate image-protection feature. It prevents boxed DLLs or images from being mapped into certain sandboxed processes whose executable image comes from the host; it does not control <code>HostInjectDll*</code>. <code>NotifyImageLoadDenied</code> likewise belongs to that image-protection mechanism.</p>
 <h2 id="failure-behavior">Failure behavior<a class="headerlink" href="#failure-behavior" title="Permanent link"></a></h2>
-<p>Failure of the service-side process injection can produce a Sandboxie injection error such as <code>SBIE2335</code>. Invalid host-DLL entries may be skipped, and a missing DLL or one built for the wrong architecture may fail to load. There is no single guaranteed recovery outcome for every target and injection stage: the target may continue or fail according to where the error occurs.</p>
+<p>Failure of the service-side process injection can produce a Sandboxie injection error such as <a href="SBIE2335.html"><code>SBIE2335</code></a>. Invalid host-DLL entries may be skipped, and a missing DLL or one built for the wrong architecture may fail to load. There is no single guaranteed recovery outcome for every target and injection stage: the target may continue or fail according to where the error occurs.</p>
 <p>For the Office token hook, failure to find a suitable host-side replacement retains the original <code>OpenProcessToken</code> result.</p>
 <h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
 <p>The driver, SbieSvc, SbieDll, and SboxHostDll are shared runtime components. SandMan provides the current Plus UI for compatibility templates and supported <code>InjectDll*</code> add-on entries, but it has no dedicated host-injection editor. Sandboxie Control Classic can also consume compatible templates and manual INI configuration through the shared runtime; the user interfaces are not identical.</p>

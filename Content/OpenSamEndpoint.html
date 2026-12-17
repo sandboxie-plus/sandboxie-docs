@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OpenSamEndpoint relaxes Sandboxie&#x27;s Security Account Manager (SAM) request filtering for compatibility. Introduced in 0.7.0 / 5.48.0.">
       
       
       
@@ -7948,13 +7948,37 @@
 
 
 <h1 id="opensamendpoint">OpenSamEndpoint<a class="headerlink" href="#opensamendpoint" title="Permanent link"></a></h1>
-<p>See <a href="SystemEndpoints.html#opensamendpoint">OpenSamEndpoint</a></p>
+<p><code>OpenSamEndpoint</code> relaxes Sandboxie's Security Account Manager (SAM) request filtering for compatibility. Introduced in 0.7.0 / 5.48.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OpenSamEndpoint</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide setting defaults to <code>n</code> and has no executable selector. The filter was introduced after elevated sandboxed processes could change account or password state. The driver normally filters selected SAMR requests on <code>\RPC Control\samss lpc</code>, including account creation and deletion, password changes, group and alias membership, policy changes and other security changes. Since 1.19.2 / 5.74.2, recognized non-SAMR interfaces sharing this endpoint, such as CNG Key Isolation, no longer need the SAM exception for colliding procedure numbers.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OpenSamEndpoint</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This disables the specialized SAM filter for the box. It does not make a closed IPC path reachable or bypass Windows permission checks. Restart affected sandboxed processes after changing the option.</p>
+<h2 id="chromium-elevation-services">Chromium elevation services<a class="headerlink" href="#chromium-elevation-services" title="Permanent link"></a></h2>
+<p>The current Chromium elevation compatibility template combines settings in this pattern:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">&lt;service&gt;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">RunServiceAsSystem</span><span class="o">=</span><span class="s">&lt;service&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">OpenSamEndpoint</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p><code>SandboxService</code> places the elevation service in Sandboxie's sandboxed-service model, <code>RunServiceAsSystem</code> supplies the required source identity for that service, and <code>OpenSamEndpoint</code> removes the SAM filter required by the compatibility flow. <code>OpenSamEndpoint</code> alone does not implement DPAPI compatibility or grant access to host credentials. See <a href="SandboxedServices.html">Sandboxed Services</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This allows requests Sandboxie would otherwise deny. Leave the default in place unless the application needs this exception.</p>
+</div>
+<p>See <a href="SystemEndpoints.html">System Endpoints</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

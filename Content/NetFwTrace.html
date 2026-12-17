@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NetFwTrace enables selected DLL firewall and BindIP diagnostics in sandboxed programs. It was introduced in 0.9.0 / 5.51.0.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="netfwtrace">NetFwTrace<a class="headerlink" href="#netfwtrace" title="Permanent link"></a></h1>
-<p>See <a href="SandboxieTrace.html#netfwtrace">NetFwTrace</a></p>
+<p><code>NetFwTrace</code> enables selected DLL firewall and BindIP diagnostics in sandboxed programs. It was introduced in 0.9.0 / 5.51.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NetFwTrace</span><span class="o">=</span><span class="s">&lt;nonempty value&gt;</span>
+</span></code></pre></div>
+<p>The option is off when absent. The DLL tests the first value for nonempty text in a four-character buffer, not for a Boolean or an access filter. Even <code>n</code> enables it. Remove the entry to turn it off and check for inherited values.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NetFwTrace</span><span class="o">=</span><span class="s">*</span>
+</span></code></pre></div>
+<p>SandMan writes this value for <strong>Network Firewall</strong> tracing. The DLL can log network-rule decisions with the address, port and protocol, and <code>BindIP;</code> messages about address selection when binding sockets.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The driver reads the trace flags, but its WFP traffic logging block is disabled. This is not packet capture or a complete log of firewall decisions.</p>
+</div>
+<p>See also: <a href="SandboxieTrace.html">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

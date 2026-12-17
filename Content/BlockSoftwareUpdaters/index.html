@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="BlockSoftwareUpdaters controls whether Sandboxie blocks matching updater launches by sandboxed programs. The setting catalog dates this switch to 0.5.5 / 5.46.4.">
       
       
       
@@ -7948,13 +7948,41 @@
 
 
 <h1 id="blocksoftwareupdaters">BlockSoftwareUpdaters<a class="headerlink" href="#blocksoftwareupdaters" title="Permanent link"></a></h1>
-<p>See <a href="../TemplateArchitecture/#software-updater-blocking">Software updater blocking</a></p>
+<p><code>BlockSoftwareUpdaters</code> controls whether Sandboxie blocks matching updater launches by sandboxed programs. The setting catalog dates this switch to 0.5.5 / 5.46.4.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BlockSoftwareUpdaters</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide gate defaults to <code>y</code>. The default template of the same name supplies <a href="../SoftwareUpdater/"><code>SoftwareUpdater</code></a> patterns independently of the gate.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BlockSoftwareUpdaters</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>This stops the updater check in DefaultBox without deleting inherited patterns. Other process restrictions still apply.</p>
+<p>With <code>y</code>, Sandboxie skips the check when the launching executable is inside the sandbox or its real image path matches an open file rule. Otherwise a matching launch fails with <code>ERROR_ACCESS_DENIED</code> and the monitor reports <strong>Blocked start of an updater</strong>. This does not block every installer, download or update mechanism.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<p>The catalog records the following changes to the switch, not the template:<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<ul>
+<li><strong>Removed in 1.0.11 / 5.55.11.</strong></li>
+<li><strong>Re-added in 1.14.4 / 5.69.4.</strong></li>
+</ul>
+<p>See <a href="../TemplateArchitecture/">Template Architecture</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/install/SbieSettings.ini#L1234-L1244">Upstream setting catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RpcPortFilter asks Sandboxie to deny selected request IDs on a dynamically registered RPC port. Introduced in 1.14.2 / 5.69.2.">
       
       
       
@@ -7948,13 +7948,38 @@
 
 
 <h1 id="rpcportfilter">RpcPortFilter<a class="headerlink" href="#rpcportfilter" title="Permanent link"></a></h1>
-<p>See <a href="RpcCompatibility.html#dynamic-port-filtering">Dynamic-port filtering</a></p>
+<p><code>RpcPortFilter</code> asks Sandboxie to deny selected request IDs on a dynamically registered RPC port. Introduced in 1.14.2 / 5.69.2.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RpcPortFilter</span><span class="o">=</span><span class="s">&lt;port-id&gt;,&lt;message-id&gt;[,&lt;function-name&gt;]</span>
+</span></code></pre></div>
+<p>Repeat the setting for multiple requests. Use the logical port ID from <a href="RpcPortBinding.html"><code>RpcPortBinding</code></a> and a decimal message ID stored as a byte (0 to 255). The optional function name is only a label. Without applicable entries, this list supplies no filter.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RpcPortFilter</span><span class="o">=</span><span class="s">WPAD,2,AutoProxySaveProxyCredentials</span>
+</span></code></pre></div>
+<p>This shipped entry asks the driver to deny request 2 on the resolved WPAD port. <a href="OpenWPADEndpoint.html"><code>OpenWPADEndpoint</code></a> can suppress submission of the WPAD list. SbieSvc registers these ports globally. The driver stores the filter when it creates the registration; a subsequent lookup of the same ID updates the name without replacing that list.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Do not assume a box-local edit immediately changes an existing registration.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The request identifiers used by <code>RpcPortFilter</code> are protocol- and version-sensitive implementation details. Incorrect values can block legitimate RPC activity. Prefer Sandboxie's maintained templates instead of inventing entries or copying message identifiers as though they were a stable RPC authorization API.</p>
+</div>
+<p>See <a href="RpcCompatibility.html">RPC Compatibility</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/ipc_port.c#L673-L719">Driver registration of dynamic ports</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

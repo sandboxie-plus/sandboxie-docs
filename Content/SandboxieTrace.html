@@ -7986,37 +7986,15 @@
 </table>
 <p>Combinations such as <code>AD</code> are supported, and lowercase combinations such as <code>ad</code> are accepted by settings that use this filter. The letters are not implemented uniformly by every trace option.</p>
 <h3 id="filetrace">FileTrace<a class="headerlink" href="#filetrace" title="Permanent link"></a></h3>
-<p>In resource mode, <code>FileTrace</code> records file, directory, volume, and device activity:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">A</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">D</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">AD</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">I</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">*</span>
-</span></code></pre></div>
-<p><code>A</code> selects successful or allowed activity, <code>D</code> selects failed or denied activity, and <code>I</code> selects the ignored-device class. <code>*</code> requests broad file-resource tracing.</p>
-<p>The same legacy setting name also has a separate advanced SbieDll file-API tracing use:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">FileTrace</span><span class="o">=</span><span class="s">program.exe,y</span>
-</span></code></pre></div>
-<p>This form adds detailed file API-call records and can be limited to an executable. Treat the resource-filter and image-qualified Boolean forms as distinct diagnostic uses of the same legacy name rather than as one combined syntax.</p>
+<p><a href="FileTrace.html">FileTrace</a> traces file, directory, volume and device access.</p>
 <h3 id="keytrace-pipetrace-and-ipctrace">KeyTrace, PipeTrace, and IpcTrace<a class="headerlink" href="#keytrace-pipetrace-and-ipctrace" title="Permanent link"></a></h3>
-<p>These settings support allowed/successful and denied/failed resource filters:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">KeyTrace</span><span class="o">=</span><span class="s">AD</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">PipeTrace</span><span class="o">=</span><span class="s">AD</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="na">IpcTrace</span><span class="o">=</span><span class="s">AD</span>
-</span></code></pre></div>
-<ul>
-<li><code>KeyTrace</code> records registry-key operations.</li>
-<li><code>PipeTrace</code> records named-pipe and mailslot operations.</li>
-<li><code>IpcTrace</code> records access to other IPC objects and process-to-process operations.</li>
-</ul>
-<p><code>I</code> does not currently have a meaningful role for these settings.</p>
+<p><a href="KeyTrace.html">KeyTrace</a> covers the registry, <a href="PipeTrace.html">PipeTrace</a> covers named pipes and mailslots, and <a href="IpcTrace.html">IpcTrace</a> covers other IPC objects and process access. Only <code>IpcTrace</code> also requests RPC diagnostics.</p>
 <h3 id="guitrace">GuiTrace<a class="headerlink" href="#guitrace" title="Permanent link"></a></h3>
-<p><code>GuiTrace</code> is a legacy setting. Its direct GUI tracing implementation belongs to the old Windows XP-era Win32k hook path; modern supported Windows versions do not provide an equivalent implementation through this option. GUI- and window-class-related events can still appear through other monitor mechanisms, but enabling <code>GuiTrace</code> on Windows 10 or Windows 11 should not be expected to reproduce the historical GUI trace.</p>
+<p><a href="GuiTrace.html">GuiTrace</a> is a legacy GUI resource filter for the Windows XP Win32k hook path.</p>
 <h3 id="clsidtrace">ClsidTrace<a class="headerlink" href="#clsidtrace" title="Permanent link"></a></h3>
-<p><code>ClsidTrace</code> adds detailed COM operation records. The current runtime treats an explicit non-empty legacy value as enabled, rather than interpreting <code>A</code>, <code>D</code>, and <code>I</code> as resource filters. Use the SandMan checkbox where available, or remove the explicit entry to disable manually configured tracing.</p>
+<p><a href="ClsidTrace.html">ClsidTrace</a> adds detailed COM operation records for sandboxed processes.</p>
 <h3 id="netfwtrace">NetFwTrace<a class="headerlink" href="#netfwtrace" title="Permanent link"></a></h3>
-<p><code>NetFwTrace</code> is marked disabled in the current settings metadata. Limited user-mode network diagnostic remnants remain, but the old WFP/firewall logging path is not a functional, complete firewall trace. A <strong>Network Firewall</strong> trace checkbox may still be visible in SandMan; it should not be treated as a general WFP packet or firewall-decision logger. Remove an explicit entry rather than relying on <code>NetFwTrace=n</code> as a manual disable form.</p>
+<p><a href="NetFwTrace.html">NetFwTrace</a> enables selected DLL firewall and BindIP diagnostics in sandboxed programs.</p>
 <h2 id="troubleshooting-a-denied-resource">Troubleshooting a denied resource<a class="headerlink" href="#troubleshooting-a-denied-resource" title="Permanent link"></a></h2>
 <p>A denied trace record does not by itself mean that access should be allowed. Many denied operations are expected and harmless. Test a configuration change only when the event plausibly correlates with the application failure, and prefer the narrowest resource-specific rule. Opening host resources can reduce sandbox isolation.</p>
 <p>Use the resource type to identify the relevant configuration family:</p>
@@ -8055,8 +8033,8 @@
 </tbody>
 </table>
 <p>For example, if a denied IPC event for <code>\BaseNamedObjects\Xyzzy</code> repeatedly appears at the time of a reproducible failure and there is a clear reason to test access to that object:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">OpenIpcPath</span><span class="o">=</span><span class="s">\BaseNamedObjects\Xyzzy</span>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">OpenIpcPath</span><span class="o">=</span><span class="s">\BaseNamedObjects\Xyzzy</span>
 </span></code></pre></div>
 <p>A practical test is:</p>
 <ol>
@@ -8070,67 +8048,30 @@
 <p>Do not use broad <code>Open*</code> wildcards as a generic troubleshooting method. A trace category does not mechanically determine that one particular access rule is required.</p>
 <h2 id="api-call-tracing">API-call tracing<a class="headerlink" href="#api-call-tracing" title="Permanent link"></a></h2>
 <h3 id="apitrace">ApiTrace<a class="headerlink" href="#apitrace" title="Permanent link"></a></h3>
-<p><code>ApiTrace</code> records calls that pass through Sandboxie's common SbieDll hook mechanism:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">program.exe,y</span>
-</span></code></pre></div>
-<p>It is image-aware, but it does not trace every Windows API used by an application. The output appears as API-call records in the monitor. Because this option can be high-volume and intrusive, enable it only while troubleshooting and restart affected processes after changing it.</p>
+<p><a href="ApiTrace.html">ApiTrace</a> records calls through Sandboxie's common DLL hooks for selected sandboxed processes.</p>
 <h3 id="apitracedll">ApiTraceDll<a class="headerlink" href="#apitracedll" title="Permanent link"></a></h3>
-<p><code>ApiTraceDll</code> extends <code>ApiTrace</code> by adding trace-only hooks for named exports in selected modules. Multiple entries are supported:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">kernel32.dll</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">user32.dll</span>
-</span></code></pre></div>
-<p>Use module base names rather than full paths. Module matching is case-insensitive. Not every export is guaranteed to be traceable.</p>
+<p><a href="ApiTraceDll.html">ApiTraceDll</a> adds trace-only hooks for named exports in selected modules when <a href="ApiTrace.html">ApiTrace</a> is enabled.</p>
 <h3 id="apiskiptrace">ApiSkipTrace<a class="headerlink" href="#apiskiptrace" title="Permanent link"></a></h3>
-<p><code>ApiSkipTrace</code> excludes matching function-name prefixes, primarily from the additional export coverage requested with <code>ApiTraceDll</code>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">ApiSkipTrace</span><span class="o">=</span><span class="s">Nt</span>
-</span></code></pre></div>
-<p>Multiple entries are supported. Prefix matching is case-sensitive. This is not a universal suppression rule for Sandboxie's normal hooks.</p>
-<p>For installation diagnostics rather than call records, see <a href="HookTrace.html">Hook Trace</a>.</p>
+<p><a href="ApiSkipTrace.html">ApiSkipTrace</a> excludes function-name prefixes from extra export hooks requested with <a href="ApiTraceDll.html">ApiTraceDll</a>.</p>
 <h2 id="syscall-and-internal-tracing">Syscall and internal tracing<a class="headerlink" href="#syscall-and-internal-tracing" title="Permanent link"></a></h2>
 <h3 id="calltrace">CallTrace<a class="headerlink" href="#calltrace" title="Permanent link"></a></h3>
-<p><code>CallTrace</code> is driver syscall tracing, not generic Windows API tracing:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="na">CallTrace</span><span class="o">=</span><span class="s">A</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">CallTrace</span><span class="o">=</span><span class="s">D</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">CallTrace</span><span class="o">=</span><span class="s">AD</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="na">CallTrace</span><span class="o">=</span><span class="s">*</span>
-</span></code></pre></div>
-<p><code>A</code> broadly records intercepted calls that reach the trace path. <code>D</code> adds calls that return a non-success NTSTATUS. These letters should not be interpreted as a universal allowed-versus-denied classification. SandMan's <strong>Syscall Trace</strong> checkbox writes <code>CallTrace=*</code>.</p>
+<p><a href="CallTrace.html">CallTrace</a> records intercepted system calls in the driver, unlike the DLL API records from <a href="ApiTrace.html">ApiTrace</a>.</p>
 <h3 id="calltraceex">CallTraceEx<a class="headerlink" href="#calltraceex" title="Permanent link"></a></h3>
-<p><code>CallTraceEx</code> requests a separate advanced syscall-tracing mechanism based on Windows process instrumentation callbacks. Any configured non-empty value currently requests it. It is intended for modern Windows, is not supported across every architecture or configuration, and has no dedicated SandMan checkbox.</p>
+<p><a href="CallTraceEx.html">CallTraceEx</a> requests process instrumentation callbacks for advanced syscall diagnostics, separately from driver <a href="CallTrace.html">CallTrace</a>.</p>
 <h3 id="sbietrace">SbieTrace<a class="headerlink" href="#sbietrace" title="Permanent link"></a></h3>
-<p><code>SbieTrace</code> enables selected diagnostics for interaction between SbieDll and other Sandboxie core components. Its output appears as Debug-type records. It is not a complete internal execution trace.</p>
+<p><a href="SbieTrace.html">SbieTrace</a> logs selected interactions between SbieDll and other Sandboxie components.</p>
 <h3 id="debugtrace">DebugTrace<a class="headerlink" href="#debugtrace" title="Permanent link"></a></h3>
-<p><code>DebugTrace</code> captures application <code>OutputDebugString</code> output into the monitor while preserving the application's normal debug-output call. It should not be treated as lossless capture of arbitrarily long strings.</p>
+<p><a href="DebugTrace.html">DebugTrace</a> captures application debug strings in the sandbox monitor.</p>
 <h3 id="errortrace">ErrorTrace<a class="headerlink" href="#errortrace" title="Permanent link"></a></h3>
-<p><code>ErrorTrace</code> records nonzero Win32 last-error assignments observed through the currently hooked path. It can be extremely noisy and does not cover every Windows error or every NTSTATUS.</p>
+<p><a href="ErrorTrace.html">ErrorTrace</a> records nonzero Win32 last-error assignments in sandboxed processes.</p>
 <h2 id="dns-tracing">DNS tracing<a class="headerlink" href="#dns-tracing" title="Permanent link"></a></h2>
-<p><code>DnsTrace</code> records the intercepted Winsock service-lookup path used by Sandboxie's DNS compatibility and filtering layer. It can show request names, IPv4 and IPv6 results, lookup errors or completion, and responses affected by <code>NetworkDnsFilter</code> when that feature is configured.</p>
-<p>It does not trace every DNS API, capture DNS packets, or cover applications that use their own direct resolver. Queried hostnames and returned addresses may appear in the Trace Log, so review trace output before sharing it. <code>DnsTrace</code> does not enable <code>NetworkDnsFilter</code>.</p>
-<p>The current runtime treats an explicit non-empty legacy value as enabled. Use SandMan's control where available, or remove the entry to disable it manually rather than relying on <code>DnsTrace=n</code>.</p>
-<p><code>DnsTrace</code> was introduced in Sandboxie Plus 1.14.0 and Sandboxie Classic 5.69.0.</p>
+<p><a href="DnsTrace.html">DnsTrace</a> records intercepted Winsock lookups. It does not capture packets or enable DNS filtering.</p>
 <h2 id="stack-traces">Stack traces<a class="headerlink" href="#stack-traces" title="Permanent link"></a></h2>
-<p><code>MonitorStackTrace</code> is an effectively global monitor option and is disabled by default. When enabled before the monitor buffer is created, stack addresses are attached to records that pass through the common monitor path:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="na">MonitorStackTrace</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>Not every diagnostic source is guaranteed to include a stack, and stacks may be incomplete or contain frames that cannot be symbolized. SandMan resolves symbols asynchronously and may use or install DbgHelp and symbol support. Stack capture and symbol resolution add diagnostic cost, and symbol downloads can involve network access.</p>
-<p>SandMan exposes this setting through <strong>Show Stack Trace</strong> in the Trace Log. Changing it does not rebuild an active monitor buffer. For reliable activation or deactivation:</p>
-<ol>
-<li>Change <strong>Show Stack Trace</strong>.</li>
-<li>Stop Trace Logging.</li>
-<li>Start Trace Logging again.</li>
-</ol>
-<p>A service or driver restart is not normally required. <code>MonitorStackTrace</code> was introduced in Sandboxie Plus 1.9.6 and Sandboxie Classic 5.64.6.</p>
+<p><a href="MonitorStackTrace.html">MonitorStackTrace</a> adds stack addresses where available. Stop and start monitoring after changing <strong>Show Stack Trace</strong>.</p>
 <h2 id="monitor-buffer-size">Monitor buffer size<a class="headerlink" href="#monitor-buffer-size" title="Permanent link"></a></h2>
-<p><code>TraceBufferPages</code> controls the allocation size of the shared trace/monitor buffer. The current configured default is <code>256</code>, and the value is read when monitoring starts:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">TraceBufferPages</span><span class="o">=</span><span class="s">2560</span>
-</span></code></pre></div>
-<p>The example requests a larger buffer; it does not represent a documented byte or MiB conversion. A larger value can reduce overflow at the cost of additional memory. If the buffer cannot accept more records, events can be dropped and Sandboxie can report a monitor-buffer overflow.</p>
-<p>Changing the setting while monitoring is active does not resize the current buffer. Stop and restart Trace Logging or the Resource Access Monitor after changing it.</p>
+<p><a href="TraceBufferPages.html">TraceBufferPages</a> trades memory for capacity. It applies when a new monitor buffer is created.</p>
 <h2 id="related-monitor-controls">Related monitor controls<a class="headerlink" href="#related-monitor-controls" title="Permanent link"></a></h2>
-<p><code>DisableResourceMonitor=y</code> suppresses many normal user-mode and resource-monitor submissions for the affected sandbox or process. It does not guarantee that every explicitly enabled driver trace is suppressed.</p>
+<p><a href="DisableResourceMonitor.html">DisableResourceMonitor</a> suppresses many ordinary monitor submissions for a sandbox. Explicit driver traces may still appear.</p>
 <p><code>MonitorAdminOnly</code> restricts activation of the shared monitor to administrators and is effectively global for the monitor-control check. See <a href="MonitorAdminOnly.html">Monitor Admin Only</a>.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
 <p>Open the live viewer through <strong>View &gt; Trace Logging</strong>. Per-box trace controls are under <strong>Sandbox Options &gt; Advanced Options &gt; Tracing</strong> and currently include:</p>
@@ -8145,9 +8086,9 @@
 <p>Explicitly enabled trace settings may install hooks or perform process-side work even while no viewer is open. Active monitoring overhead depends on the enabled diagnostics and event volume.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <ul>
-<li><code>ApiTrace</code>, <code>ApiTraceDll</code>, and <code>ApiSkipTrace</code> were added to settings metadata in version 1.13.0.</li>
+<li><code>ApiTrace</code>, <code>ApiTraceDll</code>, and <code>ApiSkipTrace</code> belong to the advanced API tracing feature introduced in 1.13.0 / 5.68.0.</li>
 <li><code>DnsTrace</code> was introduced in Sandboxie Plus 1.14.0 and Sandboxie Classic 5.69.0.</li>
-<li><code>CallTraceEx</code> was added in version 1.14.3.</li>
+<li>The settings catalog lists <code>CallTraceEx</code> from 1.14.3.</li>
 <li><code>HookTrace</code> was introduced in Sandboxie Plus 1.15.5 and Sandboxie Classic 5.70.5.</li>
 </ul>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>

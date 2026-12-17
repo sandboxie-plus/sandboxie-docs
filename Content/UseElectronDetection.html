@@ -7978,7 +7978,7 @@
 <li>The files are stored outside the checked directories.</li>
 <li>Relevant Chromium components appear only later at runtime.</li>
 </ul>
-<p>Disabling <em>UseElectronDetection</em> disables only this early file-layout check. Sandboxie's independent <code>DynamicImageDetection</code> mechanism may still classify a process later if Chromium-related modules are loaded.</p>
+<p>Disabling <em>UseElectronDetection</em> disables only this early file-layout check. Sandboxie's independent <a href="DynamicImageDetection.html"><code>DynamicImageDetection</code></a> mechanism may still classify a process later if Chromium-related modules are loaded.</p>
 <p>Classification is performed separately for each process. Child processes run their own classification logic rather than simply inheriting the parent process's in-memory classification.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>The setting is read during early process initialization. Changing it does not reclassify applications that are already running. Restart the affected application and its relevant child processes after changing the setting. SandMan itself does not need to be restarted.</p>
@@ -7987,16 +7987,16 @@
 <p><strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong></p>
 <p>The checkbox is labeled <strong>Use heuristics to identify Electron/Chromium based processes</strong>. It is checked by default and has no dedicated tooltip. Clearing it writes a disabled override; the normal checked state relies on the enabled default behavior.</p>
 <h2 id="diagnostics">Diagnostics<a class="headerlink" href="#diagnostics" title="Permanent link"></a></h2>
-<p>Sandboxie also has a separate command-line-based diagnostic that may report <code>SBIE2189</code> when a process appears Chromium-based but does not have Chrome classification. This diagnostic is not the same algorithm as <em>UseElectronDetection</em>, and the setting does not directly emit the message.</p>
+<p>Sandboxie also has a separate command-line-based diagnostic that may report <a href="SBIE2189.html"><code>SBIE2189</code></a> when a process appears Chromium-based but does not have Chrome classification. This diagnostic is not the same algorithm as <em>UseElectronDetection</em>, and the setting does not directly emit the message.</p>
 <p>After user confirmation, the troubleshooter may offer to add an image-qualified <code>SpecialImage=chrome,&lt;program&gt;</code> entry for the affected executable.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><em>UseElectronDetection</em> was introduced in Sandboxie Plus 1.17.4 and is enabled by default. In configuration metadata it replaced the older <em>UseElectronWorkaround</em> setting, which was removed in the same release. The older setting used a different compatibility mechanism and is not an alias for <em>UseElectronDetection</em>.</p>
+<p><em>UseElectronDetection</em> was introduced in Sandboxie Plus 1.17.4 and is enabled by default. In configuration metadata it replaced the older <a href="UseElectronWorkaround.html"><em>UseElectronWorkaround</em></a> setting, which was removed in the same release. The older setting used a different compatibility mechanism and is not an alias for <em>UseElectronDetection</em>.</p>
 <h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
 <li><a href="SpecialImage.html">Special Image Classification</a></li>
 <li><a href="CustomChromiumFlags.html">Custom Chromium Flags</a></li>
-<li><code>DynamicImageDetection</code></li>
+<li><a href="DynamicImageDetection.html">Dynamic Image Detection</a></li>
 </ul>
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ApiTrace records calls through Sandboxie&#x27;s common DLL hooks for selected sandboxed processes. It was introduced in 1.13.0 / 5.68.0.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="apitrace">ApiTrace<a class="headerlink" href="#apitrace" title="Permanent link"></a></h1>
-<p>See <a href="SandboxieTrace.html#apitrace">ApiTrace</a></p>
+<p><code>ApiTrace</code> records calls through Sandboxie's common DLL hooks for selected sandboxed processes. It was introduced in 1.13.0 / 5.68.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">y|n</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. Use <code>y</code> alone for all eligible programs or qualify it with an image name. Coverage depends on the installed hooks, not every Windows API the application uses.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span></code></pre></div>
+<p>Trace Logging shows API-call records for <code>program.exe</code>. This can be intrusive and produce substantial output. Enable it only for troubleshooting and restart affected processes after changes. See <a href="ApiTraceDll.html">ApiTraceDll</a> for additional exports and <a href="HookTrace.html">HookTrace</a> for hook installation diagnostics.</p>
+<p>See also: <a href="SandboxieTrace.html">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

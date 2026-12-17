@@ -8084,19 +8084,9 @@
 <h2 id="object-name-lookup-in-sandboxie">Object-name lookup in Sandboxie<a class="headerlink" href="#object-name-lookup-in-sandboxie" title="Permanent link"></a></h2>
 <p>Some Sandboxie path-processing operations need the name associated with an open handle. Sandboxie's internal <code>Obj_GetObjectName</code> helper normally asks Windows for <code>ObjectNameInformation</code> through <code>NtQueryObject</code>. Other internal file, IPC, and selected security-object paths also use this helper. This is distinct from Sandboxie's hook for an application's own <code>NtQueryObject</code> calls: enabling <code>UseDriverObjLookup</code> does not reroute every such call through the driver.</p>
 <h2 id="usedriverobjlookup">UseDriverObjLookup<a class="headerlink" href="#usedriverobjlookup" title="Permanent link"></a></h2>
-<p>In a standard sandbox, <code>UseDriverObjLookup=y</code> makes Sandboxie's internal object-name helper ask the Sandboxie driver to resolve a handle's name instead of using its normal user-mode <code>NtQueryObject</code> lookup:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseDriverObjLookup</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>This is an opt-in workaround for specific handle and I/O conditions under which an object-name query can hang, notably a synchronous pipe handle with a pending read. It is not a general performance option or a guarantee against every object-lookup problem. The driver resolves the supplied handle's name using its own object-name path, with special handling for some file objects. If that lookup fails, the helper returns the failure; it does not retry the native <code>NtQueryObject</code> path.</p>
-<p>Application Compartment does not enable this driver-assisted helper path, even if <code>UseDriverObjLookup=y</code> is configured. Its <code>Obj_GetObjectName</code> calls continue to use the native path.</p>
+<p><a href="UseDriverObjLookup.html"><code>UseDriverObjLookup</code></a> switches the internal name helper to a driver lookup in standard sandboxes, not in Application Compartment.</p>
 <h2 id="useobjectnameforkeys">UseObjectNameForKeys<a class="headerlink" href="#useobjectnameforkeys" title="Permanent link"></a></h2>
-<p>When a registry operation supplies a <code>RootDirectory</code> key handle and a relative name, Sandboxie obtains the root key's full name before appending the relative part. By default, <code>Key_GetName</code> obtains that root name through <code>NtQueryKey(KeyNameInformation)</code>. <code>UseObjectNameForKeys=y</code> instead sends this root-handle lookup through <code>Obj_GetObjectName</code>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseObjectNameForKeys</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>The option does not replace all <code>NtQueryKey</code> calls or change registry access rules. When an operation has no root handle, this choice is not involved in constructing its path.</p>
-<p>The alternative was retained for compatibility after an earlier <code>NtQueryObject</code>-based root lookup was reverted: it had addressed a case where <code>NtQueryKey</code> could fail for some keys, but caused problems on Windows 10 version 1803 and older. That is historical context, not a recommendation to enable it on a particular Windows version today.</p>
+<p><a href="UseObjectNameForKeys.html"><code>UseObjectNameForKeys</code></a> selects the object-name helper instead of the native registry query for a root key handle.</p>
 <h2 id="how-the-settings-interact">How the settings interact<a class="headerlink" href="#how-the-settings-interact" title="Permanent link"></a></h2>
 <table>
 <thead>
@@ -8132,7 +8122,7 @@
 <p>Neither setting requires the other to be enabled. A failed selected lookup is returned as a failure to its caller rather than automatically switching to the other lookup method.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>These are box-wide yes/no settings, not executable-qualified or process-group rules. The effective value can come from the box, <code>[GlobalSettings]</code>, or an applicable enabled template. Sandboxie reads each value while initializing its DLL in a sandboxed process, so restart affected sandboxed processes after changing it. A driver, service, or Windows restart is not normally required for the new process to read the changed configuration.</p>
-<p>SandMan has no dedicated checkbox for either setting and does not list them among the built-in advanced-option suggestions. Its <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous &gt; Add Option</strong> field accepts a manually entered option name; the examples above also show the direct <code>Sandboxie.ini</code> form.</p>
+<p>SandMan has no dedicated checkbox for either setting and does not list them among the built-in advanced-option suggestions. Its <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous &gt; Add Option</strong> field accepts a manually entered option name; the setting references show the direct <code>Sandboxie.ini</code> forms.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <ul>
 <li><code>UseObjectNameForKeys</code> was added as an opt-in compatibility setting in Sandboxie Plus 0.8.8 / Classic 5.50.8.</li>

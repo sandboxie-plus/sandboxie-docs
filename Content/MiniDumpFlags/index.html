@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="MiniDumpFlags selects the contents of crash dumps for a box. Available since 1.0.5 / 5.55.5, it requires EnableMiniDump and does not install the handler itself.">
       
       
       
@@ -7948,13 +7948,32 @@
 
 
 <h1 id="minidumpflags">MiniDumpFlags<a class="headerlink" href="#minidumpflags" title="Permanent link"></a></h1>
-<p>See <a href="../CrashAndDebuggerDiagnostics/#minidumpflags">MiniDumpFlags</a></p>
+<p><code>MiniDumpFlags</code> selects the contents of crash dumps for a box. Available since 1.0.5 / 5.55.5, it requires <a href="../EnableMiniDump/">EnableMiniDump</a> and does not install the handler itself.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">Extended</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">0x&lt;hexadecimal mask&gt;</span>
+</span></code></pre></div>
+<p>The default includes handle, unloaded-module and process/thread data. Unrecognized ordinary text leaves this preset unchanged. <code>Extended</code> adds full memory and other details, including token information. The preset check compares only the first three letters, ignoring case. A <code>0x</code> prefix selects hexadecimal Windows <code>MINIDUMP_TYPE</code> flags instead. <code>0xAABBCCDD</code> illustrates the notation, not a recommended mask.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">Extended</span>
+</span></code></pre></div>
+<p>After restart, a qualifying crash of <code>program.exe</code> requests the extended preset.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Extended or full-memory-style dumps can be large and may contain sensitive memory, including application data, document contents, credentials, or other secrets resident in the process. Review dumps before sharing them and do not use <code>Extended</code> as a routine default without a troubleshooting need.</p>
+</div>
+<p>See also: <a href="../CrashAndDebuggerDiagnostics/">Crash and Debugger Diagnostics</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

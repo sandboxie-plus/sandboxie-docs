@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoParallelLoading sets the process loader thread count to zero for troubleshooting DLL initialization. It was introduced in 1.7.0 / 5.62.0.">
       
       
       
@@ -7948,13 +7948,26 @@
 
 
 <h1 id="noparallelloading">NoParallelLoading<a class="headerlink" href="#noparallelloading" title="Permanent link"></a></h1>
-<p>See <a href="../HookAndLoaderCompatibility/#noparallelloading">NoParallelLoading</a></p>
+<p><code>NoParallelLoading</code> sets the process loader thread count to zero for troubleshooting DLL initialization. It was introduced in 1.7.0 / 5.62.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoParallelLoading</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoParallelLoading</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p><code>NoParallelLoading</code> is a box-wide Boolean option, disabled by default. During SbieDll loader initialization in a newly started sandboxed process, it sets that process's <code>LoaderThreads</code> parameter to <code>0</code>. This targets Windows loader parallel-loading behavior for debugging loader compatibility issues. It does not disable application multithreading or serialize all process activity.</p>
+<p>Reload the configuration and restart affected programs. Existing hooks and loader state are not rebuilt.</p>
+<p>See <a href="../HookAndLoaderCompatibility/">Hook and Loader Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

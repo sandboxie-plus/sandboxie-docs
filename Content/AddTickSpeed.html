@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="AddTickSpeed increases the logical speed of sandboxed programs by adjusting clock readings. It requires UseChangeSpeed and was introduced in 1.14.0 / 5.69.0.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="addtickspeed">AddTickSpeed<a class="headerlink" href="#addtickspeed" title="Permanent link"></a></h1>
-<p>See <a href="ProcessSpeedSettings.html#tick-and-clock-functions">Tick and Clock Functions</a></p>
+<p><code>AddTickSpeed</code> increases the logical speed of sandboxed programs by adjusting clock readings. It requires <a href="UseChangeSpeed.html">UseChangeSpeed</a> and was introduced in 1.14.0 / 5.69.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AddTickSpeed</span><span class="o">=</span><span class="s">&lt;integer&gt;</span>
+</span></code></pre></div>
+<p>Use a small positive decimal integer. Both this factor and <a href="LowTickSpeed.html">LowTickSpeed</a> default to <code>1</code>; a literal <code>0</code> also falls back to <code>1</code>.</p>
+<p><code>GetTickCount</code> scales elapsed time from a reference captured at hook installation. <code>GetTickCount64</code> and <code>QueryPerformanceCounter</code> scale absolute values. <code>QueryPerformanceFrequency</code> is not adjusted.</p>
+<p>The usual multiplier is <code>AddTickSpeed / LowTickSpeed</code>. <code>QueryUnbiasedInterruptTime</code> divides the factors first, truncating <code>3/2</code> to <code>1</code> and any ratio below one to zero.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseChangeSpeed</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">AddTickSpeed</span><span class="o">=</span><span class="s">2</span>
+</span></code></pre></div>
+<p>With <code>LowTickSpeed</code> at <code>1</code>, the affected clocks advance about twice as fast. Changing factors while running can cause clock discontinuities.</p>
+<p>See also: <a href="ProcessSpeedSettings.html">Process Speed Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseObjectNameForKeys changes how Sandboxie resolves the root key of a relative registry path. Introduced in 0.8.8 / 5.50.8.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="useobjectnameforkeys">UseObjectNameForKeys<a class="headerlink" href="#useobjectnameforkeys" title="Permanent link"></a></h1>
-<p>See <a href="../ObjectLookupCompatibility/#useobjectnameforkeys">UseObjectNameForKeys</a></p>
+<p><code>UseObjectNameForKeys</code> changes how Sandboxie resolves the root key of a relative registry path. Introduced in 0.8.8 / 5.50.8.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseObjectNameForKeys</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide workaround defaults to <code>n</code>. It can be inherited from global settings or a template. When a registry operation supplies a <code>RootDirectory</code> key handle and a relative name, Sandboxie obtains the root key's full name before appending the relative part. By default, <code>Key_GetName</code> obtains that root name through <code>NtQueryKey(KeyNameInformation)</code>. <code>UseObjectNameForKeys=y</code> instead sends this root-handle lookup through <code>Obj_GetObjectName</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseObjectNameForKeys</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The option does not replace all <code>NtQueryKey</code> calls or change registry access rules. When an operation has no root handle, this choice is not involved in constructing its path.</p>
+<p>The alternative was retained for compatibility after an earlier <code>NtQueryObject</code>-based root lookup was reverted: it had addressed a case where <code>NtQueryKey</code> could fail for some keys, but caused problems on Windows 10 version 1803 and older. That is historical context, not a recommendation to enable it on a particular Windows version today.</p>
+<p>If <a href="../UseDriverObjLookup/"><code>UseDriverObjLookup</code></a> is also enabled in a standard sandbox, the helper uses the driver. Restart affected programs after changes.</p>
+<p>See <a href="../ObjectLookupCompatibility/">Object Lookup Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="HostInjectProcess selects a host executable for Sandboxie integration without putting it in a sandbox.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="hostinjectprocess">HostInjectProcess<a class="headerlink" href="#hostinjectprocess" title="Permanent link"></a></h1>
-<p>See <a href="../HostInjection/#hostinjectprocess"><code>HostInjectProcess</code></a></p>
+<p><code>HostInjectProcess</code> selects a host executable for Sandboxie integration without putting it in a sandbox.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">&lt;image-pattern&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">&lt;image-pattern&gt;|&lt;service-name&gt;</span>
+</span></code></pre></div>
+<p>The pipe is a literal separator. Repeat the entry for additional targets. No target is selected by this list without a matching rule.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>These are alternative forms, not two entries to combine for the same target:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">program.exe</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">program.exe|ServiceName</span>
+</span></code></pre></div>
+<p>The first matches an executable only. The second also identifies a service for restart handling, as in this Office template example:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">HostInjectProcess</span><span class="o">=</span><span class="s">OfficeClicktoRun.exe|ClickToRunSvc</span>
+</span></code></pre></div>
+<p>The shipped Office template names the Click-to-Run executable and its service. The DLLs come from the selected box's architecture-specific list. Restart the target after configuration changes. Use only trusted components: a host-injected process remains outside the sandbox.</p>
+<p>The executable portion is matched case-insensitively against the base image name, not a full path. Sandboxie's normal pattern wildcards can be used, and multiple entries can be configured.</p>
+<p>The optional value after <code>|</code> is the service name used for service lifecycle and restart handling. It is not an alternative process selector and does not participate in the driver's executable match. A service name without an executable pattern is therefore not useful configuration.</p>
+<p>Host-injection settings can enter a box's effective configuration through normal configuration and template inheritance. If multiple enabled boxes provide a matching rule, the process is associated with one matching configuration; Sandboxie does not merge host-DLL lists from several boxes. Avoid competing matches in multiple boxes. <code>GlobalSettings</code> may participate through normal configuration fallback, but it does not itself become the process's sandbox.</p>
+<p>See <a href="../HostInjection/">Host Injection</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

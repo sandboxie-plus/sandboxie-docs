@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NetworkUseProxy routes supported Winsock TCP connections through a SOCKS5 proxy. Introduced in 1.14.0 / 5.69.0, it requires an active certificate with the advanced network feature. No proxy is selected by default.">
       
       
       
@@ -7948,13 +7948,59 @@
 
 
 <h1 id="networkuseproxy">NetworkUseProxy<a class="headerlink" href="#networkuseproxy" title="Permanent link"></a></h1>
-<p>See <a href="../../PlusContent/ProxySupport/#networkuseproxy-syntax">NetworkUseProxy syntax</a></p>
+<p><code>NetworkUseProxy</code> routes supported Winsock TCP connections through a SOCKS5 proxy. Introduced in 1.14.0 / 5.69.0, it requires an active certificate with the advanced network feature. No proxy is selected by default.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NetworkUseProxy</span><span class="o">=</span><span class="s">[&lt;program&gt;,]Address=&lt;proxy-address&gt;</span><span class="c1">;Port=&lt;port&gt;[;Auth=(Yes|No)][;Login=&lt;user&gt;][;(Password=&lt;password&gt;|EncryptedPW=&lt;value&gt;)][;Bypass=&lt;address-or-range&gt;[,&lt;address-or-range&gt;...]]</span>
+</span></code></pre></div>
+<p>Specify the proxy server's listening TCP port (normally 1 to 65535). The proxy address may be an IPv4 address, an IPv6 address, or a hostname. When a hostname identifies the SOCKS server, Sandboxie resolves it locally while initializing the proxy configuration. Using a hostname for the proxy server does not hide that DNS lookup.</p>
+<p>Use <code>*</code> for all programs. If you omit the selector, the rule must contain no commas: the parser treats everything before the first comma as a program selector, even inside a bypass list. Use positive program selectors; proxy selection skips the negated match level.</p>
+<p>An exact executable match takes priority over a global rule. For the same address family and specificity, the first applicable valid rule is used.</p>
+<p>Repeated rules do not provide failover, round-robin selection, or load balancing. Use separate executable-specific rules when different applications in the same sandbox need different proxies.</p>
+<p>Authentication defaults to off. With <code>Auth=Yes</code>, <code>Password</code> takes precedence over <code>EncryptedPW</code>. The parser rejects a login or plaintext password longer than 255 characters. Protect the configuration as a secret; let SandMan serialize credentials rather than relying on arbitrary delimiters or character encodings.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NetworkUseProxy</span><span class="o">=</span><span class="s">*,Address=192.0.2.10</span><span class="c1">;Port=1080;Auth=No</span>
+</span></code></pre></div>
+<p>This sends supported TCP connections from all programs through the example proxy. Replace the address with your server. For authenticated access from one browser, the stored form looks like this:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">NetworkUseProxy</span><span class="o">=</span><span class="s">browser.exe,Address=proxy.example</span><span class="c1">;Port=1080;Auth=Yes;Login=user;EncryptedPW=&lt;value&gt;</span>
+</span></code></pre></div>
+<p>SandMan normally creates and serializes these entries, including the stored password value. Users generally do not need to construct <code>EncryptedPW</code> manually.</p>
+<p>The optional <code>Bypass</code> field accepts destination IP addresses and IP ranges separated by commas:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">NetworkUseProxy</span><span class="o">=</span><span class="s">*,Address=192.0.2.10</span><span class="c1">;Port=1080;Auth=No;Bypass=127.0.0.1,192.168.0.0-192.168.255.255</span>
+</span></code></pre></div>
+<p>Destinations matching a bypass entry are connected without using the SOCKS proxy. Localhost destinations are also not redirected through the proxy. This intentional direct-routing behavior matters when proxy-only connectivity is expected.</p>
+<p>Bypass handling does not override independent Sandboxie network-blocking rules. A separately blocked destination remains subject to that policy.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link"></a></h2>
+<p>Proxy selection is address-family aware:</p>
+<ul>
+<li>An IPv4 destination requires an applicable IPv4 proxy endpoint.</li>
+<li>An IPv6 destination requires an applicable IPv6 proxy endpoint.</li>
+</ul>
+<p>An IPv4 proxy endpoint is not automatically used for IPv6 destinations, or vice versa. If a valid proxy configuration exists but no proxy endpoint is available for the destination's address family, Sandboxie fails the connection instead of connecting directly to the original destination.</p>
+<p>A proxy hostname that resolves to both IPv4 and IPv6 addresses can provide an endpoint for each family.</p>
+<p>After Sandboxie selects a valid proxy rule, failure to connect to the proxy, authentication or SOCKS negotiation failure, destination rejection, or absence of a proxy endpoint for the required address family does not cause it to retry the original destination directly. The application receives a connection failure; the exact Winsock error can vary by failure path.</p>
+<p>However, an entirely invalid proxy configuration may result in proxying not being enabled, allowing connections to continue normally. Proxy configuration alone must therefore not be treated as an unconditional fail-closed privacy mechanism. If direct connections must be prevented, apply separate network-layer restrictions in addition to the proxy rules.</p>
+<p>If the required certificate feature is missing after a valid rule is selected, Sandboxie reports <code>SBIE6009</code> and clears the proxy endpoints. This differs from having no matching valid rule.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Restart affected programs after edits. UDP is not proxied, and DNS lookups may remain local.</p>
+<p>See <a href="../../PlusContent/ProxySupport/">Proxy Support</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/net.c#L2194-L2254">Proxy selection and certificate check</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

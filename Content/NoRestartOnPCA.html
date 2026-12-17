@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoRestartOnPCA suppresses the compatibility restart used to leave a Windows Program Compatibility Assistant (PCA) job.">
       
       
       
@@ -7948,13 +7948,32 @@
 
 
 <h1 id="norestartonpca">NoRestartOnPCA<a class="headerlink" href="#norestartonpca" title="Permanent link"></a></h1>
-<p>See <a href="ProgramStopSettings.html#norestartonpca">NoRestartOnPCA</a></p>
+<p><code>NoRestartOnPCA</code> suppresses the compatibility restart used to leave a Windows Program Compatibility Assistant (PCA) job.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoRestartOnPCA</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. When a non-AppContainer process has Sandboxie's PCA-job flag, this branch runs before the forced-process restart checks.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoRestartOnPCA</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This skips the PCA restart without falling through to <a href="ForceRestart.html">ForceRestart</a> or <a href="ForceRestartAll.html">ForceRestartAll</a>.</p>
+<p>SandMan presents the inverted positive option <strong>Restart forced processes that were launched within a PCA (Program Compatibility Assistant) job object</strong> under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>. The checkbox is selected when <code>NoRestartOnPCA</code> is absent or <code>n</code>; clearing it stores the negative <code>NoRestartOnPCA=y</code> setting. SandMan disables this checkbox while <code>ForceRestartAll</code> is selected.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Renamed in 1.11.4 / 5.66.4:</strong> The <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L1635-L1639">spelling correction</a> replaced <code>NoRestartOnPAC</code> with <code>NoRestartOnPCA</code>. Update older configurations: the current DLL does not read the former name as an alias.</li>
+<li><strong>Changed in 1.16.7 / 5.71.7:</strong> SandMan added the dedicated checkbox.</li>
+</ul>
+<p>See also: <a href="ProgramStopSettings.html">Program Stop Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

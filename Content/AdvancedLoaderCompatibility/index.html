@@ -8101,62 +8101,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>PreferExternalManifest</code></td>
+<td><a href="../PreferExternalManifest/">PreferExternalManifest</a></td>
 <td>Selects Sandboxie's dummy-manifest workaround by the <strong>child executable</strong> being created.</td>
 </tr>
 <tr>
-<td><code>ExternalManifestHack</code></td>
+<td><a href="../ExternalManifestHack/">ExternalManifestHack</a></td>
 <td>Selects that workaround by the <strong>sandboxed parent</strong> creating the child.</td>
 </tr>
 <tr>
-<td><code>DisableBoxedWinSxS</code></td>
+<td><a href="../DisableBoxedWinSxS/">DisableBoxedWinSxS</a></td>
 <td>Uses an alternate activation-context path instead of Sandboxie's boxed SxS service for matching processes.</td>
 </tr>
 <tr>
-<td><code>DelayLoadDll</code></td>
+<td><a href="../DelayLoadDll/">DelayLoadDll</a></td>
 <td>Makes a named DLL unavailable during early process initialization and records its path.</td>
 </tr>
 <tr>
-<td><code>OverrideOsBuild</code></td>
+<td><a href="../OverrideOsBuild/">OverrideOsBuild</a></td>
 <td>Changes results from selected version-query APIs in a sandboxed process.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="manifest-compatibility-during-process-creation">Manifest compatibility during process creation<a class="headerlink" href="#manifest-compatibility-during-process-creation" title="Permanent link"></a></h2>
-<p><code>PreferExternalManifest</code> is disabled by default. Despite its name, it does not simply tell Windows to prefer an application's own external <code>.manifest</code> file. When enabled for a child executable, Sandboxie can intercept opens of that child's manifest or configuration file during process creation and substitute files shipped with Sandboxie. It can also redirect relevant SxS registry access to Sandboxie's service-side compatibility key. The application's actual manifest is not edited.</p>
-<p>When Sandboxie's process-creation path marks the child as <code>asInvoker</code>, for example when the application's manifest explicitly requests <code>asInvoker</code>, the substituted files are a small <code>asInvoker</code> manifest and a minimal configuration file. Otherwise Sandboxie substitutes an empty file so that Windows can still apply its UAC elevation heuristics. These substitutions are specific to the process-creation compatibility path, not a general replacement of all application manifests.</p>
-<p>For example:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">PreferExternalManifest</span><span class="o">=</span><span class="s">legacyapp.exe,y</span>
-</span></code></pre></div>
-<p>The optional executable selector refers to the <strong>child being created</strong>. A box-wide <code>PreferExternalManifest=y</code> enables the workaround generally; a more specific <code>legacyapp.exe,n</code> can turn it off for that child. Normal box, global, and enabled-template configuration lookup applies.</p>
-<p><code>ExternalManifestHack</code> is a separate, disabled-by-default way to select the same compatibility path:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ExternalManifestHack</span><span class="o">=</span><span class="s">parent.exe,y</span>
-</span></code></pre></div>
-<p>Here the selector refers to the <strong>already-running sandboxed parent</strong> that creates the child, not to the child. If the parent matches an enabled <code>ExternalManifestHack</code> rule, the workaround is selected before the child-oriented <code>PreferExternalManifest</code> check. Therefore these two executable-qualified settings are not interchangeable. The parent-oriented option was added for an Edge compatibility case following Windows 11 KB5014019; the old Edge template entries are currently commented out and should not be treated as active defaults.</p>
-<p>The current image-aware lookup also accepts wildcard patterns and configured process groups. Use executable-qualified rules only for applications that need the workaround; a specific matching value can take precedence over a general value.</p>
+<p>Sandboxie checks <a href="../ExternalManifestHack/">ExternalManifestHack</a> against the parent first. If that does not enable the workaround, it checks <a href="../PreferExternalManifest/">PreferExternalManifest</a> against the child. Neither changes the original manifest or enables general preference for external manifests.</p>
 <h2 id="disableboxedwinsxs"><code>DisableBoxedWinSxS</code><a class="headerlink" href="#disableboxedwinsxs" title="Permanent link"></a></h2>
-<p>Sandboxie's normal <code>CreateActCtxW</code> handling can ask its boxed RpcSs SxS service to generate activation-context data. <code>DisableBoxedWinSxS=y</code> is a compatibility alternative to that route, <strong>not</strong> a switch that turns off WinSxS assemblies. For matching processes, SbieDll instead calls the system <code>CreateActCtxW</code> path, translating a sandboxed source-file path when needed.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">DisableBoxedWinSxS</span><span class="o">=</span><span class="s">explorer.exe,y</span>
-</span></code></pre></div>
-<p>The SbieDll choice is image-aware, even though the setting metadata describes only a box-wide boolean. Shipped ARM64 compatibility templates use executable-qualified values. The alternate path is also selected automatically inside SandboxieRpcSs itself and for processes with an AppContainer token.</p>
-<p>There is a second consumer in boxed RpcSs. At startup it reads an ordinary effective boolean for <code>DisableBoxedWinSxS</code>; a box-wide <code>y</code> prevents its <code>RPCSS_SXS</code> service thread from initializing. This lookup does <strong>not</strong> perform the same executable-name matching as SbieDll. A process-qualified entry should therefore be understood as selecting the alternate path for matching processes, not as a reliable way to disable the boxed SxS service for the entire box.</p>
+<p><a href="../DisableBoxedWinSxS/">DisableBoxedWinSxS</a> uses the system activation-context path instead of the boxed SxS service.</p>
 <h2 id="delayloaddll"><code>DelayLoadDll</code><a class="headerlink" href="#delayloaddll" title="Permanent link"></a></h2>
-<p><code>DelayLoadDll</code> takes a DLL <strong>basename</strong>, with case-insensitive exact matching; the current driver check does not implement path or wildcard matching:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">DelayLoadDll</span><span class="o">=</span><span class="s">guard64.dll</span>
-</span></code></pre></div>
-<p>Before SbieDll has initialized in a newly starting process, a matching DLL open is made to appear as though the file does not exist. The driver records the DLL's full path in a per-process queue, and an API exists to retrieve queued paths. However, no current in-tree caller of that API—or other current in-tree path that completes the intended later DLL load—was found. Do not rely on <code>DelayLoadDll</code> as a guarantee that the DLL will subsequently be loaded. Existing compatibility templates still contain entries for products such as Comodo, ThreatFire, and Logitech Process Monitor; their presence does not establish that a later-load path remains active.</p>
+<p><a href="../DelayLoadDll/">DelayLoadDll</a> hides a named DLL during early process initialization and records its path.</p>
 <h2 id="overrideosbuild"><code>OverrideOsBuild</code><a class="headerlink" href="#overrideosbuild" title="Permanent link"></a></h2>
-<p><code>OverrideOsBuild</code> accepts a decimal Windows <strong>build number</strong>, optionally qualified by the executable being started:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">OverrideOsBuild</span><span class="o">=</span><span class="s">legacyapp.exe,7601</span>
-</span></code></pre></div>
-<p>For a box-wide value, use <code>OverrideOsBuild=7601</code>. The current parser uses <code>_wtoi()</code>; a full version string such as <code>10.0.19045.6216</code> is <strong>not</strong> valid build-number syntax—it would be parsed as the initial number <code>10</code>. When the parsed build is nonzero, SbieDll hooks <code>RtlGetVersion</code>, <code>GetVersionExW</code>, and <code>GetVersionExA</code> for that process.</p>
-<p>Sandboxie reports the configured build number through those hooks and derives a corresponding major/minor version and service-pack level. For example, build <code>7601</code> maps to Windows 7 SP1 (<code>6.1</code>), <code>9200</code> to Windows 8 (<code>6.2</code>), <code>9600</code> to Windows 8.1 (<code>6.3</code>), and builds above <code>9600</code> to major/minor <code>10.0</code>. This does not change the actual OS, available APIs, product edition, or build revision. It also does not cover every version-detection method; <code>VerifyVersionInfoW</code> is not hooked by this mechanism.</p>
-<p>The executable selector is matched against the sandboxed process whose version-query APIs are hooked. Normal box, global, and enabled-template lookup applies, with a matching image-specific value preferred over a general value.</p>
+<p><a href="../OverrideOsBuild/">OverrideOsBuild</a> changes the Windows build reported by selected version APIs.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
 <p>The box-wide <code>PreferExternalManifest</code> checkbox is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>, labeled <strong>Force usage of custom dummy Manifest files (legacy behaviour)</strong>. It is unchecked by default.</p>
 <p>Executable-qualified <code>PreferExternalManifest</code> entries and general or executable-qualified <code>ExternalManifestHack</code> entries are available in <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous</strong> through the advanced <strong>Add Option</strong> editor. <code>ExternalManifestHack</code> has no dedicated checkbox. That editor can show entries inherited from templates separately.</p>
@@ -8166,13 +8139,7 @@
 <p>The <code>DisableBoxedWinSxS</code> alternate-path decision is made during SbieDll initialization. Restart affected sandboxed processes after changing it. For a box-wide change that controls the boxed RpcSs SxS thread, recreate the sandbox process tree so RpcSs starts with the new value.</p>
 <p><code>DelayLoadDll</code> is checked by the driver only on qualifying DLL opens before SbieDll initialization, so changes chiefly matter to newly starting processes. <code>OverrideOsBuild</code> installs its hooks during process initialization; restart affected processes after changing it. Neither setting retroactively changes an already loaded DLL or an already initialized process.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<ul>
-<li>Sandboxie Plus 0.4.5 / Classic 5.44.1 disabled the older application-manifest hack by default; <code>PreferExternalManifest=y</code> retained that legacy behavior.</li>
-<li>Plus 0.7.2 / Classic 5.49.0 added <code>OverrideOsBuild=7601</code>; Plus 0.7.5 / Classic 5.49.8 added per-process <code>PreferExternalManifest</code> configuration.</li>
-<li>Plus 1.0.3 / Classic 5.55.3 fixed a <code>GetVersionExW</code> issue affecting <code>OverrideOsBuild</code>.</li>
-<li>Plus 1.1.1 / Classic 5.56.1 improved <code>PreferExternalManifest</code> and fixed an Edge issue after KB5014019. Current metadata lists <code>ExternalManifestHack</code> as added in 1.1.2.</li>
-</ul>
-<p>The current metadata does not establish an introduction version for <code>DisableBoxedWinSxS</code> or <code>DelayLoadDll</code>. In particular, metadata descriptions for <code>PreferExternalManifest</code> and <code>DisableBoxedWinSxS</code> are broader than their current executable behavior.</p>
+<p>The legacy workaround became opt-in in 0.4.5 / 5.44.1. The 1.1.1 / 5.56.1 release addressed Edge compatibility after KB5014019. The catalog dates <code>ExternalManifestHack</code> to 1.1.2; it does not establish when <code>DisableBoxedWinSxS</code> or <code>DelayLoadDll</code> first shipped.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SandboxieIni/">Sandboxie Ini</a></li>

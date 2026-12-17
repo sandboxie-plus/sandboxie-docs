@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="BreakoutDocumentProcess also checks document breakout rules when a matching sandboxed program starts a process. The settings catalog lists it from 1.15.1. The Windows Explorer template uses this compatibility option because Explorer does not always open documents through ShellExecuteExW.">
       
       
       
@@ -7948,13 +7948,31 @@
 
 
 <h1 id="breakoutdocumentprocess">BreakoutDocumentProcess<a class="headerlink" href="#breakoutdocumentprocess" title="Permanent link"></a></h1>
-<p>See <a href="../BreakoutExecution/#explorer-compatibility-bridge">Explorer compatibility bridge</a></p>
+<p><code>BreakoutDocumentProcess</code> also checks document breakout rules when a matching sandboxed program starts a process. The settings catalog lists it from 1.15.1. The Windows Explorer template uses this compatibility option because Explorer does not always open documents through <code>ShellExecuteExW</code>.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BreakoutDocumentProcess</span><span class="o">=</span><span class="s">y|n</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BreakoutDocumentProcess</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. The image selector identifies the calling program, not the document viewer. This switch does not define allowed document paths.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BreakoutDocumentProcess</span><span class="o">=</span><span class="s">explorer.exe,y</span>
+</span></code></pre></div>
+<p>This is the entry supplied by the Windows Explorer template. During a subsequent process creation attempt, Sandboxie skips the executable and leading spaces and checks the remaining command line against <a href="../BreakoutDocument/">BreakoutDocument</a> rules. Extra arguments can affect matching. The setting is not another <a href="../BreakoutProcess/">BreakoutProcess</a> list.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A matching document can open through the host Shell outside the original sandbox. Limit document rules to the intended paths and file types. Normally the template entry is sufficient.</p>
+</div>
+<p>See also: <a href="../BreakoutExecution/">Breakout Execution</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

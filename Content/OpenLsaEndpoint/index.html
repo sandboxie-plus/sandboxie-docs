@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OpenLsaEndpoint relaxes Sandboxie&#x27;s Local Security Authority (LSA) request filtering for compatibility. Introduced in 0.5.4 / 5.46.0.">
       
       
       
@@ -7948,13 +7948,31 @@
 
 
 <h1 id="openlsaendpoint">OpenLsaEndpoint<a class="headerlink" href="#openlsaendpoint" title="Permanent link"></a></h1>
-<p>See <a href="../SystemEndpoints/#openlsaendpoint">OpenLsaEndpoint</a></p>
+<p><code>OpenLsaEndpoint</code> relaxes Sandboxie's Local Security Authority (LSA) request filtering for compatibility. Introduced in 0.5.4 / 5.46.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OpenLsaEndpoint</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide setting defaults to <code>n</code> and has no executable selector. The driver normally filters selected requests on <code>\RPC Control\LSARPC_ENDPOINT</code>. It restricts changes to policy, auditing, accounts, trusted domains, rights, privileges, quotas and private data. It does not block all queries or enumeration.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OpenLsaEndpoint</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This disables the specialized LSA filter for the box. It does not make a closed IPC path reachable or bypass Windows permission checks. Restart affected sandboxed processes after changing the option.</p>
+<p>The separate <a href="../BlockPassword/"><code>BlockPassword</code></a> setting is not an alias for this filter.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This allows requests Sandboxie would otherwise deny. Leave the default in place unless the application needs this exception.</p>
+</div>
+<p>See <a href="../SystemEndpoints/">System Endpoints</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

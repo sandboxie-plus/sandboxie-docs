@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="PipeTrace adds driver tracing for named pipes and mailslots in a sandbox.">
       
       
       
@@ -7948,13 +7948,26 @@
 
 
 <h1 id="pipetrace">PipeTrace<a class="headerlink" href="#pipetrace" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxieTrace/#keytrace-pipetrace-and-ipctrace">KeyTrace, PipeTrace, and IpcTrace</a></p>
+<p><code>PipeTrace</code> adds driver tracing for named pipes and mailslots in a sandbox.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">PipeTrace</span><span class="o">=</span><span class="s">A|D|AD|*</span>
+</span></code></pre></div>
+<p>The driver scans the first effective value for <code>A</code> (allowed or successful) and <code>D</code> (denied or failed), ignoring case. Combine letters as <code>AD</code> or use <code>*</code> for both. <code>I</code> has no separate effect here. Without a filter, ordinary monitoring can still show some activity.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">PipeTrace</span><span class="o">=</span><span class="s">AD</span>
+</span></code></pre></div>
+<p>This requests records for both successful and failed operations. Restart affected processes and open Trace Logging before reproducing the operation.</p>
+<p>See also: <a href="../SandboxieTrace/">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

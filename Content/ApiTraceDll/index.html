@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ApiTraceDll adds trace-only hooks for named exports in selected modules when ApiTrace is enabled.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="apitracedll">ApiTraceDll<a class="headerlink" href="#apitracedll" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxieTrace/#apitracedll">ApiTraceDll</a></p>
+<p><code>ApiTraceDll</code> adds trace-only hooks for named exports in selected modules when <a href="../ApiTrace/">ApiTrace</a> is enabled.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">&lt;module name&gt;</span>
+</span></code></pre></div>
+<p>No extra modules are selected by default. Repeat the setting for additional DLLs. Matching uses the module base name, ignoring case, not a full path. Long values that do not fit the 64-character list buffer are skipped.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">kernel32.dll</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">user32.dll</span>
+</span></code></pre></div>
+<p>On restart, Sandboxie attempts to trace additional exports in these modules for <code>program.exe</code>. Not every export can be traced. <a href="../ApiSkipTrace/">ApiSkipTrace</a> excludes names by prefix.</p>
+<p>See also: <a href="../SandboxieTrace/">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

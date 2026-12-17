@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ReplicateToken reconstructs a token with more of its source properties, without reversing earlier filtering.">
       
       
       
@@ -7948,13 +7948,31 @@
 
 
 <h1 id="replicatetoken">ReplicateToken<a class="headerlink" href="#replicatetoken" title="Permanent link"></a></h1>
-<p>See <a href="AdvancedTokenSettings.html#replicatetoken">ReplicateToken</a></p>
+<p><code>ReplicateToken</code> reconstructs a token with more of its source properties, without reversing earlier filtering.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ReplicateToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>ReplicateToken=n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ReplicateToken</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This switch applies specifically to the modern <code>Token_CreateToken</code> reconstruction path. It creates a new token while preserving substantially more properties from the source token; it does not simply duplicate the original token object.</p>
+<p>The reconstructed token preserves or reuses the source token user, groups, privileges, token type, impersonation level, authentication ID, expiration, owner, primary group, default DACL, and token source. It also avoids several normal transformations, including Sandboxie or Anonymous token-user substitution, conversion of groups to deny-only, normal privilege reduction, and normal addition of the <em>SandboxieAll</em> group.</p>
+<p><em>ReplicateToken</em> additionally enables optional device-group retrieval and token security-attribute copying, regardless of explicit <code>CopyDeviceGroups=n</code> or <code>CopyTokenAttributes=n</code> values. Neither optional operation guarantees successful preservation; see <a href="CopyDeviceGroups.html">CopyDeviceGroups</a> and <a href="CopyTokenAttributes.html">CopyTokenAttributes</a> for their separate behavior and limitations.</p>
+<p>The source token passed to this stage may already have undergone preliminary filtering unless <em>UnfilteredToken</em> is also enabled. <em>ReplicateToken</em> therefore does not necessarily restore groups or privileges removed earlier.</p>
+<p>The implementation does not explicitly copy every token information class. Research did not establish explicit copying of <code>TokenRestrictedSids</code>, <code>TokenOrigin</code>, <code>TokenSessionId</code>, or AppContainer capabilities. <em>ReplicateToken</em> reconstructs the sandbox token while preserving substantially more properties of its source token; it should not be treated as an exact clone of every token field.</p>
+<p>See <a href="AdvancedTokenSettings.html">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RpcPortBindingSvc maps a logical port identifier to a Windows service for dynamic endpoint lookup. Introduced in 0.7.3 / 5.49.5.">
       
       
       
@@ -7948,13 +7948,26 @@
 
 
 <h1 id="rpcportbindingsvc">RpcPortBindingSvc<a class="headerlink" href="#rpcportbindingsvc" title="Permanent link"></a></h1>
-<p>See <a href="RpcCompatibility.html#dynamic-endpoint-mappings">Dynamic endpoint mappings</a></p>
+<p><code>RpcPortBindingSvc</code> maps a logical port identifier to a Windows service for dynamic endpoint lookup. Introduced in 0.7.3 / 5.49.5.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RpcPortBindingSvc</span><span class="o">=</span><span class="s">&lt;port-id&gt;,&lt;service-name&gt;</span>
+</span></code></pre></div>
+<p>The identifier must match <code>Resolve=</code> in <a href="RpcPortBinding.html"><code>RpcPortBinding</code></a>. The service uses the first matching mapping for that identifier, ignoring case. <a href="RpcPortBindingIfId.html"><code>RpcPortBindingIfId</code></a> takes precedence over <a href="RpcPortBindingSvc.html"><code>RpcPortBindingSvc</code></a>; a failed interface lookup does not trigger a second lookup by service name.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RpcPortBindingSvc</span><span class="o">=</span><span class="s">WPAD,WinHttpAutoProxySvc</span>
+</span></code></pre></div>
+<p>SbieSvc queries the running <code>WinHttpAutoProxySvc</code> process and asks the driver for its current dynamic RPC port. Use the service name, not its display name or executable. This mapping does not start the service. This is an example from the shipped template, not an extra entry needed for normal operation. Without a mapping, an ordinary custom identifier cannot be resolved. Prefer maintained templates because Windows endpoints can change.</p>
+<p>See <a href="RpcCompatibility.html">RPC Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

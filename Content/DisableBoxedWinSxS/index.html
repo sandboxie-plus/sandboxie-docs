@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DisableBoxedWinSxS uses the system activation-context path instead of the boxed SxS service.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="disableboxedwinsxs">DisableBoxedWinSxS<a class="headerlink" href="#disableboxedwinsxs" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedLoaderCompatibility/#disableboxedwinsxs"><code>DisableBoxedWinSxS</code></a></p>
+<p><code>DisableBoxedWinSxS</code> uses the system activation-context path instead of the boxed SxS service.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DisableBoxedWinSxS</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">DisableBoxedWinSxS</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. Only the DLL lookup supports a program name.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableBoxedWinSxS</span><span class="o">=</span><span class="s">explorer.exe,y</span>
+</span></code></pre></div>
+<p>Sandboxie's normal <code>CreateActCtxW</code> handling can ask its boxed RpcSs SxS service to generate activation-context data. <code>DisableBoxedWinSxS=y</code> is a compatibility alternative to that route, <strong>not</strong> a switch that turns off WinSxS assemblies. For matching processes, SbieDll instead calls the system <code>CreateActCtxW</code> path, translating a sandboxed source-file path when needed.</p>
+<p>The SbieDll choice is image-aware, even though the setting metadata describes only a box-wide boolean. Shipped ARM64 compatibility templates use executable-qualified values. The alternate path is also selected automatically inside SandboxieRpcSs itself and for processes with an AppContainer token.</p>
+<p>There is a second consumer in boxed RpcSs. At startup it reads an ordinary effective boolean for <code>DisableBoxedWinSxS</code>; a box-wide <code>y</code> prevents its <code>RPCSS_SXS</code> service thread from initializing. This lookup does <strong>not</strong> perform the same executable-name matching as SbieDll. A process-qualified entry should therefore be understood as selecting the alternate path for matching processes, not as a reliable way to disable the boxed SxS service for the entire box.</p>
+<p>The <code>DisableBoxedWinSxS</code> alternate-path decision is made during SbieDll initialization. Restart affected sandboxed processes after changing it. For a box-wide change that controls the boxed RpcSs SxS thread, recreate the sandbox process tree so RpcSs starts with the new value.</p>
+<p>See <a href="../AdvancedLoaderCompatibility/">Advanced Loader and SxS Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ForceRestartAll extends the initialization restart to all eligible forced processes.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="forcerestartall">ForceRestartAll<a class="headerlink" href="#forcerestartall" title="Permanent link"></a></h1>
-<p>See <a href="../ProgramStopSettings/#forcerestartall">ForceRestartAll</a></p>
+<p><code>ForceRestartAll</code> extends the initialization restart to all eligible forced processes.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ForceRestartAll</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default <code>n</code> leaves the individual <a href="../ForceRestart/">ForceRestart</a> list active. This is not a restart policy for every application manually launched in the box.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ForceRestartAll</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>An eligible forced launch requests a clean restart even if its image is not listed. The <a href="../NoRestartOnPCA/">NoRestartOnPCA</a> branch still takes precedence.</p>
+<p>SandMan exposes <strong>Restart force process before they begin to execute</strong> under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>. The settings catalog lists the switch from 0.8.0; the dedicated UI was added in 1.14.5 / 5.69.5.</p>
+<p>See also: <a href="../ProgramStopSettings/">Program Stop Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

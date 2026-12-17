@@ -7963,14 +7963,7 @@
 <p><code>NtNamespaceIsolation=n</code> permits less restrictive access to host NT directory objects. This can improve compatibility for unusual named-object namespace scenarios, but it weakens Sandboxie's directory-object virtualization and name-squatting protection.</p>
 <p>Disabling this setting does not disable every IPC restriction or every form of IPC isolation. IPC path rules and other Sandboxie controls remain separate.</p>
 <h2 id="alternate-ipc-naming">Alternate IPC naming<a class="headerlink" href="#alternate-ipc-naming" title="Permanent link"></a></h2>
-<p><code>UseAlternateIpcNaming</code> is a separate advanced naming mode introduced for Application Compartment boxes:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoSecurityIsolation</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UseAlternateIpcNaming</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>Instead of placing Sandboxie-redirected named kernel objects below the normal separate NT directory-object namespace, Sandboxie derives a sandbox-specific suffix and appends it to redirected object names. In this mode, SbieDll does not install its normal directory-object namespace hooks because the redirected names use existing namespaces.</p>
-<p>The setting changes Sandboxie's naming strategy for redirected named kernel objects. It does not rename every IPC protocol or every Sandboxie service endpoint.</p>
-<p><code>UseAlternateIpcNaming</code> is intended for Application Compartment boxes. The project warns that using it with a standard isolated box can result in the driver blocking access. It is not an alias for <code>NtNamespaceIsolation=n</code>, although alternate naming avoids the normal separate directory-object namespace path.</p>
+<p><a href="../UseAlternateIpcNaming/">Use Alternate IPC Naming</a> uses a sandbox-specific suffix for redirected object names instead of a separate directory-object namespace. It is intended for Application Compartment boxes, not an alias for <code>NtNamespaceIsolation=n</code>. Using it in a standard isolated box can result in blocked access.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <table>
 <thead>

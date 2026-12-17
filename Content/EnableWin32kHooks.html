@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="EnableWin32kHooks makes Win32k hook support available to eligible processes on Windows build 14393 and later.">
       
       
       
@@ -7948,13 +7948,37 @@
 
 
 <h1 id="enablewin32khooks">EnableWin32kHooks<a class="headerlink" href="#enablewin32khooks" title="Permanent link"></a></h1>
-<p>See <a href="Win32kHooks.html#global-hook-support">Global hook support</a></p>
+<p><code>EnableWin32kHooks</code> makes Win32k hook support available to eligible processes on Windows build 14393 and later.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">EnableWin32kHooks</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>The global setting controls driver initialization. SbieDll also checks the effective setting for each box. A box entry cannot initialize missing driver support.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">EnableWin32kHooks</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The current runtime default is enabled. The driver initializes Win32k system-call support only on Windows build 14393 or later and when <code>EnableWin32kHooks</code> is enabled. This makes the mechanism available; it does not force hooks into every sandboxed process.</p>
+<p>Disabling the setting prevents the later per-process Win32k hook path from being installed. Current setting metadata classifies this global control as advanced and experimental.</p>
+<p>SandMan exposes it under <strong>Global Settings &gt; Advanced Config &gt; Sandboxie Config</strong> with the label:</p>
+<blockquote>
+<p>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</p>
+</blockquote>
+<p>The control is unavailable on Windows builds older than 14393. The UI label describes the compatibility motivation, but global enablement alone does not select every application or guarantee GPU acceleration.</p>
+<p>Clearing the checkbox writes <code>n</code>; selecting it removes the explicit override. Reloading approval maps does not initialize a missing driver table. If support was disabled at driver startup, the driver must initialize again with the setting enabled.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.0.4 / 5.55.4:</strong> Global support became enabled by default.</li>
+</ul>
+<p>See <a href="Win32kHooks.html">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

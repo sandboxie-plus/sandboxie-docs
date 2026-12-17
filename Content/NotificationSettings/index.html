@@ -8104,17 +8104,17 @@
 </thead>
 <tbody>
 <tr>
-<td><code>AlwaysShowReminder</code></td>
+<td><a href="../AlwaysShowReminder/">AlwaysShowReminder</a></td>
 <td><code>n</code></td>
 <td>Global</td>
 <td>Support/reminder dialog scheduling; not an SBIE event message</td>
 <td>See <a href="#support-reminder">Support reminder</a>.</td>
 </tr>
 <tr>
-<td><code>NotifyBoxProtected</code></td>
+<td><a href="../NotifyBoxProtected/">NotifyBoxProtected</a></td>
 <td><code>n</code></td>
 <td>Protected box</td>
-<td>SBIE1318 when a host process is denied access to a protected sandboxed process</td>
+<td><a href="../SBIE1318/">SBIE1318</a> when a host process is denied access to a protected sandboxed process</td>
 <td>Event-time; SandMan checkbox, which currently changes only this setting.</td>
 </tr>
 <tr>
@@ -8125,24 +8125,24 @@
 <td>Cached for the sandboxed process. See <a href="../NotifyDirectDiskAccess/">Notify Direct Disk Access</a> for exceptions.</td>
 </tr>
 <tr>
-<td><code>NotifyForceProcessDisabled</code></td>
+<td><a href="../NotifyForceProcessDisabled/">NotifyForceProcessDisabled</a></td>
 <td><code>n</code></td>
 <td>Global</td>
 <td><a href="../SBIE1301/">SBIE1301</a> when a process that matches a force rule is not forced because forcing is temporarily disabled</td>
 <td>Event-time; global Program Alerts checkbox.</td>
 </tr>
 <tr>
-<td><code>NotifyForceProcessEnabled</code></td>
+<td><a href="../NotifyForceProcessEnabled/">NotifyForceProcessEnabled</a></td>
 <td><code>n</code></td>
 <td>Global</td>
-<td>SBIE1321 when a process matches forcing and is assigned to a sandbox</td>
+<td><a href="../SBIE1321/">SBIE1321</a> when a process matches forcing and is assigned to a sandbox</td>
 <td>Event-time; global Program Alerts checkbox.</td>
 </tr>
 <tr>
-<td><code>NotifyImageLoadDenied</code></td>
+<td><a href="../NotifyImageLoadDenied/">NotifyImageLoadDenied</a></td>
 <td><code>y</code></td>
 <td>Box</td>
-<td>SBIE1305 when <a href="../ProtectHostImages/">Protect Host Images</a> blocks a boxed image or DLL from being mapped into a protected host-image process</td>
+<td><a href="../SBIE1305/">SBIE1305</a> when <a href="../ProtectHostImages/">Protect Host Images</a> blocks a boxed image or DLL from being mapped into a protected host-image process</td>
 <td>Event-time; SandMan checkbox.</td>
 </tr>
 <tr>
@@ -8153,17 +8153,17 @@
 <td>Cached for the process. See <a href="../NotifyInternetAccessDenied/">Notify Internet Access Denied</a>.</td>
 </tr>
 <tr>
-<td><code>NotifyMsiInstaller</code></td>
+<td><a href="../NotifyMsiInstaller/">NotifyMsiInstaller</a></td>
 <td><code>y</code></td>
 <td>Box</td>
-<td>SBIE2194 when an MSI installer starts without the recommended <a href="../MsiInstallerExemptions/">Msi Installer Exemptions</a> behavior enabled</td>
+<td><a href="../SBIE2194/">SBIE2194</a> when an MSI installer starts without the recommended <a href="../MsiInstallerExemptions/">Msi Installer Exemptions</a> behavior enabled</td>
 <td>Evaluated during process startup. No dedicated SandMan checkbox was found.</td>
 </tr>
 <tr>
 <td><code>NotifyNoCopy</code></td>
 <td><code>n</code></td>
 <td>Box</td>
-<td>SBIE2113, SBIE2114, or SBIE2115 for the documented file-migration cases</td>
+<td><a href="../SBIE2113/">SBIE2113</a>, <a href="../SBIE2114/">SBIE2114</a>, or <a href="../SBIE2115/">SBIE2115</a> for the documented file-migration cases</td>
 <td>Cached for the process. See <a href="../NotifyNoCopy/">Notify No Copy</a>.</td>
 </tr>
 <tr>
@@ -8174,10 +8174,10 @@
 <td>Cached for the process. See <a href="../NotifyProcessAccessDenied/">Notify Process Access Denied</a>.</td>
 </tr>
 <tr>
-<td><code>NotifyRootProtected</code></td>
+<td><a href="../NotifyRootProtected/">NotifyRootProtected</a></td>
 <td><code>n</code></td>
 <td>Global</td>
-<td>SBIE1317 when access to a protected sandbox root by another process or box is denied</td>
+<td><a href="../SBIE1317/">SBIE1317</a> when access to a protected sandbox root by another process or box is denied</td>
 <td>Read when the denial occurs. There is no functioning dedicated SandMan checkbox for this setting.</td>
 </tr>
 <tr>
@@ -8188,7 +8188,7 @@
 <td>Cached for the process. See <a href="../NotifyStartRunAccessDenied/">Notify Start Run Access Denied</a>.</td>
 </tr>
 <tr>
-<td><code>AlertStartRunAccessDenied</code></td>
+<td><a href="../AlertStartRunAccessDenied/">AlertStartRunAccessDenied</a></td>
 <td><code>y</code></td>
 <td>Global</td>
 <td><a href="../SBIE1308/">SBIE1308</a> from the separate global program-alert denial path</td>
@@ -8199,9 +8199,6 @@
 <h2 id="policy-generation-and-presentation">Policy, generation, and presentation<a class="headerlink" href="#policy-generation-and-presentation" title="Permanent link"></a></h2>
 <p>A notification setting controls message generation only. It does not disable the underlying disk, network, process, launch, image-loading, or sandbox-protection rule. Likewise, <code>NotifyForceProcessDisabled</code> and <code>NotifyForceProcessEnabled</code> report decisions made by the force mechanism; they do not switch forcing on or off.</p>
 <p>After a component generates an SBIE message, SandMan or Sandboxie Control Classic decides how to present it. SandMan's general popup and message-log options are under <strong>Global Settings &gt; General Config &gt; Notifications</strong>. Suppressing a popup is different from disabling generation of the source message.</p>
-<p>The SandMan checkbox <strong>Issue message 1318/1317 when a host process tries to access a sandboxed process/the box root</strong> is broader than its current configuration handling: it reads and writes <code>NotifyBoxProtected</code>, which controls SBIE1318. <code>NotifyRootProtected</code> separately controls SBIE1317 and has no functioning dedicated checkbox in the current interface.</p>
-<p><code>NotifyImageLoadDenied</code> is similarly separate from enforcement. Turning its message off does not disable <a href="../ProtectHostImages/">Protect Host Images</a>, and the message is specific to image mapping denied by that protection rather than every failed DLL load.</p>
-<p><code>NotifyMsiInstaller</code> does not report every MSI launch. It produces its warning when the installer starts without the recommended <a href="../MsiInstallerExemptions/">Msi Installer Exemptions</a> behavior enabled. It is separate from other MSI or COM failure messages.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>Restart affected sandboxed processes after changing settings that are cached in process state:</p>
 <ul>
@@ -8225,7 +8222,7 @@
 <p><code>NotifyStartRunAccessDenied</code> and <code>AlertStartRunAccessDenied</code> are independent settings. Both can generate SBIE1308, but they are consumed by different denial paths. Disabling either setting only suppresses its corresponding message; it does not undo the denial.</p>
 <p><a href="../AlertBeforeStart/">Alert Before Start</a> is different. It can request confirmation before an eligible sandbox launch, and the user's answer can determine whether that launch proceeds. It is not merely a switch for suppressing an informational SBIE message.</p>
 <h2 id="support-reminder">Support reminder<a class="headerlink" href="#support-reminder" title="Permanent link"></a></h2>
-<p><code>AlwaysShowReminder</code> is a global setting that affects the scheduling of Sandboxie's support/reminder dialog. It defaults to <code>n</code> and does not generate an SBIE event message or participate in allow/deny policy.</p>
+<p><a href="../AlwaysShowReminder/">AlwaysShowReminder</a> affects reminder scheduling, not SBIE message generation or access policy.</p>
 <h2 id="user-interface-availability">User-interface availability<a class="headerlink" href="#user-interface-availability" title="Permanent link"></a></h2>
 <p>SandMan exposes the following controls:</p>
 <ul>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RunServicesAsSystem selects a SYSTEM source token broadly for sandboxed services. It was introduced in 0.5.4 / 5.46.0.">
       
       
       
@@ -7948,13 +7948,41 @@
 
 
 <h1 id="runservicesassystem">RunServicesAsSystem<a class="headerlink" href="#runservicesassystem" title="Permanent link"></a></h1>
-<p>See <a href="SandboxedServices.html#runservicesassystem">RunServicesAsSystem</a></p>
+<p><code>RunServicesAsSystem</code> selects a SYSTEM source token broadly for sandboxed services. It was introduced in 0.5.4 / 5.46.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RunServicesAsSystem</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>The box-wide switch defaults to <code>n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RunServicesAsSystem</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Its default is <code>n</code> (disabled). When enabled, the service-start path can select SYSTEM identity broadly for sandboxed services, subject to current special-case logic.</p>
+<p>The historical metadata wording that refers to RpcSs and DcomLaunch is not a complete description of current executable behavior. The setting is neither limited to those two names nor an unconditional guarantee that every sandboxed service will use SYSTEM regardless of special cases.</p>
+<h3 id="selective-and-broad-forms">Selective and broad forms<a class="headerlink" href="#selective-and-broad-forms" title="Permanent link"></a></h3>
+<p><code>RunServiceAsSystem=&lt;name&gt;</code> targets only named services. <code>RunServicesAsSystem=y</code> enables broader SYSTEM-source selection, so services not named by the selective setting can still use the broad path where current logic permits. Adding a selective entry does not cancel the global setting for other services.</p>
+<p>The selective form is useful when only particular services require the SYSTEM source identity.</p>
+<p>With dropped rights the broad path makes an exception for <code>CryptSvc</code>. A named exception or the MSI exemption is evaluated first. SYSTEM here is a source identity, not an unrestricted host process. Restart the affected sandboxed service after changes.</p>
+<h3 id="sandman-control">SandMan control<a class="headerlink" href="#sandman-control" title="Permanent link"></a></h3>
+<p>The broad setting is exposed under <strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong> with the label:</p>
+<blockquote>
+<p>Do not start sandboxed services using a system token (recommended)</p>
+</blockquote>
+<p>The checkbox has inverted semantics relative to <code>RunServicesAsSystem</code>:</p>
+<ul>
+<li>when selected, the explicit box override is removed, so inherited settings may still apply;</li>
+<li>when cleared, SandMan can write <code>RunServicesAsSystem=y</code>.</li>
+</ul>
+<p>See <a href="SandboxedServices.html">Sandboxed Services</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

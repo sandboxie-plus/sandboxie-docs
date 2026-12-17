@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="SysCallLockDown limits original-token use for intercepted calls to entries on the approval maps. It was introduced in 1.3.0 / 5.58.0.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="syscalllockdown">SysCallLockDown<a class="headerlink" href="#syscalllockdown" title="Permanent link"></a></h1>
-<p>See <a href="SyscallSettings.html#syscalllockdown">SysCallLockDown</a></p>
+<p><code>SysCallLockDown</code> limits original-token use for intercepted calls to entries on the approval maps. It was introduced in 1.3.0 / 5.58.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SysCallLockDown</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide switch defaults to <code>n</code>. An explicit <code>n</code> cannot turn off lockdown imposed by <code>UseSecurityMode=y</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SysCallLockDown</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p><code>SysCallLockDown=y</code> places the process's intercepted system calls in lockdown mode. <code>UseSecurityMode=y</code>, which enables Security Hardened mode, also causes the process to use this lockdown behavior.</p>
+<p>Without lockdown, Sandboxie's mediation path can temporarily use the original or full token when required to process an intercepted call. With lockdown enabled:</p>
+<ul>
+<li>an approved intercepted call may use that original/full-token execution path;</li>
+<li>an unapproved intercepted call does not receive that path and continues under the restricted sandbox token;</li>
+<li>the call can still execute, but it may fail if the restricted token lacks a required right.</li>
+</ul>
+<p><code>SysCallLockDown</code> is therefore not a simple list that blocks every unapproved system call. It controls the token-selection decision within the intercepted paths that Sandboxie mediates.</p>
+<p>Security Hardened mode and direct use of <code>SysCallLockDown</code> require a valid <a href="../PlusContent/supporter-certificate.html">Supporter Certificate</a>.</p>
+<p>Restart affected sandboxed processes after a change.</p>
+<p>See <a href="SyscallSettings.html">System Call Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

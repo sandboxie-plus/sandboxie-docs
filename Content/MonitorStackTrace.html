@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="MonitorStackTrace adds stack addresses to records passing through the shared monitor path. This global option was introduced in 1.9.6 / 5.64.6.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="monitorstacktrace">MonitorStackTrace<a class="headerlink" href="#monitorstacktrace" title="Permanent link"></a></h1>
-<p>See <a href="SandboxieTrace.html#stack-traces">Stack traces</a></p>
+<p><code>MonitorStackTrace</code> adds stack addresses to records passing through the shared monitor path. This global option was introduced in 1.9.6 / 5.64.6.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">MonitorStackTrace</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. The driver reads this option when it creates a session monitor buffer.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">MonitorStackTrace</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Not every diagnostic source is guaranteed to include a stack, and stacks may be incomplete or contain frames that cannot be symbolized. SandMan resolves symbols asynchronously and may use or install DbgHelp and symbol support. Stack capture and symbol resolution add diagnostic cost, and symbol downloads can involve network access.</p>
+<p>SandMan exposes this setting through <strong>Show Stack Trace</strong> in the Trace Log. Changing it does not rebuild an active monitor buffer. For reliable activation or deactivation:</p>
+<ol>
+<li>Change <strong>Show Stack Trace</strong>.</li>
+<li>Stop Trace Logging.</li>
+<li>Start Trace Logging again.</li>
+</ol>
+<p>A service or driver restart is not normally required.</p>
+<p>See also: <a href="SandboxieTrace.html">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

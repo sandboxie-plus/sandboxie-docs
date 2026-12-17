@@ -8139,49 +8139,18 @@
 <p>Sandboxie's crash-dump and debugger-wait options are separate from <a href="../SandboxieTrace/">Trace Log monitoring</a>. Minidump settings create files after qualifying unhandled crashes, while debugger-wait settings pause matching processes early during Sandboxie DLL initialization so that a debugger can attach.</p>
 <h2 id="minidump-crash-diagnostics">Minidump crash diagnostics<a class="headerlink" href="#minidump-crash-diagnostics" title="Permanent link"></a></h2>
 <h3 id="enableminidump">EnableMiniDump<a class="headerlink" href="#enableminidump" title="Permanent link"></a></h3>
-<p><code>EnableMiniDump</code> is image-aware and disabled by default:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">EnableMiniDump</span><span class="o">=</span><span class="s">program.exe,y</span>
-</span></code></pre></div>
-<p>For matching sandboxed processes, Sandboxie installs a process-local unhandled-exception dump handler that uses Windows DbgHelp <code>MiniDumpWriteDump</code> support. A dump is produced only for crashes that reach this top-level unhandled-exception path. The setting does not guarantee a dump for every crash or termination method, and it does not automatically cover unboxed SandMan, SbieSvc, SbieDrv, or every Sandboxie component.</p>
-<p>Dump files are written inside the sandbox as:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;sandbox root&gt;\&lt;image-name&gt;.&lt;unique counter&gt;.dmp
-</span></code></pre></div>
-<p>The suffix is a runtime-generated unique value. The crashing sandboxed process writes the file using its current permissions.</p>
-<p>Restart matching processes after changing <code>EnableMiniDump</code>. <code>EnableMiniDump</code> and <code>MiniDumpFlags</code> were introduced in Sandboxie Plus 1.0.5 and Sandboxie Classic 5.55.5.</p>
+<p><a href="../EnableMiniDump/">EnableMiniDump</a> installs a crash handler in matching sandboxed processes.</p>
 <h3 id="minidumpflags">MiniDumpFlags<a class="headerlink" href="#minidumpflags" title="Permanent link"></a></h3>
-<p><code>MiniDumpFlags</code> controls the type of dump requested:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">Extended</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">MiniDumpFlags</span><span class="o">=</span><span class="s">0xAABBCCDD</span>
-</span></code></pre></div>
-<p>If the setting is absent, or contains unrecognized ordinary text, Sandboxie uses its built-in default flags. <code>Extended</code> requests a much more comprehensive dump. Advanced users can supply a hexadecimal Windows <code>MINIDUMP_TYPE</code> bitmask.</p>
-<p>Extended or full-memory-style dumps can be large and may contain sensitive memory, including application data, document contents, credentials, or other secrets resident in the process. Review dumps before sharing them and do not use <code>Extended</code> as a routine default without a troubleshooting need.</p>
+<p><a href="../MiniDumpFlags/">MiniDumpFlags</a> selects the contents of crash dumps for a box.</p>
 <h2 id="waiting-for-a-debugger">Waiting for a debugger<a class="headerlink" href="#waiting-for-a-debugger" title="Permanent link"></a></h2>
 <h3 id="waitfordebugger">WaitForDebugger<a class="headerlink" href="#waitfordebugger" title="Permanent link"></a></h3>
-<p>Use <code>WaitForDebugger</code> to select an executable by exact image name:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">WaitForDebugger</span><span class="o">=</span><span class="s">program.exe</span>
-</span></code></pre></div>
-<p>Multiple entries are supported. Matching is case-insensitive and does not use wildcard syntax. A matching process pauses very early during Sandboxie DLL initialization until a debugger attaches.</p>
-<p>There is no timeout. If no debugger attaches, the process can remain paused indefinitely.</p>
+<p><a href="../WaitForDebugger/">WaitForDebugger</a> pauses selected sandboxed executables at startup until a debugger attaches.</p>
 <h3 id="waitfordebuggerall">WaitForDebuggerAll<a class="headerlink" href="#waitfordebuggerall" title="Permanent link"></a></h3>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">WaitForDebuggerAll</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>This makes every affected sandboxed process wait for a debugger. It is disabled by default and should be used only for deliberate developer or troubleshooting work: accidental enablement can prevent sandboxed applications from starting normally.</p>
+<p><a href="../WaitForDebuggerAll/">WaitForDebuggerAll</a> pauses every process that reaches the debugger check in the box.</p>
 <h3 id="waitfordebuggercmdline">WaitForDebuggerCmdLine<a class="headerlink" href="#waitfordebuggercmdline" title="Permanent link"></a></h3>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">WaitForDebuggerCmdLine</span><span class="o">=</span><span class="s">some argument</span>
-</span></code></pre></div>
-<p>Multiple entries are supported. Each entry is matched as a case-insensitive substring of the process command line. Despite historical metadata describing this value as a pattern, it does not implement wildcard or regular-expression syntax.</p>
-<p><code>WaitForDebugger</code>, <code>WaitForDebuggerAll</code>, and <code>WaitForDebuggerCmdLine</code> are alternative selectors. A match from any one of them can trigger the wait.</p>
+<p><a href="../WaitForDebuggerCmdLine/">WaitForDebuggerCmdLine</a> selects processes by literal substring. Any one of the three selectors can trigger a wait. There is no timeout; attach a debugger to release the waiting process.</p>
 <h3 id="waitfordebuggersilent">WaitForDebuggerSilent<a class="headerlink" href="#waitfordebuggersilent" title="Permanent link"></a></h3>
-<p>After a debugger attaches, current behavior depends on <code>WaitForDebuggerSilent</code>:</p>
-<ul>
-<li>When silent mode is enabled, the process continues without Sandboxie deliberately raising a breakpoint.</li>
-<li>When silent mode is disabled, Sandboxie raises a debug breakpoint so the attached debugger stops there.</li>
-</ul>
-<p>If <code>WaitForDebuggerSilent</code> is absent, the current runtime uses silent continuation. To request a breakpoint after attachment, configure:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">WaitForDebuggerSilent</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p>There is no SandMan <strong>Resume</strong> action. Attaching a debugger releases the initial wait; when breakpoint mode is used, continue execution from the debugger.</p>
+<p><a href="../WaitForDebuggerSilent/">WaitForDebuggerSilent</a> controls what happens after a debugger attaches to a waiting sandboxed process.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
 <p>SandMan's <strong>Sandbox Options &gt; Advanced Options &gt; Debug &gt; Debug Options</strong> generic settings editor exposes at least <code>EnableMiniDump</code> and <code>WaitForDebugger</code>. It does not provide dedicated checkboxes for <code>MiniDumpFlags</code>, <code>WaitForDebuggerAll</code>, <code>WaitForDebuggerCmdLine</code>, or <code>WaitForDebuggerSilent</code>.</p>
 <p>No equivalent dedicated Sandboxie Control Classic settings panel was identified for these options. The compatible manual INI settings are consumed by the shared runtime.</p>

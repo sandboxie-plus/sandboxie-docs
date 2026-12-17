@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RpcPortBinding selects an RPC endpoint or timeout preset by calling module and binding identifier. Introduced in 0.7.3 / 5.49.5.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="rpcportbinding">RpcPortBinding<a class="headerlink" href="#rpcportbinding" title="Permanent link"></a></h1>
-<p>See <a href="../RpcCompatibility/#dynamic-endpoint-mappings">Dynamic endpoint mappings</a></p>
+<p><code>RpcPortBinding</code> selects an RPC endpoint or timeout preset by calling module and binding identifier. Introduced in 0.7.3 / 5.49.5.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RpcPortBinding</span><span class="o">=</span><span class="s">&lt;module&gt;,&lt;identifier&gt;[,Resolve=&lt;port-id&gt;][,IpcPort=&lt;endpoint&gt;][,TimeOut=(y|n)]</span>
+</span></code></pre></div>
+<p>Supply at least one option. For <code>RpcBindingCreateW</code>, match the object UUID in braces. Endpoint substitution requires a local RPC binding without an existing endpoint. For <code>RpcBindingFromStringBindingW</code>, match the complete binding string, using single quotes around a pattern containing commas. A later matching preset of equal module specificity replaces the earlier preset. With no match, normal binding continues.</p>
+<p><code>Resolve</code> requests a lookup through <a href="../RpcPortBindingIfId/"><code>RpcPortBindingIfId</code></a> or <a href="../RpcPortBindingSvc/"><code>RpcPortBindingSvc</code></a>. <code>IpcPort</code> supplies an endpoint directly if none was obtained. <code>TimeOut</code> overrides <a href="../UseRpcMgmtSetComTimeout/"><code>UseRpcMgmtSetComTimeout</code></a>; omit it to retain the existing decision.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RpcPortBinding=WinHttp.dll,'ncalrpc</span><span class="o">:</span><span class="s">'</span><span class="err">,Resolve=WPAD,TimeOut=y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">RpcPortBinding</span><span class="o">=</span><span class="s">resourcepolicyclient.dll,{00000000-0000-0000-0000-000000000000},Resolve=GamePort</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">RpcPortBinding</span><span class="o">=</span><span class="s">wdmaud2.drv,ncalrpc:,IpcPort=MidiSrvClientRpc</span>
+</span></code></pre></div>
+<p>These maintained presets illustrate string matching, object matching and a fixed endpoint. The first asks for WPAD and enables the timeout adjustment. The second requests GamePort without changing that adjustment. The third supplies a MIDI endpoint directly. Prefer the shipped templates over copying version-sensitive endpoint details.</p>
+<p>See <a href="../RpcCompatibility/">RPC Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

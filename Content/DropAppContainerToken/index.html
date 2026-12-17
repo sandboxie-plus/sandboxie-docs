@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DropAppContainerToken discards an AppContainer token supplied by the caller when creating a child.">
       
       
       
@@ -7948,13 +7948,35 @@
 
 
 <h1 id="dropappcontainertoken">DropAppContainerToken<a class="headerlink" href="#dropappcontainertoken" title="Permanent link"></a></h1>
-<p>See <a href="../AppContainerTokens/#dropappcontainertoken">DropAppContainerToken</a></p>
+<p><code>DropAppContainerToken</code> discards an AppContainer token supplied by the caller when creating a child.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DropAppContainerToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">DropAppContainerToken</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use <code>y</code> or <code>n</code> for the box, or add a <a href="../ProgramNamePrefix/">program name prefix</a> to select the sandboxed caller, not the child executable.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DropAppContainerToken</span><span class="o">=</span><span class="s">browser.exe,n</span>
+</span></code></pre></div>
+<p>When this setting is effective and the <code>hToken</code> supplied to <code>CreateProcessInternalW</code> is an AppContainer token, Sandboxie clears that token argument (<code>hToken = NULL</code>) and emits <strong>Dropped AppContainer Token</strong> to its trace path. The child is then created without that caller-supplied token argument; no existing token object is rewritten.</p>
+<p>The runtime default is <code>y</code> in a standard sandbox and <code>n</code> in Application Compartment. The setting is image-aware: <code>browser.exe</code> in the example selects the sandboxed <strong>caller</strong> making the child-creation request, not the child executable. With <code>n</code>, this particular setting does not drop an AppContainer token supplied by <code>browser.exe</code>.</p>
+<p>In a standard sandbox, the driver normally still applies <code>Token_ReplacePrimary()</code> to the child after creation. Dropping a caller-supplied AppContainer token and applying Sandboxie's normal restricted primary token are separate stages.</p>
+<p>In Application Compartment, native AppContainer handling is otherwise allowed more directly and the normal restricted-primary-token replacement is bypassed. Explicitly setting <code>DropAppContainerToken=program.exe,y</code> can therefore remove a Windows token restriction that would otherwise apply to the child. This reduces token isolation; it does not automatically grant elevation.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Added in 1.7.2 / 5.62.2:</strong> The original name was <code>DropAppContainerTokens</code>.</li>
+<li><strong>Renamed in 1.8.2 / 5.63.2:</strong> The singular spelling replaced the plural. This release also allowed explicit use in Application Compartment.</li>
+</ul>
+<p>See <a href="../AppContainerTokens/">AppContainer Token Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

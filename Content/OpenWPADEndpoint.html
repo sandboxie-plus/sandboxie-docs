@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OpenWPADEndpoint relaxes Sandboxie&#x27;s Web Proxy Auto-Discovery (WPAD) request filtering for compatibility. Introduced in 1.15.0 / 5.70.0.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="openwpadendpoint">OpenWPADEndpoint<a class="headerlink" href="#openwpadendpoint" title="Permanent link"></a></h1>
-<p>See <a href="SystemEndpoints.html#openwpadendpoint">OpenWPADEndpoint</a></p>
+<p><code>OpenWPADEndpoint</code> relaxes Sandboxie's Web Proxy Auto-Discovery (WPAD) request filtering for compatibility. Introduced in 1.15.0 / 5.70.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OpenWPADEndpoint</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide setting defaults to <code>n</code> and has no executable selector. When the Windows <code>WinHttpAutoProxySvc</code> endpoint is resolved, SbieSvc normally submits the shipped <a href="RpcPortFilter.html"><code>RpcPortFilter</code></a> list for proxy settings, policy and saved credentials. With <code>y</code> it omits that list. The driver stores filters at initial registration, not every time a port name is refreshed.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Omitting the filter can allow changes to host proxy settings that Sandboxie would otherwise deny.</p>
+</div>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OpenWPADEndpoint</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This requests registration without the WPAD filter. It does not grant Internet access, set a proxy or bypass IPC policy. Configure it before starting affected programs. Restarting one application may not rebuild a shared registration.</p>
+<p>See <a href="SystemEndpoints.html">System Endpoints</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="See Manifest compatibility during process creation">
+        <meta name="description" content="PreferExternalManifest selects Sandboxie&#x27;s dummy-manifest workaround by the child executable being created. It was introduced in 0.4.5 / 5.44.1.">
       
       
       
@@ -7948,7 +7948,26 @@
 
 
 <h1 id="preferexternalmanifest">PreferExternalManifest<a class="headerlink" href="#preferexternalmanifest" title="Permanent link"></a></h1>
-<p>See <a href="AdvancedLoaderCompatibility.html#manifest-compatibility-during-process-creation">Manifest compatibility during process creation</a></p>
+<p><code>PreferExternalManifest</code> selects Sandboxie's dummy-manifest workaround by the child executable being created. It was introduced in 0.4.5 / 5.44.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">PreferExternalManifest</span><span class="o">=</span><span class="s">(y|n)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">PreferExternalManifest</span><span class="o">=</span><span class="s">&lt;program&gt;,(y|n)</span>
+</span></code></pre></div>
+<p>Use a bare value for the box or a <a href="ProgramNamePrefix.html">program name prefix</a> for the child.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">PreferExternalManifest</span><span class="o">=</span><span class="s">legacyapp.exe,y</span>
+</span></code></pre></div>
+<p><code>PreferExternalManifest</code> is disabled by default. Despite its name, it does not simply tell Windows to prefer an application's own external <code>.manifest</code> file. When enabled for a child executable, Sandboxie can intercept opens of that child's manifest or configuration file during process creation and substitute files shipped with Sandboxie. It can also redirect relevant SxS registry access to Sandboxie's service-side compatibility key. The application's actual manifest is not edited.</p>
+<p>When Sandboxie's process-creation path marks the child as <code>asInvoker</code>, for example when the application's manifest explicitly requests <code>asInvoker</code>, the substituted files are a small <code>asInvoker</code> manifest and a minimal configuration file. Otherwise Sandboxie substitutes an empty file so that Windows can still apply its UAC elevation heuristics. These substitutions are specific to the process-creation compatibility path, not a general replacement of all application manifests.</p>
+<p>The optional executable selector refers to the <strong>child being created</strong>. A box-wide <code>PreferExternalManifest=y</code> enables the workaround generally; a more specific <code>legacyapp.exe,n</code> can turn it off for that child. Normal box, global, and enabled-template configuration lookup applies. An enabled <a href="ExternalManifestHack.html">ExternalManifestHack</a> rule for the parent wins before this check.</p>
+<p>The box-wide <code>PreferExternalManifest</code> checkbox is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>, labeled <strong>Force usage of custom dummy Manifest files (legacy behaviour)</strong>. It is unchecked by default. Clearing it removes the box override. Use the advanced Add Option editor for individual programs. Changes apply to subsequent child launches after a configuration reload.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 0.7.5 / 5.49.8:</strong> Individual child executables can select the workaround.</li>
+<li><strong>Changed in 1.1.1 / 5.56.1:</strong> Manifest handling was improved for compatibility.</li>
+</ul>
+<p>See <a href="AdvancedLoaderCompatibility.html">Advanced Loader and SxS Compatibility</a>.</p>
 
 
 

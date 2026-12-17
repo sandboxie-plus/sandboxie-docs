@@ -8273,7 +8273,7 @@
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>sandbox primary token
 </span></code></pre></div>
 <p>The preliminary filter and the later restriction or reconstruction stage are separate. Consequently, <em>UnfilteredToken</em> does not mean that the token is unrestricted, and <em>UnrestrictedToken</em> does not restore properties removed by preliminary filtering. Enabling both preserves substantially more characteristics of the source token than enabling either one alone.</p>
-<p>Sandboxie has a modern token-construction path and a legacy filtering path. Current normal configurations commonly use the modern <code>Token_CreateToken</code> path because <em>SandboxieAllGroup</em> has a runtime default of enabled; <em>UseCreateToken</em> can also select that path. This distinction is particularly important for <em>UnstrippedToken</em>, whose behavior differs between the two paths.</p>
+<p>Sandboxie has a modern token-construction path and a legacy filtering path. Current normal configurations commonly use the modern <code>Token_CreateToken</code> path because <a href="../SandboxieAllGroup/">SandboxieAllGroup</a> has a runtime default of enabled; <a href="../UseCreateToken/">UseCreateToken</a> can also select that path. This distinction is particularly important for <em>UnstrippedToken</em>, whose behavior differs between the two paths.</p>
 <p>This is a conceptual outline of token processing, not the complete Sandboxie isolation model.</p>
 <h2 id="common-syntax-and-scope">Common syntax and scope<a class="headerlink" href="#common-syntax-and-scope" title="Permanent link"></a></h2>
 <p>All settings on this page are box-wide Boolean settings:</p>
@@ -8282,33 +8282,11 @@
 </span></code></pre></div>
 <p>Current runtime lookups are not executable-qualified, so syntax such as <code>SettingName=program.exe,y</code> is not supported for these settings. Normal Sandboxie configuration and template inheritance can still affect the effective configuration of a box.</p>
 <h2 id="nountrustedtoken">NoUntrustedToken<a class="headerlink" href="#nountrustedtoken" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">NoUntrustedToken</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">NoUntrustedToken</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>NoUntrustedToken</em> defaults to <code>n</code> in both the setting metadata and the current runtime. The normal restricted sandbox token uses the Windows <strong>Untrusted</strong> integrity level. When <em>NoUntrustedToken</em> is enabled, Sandboxie uses <strong>Low</strong> integrity instead.</p>
-<p>This setting does not disable token replacement or restriction, preserve the source integrity level, or disable security isolation. It changes the sandbox token's lowered integrity level from Untrusted to Low while leaving the remaining token-isolation steps active.</p>
-<p>If <em>KeepTokenIntegrity</em> is enabled, the normal integrity reduction is skipped, making the Untrusted-versus-Low choice irrelevant. The setting is also redundant when <a href="../NoSecurityIsolation/"><code>NoSecurityIsolation=y</code></a> bypasses normal primary-token replacement.</p>
-<p>SandMan exposes this setting at:</p>
-<p><strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong></p>
-<p>The checkbox is labeled <strong>Use LOW integrity token instead of UNTRUSTED (reduces isolation)</strong>.</p>
+<p><a href="../NoUntrustedToken/">NoUntrustedToken</a> uses Low integrity instead of Untrusted for the lowered token.</p>
 <h2 id="unfilteredtoken">UnfilteredToken<a class="headerlink" href="#unfilteredtoken" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="na">UnfilteredToken</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="na">UnfilteredToken</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>UnfilteredToken</em> defaults to <code>n</code>. It skips Sandboxie's preliminary token-filtering stage. That stage normally removes a fixed set of sensitive privileges and also applies <a href="../DropAdminRights/"><code>DropAdminRights</code></a> filtering when configured.</p>
-<p>Later restriction or reconstruction still occurs. The resulting token can therefore still receive a substituted token user or lower integrity level, have groups converted to deny-only, lose privileges during reconstruction, and receive Sandboxie-specific token groups.</p>
-<p>In short, <em>UnfilteredToken</em> skips the preliminary filtering stage; later token-restriction or reconstruction steps may still modify the token. Current code also consults this behavior during relevant impersonation-token validation and WTS token handling.</p>
-<p>Because <em>DropAdminRights</em> participates in the preliminary filter, <em>UnfilteredToken</em> can bypass that preliminary removal of administrator-related groups and selected privileges. It does not remove the later Sandboxie restrictions.</p>
+<p><a href="../UnfilteredToken/">UnfilteredToken</a> skips preliminary filtering, including the initial administrator-rights filter.</p>
 <h2 id="unrestrictedtoken">UnrestrictedToken<a class="headerlink" href="#unrestrictedtoken" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="na">UnrestrictedToken</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="na">UnrestrictedToken</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>UnrestrictedToken</em> defaults to <code>n</code>. It skips the heavy token-restriction or reconstruction stage, causing Sandboxie to duplicate the token received from the earlier stage.</p>
-<p>That token may already have been modified by preliminary filtering. Enabling <em>UnrestrictedToken</em> alone does not restore groups, privileges, or other properties removed earlier.</p>
-<p><em>UnrestrictedToken</em> skips the normal heavy token-restriction stage, but other Sandboxie isolation mechanisms remain active and earlier token filtering may already have modified the token. It does not disable file-system or registry virtualization and isolation, IPC controls, network restrictions, or other independent sandbox mechanisms.</p>
+<p><a href="../UnrestrictedToken/">UnrestrictedToken</a> duplicates the preliminary token instead of restricting or reconstructing it.</p>
 <h2 id="unfilteredtoken-versus-unrestrictedtoken">UnfilteredToken versus UnrestrictedToken<a class="headerlink" href="#unfilteredtoken-versus-unrestrictedtoken" title="Permanent link"></a></h2>
 <table>
 <thead>
@@ -8343,67 +8321,21 @@
 </table>
 <p>Using both options preserves substantially more characteristics of the source token than either option alone. It does not completely disable Sandboxie because the other isolation layers remain independent.</p>
 <h2 id="replicatetoken">ReplicateToken<a class="headerlink" href="#replicatetoken" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="na">ReplicateToken</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="na">ReplicateToken</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>ReplicateToken</em> defaults to <code>n</code> and applies specifically to the modern <code>Token_CreateToken</code> reconstruction path. It creates a new token while preserving substantially more properties from the source token; it does not simply duplicate the original token object.</p>
-<p>The reconstructed token preserves or reuses the source token user, groups, privileges, token type, impersonation level, authentication ID, expiration, owner, primary group, default DACL, and token source. It also avoids several normal transformations, including Sandboxie or Anonymous token-user substitution, conversion of groups to deny-only, normal privilege reduction, and normal addition of the <em>SandboxieAll</em> group.</p>
-<p><em>ReplicateToken</em> additionally enables optional device-group retrieval and token security-attribute copying, regardless of explicit <code>CopyDeviceGroups=n</code> or <code>CopyTokenAttributes=n</code> values. Neither optional operation guarantees successful preservation; see the following sections for their separate behavior and limitations.</p>
-<p>The source token passed to this stage may already have undergone preliminary filtering unless <em>UnfilteredToken</em> is also enabled. <em>ReplicateToken</em> therefore does not necessarily restore groups or privileges removed earlier.</p>
-<p>The implementation does not explicitly copy every token information class. Research did not establish explicit copying of <code>TokenRestrictedSids</code>, <code>TokenOrigin</code>, <code>TokenSessionId</code>, or AppContainer capabilities. <em>ReplicateToken</em> reconstructs the sandbox token while preserving substantially more properties of its source token; it should not be treated as an exact clone of every token field.</p>
+<p><a href="../ReplicateToken/">ReplicateToken</a> reconstructs a token with more of its source properties, without reversing earlier filtering.</p>
 <h2 id="copydevicegroups">CopyDeviceGroups<a class="headerlink" href="#copydevicegroups" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="na">CopyDeviceGroups</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="na">CopyDeviceGroups</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>CopyDeviceGroups</em> requests preservation of the source token's <code>TokenDeviceGroups</code> during modern token reconstruction. Its consumer fallback is <code>n</code> when no effective value is configured. It is a box-wide Boolean setting: applicable enabled templates and <code>GlobalSettings</code> fallback can contribute to the effective configuration, but executable-specific selectors are not supported.</p>
-<p>It applies to the modern reconstruction described under <a href="#token-processing-stages">Token processing stages</a>, not legacy filtering or the duplication selected by <em>UnrestrictedToken</em>. An explicit <code>UseCreateToken=y</code> is not required: the modern path can also be selected by <em>SandboxieAllGroup</em> or when the legacy filter is unavailable. Enabling <em>CopyDeviceGroups</em> does not itself select that path.</p>
-<p><em>ReplicateToken</em> enables the device-group copy decision even when <code>CopyDeviceGroups=n</code> is explicitly configured. These settings are not aliases: <em>CopyDeviceGroups</em> requests only this optional field, not the broader preservation performed by <em>ReplicateToken</em>.</p>
-<p>Retrieval is best effort. Sandboxie needs a usable source-token handle and must successfully query and allocate space for the device-group information. If the handle is unavailable, allocation fails, or the queries cannot retrieve the information, construction can continue without it.</p>
-<p>Transfer also depends on the available token constructor. The extended <code>ZwCreateTokenEx</code> path accepts device groups; the older <code>ZwCreateToken</code> fallback does not. A failure of the extended constructor does not automatically trigger a retry without device groups. Enabling the setting therefore does not guarantee preservation on every supported system.</p>
-<p>Device groups are distinct from ordinary token groups (<code>TokenGroups</code>), token security attributes (<code>TokenSecurityAttributes</code>), and AppContainer capabilities. They are not a list of hardware devices. This setting does not control ordinary group membership or deny-only conversion, <em>SandboxieAll</em> group insertion, user SID substitution, integrity reduction, privilege reduction, or the separate <em>CopyTokenAttributes</em> operation.</p>
-<p>Preserving device-group information does not itself restore administrator privileges, change device ACLs, disable Sandboxie device restrictions or file and Registry virtualization, bypass other security controls, or grant unrestricted host-device access. It does not guarantee application compatibility.</p>
+<p><a href="../CopyDeviceGroups/">CopyDeviceGroups</a> requests device groups during reconstruction when the token constructor supports them.</p>
 <h2 id="copytokenattributes">CopyTokenAttributes<a class="headerlink" href="#copytokenattributes" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="na">CopyTokenAttributes</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="na">CopyTokenAttributes</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>CopyTokenAttributes</em> applies to the modern <code>Token_CreateToken</code> path and refers specifically to <code>TokenSecurityAttributes</code>. Sandboxie reads these security attributes from the source token and adds them to the newly created token. The setting does not copy every token information class and does not mean that AppContainer capabilities are copied.</p>
-<p>There is an important difference between the metadata and current runtime defaults:</p>
-<ul>
-<li>the setting metadata lists a default of <code>n</code>;</li>
-<li>the current <code>Token_CreateToken</code> implementation uses <code>true</code> as the runtime default when the setting is absent.</li>
-</ul>
-<p>As a result, token security attributes are copied by default on that path in the current implementation. Setting <code>CopyTokenAttributes=n</code> explicitly disables this optional copy. Enabling <em>ReplicateToken</em> forces the copy behavior regardless of the explicit <em>CopyTokenAttributes</em> value.</p>
-<p>Attribute copying occurs after the new token is created and is best effort. Failure while querying, allocating, or applying <code>TokenSecurityAttributes</code> does not invalidate an otherwise successfully created token.</p>
+<p><a href="../CopyTokenAttributes/">CopyTokenAttributes</a> copies token security attributes during reconstruction by default.</p>
 <h2 id="keeptokenintegrity">KeepTokenIntegrity<a class="headerlink" href="#keeptokenintegrity" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="na">KeepTokenIntegrity</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="na">KeepTokenIntegrity</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>KeepTokenIntegrity</em> defaults to <code>n</code>. Sandboxie normally replaces the source integrity SID with a lowered sandbox integrity level. Enabling this setting preserves the source token's integrity level instead, so a token that begins at High integrity can remain at High integrity.</p>
-<p>Integrity level, group membership, and privileges are separate token properties. <em>KeepTokenIntegrity</em> preserves the source integrity level; token groups and privileges are filtered independently. It does not undo <em>DropAdminRights</em> and does not change the compatibility behavior of <a href="../FakeAdminRights/"><code>FakeAdminRights</code></a>.</p>
-<p>Enabling this setting makes <em>NoUntrustedToken</em> irrelevant. It is also redundant when normal primary-token replacement is bypassed by <em>NoSecurityIsolation</em>.</p>
+<p><a href="../KeepTokenIntegrity/">KeepTokenIntegrity</a> preserves the source integrity level without restoring removed privileges.</p>
 <h2 id="keepusergroup">KeepUserGroup<a class="headerlink" href="#keepusergroup" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="na">KeepUserGroup</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="na">KeepUserGroup</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>KeepUserGroup</em> defaults to <code>n</code>. Here, "user group" means the token group entry whose SID matches the token's <code>TokenUser</code>. It does not specifically mean <code>BUILTIN\Users</code>, the <em>SandboxieAll</em> group, or the logon SID.</p>
-<p>During normal group restriction, Sandboxie can disable groups or convert them to deny-only. With <em>KeepUserGroup</em> enabled, the group matching the token user SID is preserved instead of receiving that normal treatment. The <code>TokenUser</code> identity itself can still be substituted later by the normal Anonymous Logon or Sandboxie SID path.</p>
+<p><a href="../KeepUserGroup/">KeepUserGroup</a> preserves the group matching the source user SID, not the token user itself.</p>
 <h2 id="unstrippedtoken">UnstrippedToken<a class="headerlink" href="#unstrippedtoken" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="na">UnstrippedToken</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="na">UnstrippedToken</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p><em>UnstrippedToken</em> defaults to <code>n</code>. It skips selected stripping operations, but the exact preserved properties depend on the token-construction path.</p>
+<p><a href="../UnstrippedToken/">UnstrippedToken</a> skips selected group restrictions. Whether it also preserves integrity depends on the construction path.</p>
 <h3 id="modern-token-construction-path">Modern token-construction path<a class="headerlink" href="#modern-token-construction-path" title="Permanent link"></a></h3>
-<p>On the modern <code>Token_CreateToken</code> path, enabling <em>UnstrippedToken</em> skips the normal group-restriction transformations and integrity-level replacement. Normal token-user substitution still occurs, and privileges are still reduced to the modern path's restricted privilege set, which normally retains <code>SeChangeNotifyPrivilege</code>.</p>
-<p>It therefore does not preserve every token component.</p>
+<p>Group restriction and integrity replacement are skipped, but user substitution and privilege reduction still apply.</p>
 <h3 id="legacy-filtering-path">Legacy filtering path<a class="headerlink" href="#legacy-filtering-path" title="Permanent link"></a></h3>
-<p>On the legacy path, integrity handling occurs before the <em>UnstrippedToken</em> early return. Later group stripping and restriction steps are skipped. Consequently, the setting does not imply <em>KeepTokenIntegrity</em> uniformly across both implementations.</p>
-<p><em>UnstrippedToken</em> acts later and more narrowly than <em>UnfilteredToken</em>, is less comprehensive than <em>UnrestrictedToken</em>, and is not an alias for either one. The modern behavior is the most relevant to current normal configurations, but the legacy distinction still exists under other configurations or platform conditions.</p>
+<p>Integrity handling precedes the early return, so the lowered integrity level can remain.</p>
 <h2 id="interaction-with-nosecurityisolation">Interaction with NoSecurityIsolation<a class="headerlink" href="#interaction-with-nosecurityisolation" title="Permanent link"></a></h2>
 <p>When <a href="../NoSecurityIsolation/"><code>NoSecurityIsolation=y</code></a>, Sandboxie normally bypasses primary-token replacement. The settings described on this page are therefore generally redundant or not reached for the normal primary token:</p>
 <ul>
@@ -8422,11 +8354,11 @@
 <p><a href="../DropAdminRights/"><code>DropAdminRights</code></a> performs real token filtering, including disabling administrator-related groups and removing selected privileges. <em>UnfilteredToken</em> can bypass its preliminary filtering stage, while <em>UnrestrictedToken</em> alone does not restore properties already removed there. <em>KeepTokenIntegrity</em> can preserve a High integrity level without restoring administrative groups or privileges.</p>
 <p><a href="../FakeAdminRights/"><code>FakeAdminRights</code></a> is different: its current implementation primarily uses compatibility hooks to make selected administrator checks appear successful. It does not restore real administrator groups or privileges removed by token filtering.</p>
 <h2 id="sandman-configuration">SandMan configuration<a class="headerlink" href="#sandman-configuration" title="Permanent link"></a></h2>
-<p>Among the settings on this page, only <em>NoUntrustedToken</em> has a dedicated current SandMan control:</p>
+<p>SandMan exposes <a href="../NoUntrustedToken/">NoUntrustedToken</a> under:</p>
 <p><strong>Sandbox Options &gt; Security Options &gt; Advanced Security &gt; Use LOW integrity token instead of UNTRUSTED (reduces isolation)</strong></p>
-<p>The remaining settings are advanced manual <a href="../SandboxieIni/"><code>Sandboxie.ini</code></a> options. For <em>CopyDeviceGroups</em>, use <strong>Sandbox Options &gt; Edit ini Section &gt; Edit ini</strong>; there is no dedicated checkbox.</p>
+<p>The token-creation checkbox combines <a href="../UseCreateToken/">UseCreateToken</a> and <a href="../SandboxieAllGroup/">SandboxieAllGroup</a>. The other filtering switches are advanced manual <a href="../SandboxieIni/"><code>Sandboxie.ini</code></a> options. For <em>CopyDeviceGroups</em>, use <strong>Sandbox Options &gt; Edit ini Section &gt; Edit ini</strong>; there is no dedicated checkbox.</p>
 <h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
-<p>Token processing is implemented in shared Sandboxie components. SandMan exposes the <em>NoUntrustedToken</em> control, while the other settings on this page use manual configuration. Current source does not contain equivalent dedicated Sandboxie Control Classic controls, but compatible manual INI settings can be consumed by the shared runtime where applicable. Classic provides manual editing through <strong>Configure &gt; Edit Configuration</strong>.</p>
+<p>Token processing is implemented in shared Sandboxie components. Current source does not contain equivalent dedicated Sandboxie Control Classic controls, but compatible manual INI settings can be consumed by the shared runtime where applicable. Classic provides manual editing through <strong>Configure &gt; Edit Configuration</strong>.</p>
 <h2 id="applying-configuration-changes">Applying configuration changes<a class="headerlink" href="#applying-configuration-changes" title="Permanent link"></a></h2>
 <p>These settings are primarily consulted while Sandboxie prepares, filters, or creates a process token. Changing them does not retroactively rebuild an already assigned primary token. Restart affected sandboxed processes after changing the settings; recreating the sandboxed process tree provides consistent behavior. A SandMan, service, or driver restart is not normally required.</p>
 <p><em>UnfilteredToken</em> is also consulted during relevant later impersonation-token handling, but this does not remove the need to restart processes when changing primary-token policy.</p>
@@ -8437,12 +8369,8 @@
 <p>The optional <em>CopyTokenAttributes</em> step is different: failure to copy <code>TokenSecurityAttributes</code> does not invalidate an otherwise successfully created token.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <ul>
-<li><em>UnfilteredToken</em> and <em>UnrestrictedToken</em> date to Sandboxie Plus 0.2.1 / Classic 5.41.1.</li>
-<li><em>KeepTokenIntegrity</em> dates to Sandboxie Plus 0.3.0 / Classic 5.42.</li>
-<li><em>KeepUserGroup</em> and <em>UnstrippedToken</em> date to Sandboxie Plus 1.0.6 / Classic 5.55.6.</li>
 <li>The setting metadata records <em>NoUntrustedToken</em>, <em>ReplicateToken</em>, and <em>CopyTokenAttributes</em> as added in Sandboxie Plus 1.14.1.</li>
-<li><em>CopyDeviceGroups</em> was introduced in Sandboxie Plus 1.17.0 / Classic 5.72.0.</li>
-<li>The dedicated <em>NoUntrustedToken</em> SandMan control was documented in the Sandboxie Plus 1.17.0 / Classic 5.72.0-era changes.</li>
+<li>The dedicated <em>NoUntrustedToken</em> SandMan control was documented in the 1.17.0 / 5.72.0 changes.</li>
 </ul>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
 <ul>

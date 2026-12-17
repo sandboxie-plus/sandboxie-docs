@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="StartRunAlertDenied blocks otherwise unsandboxed starts matching the global program-alert lists. This is a global setting. It was introduced in 0.5.0 / 5.45.0.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="startrunalertdenied">StartRunAlertDenied<a class="headerlink" href="#startrunalertdenied" title="Permanent link"></a></h1>
-<p>See <a href="../ProgramForcingControls/#global-program-alerts-and-blocking">Global program alerts and blocking</a></p>
+<p><code>StartRunAlertDenied</code> blocks otherwise unsandboxed starts matching the global program-alert lists. This is a global setting. It was introduced in 0.5.0 / 5.45.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">StartRunAlertDenied</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The default <code>n</code> allows ordinary alert matches to report <a href="../SBIE1301/">SBIE1301</a> without blocking. <code>y</code> denies the start. <a href="../AlertStartRunAccessDenied/">AlertStartRunAccessDenied</a> controls only the accompanying <a href="../SBIE1308/">SBIE1308</a> message.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AlertProcess</span><span class="o">=</span><span class="s">example.exe</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">StartRunAlertDenied</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>If the global alert check matches <code>example.exe</code>, the launch is denied. This applies to the whole <a href="../AlertProcess/">AlertProcess</a> and <a href="../AlertFolder/">AlertFolder</a> lists, not just this entry. A successful force selection or a paused force match is not an ordinary alert-list match. This is separate from a box's Start/Run restrictions.</p>
+<p>See also: <a href="../ProgramForcingControls/">Program Forcing Controls</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

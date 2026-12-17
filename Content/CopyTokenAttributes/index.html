@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="CopyTokenAttributes copies token security attributes during reconstruction by default.">
       
       
       
@@ -7948,13 +7948,38 @@
 
 
 <h1 id="copytokenattributes">CopyTokenAttributes<a class="headerlink" href="#copytokenattributes" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedTokenSettings/#copytokenattributes">CopyTokenAttributes</a></p>
+<p><code>CopyTokenAttributes</code> copies token security attributes during reconstruction by default.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">CopyTokenAttributes</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>CopyTokenAttributes=y</code>. This requests copying; success is not guaranteed.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">CopyTokenAttributes</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p><em>CopyTokenAttributes</em> applies to the modern <code>Token_CreateToken</code> path and refers specifically to <code>TokenSecurityAttributes</code>. Sandboxie reads these security attributes from the source token and adds them to the newly created token. The setting does not copy every token information class and does not mean that AppContainer capabilities are copied.</p>
+<p>There is an important difference between the metadata and current runtime defaults:</p>
+<ul>
+<li>The setting metadata lists a default of <code>n</code>.</li>
+<li>The current <code>Token_CreateToken</code> implementation uses <code>true</code> as the runtime default when the setting is absent.</li>
+</ul>
+<p>As a result, token security attributes are copied by default on that path in the current implementation. Setting <code>CopyTokenAttributes=n</code> explicitly disables this optional copy. Enabling <em>ReplicateToken</em> forces the copy behavior regardless of the explicit <em>CopyTokenAttributes</em> value.</p>
+<p>Attribute copying occurs after the new token is created and is best effort. Failure while querying, allocating, or applying <code>TokenSecurityAttributes</code> does not invalidate an otherwise successfully created token.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.17.0 / 5.72.0:</strong> Copying became the default for reconstructed tokens.</li>
+</ul>
+<p>See <a href="../AdvancedTokenSettings/">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

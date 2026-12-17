@@ -8123,49 +8123,20 @@
 <p>Sandboxie mediates selected native system calls as part of its isolation and compatibility architecture. This mediation can involve both a Sandboxie handler for the call and a temporary choice of security token while the call is processed. These are separate decisions.</p>
 <p>Sandboxie does not intercept every Windows system call, and system-call mediation is not its only isolation layer. File and registry filtering, kernel-object filtering, virtualization, network policy, and other controls operate separately. For background on Sandboxie's token architecture, see <a href="TokenMagic.html">Token and Syscall Internals</a>.</p>
 <h2 id="syscalllockdown">SysCallLockDown<a class="headerlink" href="#syscalllockdown" title="Permanent link"></a></h2>
-<p>The box-wide setting is:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SysCallLockDown</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>SysCallLockDown=y</code> places the process's intercepted system calls in lockdown mode. <code>UseSecurityMode=y</code>, which enables Security Hardened mode, also causes the process to use this lockdown behavior.</p>
-<p>Without lockdown, Sandboxie's mediation path can temporarily use the original or full token when required to process an intercepted call. With lockdown enabled:</p>
-<ul>
-<li>an approved intercepted call may use that original/full-token execution path;</li>
-<li>an unapproved intercepted call does not receive that path and continues under the restricted sandbox token;</li>
-<li>the call can still execute, but it may fail if the restricted token lacks a required right.</li>
-</ul>
-<p><code>SysCallLockDown</code> is therefore not a simple list that blocks every unapproved system call. It controls the token-selection decision within the intercepted paths that Sandboxie mediates.</p>
-<p>Security Hardened mode and direct use of <code>SysCallLockDown</code> require a valid <a href="../PlusContent/supporter-certificate.html">Supporter Certificate</a>.</p>
+<p><a href="SysCallLockDown.html">SysCallLockDown</a> limits original-token use for intercepted calls to entries on the approval maps. Unapproved calls can still execute with the restricted token. Security Hardened mode implies lockdown. Both require a valid <a href="../PlusContent/supporter-certificate.html">Supporter Certificate</a>.</p>
 <h2 id="approved-system-calls">Approved system calls<a class="headerlink" href="#approved-system-calls" title="Permanent link"></a></h2>
 <p>Approval marks an intercepted system-call entry as eligible for original/full-token execution while lockdown is active. It does not disable Sandboxie interception, bypass an associated Sandboxie handler, or execute the call outside the sandbox. File, registry, object, and other independent filtering also remain in effect.</p>
 <p><code>ApproveWinNtSysCall</code> and <code>ApproveWin32SysCall</code> populate global approval maps; Sandboxie does not maintain separate maps for individual sandboxes. Built-in approvals come from the <code>[SysCallPresets]</code> section in <code>Templates.ini</code>. Custom approvals can be written directly in <code>[GlobalSettings]</code> or supplied by a custom template enabled through <code>[GlobalSettings]</code>.</p>
 <p>Approval entries in an individual sandbox section, or in a template enabled only for a particular sandbox, are not consulted when these global maps are built. Syscall approval is therefore not a per-box mechanism. Keep custom approvals narrow: every approved entry restores eligibility for the original/full-token path for that call under lockdown. The built-in approvals are maintained for supported scenarios and should not be copied wholesale into a custom configuration.</p>
 <h3 id="nt-system-calls">NT system calls<a class="headerlink" href="#nt-system-calls" title="Permanent link"></a></h3>
-<p><code>ApproveWinNtSysCall</code> adds names to the global NT system-call approval map. Names use the driver entry name without the <code>Nt</code> or <code>Zw</code> prefix. Direct custom approvals use <code>[GlobalSettings]</code>, for example:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApproveWinNtSysCall</span><span class="o">=</span><span class="s">OpenFile</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">ApproveWinNtSysCall</span><span class="o">=</span><span class="s">CreateFile</span>
-</span></code></pre></div>
-<p>These examples demonstrate syntax only. They do not constitute a general recommended approval list.</p>
+<p><a href="ApproveWinNtSysCall.html">ApproveWinNtSysCall</a> marks matching intercepted NT calls as eligible for original-token processing under <a href="SysCallLockDown.html">SysCallLockDown</a>.</p>
 <h3 id="win32k-system-calls">Win32k system calls<a class="headerlink" href="#win32k-system-calls" title="Permanent link"></a></h3>
-<p><code>ApproveWin32SysCall</code> is the corresponding global approval mechanism for intercepted Win32k system calls. A direct custom approval can use a matching pattern:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">ApproveWin32SysCall</span><span class="o">=</span><span class="s">GdiDdDDI*</span>
-</span></code></pre></div>
-<p>Win32k approval has an effect only when Sandboxie's Win32k system-call hooking path is available and installed for the process. Approval still controls the lockdown token decision; it does not bypass any Sandboxie handler installed for the matching call.</p>
+<p><a href="ApproveWin32SysCall.html">ApproveWin32SysCall</a> marks matching intercepted Win32k calls as eligible for original-token processing under <a href="SysCallLockDown.html">SysCallLockDown</a>.</p>
 <h2 id="configuration-reload">Configuration reload<a class="headerlink" href="#configuration-reload" title="Permanent link"></a></h2>
 <p>Current Sandboxie versions reload the NT and Win32k approval maps when the driver configuration is reconfigured. After editing approval entries, use <strong>Options &gt; Reload configuration</strong> so the new maps are applied. A driver restart is not normally required solely for these approval-list changes.</p>
 <p>This updates the approval maps. It does not rebuild tokens already assigned to running processes or change which system-call hooks were installed when a process started. Restart affected sandboxed processes when testing broader system-call configuration changes.</p>
 <h2 id="openallsyscalls">OpenAllSysCalls<a class="headerlink" href="#openallsyscalls" title="Permanent link"></a></h2>
-<p>The box-wide debug setting is:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">OpenAllSysCalls</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>Despite its name, <code>OpenAllSysCalls</code> does not simply “allow every system call” or disable the complete sandbox. <code>OpenAllSysCalls=y</code> causes NT system-call entries with an installed Sandboxie first-stage handler to bypass that handler and invoke the underlying system-call path directly. The same internal gate is present in the Win32k dispatch path, but the current Win32k table does not install first-stage handlers in that path.</p>
-<p>The lockdown token decision is independent and occurs before this handler decision. Consequently, <code>OpenAllSysCalls=y</code> does not disable <code>SysCallLockDown</code> and does not make every call run with the original token. If the process is locked down and an intercepted call is not approved, the restricted-token behavior still applies; enabling <code>OpenAllSysCalls</code> does not grant that call original/full-token execution.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The project explicitly classifies <code>OpenAllSysCalls</code> as an insecure debug option. It weakens system-call-level mediation by bypassing installed Sandboxie first-stage handlers that may provide security, virtualization, filtering, or compatibility behavior for hooked entries. It is intended for debugging or highly specific compatibility investigation, not as a normal sandbox configuration.</p>
-</div>
-<p>The setting does not automatically disable unrelated layers such as file and registry filtering, kernel-object callbacks, network policy, or other independent Sandboxie controls.</p>
+<p><a href="OpenAllSysCalls.html">OpenAllSysCalls</a> bypasses first-stage NT system-call handlers for debugging. This insecure option does not override the lockdown token decision or turn off independent controls.</p>
 <h2 id="security-considerations">Security considerations<a class="headerlink" href="#security-considerations" title="Permanent link"></a></h2>
 <ul>
 <li>Approve only the specific calls required by a confirmed compatibility problem.</li>

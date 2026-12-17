@@ -8008,7 +8008,7 @@
 </table>
 <p>See <a href="../EnableObjectFiltering/">Enable Object Filtering</a> for the global default, callback scope, and syscall-filter distinction.</p>
 <h2 id="host-to-sandbox-protection">Host-to-sandbox protection<a class="headerlink" href="#host-to-sandbox-protection" title="Permanent link"></a></h2>
-<p>The callback has a separate path for an unsandboxed host process requesting a handle to a sandboxed process or thread. This path supports <a href="../ConfidentialBox/">Confidential Box</a> and settings including <code>DenyHostAccess</code> and <code>ProtectAdminOnly</code>.</p>
+<p>The callback has a separate path for an unsandboxed host process requesting a handle to a sandboxed process or thread. This path supports <a href="../ConfidentialBox/">Confidential Box</a> and settings including <a href="../DenyHostAccess/"><code>DenyHostAccess</code></a> and <code>ProtectAdminOnly</code>.</p>
 <p>Host-to-sandbox protection is evaluated separately and before the outbound <code>DisableObjectFilter</code> exception. Enabling <code>DisableObjectFilter</code> in the target sandbox therefore does not by itself allow host processes unrestricted access to that sandbox's processes while the global callback layer remains active.</p>
 <h2 id="application-compartment-and-nosecurityfiltering">Application Compartment and NoSecurityFiltering<a class="headerlink" href="#application-compartment-and-nosecurityfiltering" title="Permanent link"></a></h2>
 <p><a href="../NoSecurityIsolation/">Application Compartment</a> mode does not automatically set <code>DisableObjectFilter=y</code> in the configuration.</p>

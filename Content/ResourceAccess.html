@@ -8068,7 +8068,7 @@
 </table>
 <p>The "No by default" entries describe the exclusion of ordinary <code>OpenFilePath</code> and <code>OpenKeyPath</code> rules for executables loaded from inside the sandbox. <code>DontOpenForBoxed=n</code> disables this exclusion, as does <a href="NoSecurityIsolation.html">Application Compartment</a> mode. <code>OpenPipePath</code> and <code>OpenConfPath</code> are not subject to this exclusion.</p>
 <p><code>ReadIpcPath</code> refers here to its <code>$:...</code> target-process rules. These permit limited read access to another process and use a separate policy from generic named IPC-object matching; see <a href="ReadIpcPath.html">Read IPC Path</a>.</p>
-<p>When <code>AlwaysCloseForBoxed</code> is active (the default outside Application Compartment mode), a negated program selector such as <code>!program.exe</code> on <code>ClosedFilePath</code>, <code>ClosedKeyPath</code>, or <code>ClosedIpcPath</code> does not exempt an executable loaded from inside the sandbox. Setting <code>AlwaysCloseForBoxed=n</code> restores normal selector matching. Sandboxie components have an additional exception for negated <code>ClosedIpcPath</code> entries.</p>
+<p>When <a href="AlwaysCloseForBoxed.html"><code>AlwaysCloseForBoxed</code></a> is active (the default outside Application Compartment mode), a negated program selector such as <code>!program.exe</code> on <code>ClosedFilePath</code>, <code>ClosedKeyPath</code>, or <code>ClosedIpcPath</code> does not exempt an executable loaded from inside the sandbox. Setting <code>AlwaysCloseForBoxed=n</code> restores normal selector matching. Sandboxie components have an additional exception for negated <code>ClosedIpcPath</code> entries.</p>
 
 
 

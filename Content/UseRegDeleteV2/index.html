@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseRegDeleteV2 selects how Sandboxie tracks deletion and relocation of registry keys and values. Version 2 was introduced in 1.1.0 / 5.56.0.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="useregdeletev2">UseRegDeleteV2<a class="headerlink" href="#useregdeletev2" title="Permanent link"></a></h1>
-<p>See <a href="../Delete-V2/#raw-settings-and-sandmans-paired-scheme">Raw settings and SandMan's paired scheme</a></p>
+<p><code>UseRegDeleteV2</code> selects how Sandboxie tracks deletion and relocation of registry keys and values. Version 2 was introduced in 1.1.0 / 5.56.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseRegDeleteV2</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>Set <code>y</code> for V2 or <code>n</code> for V1. A box can override <code>[GlobalSettings]</code>. Without an effective value, the registry uses V1. SandMan's New Box Wizard initially selects V2 for both subsystems, but can remember a different choice.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseRegDeleteV2</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UseFileDeleteV2</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This selects V2 for both subsystems. The registry choice is independent of <a href="../UseFileDeleteV2/"><code>UseFileDeleteV2</code></a>, although SandMan changes both together.</p>
+<p>For the registry, <code>RegPaths.dat</code> records deletion state for <strong>both keys and values</strong>, as well as key relocation mappings. Registry V2 provides the relocation handling used by Sandboxie's supported sandboxed <code>NtRenameKey</code> path.</p>
+<p>V1 instead marks deleted keys by their last-write time and deleted values by a special type. Direct registry access rules can still allow writes to host keys.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Change the scheme only in an empty sandbox and restart its programs. Switching the setting does not convert existing data. Do not edit or remove <code>RegPaths.dat</code> to reset individual deletions.</p>
+</div>
+<p>See <a href="../Delete-V2/">Virtualization Scheme V1 and V2</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

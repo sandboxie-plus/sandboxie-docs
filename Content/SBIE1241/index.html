@@ -8076,7 +8076,7 @@
 </tbody>
 </table>
 <p>Stages <code>0x23</code> and <code>0x44</code> can occur after successful native loading. For <code>0x44</code> following load success, a service notification has already been attempted, but this does not confirm delivery or successful service processing. Do not assume that failed initialization rolled back a successful load.<sup id="fnref2:mount"><a class="footnote-ref" href="#fn:mount">1</a></sup></p>
-<p>Not every hive-initialization failure emits SBIE1241. Earlier path or storage preparation, memory allocation, or mount-record and Registry-root length checks can fail separately. A failed hive mount during process initialization can also produce <code>SBIE1231</code> with initialization subcode <code>A3</code>; this is separate from the SBIE1241 stage.<sup id="fnref:startup"><a class="footnote-ref" href="#fn:startup">3</a></sup></p>
+<p>Not every hive-initialization failure emits SBIE1241. Earlier path or storage preparation, memory allocation, or mount-record and Registry-root length checks can fail separately. A failed hive mount during process initialization can also produce <a href="../SBIE1231/"><code>SBIE1231</code></a> with initialization subcode <code>A3</code>; this is separate from the SBIE1241 stage.<sup id="fnref:startup"><a class="footnote-ref" href="#fn:startup">3</a></sup></p>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link"></a></h2>
 <p>Save the complete message, including the full NTSTATUS and stage, the affected sandbox name, application/process context, and nearby Sandboxie messages. The log message does not always identify the initiating application or sandbox directly.</p>
 <ul>

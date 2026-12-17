@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NetworkProxyResolveHostnames is a build-dependent switch for tracking hostname lookups in a sandboxed process using NetworkUseProxy. It does not provide remote DNS in the standard build.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="networkproxyresolvehostnames">NetworkProxyResolveHostnames<a class="headerlink" href="#networkproxyresolvehostnames" title="Permanent link"></a></h1>
-<p>See <a href="../PlusContent/ProxySupport.html#networkproxyresolvehostnames">NetworkProxyResolveHostnames</a></p>
+<p><code>NetworkProxyResolveHostnames</code> is a build-dependent switch for tracking hostname lookups in a sandboxed process using <a href="NetworkUseProxy.html"><code>NetworkUseProxy</code></a>. It does not provide remote DNS in the standard build.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NetworkProxyResolveHostnames</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code>PROXY_RESOLVE_HOST_NAMES</code> build flag is not enabled in the standard upstream build. SandMan does not expose this option.</p>
+</div>
+<p>The guarded code defaults to <code>n</code>. With <code>y</code> and proxying active, it hooks <code>GetAddrInfoW</code>, calls the normal resolver and records a hostname for the returned address.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> This is not a guarantee that DNS queries go through the proxy. The proxy server's own hostname is also resolved locally.</p>
+<p>See <a href="../PlusContent/ProxySupport.html">Proxy Support</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/net.c#L3135-L3165">Guarded resolver hook</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

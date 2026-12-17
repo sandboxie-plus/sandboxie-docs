@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ClsidTrace adds detailed COM operation records for sandboxed processes. It was introduced in 0.5.3a / 5.45.2.">
       
       
       
@@ -7948,13 +7948,26 @@
 
 
 <h1 id="clsidtrace">ClsidTrace<a class="headerlink" href="#clsidtrace" title="Permanent link"></a></h1>
-<p>See <a href="../SandboxieTrace/#clsidtrace">ClsidTrace</a></p>
+<p><code>ClsidTrace</code> adds detailed COM operation records for sandboxed processes. It was introduced in 0.5.3a / 5.45.2.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ClsidTrace</span><span class="o">=</span><span class="s">&lt;nonempty value&gt;</span>
+</span></code></pre></div>
+<p>The option is off when absent. The DLL tests the first value for nonempty text in a four-character buffer, not for a Boolean or an access filter. Even <code>n</code> enables it. Remove the entry to turn it off and check for inherited values.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ClsidTrace</span><span class="o">=</span><span class="s">*</span>
+</span></code></pre></div>
+<p>SandMan writes this value for COM Class tracing. It does not change which COM classes are allowed. Restart affected processes and open Trace Logging before reproducing the operation.</p>
+<p>See also: <a href="../SandboxieTrace/">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

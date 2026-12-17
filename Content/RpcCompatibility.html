@@ -8151,57 +8151,19 @@
 </span></code></pre></div>
 <p>Built-in templates provide the maintained mappings required by supported compatibility cases. Endpoint-specific security behavior for LSA, SAM, WPAD, and related services is documented under <a href="SystemEndpoints.html">System Endpoints</a>.</p>
 <h2 id="rpc-binding-presets">RPC binding presets<a class="headerlink" href="#rpc-binding-presets" title="Permanent link"></a></h2>
-<p><code>RpcPortBinding</code> provides advanced compatibility presets for RPC bindings. Each preset matches the calling module and an identifier supplied by the binding operation:</p>
-<ul>
-<li>For <code>RpcBindingCreateW</code>, the identifier is the binding template's object UUID.</li>
-<li>For <code>RpcBindingFromStringBindingW</code>, the configured pattern is matched against the complete string binding.</li>
-</ul>
-<p>The object UUID used for this matching should not be confused with the RPC interface UUID used for endpoint lookup.</p>
+<p><a href="RpcPortBinding.html"><code>RpcPortBinding</code></a> matches a calling module and either an object UUID or a complete string binding. A preset can supply an endpoint, adjust the timeout, or both. An unmatched preset does not deny access.</p>
 <p>In short: <strong>object UUID = which object; interface UUID = which operations; string binding = how to reach it.</strong></p>
-<p>A schematic form is:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">RpcPortBinding</span><span class="o">=</span><span class="s">&lt;module&gt;,&lt;object-UUID-or-string-binding-pattern&gt;[,Resolve=&lt;port-id&gt;][,TimeOut=y|n]</span>
-</span></code></pre></div>
-<p>When a preset matches, Sandboxie can supply a local endpoint and adjust the communication timeout. <code>Resolve=&lt;port-id&gt;</code> requests an endpoint lookup using the mappings described below. In the <code>RpcBindingCreateW</code> path, endpoint substitution applies to local RPC bindings that do not already specify an endpoint.</p>
-<p>If no preset matches, Sandboxie continues through the normal binding path. An unmatched preset does not deny access.</p>
-<p>The parser also supports internal forms used by maintained templates. Prefer those templates rather than treating every supported form or endpoint identifier as a stable manual-configuration interface.</p>
 <h3 id="dynamic-endpoint-mappings">Dynamic endpoint mappings<a class="headerlink" href="#dynamic-endpoint-mappings" title="Permanent link"></a></h3>
-<p>Two related settings supply the endpoint mapper helper with the information needed for <code>Resolve=</code>:</p>
-<ul>
-<li><code>RpcPortBindingIfId</code> maps a logical port identifier to an RPC interface UUID. SbieSvc can then ask the Windows endpoint mapper for a matching current endpoint.</li>
-<li><code>RpcPortBindingSvc</code> maps a logical port identifier to a Windows service name. SbieSvc identifies the service process and asks the driver for that process's current dynamic RPC port.</li>
-</ul>
-<p>These settings are primarily maintained template and service-resolution plumbing. Interface UUIDs and service endpoint details can change with Windows and should not be copied blindly from templates.</p>
+<p>For <code>Resolve=</code>, SbieSvc looks for <a href="RpcPortBindingIfId.html"><code>RpcPortBindingIfId</code></a> first (Windows endpoint mapper) or, if absent, <a href="RpcPortBindingSvc.html"><code>RpcPortBindingSvc</code></a> (service process lookup). Prefer the maintained mappings.</p>
 <h2 id="dynamic-port-filtering">Dynamic-port filtering<a class="headerlink" href="#dynamic-port-filtering" title="Permanent link"></a></h2>
-<p><code>RpcPortFilter</code> supports request filtering for dynamically resolved ports that Sandboxie registers globally with the driver. SbieSvc reads the maintained filter entries and submits the resolved port and filter identifiers to SbieDrv. The driver accepts this registration through its service-only path, examines requests sent to the registered port, and rejects configured matches with access denied.</p>
-<p>An optional function name in a filter entry is informational; current enforcement uses the configured request identifier, not that label. For supported special endpoints, an <code>Open&lt;Name&gt;Endpoint</code> option can suppress the corresponding filter when the endpoint is registered.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The request identifiers used by <code>RpcPortFilter</code> are protocol- and version-sensitive implementation details. Incorrect values can block legitimate RPC activity. Prefer Sandboxie's maintained templates instead of inventing entries or copying message identifiers as though they were a stable RPC authorization API.</p>
-</div>
-<p><code>RpcPortFilter</code> does not filter every RPC endpoint and is not a general-purpose RPC firewall. See <a href="SystemEndpoints.html">System Endpoints</a> for the supported endpoint-specific compatibility controls.</p>
+<p><a href="RpcPortFilter.html"><code>RpcPortFilter</code></a> identifies requests to deny when a dynamic port is registered globally. The label is informational. Prefer maintained templates because these numbers depend on the protocol and version. See <a href="SystemEndpoints.html">System Endpoints</a> for filter exceptions.</p>
 <h2 id="rpc-communication-timeout">RPC communication timeout<a class="headerlink" href="#rpc-communication-timeout" title="Permanent link"></a></h2>
-<p>Sandboxie normally applies an RPC communication-timeout adjustment to binding handles. The current runtime default for <code>RpcMgmtSetComTimeout</code> is enabled when the setting is absent.</p>
-<p>To disable the default adjustment explicitly:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">RpcMgmtSetComTimeout</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p>This setting changes compatibility and timing behavior. It does not grant endpoint access, block an endpoint, or provide a firewall.</p>
-<p>In SandMan, the control is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> and is labeled:</p>
-<blockquote>
-<p>Disable the use of RpcMgmtSetComTimeout by default (this may resolve compatibility issues)</p>
-</blockquote>
-<p>The checkbox is inverted relative to the setting:</p>
-<ul>
-<li>selected writes <code>RpcMgmtSetComTimeout=n</code>;</li>
-<li>cleared retains the normal enabled behavior.</li>
-</ul>
+<p><a href="RpcMgmtSetComTimeout.html"><code>RpcMgmtSetComTimeout</code></a> sets the process default, normally enabled. Adjusting the timeout changes compatibility and timing, not endpoint access.</p>
 <h3 id="calling-module-override">Calling-module override<a class="headerlink" href="#calling-module-override" title="Permanent link"></a></h3>
-<p><code>UseRpcMgmtSetComTimeout</code> is an advanced calling-module-qualified override used when the current binding has not already supplied its timeout decision. For example, maintained templates can select different timeout behavior for calls originating in a particular DLL.</p>
-<p><code>UseRpcMgmtSetComTimeout</code> allows different timeout behavior for calls originating in particular modules, such as a DLL. Sandboxie checks this setting before looking for a matching <code>RpcPortBinding</code> preset.</p>
-<p>If the matching preset includes <code>TimeOut=</code>, that value overrides the module-specific decision. Otherwise, the module-specific decision remains in effect, even when a binding preset matches. If neither provides an override, Sandboxie uses the process's <code>RpcMgmtSetComTimeout</code> default.</p>
+<p><a href="UseRpcMgmtSetComTimeout.html"><code>UseRpcMgmtSetComTimeout</code></a> overrides the process default for an identified caller. A matching binding preset wins only if it specifies <code>TimeOut=</code>.</p>
 <h2 id="sandboxed-rpcss-startup">Sandboxed RpcSs startup<a class="headerlink" href="#sandboxed-rpcss-startup" title="Permanent link"></a></h2>
 <p>Sandboxie normally starts its sandbox-associated RpcSs when a process needs the sandboxed endpoint mapper. That RpcSs can in turn start the sandboxed DcomLaunch process through the special server-start flow. These are Sandboxie service executables associated with the box, not the unsandboxed host service instances.</p>
-<p><code>NoSandboxieRpcSs</code> causes the special server-start helper to return before starting sandboxed RpcSs or DcomLaunch for the relevant endpoint requests. It does not disable Windows RPC, block all RPC communication, or disable <code>RpcPortBinding</code>. No supported general user workflow for this option is documented, so it should be treated as internal compatibility behavior rather than a routine configuration control.</p>
+<p><a href="NoSandboxieRpcSs.html"><code>NoSandboxieRpcSs</code></a> suppresses this special startup path. It does not disable Windows RPC.</p>
 <p>The identity used to launch sandboxed RpcSs is controlled separately. See <a href="SandboxedServices.html#runrpcssassystem">Sandboxed Services</a>.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>RPC timeout defaults are initialized in each sandboxed process, while module-specific binding decisions are made as bindings are created. Dynamic endpoints are also resolved and registered as needed. Restart affected sandboxed processes, or recreate the sandboxed process tree, after changing these settings so existing bindings and cached endpoint information are not reused.</p>
@@ -8217,23 +8179,23 @@
 <tbody>
 <tr>
 <td><code>RpcMgmtSetComTimeout</code></td>
-<td>Sandboxie Plus 0.6.7</td>
+<td>0.6.7 / 5.47.1</td>
 </tr>
 <tr>
 <td><code>UseRpcMgmtSetComTimeout</code></td>
-<td>Sandboxie Plus 0.7.1</td>
+<td>0.7.1 / 5.48.5</td>
 </tr>
 <tr>
 <td><code>RpcPortBinding</code>, <code>RpcPortBindingIfId</code>, and <code>RpcPortBindingSvc</code></td>
-<td>Sandboxie Plus 0.7.3</td>
+<td>0.7.3 / 5.49.5</td>
 </tr>
 <tr>
 <td><code>NoSandboxieRpcSs</code></td>
-<td>Sandboxie Plus 1.5.0</td>
+<td>1.5.0 / 5.60.0 (catalog date)</td>
 </tr>
 <tr>
 <td><code>RpcPortFilter</code></td>
-<td>Sandboxie Plus 1.14.2</td>
+<td>1.14.2 / 5.69.2</td>
 </tr>
 </tbody>
 </table>

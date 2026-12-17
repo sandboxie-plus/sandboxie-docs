@@ -8073,110 +8073,13 @@
 <p>The current SandMan consumers read these values directly from the sandbox section. They do not request <code>GlobalSettings</code> fallback, enabled-template inheritance, or expanded effective-policy lookup, and do not support process/image or ProcessGroup selectors for these settings. A value present only in a template or <code>GlobalSettings</code> is not used here. A workflow that copies a value into the sandbox section creates a direct value that these consumers can use; this limitation does not apply to Sandboxie's configuration system generally.</p>
 <p>The current Sandboxie Control Classic code has no dedicated consumers or equivalent controls for these four setting names. Their presence in an INI file does not provide the same Classic UI behavior.</p>
 <h2 id="custom-box-icons">Custom box icons<a class="headerlink" href="#custom-box-icons" title="Permanent link"></a></h2>
-<p><code>BoxIcon</code> can specify a Windows icon resource as <code>path,index</code>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">BoxIcon</span><span class="o">=</span><span class="s">C:\Windows\System32\shell32.dll,0</span>
-</span></code></pre></div>
-<p>Alternatively, configure an absolute image path manually:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BoxIcon</span><span class="o">=</span><span class="s">C:\Icons\box.png</span>
-</span></code></pre></div>
-<p>Direct images use Qt image handling; supported formats depend on the image support available in the build. <code>BoxIcon</code> is used in SandMan's main sandbox list/tree, Run Sandboxed box picker, Sandbox Options preview, and system-tray box list/menu, subject to the relevant icon-display preferences.</p>
-<p>Custom icons, color-generated icons, box-type icons, and status overlays are separate presentation layers. If a custom icon cannot be loaded, fallback behavior differs by surface. The tray can try the target icon of a non-built-in <code>DblClickAction</code> before using the normal color/type icon; the main sandbox tree does not use that same fallback. An icon choice does not change the box type, security preset, or runtime enforcement.</p>
-<p>Under <strong>Sandbox Options &gt; General Options &gt; Box Border</strong>, open the color button's menu and select <strong>Custom icon</strong>. The icon picker stores a Windows resource selection as <code>path,index</code>; it is not a dedicated image-path editor. The color reset control resets the color, not <code>BoxIcon</code>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Older SandMan layouts place the color controls under <strong>General Options &gt; Box Options &gt; Appearance</strong>. See <a href="BorderColor.html#sandman-interface">Border Color</a> for the dedicated tab's layout.</p>
-</div>
+<p><a href="BoxIcon.html">BoxIcon</a>: Choose a custom icon for one sandbox in SandMan. Without <code>BoxIcon</code>, SandMan chooses an icon for the display surface.</p>
 <h2 id="keeping-a-custom-color">Keeping a custom color<a class="headerlink" href="#keeping-a-custom-color" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">CustomColor</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>CustomColor</code> does not define a color. The actual color remains in <a href="BorderColor.html"><code>BorderColor</code></a>. <code>CustomColor=y</code> tells SandMan to preserve that color when changing <strong>Box Type Preset</strong>. Without the flag, changing the preset can apply the newly selected preset's color. A custom <code>BorderColor</code> can still be used without this flag; the flag concerns preservation during preset changes.</p>
-<p>This setting does not enable the border, contain RGB values, or control border width or opacity. It also does not preserve the old security/isolation preset: changing <strong>Box Type Preset</strong> still changes the applicable preset controls even when the color is retained.</p>
-<p>There is no checkbox labelled <code>CustomColor</code>. The color controls under <strong>Sandbox Options &gt; General Options &gt; Box Border</strong> manage its state. Selecting or adjusting a custom color records <code>CustomColor=y</code> when applied; resetting to the preset color removes the flag when applied. With no direct value, the consumer's fallback is disabled.</p>
+<p><a href="CustomColor.html">CustomColor</a>: Keep the current border color when switching the box type preset in SandMan. This per-box flag is off by default.</p>
 <h2 id="double-click-actions">Double-click actions<a class="headerlink" href="#double-click-actions" title="Permanent link"></a></h2>
-<p><code>DblClickAction</code> selects the action for an applicable double-click on a sandbox:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">DblClickAction</span><span class="o">=</span><span class="s">!browse</span>
-</span></code></pre></div>
-<p>Under <strong>Sandbox Options &gt; General Options &gt; Box Options &gt; Double click action:</strong>, the editable selector provides:</p>
-<table>
-<thead>
-<tr>
-<th>Value</th>
-<th>SandMan label</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>!options</code></td>
-<td><strong>Open Box Options</strong></td>
-<td>Opens Sandbox Options.</td>
-</tr>
-<tr>
-<td><code>!browse</code></td>
-<td><strong>Browse Content</strong></td>
-<td>Opens SandMan's sandbox-content browser.</td>
-</tr>
-<tr>
-<td><code>!recovery</code></td>
-<td><strong>Start File Recovery</strong></td>
-<td>Opens the file-recovery window and scans; it does not enable Immediate Recovery.</td>
-</tr>
-<tr>
-<td><code>!run</code></td>
-<td><strong>Show Run Dialog</strong></td>
-<td>Opens the Run Sandboxed dialog through <code>Start.exe</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>An absent or empty value opens Sandbox Options. Selecting <strong>Open Box Options</strong> normally removes <code>DblClickAction</code> rather than storing <code>!options</code>. An unknown value beginning with <code>!</code> also opens Sandbox Options. <strong>Ctrl + double-click</strong> opens Sandbox Options regardless of the configured action.</p>
-<p>A non-empty value that does not begin with <code>!</code> is command text forwarded to <code>Start.exe</code> for that sandbox, for example:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">DblClickAction</span><span class="o">=</span><span class="s">"C:\Tools\example.exe"</span><span class="w"> </span><span class="na">--example</span>
-</span></code></pre></div>
-<p>This is not a <a href="RunCommand.html"><code>RunCommand</code></a> name, Run Menu caption, or program alias. The dispatcher does not resolve it against Run Menu entries, and the current selector does not automatically list those entries. It is not an unrestricted shell-language parser; do not assume pipelines or redirection are interpreted.</p>
-<p>Invalid custom command text still causes a launch attempt, not an automatic fallback to Sandbox Options. Downstream launch errors can occur, and the configured value is not automatically deleted on failure. Changing the action in the interface can also update the custom-icon selection; review it before applying changes.</p>
+<p><a href="DblClickAction.html">DblClickAction</a>: Choose what SandMan does when you double-click this sandbox. The default action opens Sandbox Options.</p>
 <h2 id="pinning-boxes-to-the-tray">Pinning boxes to the tray<a class="headerlink" href="#pinning-boxes-to-the-tray" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[ExampleBox]</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">PinToTray</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>PinToTray</code> marks the box as pinned for SandMan's tray-list filters. With no direct value, its consumer and checkbox fall back to unpinned. It does not create a separate notification-area icon for the sandbox.</p>
-<p>The checkbox is under <strong>Sandbox Options &gt; General Options &gt; Box Options</strong>, labelled <strong>Always show this sandbox in the systray list (Pinned)</strong>. Checking it writes a direct <code>PinToTray=y</code>; unchecking it normally removes the direct scalar value. It does not display an inherited template/global value.</p>
-<p>The SandMan preference <code>Options/SysTrayFilter</code> is configured under <strong>Global Settings &gt; Shell Integration &gt; System Tray &gt; Show boxes in tray list:</strong>. It is a manager preference, not a <code>GlobalSettings</code> value inherited by these box consumers. Its absent-value fallback is <strong>All Boxes</strong>.</p>
-<table>
-<thead>
-<tr>
-<th>Tray mode</th>
-<th>Inactive, not pinned</th>
-<th>Active, not pinned</th>
-<th>Pinned</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>All Boxes</td>
-<td>shown</td>
-<td>shown</td>
-<td>shown</td>
-</tr>
-<tr>
-<td>Active + Pinned</td>
-<td>hidden</td>
-<td>shown</td>
-<td>shown</td>
-</tr>
-<tr>
-<td>Pinned Only</td>
-<td>hidden</td>
-<td>hidden</td>
-<td>shown</td>
-</tr>
-</tbody>
-</table>
-<p>This assumes the box is otherwise enabled and available. Pinning does not force a disabled or unavailable box into the tray list; the checkbox's "Always" wording does not bypass those conditions.</p>
+<p><a href="PinToTray.html">PinToTray</a>: Keep this sandbox in the pinned subset of SandMan’s tray list. Pinning is off by default.</p>
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>Apply changes in SandMan, or reload the configuration after editing it externally. These settings do not require restarting sandboxed applications.</p>
 <ul>

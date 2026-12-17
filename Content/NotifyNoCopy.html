@@ -7957,9 +7957,9 @@
 <p>This is a <a href="YesOrNoSettings.html">Yes Or No Setting</a>, not a path list. It applies to the sandbox in which it is configured (or to sandboxes that inherit it from <code>[GlobalSettings]</code>) and does not accept a program-name prefix. When the setting is absent or set to <code>n</code>, these notifications are disabled.</p>
 <p>When enabled, Sandboxie issues a message after an explicit file migration rule matches:</p>
 <ul>
-<li>SBIE2113 when <a href="CopyEmpty.html">CopyEmpty</a> selects a copy without the host file contents.</li>
-<li>SBIE2114 when <a href="DontCopy.html">DontCopy</a> selects non-copy with <a href="CopyBlockDenyWrite.html">CopyBlockDenyWrite</a> enabled, the deny-write mode for initial migration.</li>
-<li>SBIE2115 when <em>DontCopy</em> selects non-copy with deny-write disabled, the reduced-access retry mode for initial migration.</li>
+<li><a href="SBIE2113.html">SBIE2113</a> when <a href="CopyEmpty.html">CopyEmpty</a> selects a copy without the host file contents.</li>
+<li><a href="SBIE2114.html">SBIE2114</a> when <a href="DontCopy.html">DontCopy</a> selects non-copy with <a href="CopyBlockDenyWrite.html">CopyBlockDenyWrite</a> enabled, the deny-write mode for initial migration.</li>
+<li><a href="SBIE2115.html">SBIE2115</a> when <em>DontCopy</em> selects non-copy with deny-write disabled, the reduced-access retry mode for initial migration.</li>
 </ul>
 <p>The message includes the file name, sandbox name, and host file size. It is generated when the migration code selects the matching <em>CopyEmpty</em> or <em>DontCopy</em> rule, not merely when a sandboxed program reads the file.</p>
 <p>There is no dedicated <em>NotifyNoCopy</em> message for <a href="CopyNewer.html">CopyNewer</a>. However, its refresh migration can select <em>CopyEmpty</em> or <em>DontCopy</em> and emit the corresponding notification. These messages describe the selected migration mode, not proof of completed copying or the eventual open result. During a refresh, a non-copy result can leave the existing sandbox copy available rather than deny its open or retry against the host.</p>

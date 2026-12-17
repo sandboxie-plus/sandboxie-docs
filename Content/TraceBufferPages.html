@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="TraceBufferPages controls the size of the shared session monitor buffer. Set it globally, not in an individual box. It was introduced in 0.7.0 / 5.48.0.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="tracebufferpages">TraceBufferPages<a class="headerlink" href="#tracebufferpages" title="Permanent link"></a></h1>
-<p>See <a href="SandboxieTrace.html#monitor-buffer-size">Monitor buffer size</a></p>
+<p><code>TraceBufferPages</code> controls the size of the shared session monitor buffer. Set it globally, not in an individual box. It was introduced in 0.7.0 / 5.48.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">TraceBufferPages</span><span class="o">=</span><span class="s">&lt;page count&gt;</span>
+</span></code></pre></div>
+<p>The default is <code>256</code>. Use a positive decimal count. The driver multiplies the count by <code>PAGE_SIZE</code> and then by <code>sizeof(WCHAR)</code> for the allocation request. Do not assume each unit represents exactly 4 KiB of storage.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">TraceBufferPages</span><span class="o">=</span><span class="s">2560</span>
+</span></code></pre></div>
+<p>This requests ten times the default size. A larger buffer uses more memory but can reduce overflow and dropped records. If allocation fails the driver can report SBIE1201 and retry with its fallback size.</p>
+<p>Changing the setting while monitoring is active does not resize the current buffer. Stop and restart Trace Logging or the Resource Access Monitor after changing it.</p>
+<p>See also: <a href="SandboxieTrace.html">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

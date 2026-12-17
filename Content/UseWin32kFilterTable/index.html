@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseWin32kFilterTable controls experimental handling of processes that Windows already reports as Win32k-filtered. It was introduced in 1.16.5 / 5.71.5.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="usewin32kfiltertable">UseWin32kFilterTable<a class="headerlink" href="#usewin32kfiltertable" title="Permanent link"></a></h1>
-<p>See <a href="../Win32kHooks/#advanced-and-experimental-controls">Advanced and experimental controls</a></p>
+<p><code>UseWin32kFilterTable</code> controls experimental handling of processes that Windows already reports as Win32k-filtered. It was introduced in 1.16.5 / 5.71.5.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseWin32kFilterTable</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>Both lookups default to <code>n</code>. Neither supports an executable selector.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseWin32kFilterTable</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>The default <code>n</code> leaves this experimental path off. On 64-bit builds a global <code>y</code> requests the Windows filter service table during driver initialization. The process check also reads the effective box value, but only if Windows reports the filter active. A box value alone cannot supply the global table.</p>
+<p>The table must be available and readable. This setting does not turn on Windows filtering for an arbitrary process and is not a general GPU compatibility switch.</p>
+<p>See <a href="../Win32kHooks/">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

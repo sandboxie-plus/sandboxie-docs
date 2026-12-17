@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="OpenAllSysCalls bypasses first-stage NT system-call handlers for debugging. It was introduced in 1.15.9 / 5.70.9.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="openallsyscalls">OpenAllSysCalls<a class="headerlink" href="#openallsyscalls" title="Permanent link"></a></h1>
-<p>See <a href="../SyscallSettings/#openallsyscalls">OpenAllSysCalls</a></p>
+<p><code>OpenAllSysCalls</code> bypasses first-stage NT system-call handlers for debugging. It was introduced in 1.15.9 / 5.70.9.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">OpenAllSysCalls</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This box-wide switch defaults to <code>n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">OpenAllSysCalls</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Despite its name, <code>OpenAllSysCalls</code> does not simply “allow every system call” or disable the complete sandbox. <code>OpenAllSysCalls=y</code> causes NT system-call entries with an installed Sandboxie first-stage handler to bypass that handler and invoke the underlying system-call path directly. The same internal gate is present in the Win32k dispatch path, but the current Win32k table does not install first-stage handlers in that path.</p>
+<p>The lockdown token decision is independent and occurs before this handler decision. Consequently, <code>OpenAllSysCalls=y</code> does not disable <code>SysCallLockDown</code> and does not make every call run with the original token. If the process is locked down and an intercepted call is not approved, the restricted-token behavior still applies; enabling <code>OpenAllSysCalls</code> does not grant that call original/full-token execution.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The project explicitly classifies <code>OpenAllSysCalls</code> as an insecure debug option. It weakens system-call-level mediation by bypassing installed Sandboxie first-stage handlers that may provide security, virtualization, filtering, or compatibility behavior for hooked entries. It is intended for debugging or highly specific compatibility investigation, not as a normal sandbox configuration.</p>
+</div>
+<p>The setting does not automatically disable unrelated layers such as file and registry filtering, kernel-object callbacks, network policy, or other independent Sandboxie controls.</p>
+<p>Restart affected sandboxed processes after a change.</p>
+<p>See <a href="../SyscallSettings/">System Call Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

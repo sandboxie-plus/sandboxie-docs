@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseAlternateIpcNaming gives redirected named kernel objects a sandbox-specific suffix instead of placing them in a separate NT directory-object namespace. This advanced Application Compartment option was introduced in 1.17.0 / 5.72.0.">
       
       
       
@@ -7948,13 +7948,39 @@
 
 
 <h1 id="usealternateipcnaming">UseAlternateIpcNaming<a class="headerlink" href="#usealternateipcnaming" title="Permanent link"></a></h1>
-<p>See <a href="../../PlusContent/compartment-mode/#path-and-namespace-handling">Path and namespace handling</a></p>
+<p><code>UseAlternateIpcNaming</code> gives redirected named kernel objects a sandbox-specific suffix instead of placing them in a separate NT directory-object namespace. This advanced Application Compartment option was introduced in 1.17.0 / 5.72.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseAlternateIpcNaming</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. With <code>y</code>, SbieDll derives the suffix from the sandbox IPC root, replacing backslashes with underscores. It skips the usual directory-object hooks. This does not rename every IPC mechanism and is not equivalent to disabling <a href="../NtNamespaceIsolation/"><code>NtNamespaceIsolation</code></a>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoSecurityIsolation</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UseAlternateIpcNaming</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>This example is for an existing <a href="../../PlusContent/compartment-mode/">Application Compartment</a>. Restart the sandboxed process tree so participants use consistent names.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In a standard isolated sandbox the driver can block access to the alternate names.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Do not disable security isolation just to change object naming.</p>
+</div>
+<p>See <a href="../NtNamespaceIsolation/">NT Namespace Isolation</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L550-L551">Application Compartment restriction</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

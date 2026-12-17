@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoUntrustedToken uses Low integrity instead of Untrusted for the lowered token.">
       
       
       
@@ -7948,13 +7948,37 @@
 
 
 <h1 id="nountrustedtoken">NoUntrustedToken<a class="headerlink" href="#nountrustedtoken" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedTokenSettings/#nountrustedtoken">NoUntrustedToken</a></p>
+<p><code>NoUntrustedToken</code> uses Low integrity instead of Untrusted for the lowered token.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoUntrustedToken</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>NoUntrustedToken=n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoUntrustedToken</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The normal restricted sandbox token uses the Windows <strong>Untrusted</strong> integrity level. When <em>NoUntrustedToken</em> is enabled, Sandboxie uses <strong>Low</strong> integrity instead.</p>
+<p>This setting does not disable token replacement or restriction, preserve the source integrity level, or disable security isolation. It changes the sandbox token's lowered integrity level from Untrusted to Low while leaving the remaining token-isolation steps active.</p>
+<p>If <em>KeepTokenIntegrity</em> is enabled, the normal integrity reduction is skipped, making the Untrusted-versus-Low choice irrelevant. The setting is also redundant when <a href="../NoSecurityIsolation/"><code>NoSecurityIsolation=y</code></a> bypasses normal primary-token replacement.</p>
+<p>SandMan exposes this setting at:</p>
+<p><strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong></p>
+<p>The checkbox is labeled <strong>Use LOW integrity token instead of UNTRUSTED (reduces isolation)</strong>.</p>
+<p><a href="../OpenWndStation/">OpenWndStation</a> also selects Low integrity. Clearing the SandMan checkbox removes the box override, so an inherited value can still apply.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.17.0 / 5.72.0:</strong> SandMan added the box option for this setting.</li>
+</ul>
+<p>See <a href="../AdvancedTokenSettings/">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

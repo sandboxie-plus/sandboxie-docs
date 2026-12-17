@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseChangeSpeed enables timing hooks in sandboxed processes. Introduced in 1.14.0 / 5.69.0, it changes selected API results and requests, not CPU speed or the Windows clock.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="usechangespeed">UseChangeSpeed<a class="headerlink" href="#usechangespeed" title="Permanent link"></a></h1>
-<p>See <a href="ProcessSpeedSettings.html#enabling-process-speed-changes">Enabling Process Speed Changes</a></p>
+<p><code>UseChangeSpeed</code> enables timing hooks in sandboxed processes. Introduced in 1.14.0 / 5.69.0, it changes selected API results and requests, not CPU speed or the Windows clock.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseChangeSpeed</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>The fallback is <code>n</code>. A box can also inherit the setting from applicable templates or <code>[GlobalSettings]</code>. The six factors default to <code>1</code>, so enabling hooks alone does not request a speed change.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseChangeSpeed</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">AddSleepSpeed</span><span class="o">=</span><span class="s">2</span>
+</span></code></pre></div>
+<p>After restarting the application, a 1000 ms delay intercepted by <code>SleepEx</code> becomes a 500 ms request. This does not change clock or timer factors.</p>
+<p><code>UseChangeSpeed</code> is read by the relevant initializer. Reloading configuration does not replay completed initializers or retroactively install or remove timing hooks. Restart affected sandboxed applications to reliably change hook installation. A GUI initializer that has not yet run may read a newly effective value later; that is deferred initialization, not reinstallation caused by reload.</p>
+<p>See also: <a href="ProcessSpeedSettings.html">Process Speed Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

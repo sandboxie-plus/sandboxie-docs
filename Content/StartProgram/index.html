@@ -7955,7 +7955,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">StartProgram</span><span class="o">=</span><span class="s">%ProgramFiles%\Google\Chrome\Application\chrome.exe</span>
 </span></code></pre></div>
-<p>The example specifies that Google Chrome (chrome.exe) will be forced to run sandboxed in the sandbox <em>DefaultBox</em>.</p>
+<p>This starts Chrome when <code>DefaultBox</code> starts. It does not force later launches into the sandbox. For the older Start.exe command form, see <a href="../StartCommand/">Start Command</a>.</p>
 <p><strong>Technical Details</strong></p>
 <p><em>StartProgram</em> is processed by <a href="../ServicePrograms/#remote-procedure-call-rpc">SandboxieRpcSs</a>, which runs just once in every sandbox. Like the <a href="../AutoExec/">AutoExec</a> setting, it is processed when the first program begins to run in a sandbox. Note that <em>StartProgram</em> launches the specified application in hidden mode, if supported.</p>
 <p>For services, see <a href="../StartService/">StartService</a>.</p>

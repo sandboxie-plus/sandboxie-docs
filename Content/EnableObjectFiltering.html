@@ -8027,7 +8027,7 @@
 </tbody>
 </table>
 <h2 id="host-to-sandbox-protection">Host-to-sandbox protection<a class="headerlink" href="#host-to-sandbox-protection" title="Permanent link"></a></h2>
-<p>The callback also implements a separate check when an unsandboxed host process requests a handle to a sandboxed process or thread. This path supports settings such as <code>DenyHostAccess</code>, <code>ProtectAdminOnly</code>, and <code>NotifyBoxProtected</code>, as well as the additional process protection of a Confidential Box.</p>
+<p>The callback also implements a separate check when an unsandboxed host process requests a handle to a sandboxed process or thread. This path supports settings such as <a href="DenyHostAccess.html"><code>DenyHostAccess</code></a>, <code>ProtectAdminOnly</code>, and <code>NotifyBoxProtected</code>, as well as the additional process protection of a Confidential Box.</p>
 <p>The host-to-sandbox check is separate from a sandboxed process's outbound filter state. Setting <code>DisableObjectFilter=y</code> in the target sandbox does not by itself disable this protection while the global callback layer remains active. The path retains operational exceptions for Sandboxie and Windows components required to manage or run the sandbox.</p>
 <p>See <a href="ConfidentialBox.html">Confidential Box</a> for the user-facing host-access policy.</p>
 <h2 id="application-compartment">Application Compartment<a class="headerlink" href="#application-compartment" title="Permanent link"></a></h2>

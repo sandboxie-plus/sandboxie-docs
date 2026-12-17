@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="UseProxyThreads switches supported SOCKS5 connections to an experimental in-process TCP relay. Introduced in 1.15.12 / 5.70.12, this compatibility mode is off by default.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="useproxythreads">UseProxyThreads<a class="headerlink" href="#useproxythreads" title="Permanent link"></a></h1>
-<p>See <a href="../PlusContent/ProxySupport.html#useproxythreads">UseProxyThreads</a></p>
+<p><code>UseProxyThreads</code> switches supported SOCKS5 connections to an experimental in-process TCP relay. Introduced in 1.15.12 / 5.70.12, this compatibility mode is off by default.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseProxyThreads</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>The box-wide setting applies only after <a href="NetworkUseProxy.html"><code>NetworkUseProxy</code></a> has initialized proxying. Sandboxie checks for a Developer or Eternal certificate before reading it. SandMan limits the checkbox to those types as well.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">UseProxyThreads</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The application connects to a local relay for each proxied connection. A worker thread connects to the SOCKS server and relays data. Set <code>n</code> to return to the normal socket path. Restart affected processes after changing the option.</p>
+<p>Use this only for compatibility, not to improve performance or privacy. The worker opens a separate connection; do not assume the same source-address binding as on the normal path.</p>
+<p>See <a href="../PlusContent/ProxySupport.html">Proxy Support</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

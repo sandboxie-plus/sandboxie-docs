@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="LogMessageEvents is a global setting in Sandboxie Ini available since v1.15.2 / 5.70.2. It indicates that Sandboxie should log all Sandboxie messages to the Windows System Event Log.">
+        <meta name="description" content="LogMessageEvents is a global setting in Sandboxie Ini available since v1.15.2 / 5.70.2. It indicates that Sandboxie should forward eligible Sandboxie messages to the Windows System Event Log.">
       
       
       
@@ -7948,41 +7948,41 @@
 
 
 <h1 id="log-message-events">Log Message Events<a class="headerlink" href="#log-message-events" title="Permanent link"></a></h1>
-<p><em>LogMessageEvents</em> is a global setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since v1.15.2 / 5.70.2. It indicates that Sandboxie should log all Sandboxie messages to the Windows <a href="../SystemEventLog/">System Event Log</a>.</p>
+<p><em>LogMessageEvents</em> is a global setting in <a href="../SandboxieIni/">Sandboxie Ini</a> available since v1.15.2 / 5.70.2. It indicates that Sandboxie should forward eligible Sandboxie messages to the Windows <a href="../SystemEventLog/">System Event Log</a>.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">LogMessageEvents</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link"></a></h2>
-<p>When enabled, this setting causes all Sandboxie messages (SBIE codes) to be written to the Windows System Event Log with a source of <code>SbieDrv</code><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. This provides a centralized location for viewing and monitoring all Sandboxie activity, including errors, warnings, and informational messages that would normally only appear in popup dialogs or the Sandboxie message log.</p>
+<p>When enabled, this setting causes eligible Sandboxie messages to be written to the Windows System Event Log with a source of <code>SbieDrv</code><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. This provides a centralized location for viewing and monitoring Sandboxie messages, including errors, warnings, and informational messages that would normally only appear in popup dialogs or the Sandboxie message log.</p>
 <h2 id="behavior">Behavior<a class="headerlink" href="#behavior" title="Permanent link"></a></h2>
 <p>The <code>LogMessageEvents</code> setting affects how Sandboxie handles message logging at the driver level<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>. When a message is generated:</p>
 <ol>
 <li>The message is first processed through the normal Sandboxie message system<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>.</li>
-<li>If <code>LogMessageEvents</code> is enabled, the message is additionally sent to the Windows Event Log as an informational event<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>.</li>
+<li>If <code>LogMessageEvents</code> is enabled and the message passes the service filter, it is additionally sent to the Windows Event Log as an informational event<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>.</li>
 <li>The event includes the formatted message text and is tagged with the appropriate SBIE message code<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>.</li>
 </ol>
 <h2 id="usage-scenarios">Usage Scenarios<a class="headerlink" href="#usage-scenarios" title="Permanent link"></a></h2>
 <p>This setting is particularly useful for:</p>
 <ul>
 <li><strong>System Administrators</strong>: Monitoring Sandboxie activity across multiple systems through centralized log management.</li>
-<li><strong>Debugging</strong>: Capturing a complete record of Sandboxie operations for troubleshooting.</li>
+<li><strong>Debugging</strong>: Collecting diagnostic messages for troubleshooting.</li>
 <li><strong>Compliance</strong>: Maintaining audit logs of sandboxed application behavior.</li>
 <li><strong>Automation</strong>: Allowing monitoring tools to watch for specific Sandboxie events through standard Windows Event Log APIs.</li>
 </ul>
 <h2 id="message-filtering">Message Filtering<a class="headerlink" href="#message-filtering" title="Permanent link"></a></h2>
-<p>Not all Sandboxie messages are logged to the event log when this setting is enabled. The following message types are specifically excluded from event logging<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup>:</p>
+<p>Not all Sandboxie messages are logged to the event log when this setting is enabled. The following message types are specifically excluded from event logging:<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
 <ul>
-<li><strong>MSG_2199</strong>: Auto Recovery notifications.</li>
-<li><strong>MSG_2198</strong>: File Migration progress notifications.</li>
-<li><strong>MSG_1399</strong>: Process Start notifications.</li>
+<li><a href="../SBIE2199/">SBIE2199</a>: Auto Recovery notifications.</li>
+<li><a href="../SBIE2198/">SBIE2198</a>: File Migration progress notifications.</li>
+<li><a href="../SBIE1399/">SBIE1399</a>: Process Start notifications.</li>
 </ul>
-<p>These exclusions prevent the event log from being overwhelmed with routine operational messages that occur frequently during normal Sandboxie operation.</p>
+<p>The service skips these records before both event logging and file logging. The sandbox manager can still use them to update its interface.</p>
 <h2 id="performance-considerations">Performance Considerations<a class="headerlink" href="#performance-considerations" title="Permanent link"></a></h2>
 <p>Enabling <code>LogMessageEvents</code> has minimal performance impact under normal circumstances. However, in environments with high sandbox activity, the additional event log writes may contribute to system overhead. The setting should be used judiciously in production environments where maximum performance is critical.</p>
 <h2 id="implementation-notes">Implementation Notes<a class="headerlink" href="#implementation-notes" title="Permanent link"></a></h2>
-<p>The <code>LogMessageEvents</code> functionality is implemented at both the kernel driver level and the service level<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup>:</p>
+<p>The <code>LogMessageEvents</code> functionality is implemented at both the kernel driver level and the service level:<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
 <ul>
 <li>The driver component (SbieDrv) checks the setting during configuration loading<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></li>
 <li>Messages are processed through the service component which formats and writes them to the event log<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></li>
@@ -8017,7 +8017,7 @@
 <p>Source: Message formatting in <code>SbieDll_FormatMessage2</code> call in <code>/Sandboxie/core/svc/main.cpp</code>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 <li id="fn:6">
-<p>Source: Message filtering logic in <code>/Sandboxie/core/svc/DriverAssistLog.cpp</code>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistLog.cpp#L104-L124">Service message filtering</a>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
 </li>
 <li id="fn:7">
 <p>Source: Data communication via <code>Api_SendServiceMessage</code> in <code>/Sandboxie/core/drv/log.c</code>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>

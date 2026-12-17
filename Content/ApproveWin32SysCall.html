@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ApproveWin32SysCall marks matching intercepted Win32k calls as eligible for original-token processing under SysCallLockDown. It was introduced in 1.3.0 / 5.58.0.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="approvewin32syscall">ApproveWin32SysCall<a class="headerlink" href="#approvewin32syscall" title="Permanent link"></a></h1>
-<p>See <a href="SyscallSettings.html#win32k-system-calls">Win32k system calls</a></p>
+<p><code>ApproveWin32SysCall</code> marks matching intercepted Win32k calls as eligible for original-token processing under <a href="SysCallLockDown.html">SysCallLockDown</a>. It was introduced in 1.3.0 / 5.58.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ApproveWin32SysCall</span><span class="o">=</span><span class="s">&lt;name-or-pattern&gt;</span>
+</span></code></pre></div>
+<p>Repeat entries for additional names. Match the export spelling, including case, without the <code>Nt</code> prefix. Patterns can use <code>*</code> and <code>?</code>. The driver reads <code>[SysCallPresets]</code> and then global entries, including globally enabled templates. A box-only entry does not contribute. Unmatched calls are not approved.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApproveWin32SysCall</span><span class="o">=</span><span class="s">GdiDdDDI*</span>
+</span></code></pre></div>
+<p>The example illustrates shipped approvals. There is no need to repeat them. Custom entries affect every box using lockdown, so keep them narrow. Approval does not bypass handlers or independent file, registry or object filtering. It only matters for a process with active <a href="Win32kHooks.html">Win32k hooks</a>.</p>
+<p>Reload the configuration to refresh the maps. This does not reinstall process hooks or replace an existing token.</p>
+<p>See <a href="SyscallSettings.html">System Call Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

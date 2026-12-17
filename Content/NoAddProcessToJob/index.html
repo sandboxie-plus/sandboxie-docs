@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="NoAddProcessToJob keeps sandboxed processes out of Sandboxie&#x27;s root Job Object. It was introduced in 0.3.5 / 5.42.1.">
       
       
       
@@ -7948,13 +7948,37 @@
 
 
 <h1 id="noaddprocesstojob">NoAddProcessToJob<a class="headerlink" href="#noaddprocesstojob" title="Permanent link"></a></h1>
-<p>See <a href="../JobObjects/#noaddprocesstojob"><code>NoAddProcessToJob</code></a></p>
+<p><code>NoAddProcessToJob</code> keeps sandboxed processes out of Sandboxie's root Job Object. It was introduced in 0.3.5 / 5.42.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">NoAddProcessToJob</span><span class="o">=</span><span class="s">y|n</span>
+</span></code></pre></div>
+<p>This box-wide switch defaults to <code>n</code>. To support nested Jobs without losing root Job limits, consider <a href="../AllowBoxedJobs/">AllowBoxedJobs</a> first.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">NoAddProcessToJob</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>After restart, affected sandboxed processes are not assigned to Sandboxie's root Job Object. Consequently:</p>
+<ul>
+<li>the root Job's GUI restrictions do not apply to those processes;</li>
+<li><a href="../ProcessMemoryLimit/">Process Memory Limit</a>, <a href="../TotalMemoryLimit/">Total Memory Limit</a>, <a href="../ProcessNumberLimit/">Process Number Limit</a>, and <a href="../CpuRateLimit/">CPU Rate Limit</a> do not apply through that root Job;</li>
+<li>collective termination through the root Job is not available as the normal mechanism;</li>
+<li>sandboxed applications can use their own Job Objects without those Jobs being nested beneath Sandboxie's root Job.</li>
+</ul>
+<p>This setting does not disable Sandboxie. File-system, registry, IPC, network, token, GUI, and other independent restrictions remain governed by their own settings and implementation.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 0.5.5 / 5.46.4:</strong> Chrome and related applications gained fuller use of the Job system with this option enabled.</li>
+</ul>
+<p>See also: <a href="../JobObjects/">Job Objects</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

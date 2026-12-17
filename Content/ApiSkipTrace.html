@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ApiSkipTrace excludes function-name prefixes from extra export hooks requested with ApiTraceDll.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="apiskiptrace">ApiSkipTrace<a class="headerlink" href="#apiskiptrace" title="Permanent link"></a></h1>
-<p>See <a href="SandboxieTrace.html#apiskiptrace">ApiSkipTrace</a></p>
+<p><code>ApiSkipTrace</code> excludes function-name prefixes from extra export hooks requested with <a href="ApiTraceDll.html">ApiTraceDll</a>.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ApiSkipTrace</span><span class="o">=</span><span class="s">&lt;function prefix&gt;</span>
+</span></code></pre></div>
+<p>Matching is case-sensitive. Repeat the setting for multiple prefixes. There are no exclusions from this list by default. Entries too long for the 64-character list buffer are skipped.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ApiTrace</span><span class="o">=</span><span class="s">program.exe,y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">ApiTraceDll</span><span class="o">=</span><span class="s">ntdll.dll</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="na">ApiSkipTrace</span><span class="o">=</span><span class="s">Nt</span>
+</span></code></pre></div>
+<p>This skips additional hooks for names starting with <code>Nt</code> in the selected module. It does not suppress ordinary Sandboxie hooks. Restart the affected program after changes.</p>
+<p>See also: <a href="SandboxieTrace.html">Sandboxie Trace</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

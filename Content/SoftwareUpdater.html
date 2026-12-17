@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="SoftwareUpdater matches updater launches from sandboxed programs. The shipped updater template was introduced in 1.0.10 / 5.55.10.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="softwareupdater">SoftwareUpdater<a class="headerlink" href="#softwareupdater" title="Permanent link"></a></h1>
-<p>See <a href="TemplateArchitecture.html#software-updater-blocking">Software updater blocking</a></p>
+<p><code>SoftwareUpdater</code> matches updater launches from sandboxed programs. The shipped updater template was introduced in 1.0.10 / 5.55.10.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SoftwareUpdater</span><span class="o">=</span><span class="s">[&lt;starting-image&gt;,]&lt;updater-path-pattern&gt;</span>
+</span></code></pre></div>
+<p>The optional selector identifies the program creating the child, not the updater. Omit it to apply the pattern to all launching programs. Matching is case-insensitive. Repeat the entry for additional patterns. The shipped <code>BlockSoftwareUpdaters</code> template supplies default entries.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SoftwareUpdater</span><span class="o">=</span><span class="s">firefox.exe,*\mozilla firefox\updater.exe</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">SoftwareUpdater</span><span class="o">=</span><span class="s">msedge.exe,*\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe</span>
+</span></code></pre></div>
+<p>These examples from the shipped template match Firefox and Edge launching their respective updaters. You do not need to duplicate them. Sandboxie tests the supplied application name or, if absent, the command line. A match can block creation only when <a href="BlockSoftwareUpdaters.html"><code>BlockSoftwareUpdaters</code></a> is enabled and the launching image is eligible.</p>
+<p>See <a href="TemplateArchitecture.html">Template Architecture</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

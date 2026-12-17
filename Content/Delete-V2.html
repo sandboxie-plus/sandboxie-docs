@@ -7951,11 +7951,7 @@
 <p>Sandboxie supports two virtualization schemes, V1 and V2, for tracking deleted or renamed files, folders, and registry entries inside a sandbox. They differ in how Sandboxie records these changes and presents the resulting sandbox view.</p>
 <p>Normally, these changes leave the original host data untouched. Direct-access rules such as <code>OpenFilePath</code> or <code>OpenKeyPath</code> are an exception: they can allow changes to the actual host data, regardless of the selected scheme.</p>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link"></a></h2>
-<p>The filesystem and registry schemes are selected independently in <a href="SandboxieIni.html">Sandboxie.ini</a>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">UseFileDeleteV2</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">UseRegDeleteV2</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>UseFileDeleteV2</code> selects the V2 filesystem scheme; <code>UseRegDeleteV2</code> selects the V2 registry scheme. Set either option to <code>n</code> to select V1 for that subsystem. The options can be set for a box or inherited from <code>[GlobalSettings]</code>; an explicit box-level <code>n</code> can override a global <code>y</code>.</p>
+<p><a href="UseFileDeleteV2.html"><code>UseFileDeleteV2</code></a> selects the filesystem scheme and <a href="UseRegDeleteV2.html"><code>UseRegDeleteV2</code></a> selects the registry scheme. They can be inherited from <code>[GlobalSettings]</code> or overridden independently in a box.</p>
 <h2 id="version-1">Version 1<a class="headerlink" href="#version-1" title="Permanent link"></a></h2>
 <p>The older V1 scheme remains supported. For files and directories, Sandboxie represents a deletion with a sandbox-side placeholder marked by a special <strong>creation time</strong>. When a host-backed directory is deleted, the sandbox-side directory can remain as the marked placeholder; the host directory is not changed. V1 also checks sandbox-side parent markers when resolving affected paths.</p>
 <p>Registry V1 uses a different representation: a deleted sandbox copy of a key is marked through its <strong>last-write time</strong>. A deleted registry value is instead represented by a sandbox-side value with a special type. Files, keys, and values should therefore not be thought of as sharing one identical kind of dummy object.</p>
@@ -7982,8 +7978,7 @@
 </tr>
 </tbody>
 </table>
-<p>For the filesystem, <code>FilePaths.dat</code> records deleted-path state and relocation mappings. A deletion can mark a path in this metadata, and path lookups can recognize a deleted parent. Relocation mappings help Sandboxie continue to present underlying host content at a renamed sandbox-visible location, notably when a host-backed folder is renamed inside the box. Not every rename needs such a mapping.</p>
-<p>For the registry, <code>RegPaths.dat</code> records deletion state for <strong>both keys and values</strong>, as well as key relocation mappings. Registry V2 provides the relocation handling used by Sandboxie's supported sandboxed <code>NtRenameKey</code> path. Neither data file is an INI setting or a file intended for manual editing.</p>
+<p>The filesystem file records deleted paths and folder relocations. The registry file records deleted keys and values and key relocations.</p>
 <p>The two files are sandbox content. Do not manually edit or remove them from a non-empty box to change its scheme or reset individual deletions. Their absence in a newly initialized V2 box does not, by itself, mean V2 is disabled; Sandboxie can create a missing state file as needed.</p>
 <h2 id="rename-compatibility">Rename compatibility<a class="headerlink" href="#rename-compatibility" title="Permanent link"></a></h2>
 <p>V1's marker-based hierarchy could lose the expected view of host content after some sandboxed renames. For example, a reported case involved renaming a host-backed folder inside the box and no longer seeing its host-side children under the new name. V2's filesystem relocation state addresses that class of case. Registry V2 similarly enables Sandboxie's sandboxed key-rename handling. This does not mean every V1 rename fails or every rename creates relocation metadata.</p>

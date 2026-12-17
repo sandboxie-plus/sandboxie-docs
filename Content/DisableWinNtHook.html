@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DisableWinNtHook omits selected NT calls from the global low-level hook map. It was introduced in 1.3.0 / 5.58.0.">
       
       
       
@@ -7948,13 +7948,32 @@
 
 
 <h1 id="disablewinnthook">DisableWinNtHook<a class="headerlink" href="#disablewinnthook" title="Permanent link"></a></h1>
-<p>See <a href="HookAndLoaderCompatibility.html#disablewinnthook">DisableWinNtHook</a></p>
+<p><code>DisableWinNtHook</code> omits selected NT calls from the global low-level hook map. It was introduced in 1.3.0 / 5.58.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DisableWinNtHook</span><span class="o">=</span><span class="s">&lt;name-or-pattern&gt;</span>
+</span></code></pre></div>
+<p><code>DisableWinNtHook</code> is a repeatable pattern setting for the driver's NT syscall map. The map loader reads entries from <code>[SysCallPresets]</code>, so the setting is global rather than selected separately for each box or executable. After enumerating presets, the lookup also reads matching entries in <code>[GlobalSettings]</code>. Shipped presets already provide entries. Write the syscall entry name without its <code>Nt</code> or <code>Zw</code> prefix.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[SysCallPresets]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableWinNtHook</span><span class="o">=</span><span class="s">MapViewOfSection</span>
+</span></code></pre></div>
+<p>The driver scans <code>Zw</code> exports, removes the <code>Zw</code> prefix, and marks matching map entries disabled. Entries so marked are omitted when Sandboxie copies syscall information for its low-level hook path. The parser accepts multiple entries and its pattern matcher supports <code>*</code> and <code>?</code>; matching uses the export-name spelling, including case. A name or pattern matching no known entry has no effect. This is not an image-aware rule: program selectors, process groups, and negated selectors are not parsed here.</p>
+<p>This setting does not generically disable Win32 API hooks, nor does it guarantee that every higher-level API using a named syscall becomes unhooked. <code>DisableWin32Hook</code> is a separate Win32k map control discussed in <a href="Win32kHooks.html">Win32k Hooks</a>.</p>
+<p>Reload the configuration and restart affected programs. Existing hooks and loader state are not rebuilt.</p>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 1.15.9 / 5.70.9:</strong> The map can be updated without reloading the driver.</li>
+</ul>
+<p>See <a href="HookAndLoaderCompatibility.html">Hook and Loader Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

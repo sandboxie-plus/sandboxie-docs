@@ -8106,24 +8106,9 @@
 <p>Sandboxie can hook selected Win32k system calls for compatibility with applications that need particular GUI or graphics-driver calls to pass through Sandboxie's mediation. The mechanism has two configuration levels: global support must be available before a box or process can use the hooks.</p>
 <p>This is not a general GPU-acceleration switch, does not hook every Win32k system call, and does not toggle a Windows security mitigation. Experimental Win32k filter-table support is a separate internal mechanism.</p>
 <h2 id="global-hook-support">Global hook support<a class="headerlink" href="#global-hook-support" title="Permanent link"></a></h2>
-<p>The global availability setting is:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">EnableWin32kHooks</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>The current runtime default is enabled. The driver initializes Win32k system-call support only on Windows build 14393 or later and when <code>EnableWin32kHooks</code> is enabled. This makes the mechanism available; it does not force hooks into every sandboxed process.</p>
-<p>Disabling the setting prevents the later per-process Win32k hook path from being installed. Current setting metadata classifies this global control as advanced and experimental.</p>
-<p>SandMan exposes it under <strong>Global Settings &gt; Advanced Config &gt; Sandboxie Config</strong> with the label:</p>
-<blockquote>
-<p>Hook selected Win32k system calls to enable GPU acceleration (required for chrome, firefox and more)</p>
-</blockquote>
-<p>The control is unavailable on Windows builds older than 14393. The UI label describes the compatibility motivation, but global enablement alone does not select every application or guarantee GPU acceleration.</p>
+<p><a href="../EnableWin32kHooks/">EnableWin32kHooks</a> makes Win32k hook support available to eligible processes on Windows build 14393 and later. It defaults to <code>y</code>.</p>
 <h2 id="per-process-hook-selection">Per-process hook selection<a class="headerlink" href="#per-process-hook-selection" title="Permanent link"></a></h2>
-<p><code>UseWin32kHooks</code> selects which sandboxed processes use the available hook path. It supports executable-qualified configuration such as:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">UseWin32kHooks</span><span class="o">=</span><span class="s">program.exe,y</span>
-</span></code></pre></div>
-<p>The process setting requires global <code>EnableWin32kHooks=y</code>. A value without an executable qualifier can set the behavior for the box, while a qualified entry can target a particular executable.</p>
-<p>When no applicable <code>UseWin32kHooks</code> value is present, the current default is enabled only for processes Sandboxie classifies with its Google Chrome/Chromium image type. Current templates and application-detection logic can classify other browser or Electron processes into that type. This classification is maintained by the project and should not be treated as a fixed list of applications.</p>
-<p>In SandMan, <code>UseWin32kHooks</code> is available through the per-process advanced option editor under <strong>Sandbox Options &gt; Advanced Options &gt; Miscellaneous</strong>. Its description notes that global Win32k hook support must be enabled first. It is not a dedicated normal checkbox.</p>
+<p><a href="../UseWin32kHooks/">UseWin32kHooks</a> selects sandboxed applications for Win32k hooks when driver support is available. The fallback selects the Chrome/Chromium image type.</p>
 <h2 id="gpu-acceleration-compatibility">GPU acceleration compatibility<a class="headerlink" href="#gpu-acceleration-compatibility" title="Permanent link"></a></h2>
 <p>The primary compatibility motivation is graphics-driver interaction used by Chrome/Chromium GPU processing. Sandboxie's default Win32k hook map includes selected calls whose names match <code>GdiDdDDI*</code>.</p>
 <p>These hooks allow the selected calls to use Sandboxie's Win32k mediation and token-handling path. This does not mean every GPU call is hooked, that every Chromium-derived application needs manual configuration, or that enabling the hooks guarantees hardware acceleration.</p>
@@ -8137,15 +8122,15 @@
 <li>the low-level system-call hook facility is disabled internally;</li>
 <li><code>UseWin32kHooks</code> is disabled or does not default to enabled for that process.</li>
 </ul>
-<p>These checks occur while the sandboxed process initializes its hook path. Restart affected sandboxed processes after changing the settings to ensure the new selection is used.</p>
+<p>These checks occur while the sandboxed process initializes its hook path. Restart affected sandboxed processes after changing the settings to apply the new selection.</p>
 <h2 id="advanced-and-experimental-controls">Advanced and experimental controls<a class="headerlink" href="#advanced-and-experimental-controls" title="Permanent link"></a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Sandboxie contains low-level Win32k hook-map controls intended for expert diagnostics and development. They can disable required mediation or force hooks that Sandboxie deliberately excludes for stability reasons. Project metadata and source comments warn that forcing additional hooks can cause system instability or BSoDs. These controls are not recommended as general compatibility settings.</p>
 </div>
-<p>Internally, <code>EnableWin32Hook</code> can add specifically named calls to the hook set, <code>DisableWin32Hook</code> can remove calls, and <code>IgnoreWin32HookBlacklist</code> bypasses the built-in stability blacklist. This page intentionally does not provide configuration recipes for them.</p>
-<p>Experimental <code>UseWin32kFilterTable</code> support also exists internally. It is not a general-purpose Win32k hook setting: current code consults it both while loading the Windows filter service table and for processes that Windows already reports as Win32k-filtered. It does not itself enable Windows Win32k filtering on arbitrary processes and is not documented here as a supported compatibility control.</p>
-<p><code>AlwaysUseWin32kHooks</code> is obsolete. It was removed in version 1.0.11 and superseded by <code>UseWin32kHooks</code>; it has no current runtime consumer.</p>
+<p>Internally, <a href="../EnableWin32Hook/">EnableWin32Hook</a> can add specifically named calls to the hook set, <a href="../DisableWin32Hook/">DisableWin32Hook</a> can remove calls, and <a href="../IgnoreWin32HookBlacklist/">IgnoreWin32HookBlacklist</a> bypasses the built-in stability blacklist. This page intentionally does not provide configuration recipes for them.</p>
+<p>Experimental <a href="../UseWin32kFilterTable/">UseWin32kFilterTable</a> support also exists internally. It is not a general-purpose Win32k hook setting: current code consults it both while loading the Windows filter service table and for processes that Windows already reports as Win32k-filtered. It does not itself enable Windows Win32k filtering on arbitrary processes and is not documented here as a supported compatibility control.</p>
+<p><a href="../AlwaysUseWin32kHooks/">AlwaysUseWin32kHooks</a> is obsolete. It was removed in 1.0.11 / 5.55.11 and superseded by <a href="../UseWin32kHooks/">UseWin32kHooks</a>; it has no current runtime consumer.</p>
 <h2 id="troubleshooting-guidance">Troubleshooting guidance<a class="headerlink" href="#troubleshooting-guidance" title="Permanent link"></a></h2>
 <ul>
 <li>Verify that <code>EnableWin32kHooks</code> has not been disabled globally.</li>

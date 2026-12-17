@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="EnableVerboseChecks requests the service&#x27;s optional 8.3 short-name check at hive mount. It does not normally produce a warning in current builds. This option was introduced in 1.7.2 / 5.62.2.">
       
       
       
@@ -7948,13 +7948,33 @@
 
 
 <h1 id="enableverbosechecks">EnableVerboseChecks<a class="headerlink" href="#enableverbosechecks" title="Permanent link"></a></h1>
-<p>See <a href="SandboxRootsVolumeLayout.html#verbose-volume-checks">Verbose volume checks</a></p>
+<p><code>EnableVerboseChecks</code> requests the service's optional 8.3 short-name check at hive mount. It does not normally produce a warning in current builds. This option was introduced in 1.7.2 / 5.62.2.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">EnableVerboseChecks</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch, off by default. It is not a general logging level.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Its metadata and historical changelog describe an optional warning (<a href="SBIE2227.html"><code>SBIE2227</code></a>) about short-name (8.3) creation on the containing volume. In the current implementation, the hive-mounted handler passes the <strong>registry</strong> root, not the file root, to a DOS-path conversion before the volume check. The normal <code>KeyRootPath</code> cannot pass that conversion, so the 8.3 test and warning are not reached for ordinary boxes even with <code>EnableVerboseChecks=y</code>.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> Do not rely on this option as a working check of the file-container volume. If the test is reached through an unusual configuration, it queries the volume's short-name-creation state, not whether particular 8.3 names already exist.</p>
+</div>
+<p>See <a href="SandboxRootsVolumeLayout.html">Sandbox Roots and Volume Layout</a>.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssist.cpp#L690-L715">Service volume check after mounting the hive</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
 
 
 
+
+  
+  
 
 
 

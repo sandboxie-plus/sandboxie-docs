@@ -7961,18 +7961,14 @@
 <p>An entry without <code>*</code> is matched case-insensitively against the executable name and may use <code>?</code> to match one character. In the current runtime, an entry containing <code>*</code> is instead matched as a case-insensitive pattern against the full normalized executable path. A name-only pattern such as <code>App*.exe</code> therefore does not have the same semantics as the older name-only matching; exact executable names are preferable when they are sufficient.</p>
 <p><em>ForceProcess</em> applies only when a program starts outside a sandbox. It is not reapplied when a program is explicitly started in a sandbox or is launched by an already sandboxed program.</p>
 <h2 id="immersive-applications">Immersive applications<a class="headerlink" href="#immersive-applications" title="Permanent link"></a></h2>
-<p>By default, after a normal <em>ForceProcess</em> or <a href="ForceFolder.html">ForceFolder</a> rule selects a sandbox, Sandboxie discards that selection if it identifies the resulting process as an immersive/AppContainer application. The global setting below enables these force rules for such processes:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AllowForceImmersive</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>AllowForceImmersive</code> defaults to <code>n</code>, is not a per-sandbox setting, and has no dedicated SandMan control. Enabling it does not guarantee compatibility with every AppContainer, UWP, or other immersive application. See <a href="ForceFolder.html#immersive-applications">Force Folder</a> for the resulting launch behavior and limitations.</p>
+<p>By default, Sandboxie discards a normal force-rule selection for an immersive application. <a href="AllowForceImmersive.html">Allow Force Immersive</a> changes this behavior globally. Other launch policies still apply.</p>
 <h2 id="rule-order">Rule order<a class="headerlink" href="#rule-order" title="Permanent link"></a></h2>
 <p>Sandboxie checks the executable's directory against <em>ForceFolder</em> before checking <em>ForceProcess</em>. Working-directory and document-argument <em>ForceFolder</em> checks occur later, after <em>ForceProcess</em>, so <em>ForceFolder</em> does not have unconditional precedence in every case.</p>
 <h2 id="user-interfaces">User interfaces<a class="headerlink" href="#user-interfaces" title="Permanent link"></a></h2>
 <p>In SandMan, open <strong>Sandbox Options &gt; Program Control &gt; Force Programs</strong> and use <strong>Force Program</strong> to maintain the list. The same page also provides <strong>Force Children</strong>, <strong>Force Folder</strong>, <strong>Remove</strong>, and <strong>Show Templates</strong> controls.</p>
 <p>Sandboxie Control Classic provides the related <a href="ProgramStartSettings.html#forced-programs">Sandbox Settings &gt; Program Start &gt; Forced Programs</a> page.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
-<p><code>AllowForceImmersive</code> was added in Sandboxie Plus 1.16.0 / Classic 5.71.0. <em>ForceProcess</em> predates the current version metadata and has no introduction version recorded there.</p>
+<p><em>ForceProcess</em> predates the current version metadata and has no introduction version recorded there.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>
 <ul>
 <li><a href="ForceFolder.html">Force Folder</a></li>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="SandboxService routes named services through Sandboxie&#x27;s sandboxed service model. It was introduced in 0.5.5 / 5.46.4.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="sandboxservice">SandboxService<a class="headerlink" href="#sandboxservice" title="Permanent link"></a></h1>
-<p>See <a href="SandboxedServices.html#sandboxservice">SandboxService</a></p>
+<p><code>SandboxService</code> routes named services through Sandboxie's sandboxed service model. It was introduced in 0.5.5 / 5.46.4.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">&lt;service-name&gt;</span>
+</span></code></pre></div>
+<p>Use the Windows service name, not its executable. Matching is exact and case-insensitive. Repeat the key for each service. The list is empty by default; wildcards, negation and executable qualifiers are not supported.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">ServiceOne</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">SandboxService</span><span class="o">=</span><span class="s">ServiceTwo</span>
+</span></code></pre></div>
+<p>The two entries select separate service names. They neither start the services automatically nor move an existing host service. A later start uses the sandboxed service path, which can fail if the service cannot run there. This does not request SYSTEM identity. See <a href="RunServiceAsSystem.html">RunServiceAsSystem</a> for that separate decision.</p>
+<p>See <a href="SandboxedServices.html">Sandboxed Services</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

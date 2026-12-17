@@ -7975,17 +7975,7 @@
 <p>The available family must match the socket operation. <em>StrictBindIP</em> controls whether an unconfigured or currently unavailable family may continue without the requested binding.</p>
 <p>Sandboxie periodically refreshes the state and addresses of a selected named adapter. This allows an adapter missing when the process initialized to be detected if it later appears, and allows address changes such as DHCP renewal or VPN reconnection to be followed. It does not use localhost as a fallback when the adapter is unavailable.</p>
 <h2 id="strictbindip">StrictBindIP<a class="headerlink" href="#strictbindip" title="Permanent link"></a></h2>
-<p><em>StrictBindIP</em> was added in Sandboxie Plus 1.16.7 and is enabled by default. It is relevant only when <em>BindAdapter</em> or <em>BindAdapterIP</em> has initialized the binding subsystem.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">[process,]y|n</span>
-</span></code></pre></div>
-<p>Examples:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">y</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">browser.exe,n</span>
-</span></code></pre></div>
-<p>With the default <code>y</code> value, supported intercepted Winsock operations normally fail when the selected binding is unavailable or when the operation uses an address family for which no binding is configured. A common observable error is <code>WSAEADDRNOTAVAIL</code>, although applications should not rely on one error value for every socket path.</p>
-<p>With <code>StrictBindIP=n</code>, a normal intercepted path that cannot use the configured address may continue unbound, allowing Windows to choose another local address and route. This may send traffic through a different interface, so the compatibility fallback should be enabled only when that behavior is acceptable.</p>
-<p>Connection and datagram paths such as <code>connect</code>, <code>WSAConnect</code>, <code>ConnectEx</code>, <code>sendto</code>, <code>WSASendTo</code>, <code>recvfrom</code>, and <code>WSARecvFrom</code> are among the operations handled by the binding code. Explicit application calls to <code>bind</code> and other socket paths are not all handled identically. Treat <em>StrictBindIP</em> as compatibility behavior within the user-mode interception layer, not as an absolute network policy.</p>
-<p>Sandboxie Plus does not currently provide a dedicated <em>StrictBindIP</em> checkbox. Configure it in <code>Sandboxie.ini</code> when a non-default value is required.</p>
+<p><a href="../StrictBindIP/">Strict Bind IP</a> is enabled by default once adapter binding is active. If the requested address or address family is unavailable, supported operations normally fail rather than continue unbound. Disabling it can let Windows choose another route. This user-mode check is not an absolute network policy.</p>
 <h2 id="security-and-privacy-limitations">Security and privacy limitations<a class="headerlink" href="#security-and-privacy-limitations" title="Permanent link"></a></h2>
 <p>Adapter binding controls the local source address used by supported intercepted Winsock operations. It does not:</p>
 <ul>

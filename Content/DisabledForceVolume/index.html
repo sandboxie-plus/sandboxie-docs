@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="DisabledForceVolume excludes one volume from SandMan&#x27;s automatic USB forced folders. This is a repeatable global setting. Introduced in 1.12.0 / 5.67.0.">
       
       
       
@@ -7948,13 +7948,28 @@
 
 
 <h1 id="disabledforcevolume">DisabledForceVolume<a class="headerlink" href="#disabledforcevolume" title="Permanent link"></a></h1>
-<p>See <a href="../../PlusContent/USBSandboxing/#excluding-volumes">Excluding volumes</a></p>
+<p><code>DisabledForceVolume</code> excludes one volume from SandMan's automatic USB forced folders. This is a repeatable global setting. Introduced in 1.12.0 / 5.67.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DisabledForceVolume</span><span class="o">=</span><span class="s">&lt;volume-serial&gt;</span>
+</span></code></pre></div>
+<p>Each value is the Windows volume serial number formatted by SandMan as <code>XXXX-XXXX</code> in uppercase hexadecimal. It is not a drive letter, volume GUID path, USB hardware ID, or physical drive firmware serial number.</p>
+<p>Because an exclusion follows the Windows volume serial, changing a drive letter normally does not invalidate it. Reformatting or recreating the filesystem can change that serial, so the stored exclusion might no longer match. No volumes are excluded by this list by default.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisabledForceVolume</span><span class="o">=</span><span class="s">1234-ABCD</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">DisabledForceVolume</span><span class="o">=</span><span class="s">5678-EF90</span>
+</span></code></pre></div>
+<p>When <a href="../ForceUsbDrives/"><code>ForceUsbDrives</code></a> is active, SandMan omits the mount points of both volumes on refresh. Clearing a volume's checkbox in USB Drive Sandboxing records its exclusion. This does not override separate manual or inherited forcing rules.</p>
+<p>See <a href="../../PlusContent/USBSandboxing/">USB Drive Sandboxing</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

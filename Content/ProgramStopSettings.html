@@ -7965,53 +7965,21 @@
 </span></code></pre></div>
 <p>Names are matched exactly and case-insensitively; wildcards are not supported by the current consumer.</p>
 <h3 id="lingerleniency">LingerLeniency<a class="headerlink" href="#lingerleniency" title="Permanent link"></a></h3>
-<p><code>LingerLeniency</code> is a per-box Boolean setting and defaults to <code>y</code>. When enabled, it provides three compatibility behaviors:</p>
-<ol>
-<li>Configured lingerers already active when SandboxieRpcSs initializes are preserved.</li>
-<li>Configured lingerers explicitly started through the relevant forced or <code>Start.exe</code> paths are exempted.</li>
-<li>Recently started remaining processes receive the current five-second grace check before automatic linger cleanup.</li>
-</ol>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">LingerLeniency</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p>Setting it to <code>n</code> disables these leniency behaviors. The five-second interval is not a configurable duration through this setting. <code>LingerLeniency</code> was introduced in Sandboxie Plus 1.0.7 / Classic 5.55.7. Sandboxie Plus 1.13.4 / Classic 5.68.4 expanded the disabled behavior so that <code>n</code> also removes the five-second grace check.</p>
+<p><a href="LingerLeniency.html">LingerLeniency</a> delays or exempts some processes from automatic linger cleanup.</p>
 <h3 id="visible-window-exemption">Visible-window exemption<a class="headerlink" href="#visible-window-exemption" title="Permanent link"></a></h3>
 <p><a href="LingerExemptWnds.html">LingerExemptWnds</a> defaults to <code>y</code>. While automatic linger cleanup is otherwise eligible, it preserves the remaining cleanup candidates if a remaining sandbox process has a visible top-level window. Setting it to <code>n</code> removes that exemption. It does not classify a process as a lingerer or initiate termination by itself.</p>
 <h2 id="process-initialization-restart-settings">Process-initialization restart settings<a class="headerlink" href="#process-initialization-restart-settings" title="Permanent link"></a></h2>
-<p>These settings concern compatibility restarts during process initialization. They are not a crash-recovery service and do not relaunch an application after it later exits normally.</p>
+<p>These settings concern compatibility restarts during process initialization. For non-AppContainer processes in a PCA job, the PCA branch wins even when its restart is suppressed. These settings are not a crash-recovery service and do not relaunch an application after it later exits normally.</p>
 <h3 id="forcerestart">ForceRestart<a class="headerlink" href="#forcerestart" title="Permanent link"></a></h3>
-<p><code>ForceRestart</code> is a repeatable per-box list. When a forced process exactly matches a configured image name, case-insensitively, Sandboxie cleanly restarts it through the current forced-process restart path before normal execution continues. Wildcards are not supported by the current consumer.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">ForceRestart</span><span class="o">=</span><span class="s">program.exe</span>
-</span></code></pre></div>
-<p>There is no dedicated current SandMan list editor for individual <code>ForceRestart</code> entries. The setting was introduced in Sandboxie Plus 0.8.0 / Classic 5.50.0.</p>
+<p><a href="ForceRestart.html">ForceRestart</a> requests a compatibility restart for selected forced programs before normal execution.</p>
 <h3 id="forcerestartall">ForceRestartAll<a class="headerlink" href="#forcerestartall" title="Permanent link"></a></h3>
-<p><code>ForceRestartAll</code> is a per-box Boolean setting, disabled by default. When enabled, the forced-process restart path applies to all forced processes instead of only images listed with <code>ForceRestart</code>.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">ForceRestartAll</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>SandMan exposes it under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> as <strong>Restart force process before they begin to execute</strong>. The setting metadata lists version 0.8.0; the dedicated UI option was added in Sandboxie Plus 1.14.5 / Classic 5.69.5.</p>
+<p><a href="ForceRestartAll.html">ForceRestartAll</a> extends the initialization restart to all eligible forced processes.</p>
 <h3 id="norestartonpca">NoRestartOnPCA<a class="headerlink" href="#norestartonpca" title="Permanent link"></a></h3>
-<p>Windows Program Compatibility Assistant can launch a process within a PCA job. For a non-AppContainer process carrying Sandboxie's PCA-job flag, Sandboxie handles the PCA restart path first. This PCA branch takes precedence over the separate forced-process <code>ForceRestart</code> / <code>ForceRestartAll</code> branch; the forced-process branch is not evaluated for that initialization when the PCA condition matches.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="na">NoRestartOnPCA</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p><code>NoRestartOnPCA=y</code> suppresses the normal PCA restart. Because the PCA condition has already selected that branch, suppressing the restart does not fall through to <code>ForceRestart</code> or <code>ForceRestartAll</code> for the same process initialization. The setting is therefore independent of <code>ForceRestartAll</code>, not an alias or subordinate switch for it.</p>
-<p>SandMan presents the inverted positive option <strong>Restart forced processes that were launched within a PCA (Program Compatibility Assistant) job object</strong> under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong>. The checkbox is selected when <code>NoRestartOnPCA</code> is absent or <code>n</code>; clearing it stores the negative <code>NoRestartOnPCA=y</code> setting. SandMan disables this checkbox while <code>ForceRestartAll</code> is selected.</p>
-<p>The corrected <code>NoRestartOnPCA</code> spelling was documented in Sandboxie Plus 1.11.4 / Classic 5.66.4. The dedicated checkbox was added in Sandboxie Plus 1.16.7.</p>
+<p><a href="NoRestartOnPCA.html">NoRestartOnPCA</a> suppresses the compatibility restart used to leave a Windows Program Compatibility Assistant (PCA) job.</p>
 <h2 id="global-terminate-all-exclusion">Global Terminate All exclusion<a class="headerlink" href="#global-terminate-all-exclusion" title="Permanent link"></a></h2>
-<p><code>ExcludeFromTerminateAll</code> is a per-box Boolean setting, disabled by default. SandMan's normal global <strong>Terminate All Processes</strong> operation skips a box configured with:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[DefaultBox]</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="na">ExcludeFromTerminateAll</span><span class="o">=</span><span class="s">y</span>
-</span></code></pre></div>
-<p>This does not prevent ordinary per-box termination, leader or linger cleanup, or every other termination route. SandMan exposes the setting under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> as <strong>Exclude this sandbox from being terminated when "Terminate All Processes" is invoked.</strong> The setting metadata lists version 1.12.0.</p>
-<p>The configured global terminate/panic hotkey has a separate repeated-activation override within its one-second counter window: the first activation performs the normal operation, the second rapid activation intentionally performs no termination, and the third and later rapid activations invoke global termination with exclusions bypassed. This behavior belongs specifically to the hotkey; repeatedly clicking the ordinary menu command is not the same mechanism.</p>
+<p><a href="ExcludeFromTerminateAll.html">ExcludeFromTerminateAll</a> excludes a box from SandMan's ordinary global <strong>Terminate All Processes</strong> command.</p>
 <h2 id="termination-route">Termination route<a class="headerlink" href="#termination-route" title="Permanent link"></a></h2>
-<p><code>TerminateUsingService</code> is an effectively global Boolean setting and defaults to <code>y</code>. When enabled, Sandboxie first attempts service-assisted process cancellation. If that does not succeed, it falls back to the normal kernel-scheduled termination path. With <code>TerminateUsingService=n</code>, the service-assisted attempt is skipped.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">[GlobalSettings]</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">TerminateUsingService</span><span class="o">=</span><span class="s">n</span>
-</span></code></pre></div>
-<p>This is not a guaranteed graceful shutdown. It selects the normal per-process termination route and is separate from the <code>TerminateJobObject</code> behavior described in <a href="JobObjects.html">Job Objects</a>. Leader and linger cleanup ultimately request normal kill-all behavior. The setting metadata lists version 0.8.5, and no dedicated current SandMan editor control was identified.</p>
+<p><a href="TerminateUsingService.html">TerminateUsingService</a> selects the global route for individual process termination requests.</p>
 <h2 id="when-cleanup-makes-the-sandbox-empty">When cleanup makes the sandbox empty<a class="headerlink" href="#when-cleanup-makes-the-sandbox-empty" title="Permanent link"></a></h2>
 <p>Leader or linger cleanup can indirectly lead to an <code>OnBoxTerminate</code> event by making the sandbox empty; neither setting directly executes the trigger. Once SandMan observes the normal transition to an empty box, the documented lifecycle can include <code>OnBoxTerminate</code>, recovery or <a href="AutoDelete.html">Auto Delete</a> handling, and <code>OnBoxDelete</code> before cleanup where applicable. See <a href="SandManTriggers.html">SandMan Triggers</a> for the detailed ordering.</p>
 <h2 id="sandboxie-plus-interface">Sandboxie Plus interface<a class="headerlink" href="#sandboxie-plus-interface" title="Permanent link"></a></h2>

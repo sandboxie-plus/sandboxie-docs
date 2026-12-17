@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="KeepTokenIntegrity preserves the source integrity level without restoring removed privileges. It was introduced in 0.3 / 5.42.">
       
       
       
@@ -7948,13 +7948,29 @@
 
 
 <h1 id="keeptokenintegrity">KeepTokenIntegrity<a class="headerlink" href="#keeptokenintegrity" title="Permanent link"></a></h1>
-<p>See <a href="../AdvancedTokenSettings/#keeptokenintegrity">KeepTokenIntegrity</a></p>
+<p><code>KeepTokenIntegrity</code> preserves the source integrity level without restoring removed privileges. It was introduced in 0.3 / 5.42.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">KeepTokenIntegrity</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a box-wide switch. It does not accept a program name. Restart the affected sandboxed processes to apply the change to new tokens.</p>
+<p>The default is <code>KeepTokenIntegrity=n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">KeepTokenIntegrity</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>Sandboxie normally replaces the source integrity SID with a lowered sandbox integrity level. Enabling this setting preserves the source token's integrity level instead, so a token that begins at High integrity can remain at High integrity.</p>
+<p>Integrity level, group membership, and privileges are separate token properties. <em>KeepTokenIntegrity</em> preserves the source integrity level; token groups and privileges are filtered independently. It does not undo <em>DropAdminRights</em> and does not change the compatibility behavior of <a href="../FakeAdminRights/"><code>FakeAdminRights</code></a>.</p>
+<p>Enabling this setting makes <em>NoUntrustedToken</em> irrelevant. It is also redundant when normal primary-token replacement is bypassed by <em>NoSecurityIsolation</em>.</p>
+<p>See <a href="../AdvancedTokenSettings/">Advanced Token Settings</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

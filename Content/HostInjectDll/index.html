@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="HostInjectDll lists DLLs for x86 host-injected processes, not ordinary sandboxed applications.">
       
       
       
@@ -7948,13 +7948,27 @@
 
 
 <h1 id="hostinjectdll">HostInjectDll<a class="headerlink" href="#hostinjectdll" title="Permanent link"></a></h1>
-<p>See <a href="../HostInjection/#hostinjectdll-architecture-variants"><code>HostInjectDll</code> architecture variants</a></p>
+<p><code>HostInjectDll</code> lists DLLs for x86 host-injected processes, not ordinary sandboxed applications.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">HostInjectDll</span><span class="o">=</span><span class="s">\&lt;name&gt;.dll</span>
+</span></code></pre></div>
+<p>Start the path with a backslash to resolve it relative to the Sandboxie installation. The host loader rejects arbitrary absolute paths, names containing <code>..</code> and non-DLL extensions. Repeat the key for additional libraries; duplicates are not automatically removed. There is no implicit library when the list is empty.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">HostInjectDll</span><span class="o">=</span><span class="s">\SboxHostDll.dll</span>
+</span></code></pre></div>
+<p>This entry from the Office compatibility template requests Sandboxie's host helper for a matching x86 target. <a href="../HostInjectProcess/">HostInjectProcess</a> selects the executable. The process stays outside the sandbox, so use only trusted DLLs. Restart the target to apply changes.</p>
+<p>The process architecture, not the operating system alone, selects the list. Sandboxie loads entries in order and can call the optional <code>InjectDllMain</code> export. See <a href="../SBIEDLLAPI/">SBIE DLL API</a>.</p>
+<p>See <a href="../HostInjection/">Host Injection</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

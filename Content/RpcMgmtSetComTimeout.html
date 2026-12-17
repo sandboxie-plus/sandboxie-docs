@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RpcMgmtSetComTimeout sets the default for Sandboxie&#x27;s RPC communication-timeout adjustment in a sandboxed process. Introduced in 0.6.7 / 5.47.1.">
       
       
       
@@ -7948,13 +7948,42 @@
 
 
 <h1 id="rpcmgmtsetcomtimeout">RpcMgmtSetComTimeout<a class="headerlink" href="#rpcmgmtsetcomtimeout" title="Permanent link"></a></h1>
-<p>See <a href="RpcCompatibility.html#rpc-communication-timeout">RPC communication timeout</a></p>
+<p><code>RpcMgmtSetComTimeout</code> sets the default for Sandboxie's RPC communication-timeout adjustment in a sandboxed process. Introduced in 0.6.7 / 5.47.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RpcMgmtSetComTimeout</span><span class="o">=</span><span class="s">[&lt;program&gt;,](y|n)</span>
+</span></code></pre></div>
+<p>With <code>y</code> (the default), Sandboxie requests RPC timeout level 4 on supported bindings. This is a yes/no choice, not a duration in seconds. Omit the program for a box-wide default.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RpcMgmtSetComTimeout</span><span class="o">=</span><span class="s">n</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">RpcMgmtSetComTimeout</span><span class="o">=</span><span class="s">fdm.exe,y</span>
+</span></code></pre></div>
+<p>This turns the adjustment off except for <code>fdm.exe</code>. Use the first line alone to disable the default for the whole box. <a href="UseRpcMgmtSetComTimeout.html"><code>UseRpcMgmtSetComTimeout</code></a> can override it for a calling module, and an explicit <code>TimeOut=</code> in <a href="RpcPortBinding.html"><code>RpcPortBinding</code></a> takes precedence over both. Restart affected processes after changing the default.</p>
+<p>This setting changes compatibility and timing behavior. It does not grant endpoint access, block an endpoint, or provide a firewall.</p>
+<p>In SandMan, the control is under <strong>Sandbox Options &gt; Various Options &gt; Compatibility</strong> and is labeled:</p>
+<blockquote>
+<p>Disable the use of RpcMgmtSetComTimeout by default (this may resolve compatibility issues)</p>
+</blockquote>
+<p>The checkbox is inverted relative to the setting:</p>
+<ul>
+<li>selected writes <code>RpcMgmtSetComTimeout=n</code>;</li>
+<li>cleared removes the unqualified box override, so an inherited value can apply. Program-specific entries are preserved.</li>
+</ul>
+<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<ul>
+<li><strong>Changed in 0.7.0 / 5.48.0:</strong> The default became <code>n</code>.</li>
+<li><strong>Changed in 0.7.1 / 5.48.5:</strong> The default returned to <code>y</code>.</li>
+</ul>
+<p>See <a href="RpcCompatibility.html">RPC Compatibility</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

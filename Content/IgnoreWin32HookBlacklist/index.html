@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="IgnoreWin32HookBlacklist controls the stability exclusions applied before the Win32k hook patterns. It was introduced in 1.0.4 / 5.55.4.">
       
       
       
@@ -7948,13 +7948,30 @@
 
 
 <h1 id="ignorewin32hookblacklist">IgnoreWin32HookBlacklist<a class="headerlink" href="#ignorewin32hookblacklist" title="Permanent link"></a></h1>
-<p>See <a href="../Win32kHooks/#advanced-and-experimental-controls">Advanced and experimental controls</a></p>
+<p><code>IgnoreWin32HookBlacklist</code> controls the stability exclusions applied before the Win32k hook patterns. It was introduced in 1.0.4 / 5.55.4.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">IgnoreWin32HookBlacklist</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>This is a global driver initialization option, not a per-program rule.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">IgnoreWin32HookBlacklist</span><span class="o">=</span><span class="s">n</span>
+</span></code></pre></div>
+<p>The default <code>n</code> keeps the built-in exclusions. With <code>y</code> those calls become eligible for ordinary selection, but they are not automatically selected. <a href="../EnableWin32Hook/">EnableWin32Hook</a> and <a href="../DisableWin32Hook/">DisableWin32Hook</a> still apply.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some calls are excluded because they can cause system crashes or involve callbacks into user code. Keep the exclusions in place.</p>
+</div>
+<p>See <a href="../Win32kHooks/">Win32k Hooks</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="RunRpcssAsSystem starts the sandbox-associated RpcSs process from a SYSTEM source token. It was introduced in 0.9.7 / 5.52.1.">
       
       
       
@@ -7948,13 +7948,46 @@
 
 
 <h1 id="runrpcssassystem">RunRpcssAsSystem<a class="headerlink" href="#runrpcssassystem" title="Permanent link"></a></h1>
-<p>See <a href="SandboxedServices.html#runrpcssassystem">RunRpcssAsSystem</a></p>
+<p><code>RunRpcssAsSystem</code> starts the sandbox-associated RpcSs process from a SYSTEM source token. It was introduced in 0.9.7 / 5.52.1.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">RunRpcssAsSystem</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>The box-wide switch defaults to <code>n</code>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">RunRpcssAsSystem</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>The default is <code>n</code>. An explicit <code>y</code> makes SbieSvc duplicate its SYSTEM source token for the sandboxed RpcSs launch. The resulting <code>SandboxieRpcSs</code> process remains associated with the sandbox; this setting does not start or adopt the unsandboxed host RpcSs service.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Starting sandboxed RpcSs from a SYSTEM source token increases the consequences of access that remains open to that process. Use this compatibility option only when required. It does not, by itself, remove RpcSs from the sandbox.</p>
+</div>
+<h3 id="application-compartment-and-originaltoken">Application Compartment and OriginalToken<a class="headerlink" href="#application-compartment-and-originaltoken" title="Permanent link"></a></h3>
+<p>Current service-launch logic can select the same SYSTEM-source path automatically when both of the following are true:</p>
+<ol>
+<li>the caller is in Application Compartment mode or <code>OriginalToken=y</code> is configured; and</li>
+<li>either <code>MsiInstallerExemptions=y</code> or <code>RunServicesAsSystem=y</code> is enabled.</li>
+</ol>
+<p>Application Compartment alone therefore does not automatically make sandboxed RpcSs use a SYSTEM source token.</p>
+<p>Sandboxed DcomLaunch is started through the sandboxed RpcSs/server flow. The explicit token-source decision above is made for the RpcSs launch; it should not be generalized into a separate, identical DcomLaunch token-selection rule.</p>
+<h3 id="sandman-control">SandMan control<a class="headerlink" href="#sandman-control" title="Permanent link"></a></h3>
+<p>The control is under <strong>Sandbox Options &gt; Security Options &gt; Advanced Security</strong> with the label:</p>
+<blockquote>
+<p>Start the sandboxed RpcSs as a SYSTEM process (not recommended)</p>
+</blockquote>
+<p>SandMan loads this checkbox from the explicit <code>RunRpcssAsSystem</code> value. In Application Compartment mode, it disables the direct control when either broad <code>RunServicesAsSystem</code> behavior or <code>MsiInstallerExemptions</code> already causes the automatic runtime condition described above.</p>
+<p>For binding resolution, endpoint filtering, timeout behavior, and sandboxed RpcSs startup architecture, see <a href="RpcCompatibility.html">RPC Compatibility</a>.</p>
+<p>Checking the control writes <code>y</code>; clearing it removes the box override. Restart the sandboxed process tree to apply the choice to a new RpcSs instance.</p>
+<p>See <a href="SandboxedServices.html">Sandboxed Services</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

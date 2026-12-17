@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
+        <meta name="description" content="ForceUsbDrives tells SandMan to maintain forced folders for USB storage. This global option is off by default. Introduced in 1.12.0 / 5.67.0.">
       
       
       
@@ -7948,13 +7948,31 @@
 
 
 <h1 id="forceusbdrives">ForceUsbDrives<a class="headerlink" href="#forceusbdrives" title="Permanent link"></a></h1>
-<p>See <a href="../../PlusContent/USBSandboxing/#configuration">Configuration</a></p>
+<p><code>ForceUsbDrives</code> tells SandMan to maintain forced folders for USB storage. This global option is off by default. Introduced in 1.12.0 / 5.67.0.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">ForceUsbDrives</span><span class="o">=</span><span class="s">(y|n)</span>
+</span></code></pre></div>
+<p>Set <code>y</code> in <code>[GlobalSettings]</code> to include mount points of volumes backed by at least one <code>USBSTOR</code> disk. SandMan must be running with an active <a href="../../PlusContent/supporter-certificate/">Support Certificate</a> to update the list.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">ForceUsbDrives</span><span class="o">=</span><span class="s">y</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">UsbSandbox</span><span class="o">=</span><span class="s">USB_Box</span>
+</span></code></pre></div>
+<p>SandMan refreshes the direct <a href="../ForceFolder/"><code>ForceFolder</code></a> list in the box named by <a href="../UsbSandbox/"><code>UsbSandbox</code></a> when it updates drive information. Programs launched from those locations are subject to forcing. Merely accessing a USB file does not sandbox a host application. Use <a href="../DisabledForceVolume/"><code>DisabledForceVolume</code></a> for exceptions.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A refresh replaces the box's direct forced-folder list, including unrelated manual entries. Setting <code>n</code> or losing the certificate stops refreshes without clearing earlier rules. Review stale entries manually.</p>
+</div>
+<p>See <a href="../../PlusContent/USBSandboxing/">USB Drive Sandboxing</a>.</p>
 
 
 
 
 
 
+
+  
+  
 
 
 
