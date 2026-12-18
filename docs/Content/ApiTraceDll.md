@@ -1,4 +1,6 @@
-# ApiTraceDll
+# API Trace DLL
+
+<div id="apitracedll"></div>
 
 `ApiTraceDll` adds trace-only hooks for named exports in selected modules when [ApiTrace](ApiTrace.md) is enabled.
 

@@ -1,4 +1,6 @@
-# WaitForDebuggerAll
+# Wait For Debugger All
+
+<div id="waitfordebuggerall"></div>
 
 `WaitForDebuggerAll` pauses every process that reaches the debugger check in the box.
 

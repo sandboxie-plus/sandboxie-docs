@@ -1,4 +1,6 @@
-# DisableBoxedWinSxS
+# Disable Boxed WinSxS
+
+<div id="disableboxedwinsxs"></div>
 
 `DisableBoxedWinSxS` uses the system activation-context path instead of the boxed SxS service.
 

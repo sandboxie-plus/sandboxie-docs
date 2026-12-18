@@ -1,6 +1,6 @@
-<div id="disableforcerules"></div>
-
 # Disable Force Rules
+
+<div id="disableforcerules"></div>
 
 `DisableForceRules` is a per-box setting (introduced in v1.9.1 / 5.64.1) that disables all "force" rules for that box. When set, the driver will skip processing `ForceFolder`, `ForceProcess` and `ForceChildren` entries defined in the box, effectively preventing automatic sandbox-forcing based on those rules.
 

@@ -1,4 +1,6 @@
-# AutoRemove
+# Auto Remove
+
+<div id="autoremove"></div>
 
 `AutoRemove` asks SandMan to remove a sandbox definition after content cleanup. The settings catalog lists this option from 1.7.1.
 

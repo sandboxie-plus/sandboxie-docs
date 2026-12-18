@@ -1,4 +1,6 @@
-# CopyTokenAttributes
+# Copy Token Attributes
+
+<div id="copytokenattributes"></div>
 
 `CopyTokenAttributes` copies token security attributes during reconstruction by default.
 

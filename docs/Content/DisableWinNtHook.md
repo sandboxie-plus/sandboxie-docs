@@ -1,4 +1,6 @@
-# DisableWinNtHook
+# Disable Win Nt Hook
+
+<div id="disablewinnthook"></div>
 
 `DisableWinNtHook` omits selected NT calls from the global low-level hook map. It was introduced in 1.3.0 / 5.58.0.
 

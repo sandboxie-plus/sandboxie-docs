@@ -1,4 +1,6 @@
-# CopyDeviceGroups
+# Copy Device Groups
+
+<div id="copydevicegroups"></div>
 
 `CopyDeviceGroups` requests device groups during reconstruction when the token constructor supports them. The settings catalog dates the option to 1.17.0 / 5.72.0.
 

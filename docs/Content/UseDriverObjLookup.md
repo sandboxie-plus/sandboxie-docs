@@ -1,4 +1,6 @@
-# UseDriverObjLookup
+# Use Driver Obj Lookup
+
+<div id="usedriverobjlookup"></div>
 
 `UseDriverObjLookup` uses the driver to look up object names from handles in a standard sandbox. Introduced in 1.10.3 / 5.65.3.
 

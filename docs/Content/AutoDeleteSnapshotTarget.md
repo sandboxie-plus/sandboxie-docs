@@ -1,6 +1,6 @@
-<div id="autodeletesnapshottarget"></div>
-
 # Auto Delete Snapshot Target
+
+<div id="autodeletesnapshottarget"></div>
 
 *AutoDeleteSnapshotTarget* is a sandbox setting in [Sandboxie Ini](SandboxieIni.md), available since Sandboxie Plus 1.18.2. It selects the retained snapshot state to which SandMan returns after automatically deleting a sandbox's contents.
 

@@ -1,4 +1,6 @@
-# NoUntrustedToken
+# No Untrusted Token
+
+<div id="nountrustedtoken"></div>
 
 `NoUntrustedToken` uses Low integrity instead of Untrusted for the lowered token.
 

@@ -1,4 +1,6 @@
-# DisableComProxy
+# Disable COM Proxy
+
+<div id="disablecomproxy"></div>
 
 `DisableComProxy` disables Sandboxie's COM proxy path for sandboxed programs. Introduced in 0.9.7 / 5.52.1.
 

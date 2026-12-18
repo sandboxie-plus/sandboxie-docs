@@ -1,4 +1,6 @@
-# SbieTrace
+# Sbie Trace
+
+<div id="sbietrace"></div>
 
 `SbieTrace` logs selected interactions between SbieDll and other Sandboxie components. It was introduced in 0.9.7 / 5.52.1.
 

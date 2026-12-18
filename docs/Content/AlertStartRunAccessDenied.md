@@ -1,4 +1,6 @@
-# AlertStartRunAccessDenied
+# Alert Start Run Access Denied
+
+<div id="alertstartrunaccessdenied"></div>
 
 `AlertStartRunAccessDenied` reports [SBIE1308](SBIE1308.md) when the global program-alert policy blocks a start.
 

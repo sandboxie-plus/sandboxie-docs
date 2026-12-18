@@ -1,4 +1,6 @@
-# NetworkProxyResolveHostnames
+# Network Proxy Resolve Hostnames
+
+<div id="networkproxyresolvehostnames"></div>
 
 `NetworkProxyResolveHostnames` is a build-dependent switch for tracking hostname lookups in a sandboxed process using [`NetworkUseProxy`](NetworkUseProxy.md). It does not provide remote DNS in the standard build.
 

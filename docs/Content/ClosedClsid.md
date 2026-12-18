@@ -1,4 +1,6 @@
-# Closed Clsid
+# Closed Clsid Path
+
+<div id="closed-clsid"></div>
 
 _ClosedClsid_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md), available since v0.5.3a / 5.45.2. It blocks specified COM class identifiers in Sandboxie's intercepted client-side activation paths.
 

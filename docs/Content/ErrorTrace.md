@@ -1,4 +1,6 @@
-# ErrorTrace
+# Error Trace
+
+<div id="errortrace"></div>
 
 `ErrorTrace` records nonzero Win32 last-error assignments in sandboxed processes.
 

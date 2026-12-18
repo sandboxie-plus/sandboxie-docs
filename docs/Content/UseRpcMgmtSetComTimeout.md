@@ -1,4 +1,6 @@
-# UseRpcMgmtSetComTimeout
+# Use RPC Management Set COM Timeout
+
+<div id="userpcmgmtsetcomtimeout"></div>
 
 `UseRpcMgmtSetComTimeout` overrides the RPC timeout adjustment by calling module rather than by executable. Introduced in 0.7.1 / 5.48.5.
 

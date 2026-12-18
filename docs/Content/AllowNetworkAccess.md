@@ -1,4 +1,6 @@
-# AllowNetworkAccess
+# Allow Network Access
+
+<div id="allownetworkaccess"></div>
 
 `AllowNetworkAccess` controls the blanket network block for a program or sandbox. It defaults to `y` and can also be set globally. The 0.9.0 / 5.51.0 pre-release introduced this option.
 

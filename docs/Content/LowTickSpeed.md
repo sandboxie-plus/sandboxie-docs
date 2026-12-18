@@ -1,4 +1,6 @@
-# LowTickSpeed
+# Low Tick Speed
+
+<div id="lowtickspeed"></div>
 
 `LowTickSpeed` reduces the logical speed of sandboxed programs by adjusting clock readings. It requires [UseChangeSpeed](UseChangeSpeed.md) and was introduced in 1.14.0 / 5.69.0.
 

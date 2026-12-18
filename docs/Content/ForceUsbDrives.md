@@ -1,4 +1,6 @@
-# ForceUsbDrives
+# Force USB Drives
+
+<div id="forceusbdrives"></div>
 
 `ForceUsbDrives` tells SandMan to maintain forced folders for USB storage. This global option is off by default. Introduced in 1.12.0 / 5.67.0.
 

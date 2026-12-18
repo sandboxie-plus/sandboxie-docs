@@ -1,4 +1,6 @@
-# AnonymousLogon
+# Anonymous Logon
+
+<div id="anonymouslogon"></div>
 
 `AnonymousLogon` uses the Windows anonymous SID for the sandbox token user when no sandbox-specific SID is supplied.
 

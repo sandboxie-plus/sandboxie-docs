@@ -1,4 +1,4 @@
-# Normal IPC Path
+# Normal Ipc Path
 
 _NormalIpcPath_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It restores Sandboxie's normal/default IPC handling for matching named IPC objects. It does not grant direct host access.
 

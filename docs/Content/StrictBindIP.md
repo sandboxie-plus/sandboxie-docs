@@ -1,4 +1,6 @@
-# StrictBindIP
+# Strict Bind IP
+
+<div id="strictbindip"></div>
 
 `StrictBindIP` controls whether supported Winsock operations can continue unbound when [`BindAdapter`](BindAdapter.md) or [`BindAdapterIP`](BindAdapterIP.md) cannot supply a usable address. Introduced in 1.16.7 / 5.71.7.
 

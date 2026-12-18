@@ -1,4 +1,6 @@
-# DeprecatedTokenHacks
+# Deprecated Token Hacks
+
+<div id="deprecatedtokenhacks"></div>
 
 `DeprecatedTokenHacks` enables a legacy child-token workaround for Chromium-based callers. It was introduced in 1.8.2 / 5.63.2.
 

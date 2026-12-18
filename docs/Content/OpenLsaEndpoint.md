@@ -1,4 +1,6 @@
-# OpenLsaEndpoint
+# Open LSA Endpoint
+
+<div id="openlsaendpoint"></div>
 
 `OpenLsaEndpoint` relaxes Sandboxie's Local Security Authority (LSA) request filtering for compatibility. Introduced in 0.5.4 / 5.46.0.
 

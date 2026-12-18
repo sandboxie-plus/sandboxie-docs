@@ -1,4 +1,6 @@
-# DisableWin32Hook
+# Disable Win32 Hook
+
+<div id="disablewin32hook"></div>
 
 `DisableWin32Hook` removes matching calls from the driver-wide Win32k hook selection. It was introduced in 1.0.4 / 5.55.4.
 

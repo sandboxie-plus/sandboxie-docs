@@ -1,4 +1,6 @@
-# UnstrippedToken
+# Unstripped Token
+
+<div id="unstrippedtoken"></div>
 
 `UnstrippedToken` skips selected group restrictions. Whether it also preserves integrity depends on the construction path. It was introduced in 1.0.6 / 5.55.6.
 

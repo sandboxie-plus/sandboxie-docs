@@ -1,4 +1,6 @@
-# NetworkEnableWFP
+# Network Enable WFP
+
+<div id="networkenablewfp"></div>
 
 `NetworkEnableWFP` switches on Sandboxie's Windows Filtering Platform (WFP) component for the system. Set it only in `[GlobalSettings]`. The 0.9.0 / 5.51.0 pre-release introduced this option.
 

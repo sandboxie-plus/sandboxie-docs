@@ -1,4 +1,6 @@
-# ReplicateToken
+# Replicate Token
+
+<div id="replicatetoken"></div>
 
 `ReplicateToken` reconstructs a token with more of its source properties, without reversing earlier filtering.
 

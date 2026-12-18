@@ -1,4 +1,6 @@
-# NoSandboxieDesktop
+# No Sandboxie Desktop
+
+<div id="nosandboxiedesktop"></div>
 
 `NoSandboxieDesktop` skips Sandboxie's normal desktop proxy and GUI bootstrap for a box. It was introduced in 0.4.5 / 5.44.1.
 

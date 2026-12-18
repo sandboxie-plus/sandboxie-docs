@@ -1,4 +1,6 @@
-# SoftwareUpdater
+# Software Updater
+
+<div id="softwareupdater"></div>
 
 `SoftwareUpdater` matches updater launches from sandboxed programs. The shipped updater template was introduced in 1.0.10 / 5.55.10.
 

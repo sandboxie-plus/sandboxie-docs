@@ -1,4 +1,6 @@
-# NotifyForceProcessDisabled
+# Notify Force Process Disabled
+
+<div id="notifyforceprocessdisabled"></div>
 
 `NotifyForceProcessDisabled` reports [SBIE1301](SBIE1301.md) when a matching force rule is skipped during a temporary pause. Introduced in 1.3.2 / 5.58.2.
 

@@ -1,4 +1,6 @@
-# NotifyBoxProtected
+# Notify Box Protected
+
+<div id="notifyboxprotected"></div>
 
 `NotifyBoxProtected` reports [SBIE1318](SBIE1318.md) when a host process is denied access to a protected sandboxed process.
 

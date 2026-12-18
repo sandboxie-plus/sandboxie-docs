@@ -1,4 +1,6 @@
-# FileTrace
+# File Trace
+
+<div id="filetrace"></div>
 
 `FileTrace` traces file, directory, volume and device access. The same name also enables selected file API diagnostics inside sandboxed processes.
 

@@ -1,4 +1,6 @@
-# ForceRestartAll
+# Force Restart All
+
+<div id="forcerestartall"></div>
 
 `ForceRestartAll` extends the initialization restart to all eligible forced processes.
 

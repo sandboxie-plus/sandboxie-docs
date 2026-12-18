@@ -1,4 +1,6 @@
-# NeutralizeLowBoxToken
+# Neutralize LowBox Token
+
+<div id="neutralizelowboxtoken"></div>
 
 `NeutralizeLowBoxToken` substitutes a duplicate token for a native LowBox token in standard sandboxes. It was introduced in 1.18.8 / 5.73.8.
 

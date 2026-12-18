@@ -1,4 +1,6 @@
-# UseAlternateIpcNaming
+# Use Alternate IPC Naming
+
+<div id="usealternateipcnaming"></div>
 
 `UseAlternateIpcNaming` gives redirected named kernel objects a sandbox-specific suffix instead of placing them in a separate NT directory-object namespace. This advanced Application Compartment option was introduced in 1.17.0 / 5.72.0.
 

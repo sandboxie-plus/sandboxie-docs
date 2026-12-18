@@ -1,4 +1,6 @@
-# NotifyRootProtected
+# Notify Root Protected
+
+<div id="notifyrootprotected"></div>
 
 `NotifyRootProtected` reports [SBIE1317](SBIE1317.md) when Sandboxie denies another process or box access to a protected sandbox root.
 

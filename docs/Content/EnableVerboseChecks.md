@@ -1,4 +1,6 @@
-# EnableVerboseChecks
+# Enable Verbose Checks
+
+<div id="enableverbosechecks"></div>
 
 `EnableVerboseChecks` requests the service's optional 8.3 short-name check at hive mount. It does not normally produce a warning in current builds. This option was introduced in 1.7.2 / 5.62.2.
 

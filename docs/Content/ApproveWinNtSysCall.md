@@ -1,4 +1,6 @@
-# ApproveWinNtSysCall
+# Approve Win Nt System Call
+
+<div id="approvewinntsyscall"></div>
 
 `ApproveWinNtSysCall` marks matching intercepted NT calls as eligible for original-token processing under [SysCallLockDown](SysCallLockDown.md). It was introduced in 1.3.0 / 5.58.0.
 

@@ -1,4 +1,6 @@
-# DllSkipHook
+# DLL Skip Hook
+
+<div id="dllskiphook"></div>
 
 `DllSkipHook` skips the Sandboxie initialization callback for a known DLL. It was introduced in 0.9.1 / 5.51.1.
 

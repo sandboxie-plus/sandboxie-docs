@@ -1,4 +1,6 @@
-# WaitForDebugger
+# Wait For Debugger
+
+<div id="waitfordebugger"></div>
 
 `WaitForDebugger` pauses selected sandboxed executables at startup until a debugger attaches.
 

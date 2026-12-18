@@ -1,4 +1,6 @@
-# DropAppContainerToken
+# Drop App Container Token
+
+<div id="dropappcontainertoken"></div>
 
 `DropAppContainerToken` discards an AppContainer token supplied by the caller when creating a child.
 

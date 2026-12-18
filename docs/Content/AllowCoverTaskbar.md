@@ -1,6 +1,6 @@
-<div id="allowcovertaskbar"></div>
-
 # Allow Cover Taskbar
+
+<div id="allowcovertaskbar"></div>
 
 _AllowCoverTaskbar_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.14.2. It is disabled by default.
 

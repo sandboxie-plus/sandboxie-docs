@@ -1,4 +1,6 @@
-# CallTrace
+# Call Trace
+
+<div id="calltrace"></div>
 
 `CallTrace` records intercepted system calls in the driver, unlike the DLL API records from [ApiTrace](ApiTrace.md). It was introduced in 0.5.4c / 5.46.2.
 

@@ -1,4 +1,6 @@
-# EnableWin32kHooks
+# Enable Win32k Hooks
+
+<div id="enablewin32khooks"></div>
 
 `EnableWin32kHooks` makes Win32k hook support available to eligible processes on Windows build 14393 and later.
 

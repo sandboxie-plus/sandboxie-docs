@@ -1,4 +1,6 @@
-# NoSandboxieRpcSs
+# No Sandboxie RPCSS
+
+<div id="nosandboxierpcss"></div>
 
 `NoSandboxieRpcSs` suppresses the special startup path for the sandbox's RpcSs and DcomLaunch processes. The setting catalog lists it from 1.5.0 / 5.60.0.[^1]
 

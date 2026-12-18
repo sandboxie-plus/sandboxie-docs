@@ -1,4 +1,4 @@
-# NT Namespace Isolation
+# Nt Namespace Isolation
 
 _NtNamespaceIsolation_ controls Sandboxie's isolation of NT directory objects used as containers for named kernel objects. It is enabled by default.
 

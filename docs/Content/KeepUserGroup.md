@@ -1,4 +1,6 @@
-# KeepUserGroup
+# Keep User Group
+
+<div id="keepusergroup"></div>
 
 `KeepUserGroup` preserves the group matching the source user SID, not the token user itself. It was introduced in 1.0.6 / 5.55.6.
 

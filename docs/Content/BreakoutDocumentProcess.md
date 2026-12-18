@@ -1,4 +1,6 @@
-# BreakoutDocumentProcess
+# Breakout Document Process
+
+<div id="breakoutdocumentprocess"></div>
 
 `BreakoutDocumentProcess` also checks document breakout rules when a matching sandboxed program starts a process. The settings catalog lists it from 1.15.1. The Windows Explorer template uses this compatibility option because Explorer does not always open documents through `ShellExecuteExW`.
 

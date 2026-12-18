@@ -1,4 +1,6 @@
-# AllowBoxedJobs
+# Allow Boxed Jobs
+
+<div id="allowboxedjobs"></div>
 
 `AllowBoxedJobs` permits real nested application Jobs while retaining Sandboxie's root Job Object. It was introduced in 0.8.5 / 5.50.5.
 

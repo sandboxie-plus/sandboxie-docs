@@ -1,4 +1,6 @@
-# KeepTokenIntegrity
+# Keep Token Integrity
+
+<div id="keeptokenintegrity"></div>
 
 `KeepTokenIntegrity` preserves the source integrity level without restoring removed privileges. It was introduced in 0.3 / 5.42.
 

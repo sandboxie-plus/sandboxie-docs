@@ -1,4 +1,6 @@
-# GuiTrace
+# Gui Trace
+
+<div id="guitrace"></div>
 
 `GuiTrace` is a legacy GUI resource filter for the Windows XP Win32k hook path.
 

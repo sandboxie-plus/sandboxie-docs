@@ -1,4 +1,6 @@
-# KeepBroadGroupsInAppContainerToken
+# Keep Broad Groups In AppContainer Token
+
+<div id="keepbroadgroupsinappcontainertoken"></div>
 
 `KeepBroadGroupsInAppContainerToken` keeps four common groups out of the list Sandboxie disables in its AppContainer substitute. It was introduced in 1.18.8 / 5.73.8.
 

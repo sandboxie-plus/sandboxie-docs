@@ -1,4 +1,6 @@
-# RpcMgmtSetComTimeout
+# RPC Management Set COM Timeout
+
+<div id="rpcmgmtsetcomtimeout"></div>
 
 `RpcMgmtSetComTimeout` sets the default for Sandboxie's RPC communication-timeout adjustment in a sandboxed process. Introduced in 0.6.7 / 5.47.1.
 

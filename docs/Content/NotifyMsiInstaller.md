@@ -1,4 +1,6 @@
-# NotifyMsiInstaller
+# Notify MSI Installer
+
+<div id="notifymsiinstaller"></div>
 
 `NotifyMsiInstaller` reports [SBIE2194](SBIE2194.md) when an MSI installer starts without [MsiInstallerExemptions](MsiInstallerExemptions.md) enabled. Introduced in 1.15.2 / 5.70.2.
 

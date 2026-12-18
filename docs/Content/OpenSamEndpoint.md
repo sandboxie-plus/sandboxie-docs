@@ -1,4 +1,6 @@
-# OpenSamEndpoint
+# Open SAM Endpoint
+
+<div id="opensamendpoint"></div>
 
 `OpenSamEndpoint` relaxes Sandboxie's Security Account Manager (SAM) request filtering for compatibility. Introduced in 0.7.0 / 5.48.0.
 

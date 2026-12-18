@@ -1,4 +1,6 @@
-# SandboxService
+# Sandbox Service
+
+<div id="sandboxservice"></div>
 
 `SandboxService` routes named services through Sandboxie's sandboxed service model. It was introduced in 0.5.5 / 5.46.4.
 

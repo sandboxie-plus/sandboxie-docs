@@ -1,4 +1,6 @@
-# AllowForceSystem
+# Allow Force System
+
+<div id="allowforcesystem"></div>
 
 `AllowForceSystem` lets the driver consider service identities during normal forcing and alert evaluation. This is a global setting. The settings catalog lists it from 1.16.0.
 

@@ -1,4 +1,6 @@
-# ExcludeFromTerminateAll
+# Exclude From Terminate All
+
+<div id="excludefromterminateall"></div>
 
 `ExcludeFromTerminateAll` excludes a box from SandMan's ordinary global **Terminate All Processes** command.
 

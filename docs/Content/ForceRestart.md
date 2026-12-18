@@ -1,4 +1,6 @@
-# ForceRestart
+# Force Restart
+
+<div id="forcerestart"></div>
 
 `ForceRestart` requests a compatibility restart for selected forced programs before normal execution. The PicoTorrent template has used this option since 0.8.0 / 5.50.0.
 

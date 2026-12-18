@@ -1,4 +1,6 @@
-# ApiTrace
+# API Trace
+
+<div id="apitrace"></div>
 
 `ApiTrace` records calls through Sandboxie's common DLL hooks for selected sandboxed processes. It was introduced in 1.13.0 / 5.68.0.
 

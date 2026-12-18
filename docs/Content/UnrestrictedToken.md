@@ -1,4 +1,6 @@
-# UnrestrictedToken
+# Unrestricted Token
+
+<div id="unrestrictedtoken"></div>
 
 `UnrestrictedToken` duplicates the preliminary token instead of restricting or reconstructing it. It was introduced in 0.2.1 / 5.41.1.
 

@@ -1,4 +1,6 @@
-# OpenWPADEndpoint
+# Open WPAD Endpoint
+
+<div id="openwpadendpoint"></div>
 
 `OpenWPADEndpoint` relaxes Sandboxie's Web Proxy Auto-Discovery (WPAD) request filtering for compatibility. Introduced in 1.15.0 / 5.70.0.
 

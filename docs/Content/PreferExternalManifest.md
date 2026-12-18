@@ -1,4 +1,6 @@
-# PreferExternalManifest
+# Prefer External Manifest
+
+<div id="preferexternalmanifest"></div>
 
 `PreferExternalManifest` selects Sandboxie's dummy-manifest workaround by the child executable being created. It was introduced in 0.4.5 / 5.44.1.
 

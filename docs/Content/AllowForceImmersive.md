@@ -1,4 +1,6 @@
-# AllowForceImmersive
+# Allow Force Immersive
+
+<div id="allowforceimmersive"></div>
 
 `AllowForceImmersive` allows a normal force-rule selection to stand when Sandboxie identifies an immersive application. This is a global setting. The settings catalog lists it from 1.16.0 / 5.71.0.
 

@@ -1,4 +1,6 @@
-# UseSandboxDesktop
+# Use Sandbox Desktop
+
+<div id="usesandboxdesktop"></div>
 
 `UseSandboxDesktop` is a stored SandMan option for an isolated desktop. Its presence does not establish that the box runs on a separate desktop.
 

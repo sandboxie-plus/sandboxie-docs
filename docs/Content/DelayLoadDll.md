@@ -1,4 +1,6 @@
-# DelayLoadDll
+# Delay Load DLL
+
+<div id="delayloaddll"></div>
 
 `DelayLoadDll` hides a named DLL during early process initialization and records its path.
 

@@ -1,4 +1,6 @@
-# FakeAppContainerToken
+# Fake App Container Token
+
+<div id="fakeappcontainertoken"></div>
 
 `FakeAppContainerToken` controls whether a standard sandbox suppresses AppContainer process attributes. It was introduced in 1.8.2 / 5.63.2.
 

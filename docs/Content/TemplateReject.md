@@ -1,4 +1,6 @@
-# TemplateReject
+# Template Reject
+
+<div id="templatereject"></div>
 
 `TemplateReject` records that a compatibility template was declined in SandMan. It affects recommendations, not the sandbox's effective rules.
 

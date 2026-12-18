@@ -1,4 +1,6 @@
-# NeverRemove
+# Never Remove
+
+<div id="neverremove"></div>
 
 `NeverRemove` protects a sandbox definition from SandMan's normal manual **Remove Sandbox** action. Separate removal protection was introduced in 1.10.1 / 5.65.1.
 

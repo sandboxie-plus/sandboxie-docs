@@ -1,4 +1,6 @@
-# NoRestartOnPCA
+# No Restart On PCA
+
+<div id="norestartonpca"></div>
 
 `NoRestartOnPCA` suppresses the compatibility restart used to leave a Windows Program Compatibility Assistant (PCA) job.
 

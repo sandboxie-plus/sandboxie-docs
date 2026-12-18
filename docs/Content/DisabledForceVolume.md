@@ -1,4 +1,6 @@
-# DisabledForceVolume
+# Disabled Force Volume
+
+<div id="disabledforcevolume"></div>
 
 `DisabledForceVolume` excludes one volume from SandMan's automatic USB forced folders. This is a repeatable global setting. Introduced in 1.12.0 / 5.67.0.
 

@@ -1,4 +1,6 @@
-# RpcPortBinding
+# RPC Port Binding
+
+<div id="rpcportbinding"></div>
 
 `RpcPortBinding` selects an RPC endpoint or timeout preset by calling module and binding identifier. Introduced in 0.7.3 / 5.49.5.
 

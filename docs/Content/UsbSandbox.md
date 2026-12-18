@@ -1,4 +1,6 @@
-# UsbSandbox
+# USB Sandbox
+
+<div id="usbsandbox"></div>
 
 `UsbSandbox` selects the target sandbox for SandMan's global USB drive rules. Introduced in 1.12.0 / 5.67.0.
 

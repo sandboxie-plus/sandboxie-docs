@@ -1,4 +1,6 @@
-# TraceBufferPages
+# Trace Buffer Pages
+
+<div id="tracebufferpages"></div>
 
 `TraceBufferPages` controls the size of the shared session monitor buffer. Set it globally, not in an individual box. It was introduced in 0.7.0 / 5.48.0.
 

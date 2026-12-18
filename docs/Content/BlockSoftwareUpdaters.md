@@ -1,4 +1,6 @@
-# BlockSoftwareUpdaters
+# Block Software Updaters
+
+<div id="blocksoftwareupdaters"></div>
 
 `BlockSoftwareUpdaters` controls whether Sandboxie blocks matching updater launches by sandboxed programs. The setting catalog dates this switch to 0.5.5 / 5.46.4.
 

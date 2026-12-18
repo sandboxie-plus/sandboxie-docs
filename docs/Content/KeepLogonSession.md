@@ -1,4 +1,6 @@
-# KeepLogonSession
+# Keep Logon Session
+
+<div id="keeplogonsession"></div>
 
 `KeepLogonSession` preserves the logon SID group, not the entire Windows logon session.
 

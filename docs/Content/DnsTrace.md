@@ -1,4 +1,6 @@
-# DnsTrace
+# DNS Trace
+
+<div id="dnstrace"></div>
 
 `DnsTrace` records intercepted Winsock service lookups for sandboxed processes. It was introduced in 1.14.0 / 5.69.0.
 

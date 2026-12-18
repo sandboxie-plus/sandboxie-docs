@@ -1,4 +1,6 @@
-# UnRestrictAppContainerToken
+# Un Restrict App Container Token
+
+<div id="unrestrictappcontainertoken"></div>
 
 `UnRestrictAppContainerToken` selects a duplicate of the supplied token instead of the restricted compatibility token.
 

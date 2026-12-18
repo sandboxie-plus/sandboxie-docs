@@ -1,4 +1,6 @@
-# DebugTrace
+# Debug Trace
+
+<div id="debugtrace"></div>
 
 `DebugTrace` captures application debug strings in the sandbox monitor. It was introduced in 0.5.0 / 5.45.0.
 

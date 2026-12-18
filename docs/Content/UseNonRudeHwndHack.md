@@ -1,4 +1,4 @@
-# Use Non-Rude HWND Hack
+# Use Non Rude Hwnd Hack
 
 _UseNonRudeHwndHack_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since v1.16.0 / 5.71.0 This setting enables compatibility hack for the NonRudeHWND property to improve fullscreen support in sandboxed applications.
 

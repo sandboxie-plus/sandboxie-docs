@@ -1,4 +1,6 @@
-# UseObjectNameForKeys
+# Use Object Name For Keys
+
+<div id="useobjectnameforkeys"></div>
 
 `UseObjectNameForKeys` changes how Sandboxie resolves the root key of a relative registry path. Introduced in 0.8.8 / 5.50.8.
 

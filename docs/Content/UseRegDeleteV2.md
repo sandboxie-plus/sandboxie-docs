@@ -1,4 +1,6 @@
-# UseRegDeleteV2
+# Use Reg Delete V2
+
+<div id="useregdeletev2"></div>
 
 `UseRegDeleteV2` selects how Sandboxie tracks deletion and relocation of registry keys and values. Version 2 was introduced in 1.1.0 / 5.56.0.
 

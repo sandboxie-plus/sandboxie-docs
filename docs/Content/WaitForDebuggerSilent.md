@@ -1,4 +1,6 @@
-# WaitForDebuggerSilent
+# Wait For Debugger Silent
+
+<div id="waitfordebuggersilent"></div>
 
 `WaitForDebuggerSilent` controls what happens after a debugger attaches to a waiting sandboxed process.
 

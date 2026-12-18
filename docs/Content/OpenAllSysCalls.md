@@ -1,4 +1,6 @@
-# OpenAllSysCalls
+# Open All Sys Calls
+
+<div id="openallsyscalls"></div>
 
 `OpenAllSysCalls` bypasses first-stage NT system-call handlers for debugging. It was introduced in 1.15.9 / 5.70.9.
 

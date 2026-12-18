@@ -1,4 +1,6 @@
-# RpcPortBindingSvc
+# RPC Port Binding Svc
+
+<div id="rpcportbindingsvc"></div>
 
 `RpcPortBindingSvc` maps a logical port identifier to a Windows service for dynamic endpoint lookup. Introduced in 0.7.3 / 5.49.5.
 

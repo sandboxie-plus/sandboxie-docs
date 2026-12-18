@@ -1,4 +1,6 @@
-# TerminateJobObject
+# Terminate Job Object
+
+<div id="terminatejobobject"></div>
 
 `TerminateJobObject` asks the service to terminate the sandbox's root Job before stopping remaining processes individually. It was introduced in 1.15.4 / 5.70.4.
 

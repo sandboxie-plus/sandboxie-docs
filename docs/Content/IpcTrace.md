@@ -1,4 +1,6 @@
-# IpcTrace
+# IPC Trace
+
+<div id="ipctrace"></div>
 
 `IpcTrace` adds driver tracing for IPC objects and process-to-process access in a sandbox.
 

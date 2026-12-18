@@ -1,4 +1,6 @@
-# ApiSkipTrace
+# API Skip Trace
+
+<div id="apiskiptrace"></div>
 
 `ApiSkipTrace` excludes function-name prefixes from extra export hooks requested with [ApiTraceDll](ApiTraceDll.md).
 

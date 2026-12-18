@@ -1,4 +1,6 @@
-# NetworkUseProxy
+# Network Use Proxy
+
+<div id="networkuseproxy"></div>
 
 `NetworkUseProxy` routes supported Winsock TCP connections through a SOCKS5 proxy. Introduced in 1.14.0 / 5.69.0, it requires an active certificate with the advanced network feature. No proxy is selected by default.
 

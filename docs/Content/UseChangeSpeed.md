@@ -1,4 +1,6 @@
-# UseChangeSpeed
+# Use Change Speed
+
+<div id="usechangespeed"></div>
 
 `UseChangeSpeed` enables timing hooks in sandboxed processes. Introduced in 1.14.0 / 5.69.0, it changes selected API results and requests, not CPU speed or the Windows clock.
 

@@ -1,4 +1,6 @@
-# HostInjectDll
+# Host Inject DLL
+
+<div id="hostinjectdll"></div>
 
 `HostInjectDll` lists DLLs for x86 host-injected processes, not ordinary sandboxed applications.
 

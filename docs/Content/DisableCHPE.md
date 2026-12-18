@@ -1,4 +1,6 @@
-# DisableCHPE
+# Disable CHPE
+
+<div id="disablechpe"></div>
 
 `DisableCHPE` controls a host-wide x86 compatibility workaround on ARM64. It was introduced in 1.5.0 / 5.60.0.
 

@@ -1,4 +1,6 @@
-# NotifyImageLoadDenied
+# Notify Image Load Denied
+
+<div id="notifyimageloaddenied"></div>
 
 `NotifyImageLoadDenied` reports [SBIE1305](SBIE1305.md) when [Protect Host Images](ProtectHostImages.md) blocks mapping a boxed executable image or DLL into a protected process.
 

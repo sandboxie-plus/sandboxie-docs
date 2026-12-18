@@ -1,4 +1,6 @@
-# RpcPortFilter
+# RPC Port Filter
+
+<div id="rpcportfilter"></div>
 
 `RpcPortFilter` asks Sandboxie to deny selected request IDs on a dynamically registered RPC port. Introduced in 1.14.2 / 5.69.2.
 

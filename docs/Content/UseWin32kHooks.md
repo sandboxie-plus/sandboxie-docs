@@ -1,4 +1,6 @@
-# UseWin32kHooks
+# Use Win32k Hooks
+
+<div id="usewin32khooks"></div>
 
 `UseWin32kHooks` selects sandboxed applications for Win32k hooks when driver support is available. It was introduced in 1.0.11 / 5.55.11.
 

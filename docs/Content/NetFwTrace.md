@@ -1,4 +1,6 @@
-# NetFwTrace
+# Net Fw Trace
+
+<div id="netfwtrace"></div>
 
 `NetFwTrace` enables selected DLL firewall and BindIP diagnostics in sandboxed programs. It was introduced in 0.9.0 / 5.51.0.
 

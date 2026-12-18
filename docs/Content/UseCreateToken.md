@@ -1,4 +1,6 @@
-# UseCreateToken
+# Use Create Token
+
+<div id="usecreatetoken"></div>
 
 `UseCreateToken` selects the modern token constructor even when the shared Sandboxie group is disabled. It was introduced in 1.14.1 / 5.69.1.
 

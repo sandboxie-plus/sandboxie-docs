@@ -1,4 +1,6 @@
-# NoSysCallHooks
+# No System Call Hooks
+
+<div id="nosyscallhooks"></div>
 
 `NoSysCallHooks` skips low-level syscall-stub setup for new processes in the box. It was introduced in 0.4.5 / 5.44.1.
 

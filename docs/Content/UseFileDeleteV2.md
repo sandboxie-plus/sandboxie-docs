@@ -1,4 +1,6 @@
-# UseFileDeleteV2
+# Use File Delete V2
+
+<div id="usefiledeletev2"></div>
 
 `UseFileDeleteV2` selects how Sandboxie tracks deletion and relocation of files and folders. Version 2 was introduced in 1.1.0 / 5.56.0.
 

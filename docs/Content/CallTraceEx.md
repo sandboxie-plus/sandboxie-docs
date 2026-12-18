@@ -1,4 +1,6 @@
-# CallTraceEx
+# Call Trace Ex
+
+<div id="calltraceex"></div>
 
 `CallTraceEx` requests process instrumentation callbacks for advanced syscall diagnostics, separately from driver [CallTrace](CallTrace.md).
 

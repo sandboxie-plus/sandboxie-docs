@@ -1,4 +1,6 @@
-# Network DNS Filtering
+# Network Dns Filter
+
+<div id="network-dns-filtering"></div>
 
 `NetworkDnsFilter` blocks or redirects matching hostname lookups made through Sandboxie's intercepted Windows Winsock service-lookup path. Rules can apply to all processes in a sandbox or to selected programs, and domain names can be matched with wildcard patterns.
 

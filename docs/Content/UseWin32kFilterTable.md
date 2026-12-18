@@ -1,4 +1,6 @@
-# UseWin32kFilterTable
+# Use Win32k Filter Table
+
+<div id="usewin32kfiltertable"></div>
 
 `UseWin32kFilterTable` controls experimental handling of processes that Windows already reports as Win32k-filtered. It was introduced in 1.16.5 / 5.71.5.
 

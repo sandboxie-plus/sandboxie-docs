@@ -1,4 +1,6 @@
-# NoParallelLoading
+# No Parallel Loading
+
+<div id="noparallelloading"></div>
 
 `NoParallelLoading` sets the process loader thread count to zero for troubleshooting DLL initialization. It was introduced in 1.7.0 / 5.62.0.
 

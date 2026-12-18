@@ -1,4 +1,6 @@
-# NotifyForceProcessEnabled
+# Notify Force Process Enabled
+
+<div id="notifyforceprocessenabled"></div>
 
 `NotifyForceProcessEnabled` reports [SBIE1321](SBIE1321.md) when the driver selects a destination sandbox during force evaluation. Introduced in 1.15.3 / 5.70.3.
 

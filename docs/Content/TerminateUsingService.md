@@ -1,4 +1,6 @@
-# TerminateUsingService
+# Terminate Using Service
+
+<div id="terminateusingservice"></div>
 
 `TerminateUsingService` selects the global route for individual process termination requests.
 

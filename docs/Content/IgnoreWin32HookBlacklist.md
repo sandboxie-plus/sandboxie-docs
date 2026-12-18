@@ -1,4 +1,6 @@
-# IgnoreWin32HookBlacklist
+# Ignore Win32 Hook Blacklist
+
+<div id="ignorewin32hookblacklist"></div>
 
 `IgnoreWin32HookBlacklist` controls the stability exclusions applied before the Win32k hook patterns. It was introduced in 1.0.4 / 5.55.4.
 

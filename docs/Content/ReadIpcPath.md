@@ -1,4 +1,4 @@
-# Read IPC Path
+# Read Ipc Path
 
 _ReadIpcPath_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md) available since Sandboxie Plus 1.0.16 / Classic 5.55.16. Its documented process-target form permits restricted read access from sandboxed programs to an unsandboxed process or a process in another sandbox.
 

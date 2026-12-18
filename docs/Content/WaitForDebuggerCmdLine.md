@@ -1,4 +1,6 @@
-# WaitForDebuggerCmdLine
+# Wait For Debugger Cmd Line
+
+<div id="waitfordebuggercmdline"></div>
 
 `WaitForDebuggerCmdLine` pauses sandboxed processes whose command line contains specified text.
 

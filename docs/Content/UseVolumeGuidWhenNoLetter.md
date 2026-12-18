@@ -1,4 +1,6 @@
-# UseVolumeGuidWhenNoLetter
+# Use Volume Guid When No Letter
+
+<div id="usevolumeguidwhennoletter"></div>
 
 `UseVolumeGuidWhenNoLetter` selects a GUID-based sandbox folder for volumes without drive letters. This option was introduced in 1.13.1 / 5.68.1.
 

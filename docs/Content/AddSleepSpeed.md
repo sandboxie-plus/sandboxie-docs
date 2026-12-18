@@ -1,4 +1,6 @@
-# AddSleepSpeed
+# Add Sleep Speed
+
+<div id="addsleepspeed"></div>
 
 `AddSleepSpeed` increases the logical speed of sandboxed programs by adjusting `SleepEx` delays. It requires [UseChangeSpeed](UseChangeSpeed.md) and was introduced in 1.14.0 / 5.69.0.
 

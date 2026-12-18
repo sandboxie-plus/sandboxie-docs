@@ -1,4 +1,6 @@
-# StartRunAlertDenied
+# Start Run Alert Denied
+
+<div id="startrunalertdenied"></div>
 
 `StartRunAlertDenied` blocks otherwise unsandboxed starts matching the global program-alert lists. This is a global setting. It was introduced in 0.5.0 / 5.45.0.
 

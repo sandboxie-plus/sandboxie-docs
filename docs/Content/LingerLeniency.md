@@ -1,4 +1,6 @@
-# LingerLeniency
+# Linger Leniency
+
+<div id="lingerleniency"></div>
 
 `LingerLeniency` delays or exempts some processes from automatic linger cleanup. It was introduced in 1.0.7 / 5.55.7.
 

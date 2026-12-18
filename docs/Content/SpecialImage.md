@@ -1,4 +1,6 @@
-# Special Image Classification
+# Special Image
+
+<div id="special-image-classification"></div>
 
 _SpecialImage_ is a [Sandboxie Ini](SandboxieIni.md) setting that selects an initial compatibility classification for a sandboxed process. The resulting image type is consulted by selected process-creation, file-handling, and GUI compatibility paths. It is not a sandbox security level, token type, or isolation mode, and assigning a category does not guarantee one uniform set of behaviors for every application in it.
 

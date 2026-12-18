@@ -1,4 +1,6 @@
-# ExternalManifestHack
+# External Manifest Hack
+
+<div id="externalmanifesthack"></div>
 
 `ExternalManifestHack` selects the dummy-manifest workaround by the sandboxed parent creating a process.
 

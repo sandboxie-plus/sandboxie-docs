@@ -1,4 +1,6 @@
-# PipeTrace
+# Pipe Trace
+
+<div id="pipetrace"></div>
 
 `PipeTrace` adds driver tracing for named pipes and mailslots in a sandbox.
 

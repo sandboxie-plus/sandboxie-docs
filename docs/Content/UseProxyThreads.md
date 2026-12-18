@@ -1,4 +1,6 @@
-# UseProxyThreads
+# Use Proxy Threads
+
+<div id="useproxythreads"></div>
 
 `UseProxyThreads` switches supported SOCKS5 connections to an experimental in-process TCP relay. Introduced in 1.15.12 / 5.70.12, this compatibility mode is off by default.
 

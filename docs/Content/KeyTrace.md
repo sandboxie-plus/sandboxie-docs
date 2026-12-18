@@ -1,4 +1,6 @@
-# KeyTrace
+# Key Trace
+
+<div id="keytrace"></div>
 
 `KeyTrace` adds driver tracing for registry keys in a sandbox.
 

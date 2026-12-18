@@ -1,4 +1,6 @@
-# HostInjectProcess
+# Host Inject Process
+
+<div id="hostinjectprocess"></div>
 
 `HostInjectProcess` selects a host executable for Sandboxie integration without putting it in a sandbox.
 

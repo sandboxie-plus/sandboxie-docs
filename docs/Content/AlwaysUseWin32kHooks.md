@@ -1,4 +1,6 @@
-# AlwaysUseWin32kHooks
+# Always Use Win32k Hooks
+
+<div id="alwaysusewin32khooks"></div>
 
 `AlwaysUseWin32kHooks` was a per-program Win32k hook override. It was introduced in 1.0.3 / 5.55.3.
 

@@ -1,4 +1,6 @@
-# SandboxieAllGroup
+# Sandboxie All Group
+
+<div id="sandboxieallgroup"></div>
 
 `SandboxieAllGroup` adds the shared `Sandboxie\All Sandboxes` SID as an enabled group when Sandboxie builds a normal restricted token. It was introduced in 1.14.1 / 5.69.1.
 

@@ -1,4 +1,6 @@
-# MonitorStackTrace
+# Monitor Stack Trace
+
+<div id="monitorstacktrace"></div>
 
 `MonitorStackTrace` adds stack addresses to records passing through the shared monitor path. This global option was introduced in 1.9.6 / 5.64.6.
 

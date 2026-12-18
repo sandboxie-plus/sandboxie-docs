@@ -1,4 +1,6 @@
-# OverrideOsBuild
+# Override OS Build
+
+<div id="overrideosbuild"></div>
 
 `OverrideOsBuild` changes the Windows build reported by selected version APIs. It was introduced in 0.7.2 / 5.49.0.
 

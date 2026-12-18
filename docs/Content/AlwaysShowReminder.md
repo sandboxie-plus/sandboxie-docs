@@ -1,4 +1,6 @@
-# AlwaysShowReminder
+# Always Show Reminder
+
+<div id="alwaysshowreminder"></div>
 
 `AlwaysShowReminder` changes how often Sandboxie displays the support reminder.
 

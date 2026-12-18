@@ -1,4 +1,6 @@
-# UnfilteredToken
+# Unfiltered Token
+
+<div id="unfilteredtoken"></div>
 
 `UnfilteredToken` skips preliminary filtering, including the initial administrator-rights filter. It was introduced in 0.2.1 / 5.41.1.
 

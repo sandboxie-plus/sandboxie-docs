@@ -1,4 +1,6 @@
-# EnableWin32Hook
+# Enable Win32 Hook
+
+<div id="enablewin32hook"></div>
 
 `EnableWin32Hook` adds matching eligible calls to the driver-wide Win32k hook selection. It was introduced in 1.0.4 / 5.55.4.
 

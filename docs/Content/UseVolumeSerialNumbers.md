@@ -1,4 +1,6 @@
-# UseVolumeSerialNumbers
+# Use Volume Serial Numbers
+
+<div id="usevolumeserialnumbers"></div>
 
 `UseVolumeSerialNumbers` distinguishes different volumes that use the same letter by adding the filesystem serial to the sandbox's drive folder. This option was introduced in 0.8.0 / 5.50.0.
 

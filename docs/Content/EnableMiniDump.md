@@ -1,4 +1,6 @@
-# EnableMiniDump
+# Enable Mini Dump
+
+<div id="enableminidump"></div>
 
 `EnableMiniDump` installs a crash handler in matching sandboxed processes. It is off by default and available since 1.0.5 / 5.55.5.
 

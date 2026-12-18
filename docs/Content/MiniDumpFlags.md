@@ -1,4 +1,6 @@
-# MiniDumpFlags
+# Mini Dump Flags
+
+<div id="minidumpflags"></div>
 
 `MiniDumpFlags` selects the contents of crash dumps for a box. Available since 1.0.5 / 5.55.5, it requires [EnableMiniDump](EnableMiniDump.md) and does not install the handler itself.
 

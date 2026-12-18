@@ -1,4 +1,6 @@
-# Use SbieDesk Hack
+# Use Sbie Desk Hack
+
+<div id="use-sbiedesk-hack"></div>
 
 `UseSbieDeskHack`, available for broader process use since 1.1.2 / 5.56.2, enables compatibility workarounds for selected Window-object security queries and Desktop creation under Sandboxie's restricted token. It is a setting in [Sandboxie Ini](SandboxieIni.md), enabled by default, with box-wide and per-image forms.[^1][^2]
 
