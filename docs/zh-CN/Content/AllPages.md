@@ -252,6 +252,8 @@
 
 [虚拟化方案 V1 与 V2](Delete-V2.md)
 
+[拒绝宿主访问](DenyHostAccess.md)
+
 [已弃用的令牌变通处理](DeprecatedTokenHacks.md)
 
 [已弃用/过时/已移除的 Sandboxie INI 设置](DeprecatedSandboxieIniSettings.md)
@@ -938,6 +940,8 @@
 
 ~~[SBIE1304](SBIE1304.md)~~（已过时）
 
+[SBIE1305](SBIE1305.md)
+
 [SBIE1306](SBIE1306.md)
 
 [SBIE1307](SBIE1307.md)
@@ -955,6 +959,20 @@
 [SBIE1313](SBIE1313.md)
 
 [SBIE1314](SBIE1314.md)
+
+[SBIE1316](SBIE1316.md)
+
+[SBIE1317](SBIE1317.md)
+
+[SBIE1318](SBIE1318.md)
+
+[SBIE1319](SBIE1319.md)
+
+[SBIE1320](SBIE1320.md)
+
+[SBIE1321](SBIE1321.md)
+
+[SBIE1399](SBIE1399.md)
 
 [SBIE1401](SBIE1401.md)
 
@@ -977,6 +995,14 @@
 [SBIE1411](SBIE1411.md)
 
 [SBIE1412](SBIE1412.md)
+
+[SBIE1413](SBIE1413.md)
+
+[SBIE1414](SBIE1414.md)
+
+[SBIE1415](SBIE1415.md)
+
+[SBIE1416](SBIE1416.md)
 
 [SBIE2102](SBIE2102.md)
 
