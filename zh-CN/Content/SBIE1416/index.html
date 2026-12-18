@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1416 Portable box name is already in use by another box, include %3">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5528,10 +5528,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5539,10 +5539,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,24 +9795,28 @@
 
 
 <h1 id="sbie1416">SBIE1416<a class="headerlink" href="#sbie1416" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1416 Portable box name is already in use by another box, include %3</p>
-<p><strong>Severity:</strong> Warning (Windows event log and popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie found an existing configuration section with the same name as the portable box it was importing. <code>%3</code> is the incoming file path, not the location of the earlier definition. The driver does not merge the file into the existing section or replace it.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Check the main configuration and earlier <a href="../ImportBox/">ImportBox</a> entries. For example, a file can be included both directly and through a folder scan. If both entries refer to the same file, keep only one reference.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If the boxes are distinct, use unique names and keep each <code>.ini</code> file name consistent with its section as described in <a href="../SBIE1415/">SBIE1415</a>. Check the associated data locations before renaming files because the import path also determines the default file root.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><strong>消息：</strong> SBIE1416 便携沙盒名称已被另一个沙盒使用，沙盒包含项 %3</p>
+<p><strong>严重性</strong>：警告（Windows 事件日志和弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 发现已有一个配置节与正在导入的便携沙盒同名。<code>%3</code> 是传入的文件路径，而不是较早定义的位置。驱动程序不会把该文件合并到现有节中，也不会替换它。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>请检查主配置和较早的 <a href="../ImportBox/">ImportBox</a> 条目。例如，同一个文件可能既被直接包含，又通过文件夹扫描被包含。如果两个条目引用的是同一个文件，请只保留一个引用。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果这些沙盒彼此不同，请使用唯一的名称，并保持每个 <code>.ini</code> 文件名与其节一致，如 <a href="../SBIE1415/">SBIE1415</a> 所述。重命名文件之前，请检查关联的数据位置，因为导入路径也决定默认的文件根。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L351-L352">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows event logging</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L351-L352">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows 事件日志记录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1042-L1118">Section lookup, collision handling and file root</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1042-L1118">节查找、冲突处理与文件根</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L349-L362">Import order</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">folder and file dispatch</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L349-L362">导入顺序</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">文件夹与文件分派</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9822,9 +9826,6 @@
 
 
 
-
-  
-  
 
 
 

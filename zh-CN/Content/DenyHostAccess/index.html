@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Restrict access from a named host program to processes and threads in this sandbox. Introduced in 1.3.3 / 5.58.3, this setting matches the host caller, not the sandboxed target.1">
+        <meta name="description" content="限制指定的宿主程序访问此沙盒中的进程和线程。此设置引入于 1.3.3 / 5.58.3，匹配的是宿主调用方，而不是沙盒内的目标。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Deny Host Access - Sandboxie 文档</title>
+        <title>拒绝宿主访问 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#deny-host-access" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Deny Host Access
+              拒绝宿主访问
             
           </span>
         </div>
@@ -9717,28 +9717,32 @@
   
 
 
-<h1 id="deny-host-access">Deny Host Access<a class="headerlink" href="#deny-host-access" title="Permanent link"></a></h1>
-<p>Restrict access from a named host program to processes and threads in this sandbox. Introduced in 1.3.3 / 5.58.3, this setting matches the <strong>host caller</strong>, not the sandboxed target.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">拒绝宿主访问<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p>限制指定的宿主程序访问此沙盒中的进程和线程。此设置引入于 1.3.3 / 5.58.3，匹配的是<strong>宿主调用方</strong>，而不是沙盒内的目标。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DenyHostAccess</span><span class="o">=</span><span class="s">[&lt;host program or group&gt;,](y|n)</span>
 </span></code></pre></div>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DenyHostAccess</span><span class="o">=</span><span class="s">monitor.exe,y</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">DenyHostAccess</span><span class="o">=</span><span class="s">audiodg.exe,n</span>
 </span></code></pre></div>
-<p>The driver restricts the rights requested by <code>monitor.exe</code>. In the object-filter path, it can strip rights during handle creation or duplication rather than reject the operation. A successful call may therefore return a handle with no usable access rights. In an ordinary box it checks requests for restricted process or thread rights, not every read-only query. In a <a href="../ConfidentialBox/">confidential box</a> the check also covers other access requests and defaults to denial. Otherwise the default is <code>n</code>. A matching <code>n</code> disables this particular denial, not other access checks.</p>
-<p>The second line exempts the audio host from this check, as in the <strong>Less Confidential Box</strong> template. A value without a selector supplies the box-wide default. <a href="../ProgramNamePrefix/">Program selectors</a> support wildcards and groups. A positive match takes precedence over a negated one, then <code>*</code>, then the unqualified default. The last matching entry at the same level wins.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>System and Sandboxie components, protected processes and certain system images have exceptions. The program starting the target also has an exception during initialization. <a href="../ProtectAdminOnly/">Protect Admin Only</a> affects the session leader exception. This is not a rule for hiding windows, files or process names.</p>
-<p><a href="../NotifyBoxProtected/">Notify Box Protected</a> can report a denial as <a href="../SBIE1318/">SBIE1318</a>.</p>
+<p>驱动程序限制 <code>monitor.exe</code> 请求的权限。在对象过滤路径中，它可以在创建或复制句柄时剥离权限，而不是直接拒绝该操作。因此，成功的调用可能返回一个没有任何可用访问权限的句柄。在普通沙盒中，它检查对受限进程或线程权限的请求，而不是每一次只读查询。在 <a href="../ConfidentialBox/">保密沙盒</a> 中，该检查还涵盖其他访问请求，并默认为拒绝。其他情况下默认值为 <code>n</code>。匹配的 <code>n</code> 只会禁用这项特定的拒绝，而不影响其他访问检查。</p>
+<p>第二行将音频宿主排除在此检查之外，与 <strong>Less Confidential Box</strong> 模板中的做法相同。不带选择器的值提供沙盒范围的默认值。<a href="../ProgramNamePrefix/">程序名称前缀</a> 支持通配符和组。肯定匹配优先于否定匹配，其次是 <code>*</code>，最后是不带限定的默认值。同一层级中最后一条匹配的条目生效。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>系统组件和 Sandboxie 组件、受保护进程以及某些系统映像享有例外。启动目标的程序在初始化期间也享有例外。<a href="../ProtectAdminOnly/">仅允许管理员访问</a> 会影响会话主进程例外。这不是用于隐藏窗口、文件或进程名称的规则。</p>
+<p><a href="../NotifyBoxProtected/">NotifyBoxProtected</a> 可以将拒绝报告为 <a href="../SBIE1318/">SBIE1318</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L1241-L1297">Sandboxie upstream source</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L1241-L1297">Sandboxie 上游源代码</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_util.c#L317-L401">Selector precedence</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_util.c#L317-L401">选择器优先级</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

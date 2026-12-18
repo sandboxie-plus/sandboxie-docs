@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: %0 (internal notification, no display text)1">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5108,10 +5108,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#boxed-process-start" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Boxed process start
+        沙盒化进程启动
       
     </span>
   </a>
@@ -5119,10 +5119,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#logging" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Logging
+        日志记录
       
     </span>
   </a>
@@ -9795,14 +9795,18 @@
 
 
 <h1 id="sbie1399">SBIE1399<a class="headerlink" href="#sbie1399" title="Permanent link"></a></h1>
-<p><strong>Message</strong>: <code>%0</code> (internal notification, no display text)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p><strong>Severity</strong>: Informational (popup channel)</p>
-<h2 id="boxed-process-start">Boxed process start<a class="headerlink" href="#boxed-process-start" title="Permanent link"></a></h2>
-<p>The driver notifies the session's sandbox manager when it records a new sandboxed process. It skips this notification for host injection. This is not a warning that the program was forced into a sandbox. For that message, see <a href="SBIE1321.html">SBIE1321</a>.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The record identifies the new process by PID and supplies its image path, sandbox name and parent PID. The driver also requests the <strong>parent's</strong> command line. Do not interpret that field as the command line of the new process. The Plus API translates the record into a <code>ProcessBoxed</code> signal for process tracking. Sandboxie Control Classic skips it in its message dialog.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link"></a></h2>
-<p>The service skips this notification before writing to either the Windows event log or its message log file. Enabling <a href="LogMessageEvents.html">Log Message Events</a> does not change that filtering.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<p>See <a href="SBIEMessages.html">SBIE Messages</a>.</p>
+<p><strong>消息</strong>：<code>%0</code>（内部通知，无显示文本）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><strong>严重性</strong>：信息（弹窗通道）</p>
+<div id="boxed-process-start"></div>
+
+<h2 id="_1">沙盒化进程启动<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>驱动程序在记录新的沙盒化进程时，会通知该会话的沙盒管理组件。对于宿主注入，它会跳过此通知。这并不是警告程序被强制进入沙盒。有关该消息，请参见 <a href="SBIE1321.html">SBIE1321</a>。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>该记录通过 PID 标识新进程，并提供其映像路径、沙盒名称和父进程 PID。驱动程序还会请求<strong>父进程的</strong>命令行。不要将该字段解释为新进程的命令行。Plus 的 API 会将该记录转换为用于进程跟踪的 <code>ProcessBoxed</code> 信号。Sandboxie Control Classic 会在其消息对话框中跳过它。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<div id="logging"></div>
+
+<h2 id="_2">日志记录<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>服务在写入 Windows 事件日志或其消息日志文件之前就会跳过此通知。启用 <a href="LogMessageEvents.html">日志消息事件</a> 不会改变这一过滤行为。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>参见 <a href="SBIEMessages.html">SBIE 消息</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
@@ -9829,9 +9833,6 @@
 
 
 
-
-  
-  
 
 
 

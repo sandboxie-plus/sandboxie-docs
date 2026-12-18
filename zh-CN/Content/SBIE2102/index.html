@@ -9740,12 +9740,14 @@
 <p><strong>记录位置：</strong> <a href="../PopupMessageLog/">弹出消息日志</a>。</p>
 <p><strong>解释：</strong></p>
 <p>这是一条信息性消息。</p>
-<p>在沙盒化程序对计算机中已存在的文件进行更改之前，Sandboxie 首先必须在沙盒中复制该文件。</p>
-<p>对于小文件（最大为几兆字节），这种方法效果很好，因为复制操作可以很快完成。但对于较大的文件，复制操作可能需要明显的时间。</p>
-<p>例如，假设您以 4GB 文件的形式创建了一张 DVD 的备份。如果沙盒化程序尝试访问该文件，Sandboxie 将不得不复制一个 4GB 文件到沙盒中。这将需要几分钟才能完成，并且会占用 4GB 的磁盘空间。</p>
-<p>因此，Sandboxie 只会复制小于特定大小阈值的文件。大于此大小的文件在沙盒内将被视为只读文件，任何修改它们的尝试都将导致出现消息 SBIE2102。</p>
-<p>大小阈值和警报消息可以在 <a href="../FileMigrationSettings/">沙盒设置 &gt; 文件迁移</a> 中进行配置。</p>
-<p>相关的 <a href="../SandboxieIni/">Sandboxie Ini</a> 设置：<a href="../CopyLimitKb/">复制限制 Kb</a>、<a href="../CopyLimitSilent/">复制限制静默</a></p>
+<p>当某项操作需要通过常规文件迁移更改已有的宿主文件时，Sandboxie 首先需要创建沙盒副本，以便宿主文件保持不变。</p>
+<p>复制小文件通常比复制大文件的成本低。迁移大文件可能耗费明显的时间，并占用额外的沙盒存储空间。</p>
+<p>例如，通过内容迁移修改 4 GB 的 DVD 备份，可能需要将该大文件复制到沙盒中。普通的只读访问通常不需要这样的复制。迁移所需的时间和存储开销取决于文件与存储环境。</p>
+<p>SBIE2102 是正常内容迁移大小判定达到或超过有限的 <a href="../CopyLimitKb/">复制限制 Kb</a> 阈值、尚无显式迁移规则选定其他模式，且未返回可用的迁移提示回复时的回退通知。仅当未启用 <a href="../CopyLimitSilent/">复制限制静默</a> 时才会发出。在禁用提示，或交互式请求不可用或超时的情况下，可能会出现此消息。</p>
+<p>匹配的显式迁移规则会绕过这条大小消息路径。对 <a href="../PromptForFileMigration/">提示文件迁移</a> 作出肯定回复会选择迁移；明确回复 <strong>No</strong> 会选择不复制，且不会经此判定路径产生 SBIE2102。<em>CopyLimitSilent=y</em> 会抑制 SBIE2102，但不会改变迁移决定，也不会禁用提示。</p>
+<p>对于未经批准的、初始依赖迁移的打开操作，<a href="../CopyBlockDenyWrite/">不复制时拒绝写入</a> 控制是直接拒绝访问，还是在移除写入和删除访问后针对宿主文件重试。重试可能失败；该消息并不保证文件会变得可读或只读。选择迁移也不保证复制成功。</p>
+<p>大小阈值和警报消息可在 <a href="../FileMigrationSettings/">沙盒设置 &gt; 文件迁移</a> 中进行配置。</p>
+<p>相关的 <a href="../SandboxieIni/">Sandboxie Ini</a> 设置：<a href="../CopyLimitKb/">复制限制 Kb</a>、<a href="../CopyLimitSilent/">复制限制静默</a>、<a href="../PromptForFileMigration/">提示文件迁移</a>、<a href="../CopyBlockDenyWrite/">不复制时拒绝写入</a></p>
 
 
 

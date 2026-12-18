@@ -9736,20 +9736,11 @@
 
 
 <h1 id="sbie2205">SBIE2205<a class="headerlink" href="#sbie2205" title="Permanent link"></a></h1>
-<p><strong>消息：</strong> SBIE2205 服务未实现：<em>名称</em></p>
+<p><strong>消息：</strong> SBIE2205 服务未实现：<em>name</em></p>
 <p><strong>记录位置：</strong> <a href="../PopupMessageLog/">弹出消息日志</a>。</p>
-<p><strong>解释：</strong></p>
-<p>某些很少使用的系统服务（由 <em>名称</em> 标识）未由 Sandboxie 实现。这是 Sandboxie 发出的警告/通知消息。沙盒化程序可能会失败，也可能不会。</p>
-<p><strong>与受保护存储和 Windows 凭据相关的缺失功能</strong></p>
-<p>以下解释适用于这些缺失的服务：</p>
-<ul>
-<li>CredReadA</li>
-<li>IPStore::GetTypeInfo</li>
-</ul>
-<p><a href="../ProtectedStorage/">受保护存储</a> 是一些 Windows 程序用于收集输入文本历史记录的功能。<strong>Windows 凭据</strong> 是一些 Windows 程序（如 Windows Messenger）和一些微软网站（如 Hotmail）用于记住用户/密码信息的功能。</p>
-<p>Sandboxie 为这些功能提供了自己的实现，它会将收集到的任何信息存储在沙盒中，而不是实际的受保护存储中。这是 Sandboxie 整体方法的一部分，旨在将程序的任何影响限制在沙盒内。</p>
-<p>这个 Sandboxie 实现足够完善，能让大多数程序按预期运行。然而，它与 Windows 中这些功能的实际实现并非 100% 兼容。少数程序会使用未实现的服务。在这种情况下，Sandboxie 会发出消息 SBIE2205，以报告程序尝试执行了不受支持的操作，并且该操作失败。此消息 <strong>并不</strong> 意味着任何信息被存储在沙盒之外。</p>
-<p>更多信息：<a href="../ProtectedStorage/">受保护存储</a>、<a href="../OpenProtectedStorage/">打开受保护存储</a>、<a href="../OpenCredentials/">打开凭据</a> 以及 <a href="../InternetExplorerTips/#在沙盒外保存">Internet Explorer 技巧：在沙盒外保存</a>。</p>
+<p><strong>解释：</strong> 当消息中提到的操作未由 Sandboxie 的某个兼容性组件实现时，Sandboxie 会使用这条通用诊断。它并非专门针对凭据或 <a href="../ProtectedStorage/">受保护存储</a>。沙盒化应用程序可能会继续运行，也可能会失败，取决于它是否需要该操作。</p>
+<p>Sandboxie 的兼容性实现并不会重现每一项系统操作。在 PStore 实现中，<code>IPStore::GetTypeInfo</code> 是其中一个已确认不受支持的方法：它会记录带有该名称的 <code>SBIE2205</code> 并返回失败。消息中显示的名称指出了哪项操作不受支持。不要仅凭这条消息推断凭据信息已逃出沙盒，或断言某个特定的 WinCred 操作（例如 <code>CredReadA</code>）本身尚未实现。</p>
+<p>有关相关行为，请参见 <a href="../ProtectedStorage/">受保护存储</a>、<a href="../OpenProtectedStorage/">开放受保护的存储</a> 和 <a href="../OpenCredentials/">开放凭据</a>。</p>
 
 
 

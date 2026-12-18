@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1321 Program &#x27;%2&#x27; was forced into sandbox %3">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5080,10 +5080,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5091,10 +5091,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,24 +9795,28 @@
 
 
 <h1 id="sbie1321">SBIE1321<a class="headerlink" href="#sbie1321" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1321 Program '%2' was forced into sandbox %3</p>
-<p><strong>Severity:</strong> Informational (popup channel)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The driver's forcing logic selected sandbox <code>%3</code> for program <code>%2</code>. The global <a href="NotifyForceProcessEnabled.html">NotifyForceProcessEnabled</a> setting controls this notice and defaults to off. The message does not identify the matching rule or confirm that application startup completed.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Sandboxie Plus records the message in its message log but skips the popup. Sandboxie Control (Classic) ignores it in the message dialog. The popup designation in the catalog describes the delivery channel, not a guarantee that a window will appear.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If the destination was unexpected, review <a href="ForceProcess.html">ForceProcess</a> and <a href="ForceFolder.html">ForceFolder</a>, including the program's working directory and document path. The same reporting code can also run after a host injection match, so the message alone is not proof of isolation.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><strong>消息：</strong> SBIE1321 程序 '%2' 已被强制进入沙盒 %3</p>
+<p><strong>严重性</strong>：信息（弹窗通道）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>驱动程序的强制逻辑为程序 <code>%2</code> 选择了沙盒 <code>%3</code>。全局设置 <a href="NotifyForceProcessEnabled.html">NotifyForceProcessEnabled</a> 控制此通知，默认关闭。该消息不会指出匹配的规则，也不确认应用程序启动已经完成。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Sandboxie Plus 会将该消息记录到其消息日志中，但会跳过弹窗。Sandboxie Control（Classic）会在消息对话框中忽略它。目录中的弹窗标记描述的是传递通道，并不保证会出现窗口。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果目标沙盒并非预期，请检查 <a href="ForceProcess.html">强制进程</a> 和 <a href="ForceFolder.html">强制文件夹</a>，包括程序的工作目录和文档路径。同一报告代码也可能在宿主注入匹配后运行，因此仅凭该消息不足以证明隔离已经生效。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L277-L278">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L277-L278">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_force.c#L263-L297">Rule selection</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_force.c#L381-L422">host injection and notification</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_force.c#L263-L297">规则选择</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_force.c#L381-L422">宿主注入与通知</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/SandMan.cpp#L4227-L4247">Plus log and popup handling</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L289-L297">Classic filtering</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/SandMan.cpp#L4227-L4247">Plus 日志与弹窗处理</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L289-L297">Classic 过滤</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9822,9 +9826,6 @@
 
 
 
-
-  
-  
 
 
 

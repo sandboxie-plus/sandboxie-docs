@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1317 Blocked &#x27;%2&#x27; from trying to access sandbox file root &#x27;%3&#x27;">
+        <meta name="description" content="消息： SBIE1317 阻止 &#x27;%2&#x27; 尝试访问沙盒文件根 &#x27;%3&#x27;">
       
       
       
@@ -4968,10 +4968,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -4979,10 +4979,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,21 +9795,25 @@
 
 
 <h1 id="sbie1317">SBIE1317<a class="headerlink" href="#sbie1317" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1317 Blocked '%2' from trying to access sandbox file root '%3'</p>
-<p><strong>Severity:</strong> Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The driver denied a file access request from <code>%2</code> because the requested path <code>%3</code> matched a protected sandbox file root. The displayed path can point to a file or subfolder beneath that root, not just the root directory.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The driver checks for permitted callers, including processes belonging to the matching sandbox, before denying access. The global <a href="../NotifyRootProtected/">NotifyRootProtected</a> setting enables this notification and defaults to off. Disabling it does not remove the protection.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Check which program requested the path and whether it needs to read sandbox contents. If access was unexpected, leave the protection in place. For access to a running process rather than files, see <a href="../SBIE1318/">SBIE1318</a>.</p>
+<p><strong>消息：</strong> SBIE1317 阻止 '%2' 尝试访问沙盒文件根 '%3'</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>驱动程序拒绝了来自 <code>%2</code> 的文件访问请求，因为请求的路径 <code>%3</code> 匹配了受保护的沙盒文件根。显示的路径可以指向该根之下的文件或子文件夹，而不只是根目录。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>在拒绝访问之前，驱动程序会检查允许的调用方，包括属于匹配沙盒的进程。全局设置 <a href="../NotifyRootProtected/">NotifyRootProtected</a> 启用此通知，默认关闭。禁用它并不会移除该保护。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请检查是哪个程序请求了该路径，以及它是否需要读取沙盒内容。如果该访问并非预期，请保留此保护。若要查看针对运行中的进程而非文件的访问，请参见 <a href="../SBIE1318/">SBIE1318</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L261-L262">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L261-L262">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L526-L616">Protected root matching, caller checks and notification</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L526-L616">受保护根匹配、调用方检查与通知</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

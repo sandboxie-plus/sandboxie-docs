@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1415 Portable box name mismatch (ini name must match box section) in a box include %3">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5500,10 +5500,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5511,10 +5511,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,21 +9795,25 @@
 
 
 <h1 id="sbie1415">SBIE1415<a class="headerlink" href="#sbie1415" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1415 Portable box name mismatch (ini name must match box section) in a box include %3</p>
-<p><strong>Severity:</strong> Warning (Windows event log and popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The first section in a portable box file does not match the file name without <code>.ini</code>. <code>%3</code> is the path of the file being imported. The driver compares the whole name without regard to case and rejects a mismatch before adding the box.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>For example, <code>Work.ini</code> should contain <code>[Work]</code>, not <code>[WorkBox]</code>. Check that <a href="ImportBox.html">ImportBox</a> points to the intended file. If you rename the file, check the import path and the box's data location: the driver derives a file root from the path without <code>.ini</code>.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>After correcting the mismatch, reload the configuration. If the matching name already belongs to a different box, see <a href="SBIE1416.html">SBIE1416</a>.</p>
+<p><strong>消息：</strong> SBIE1415 便携沙盒名称不匹配（ini 名称必须与沙盒节匹配），位于沙盒包含项 %3</p>
+<p><strong>严重性</strong>：警告（Windows 事件日志和弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>便携沙盒文件中的第一个节与去掉 <code>.ini</code> 后的文件名不匹配。<code>%3</code> 是被导入文件的路径。驱动程序比较完整名称且不区分大小写，并在添加沙盒之前拒绝这种不匹配。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>例如，<code>Work.ini</code> 应包含 <code>[Work]</code>，而不是 <code>[WorkBox]</code>。请检查 <a href="ImportBox.html">ImportBox</a> 是否指向预期的文件。如果重命名了该文件，请检查导入路径和沙盒的数据位置：驱动程序会根据去掉 <code>.ini</code> 的路径派生文件根。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>更正不匹配后，请重新加载配置。如果匹配的名称已经属于另一个沙盒，请参见 <a href="SBIE1416.html">SBIE1416</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L347-L348">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows event logging</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L347-L348">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows 事件日志记录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1003-L1118">Name comparison and file root handling</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1003-L1118">名称比较与文件根处理</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9819,9 +9823,6 @@
 
 
 
-
-  
-  
 
 
 

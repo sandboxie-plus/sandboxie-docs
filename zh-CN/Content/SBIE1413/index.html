@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1413 The box include folder %3 file cannot be opened, error %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5444,10 +5444,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5455,10 +5455,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,24 +9795,28 @@
 
 
 <h1 id="sbie1413">SBIE1413<a class="headerlink" href="#sbie1413" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1413 The box include folder %3 file cannot be opened, error %2</p>
-<p><strong>Severity:</strong> Warning (Windows event log and popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie could not finish scanning a folder listed in a global <a href="../ImportBox/">ImportBox</a> entry. <code>%3</code> is the configured path and <code>%2</code> is the hexadecimal status. Despite the wording, the problem can be opening or listing the directory, or allocating the buffer used to read it.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>A path ending in <code>\</code> or <code>*</code> selects a directory scan. Errors in an individual portable box file are reported separately, for example as <a href="../SBIE1414/">SBIE1414</a>. The driver continues to the next import entry after an error.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Check the configured path and whether the folder was available and readable when Sandboxie loaded the configuration. For a removable drive, verify its drive letter. After correcting the entry, reload the configuration and check which boxes appear.</p>
+<p><strong>消息：</strong> SBIE1413 无法打开沙盒包含项文件夹 %3 的文件，错误 %2</p>
+<p><strong>严重性</strong>：警告（Windows 事件日志和弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 无法完成对全局 <a href="../ImportBox/">ImportBox</a> 条目中所列文件夹的扫描。<code>%3</code> 是配置的路径，<code>%2</code> 是十六进制状态码。尽管措辞如此，问题可能是打开或列出该目录，也可能是分配用于读取它的缓冲区时失败。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>以 <code>\</code> 或 <code>*</code> 结尾的路径会选择目录扫描。单个便携沙盒文件中的错误会单独报告，例如 <a href="../SBIE1414/">SBIE1414</a>。出现错误后，驱动程序会继续处理下一个导入条目。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请检查配置的路径，以及 Sandboxie 加载配置时该文件夹是否可用且可读。对于可移动驱动器，请核实其驱动器号。更正该条目后，请重新加载配置并检查出现了哪些沙盒。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L339-L340">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows event logging</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L339-L340">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows 事件日志记录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L871-L965">Directory opening, enumeration and reporting</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L871-L965">目录打开、枚举与报告</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">Import dispatch and continuation</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1110-L1118">individual file reporting</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">导入分派与继续处理</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1110-L1118">单个文件报告</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9822,9 +9826,6 @@
 
 
 
-
-  
-  
 
 
 

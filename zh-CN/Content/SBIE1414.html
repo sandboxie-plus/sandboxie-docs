@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1414 The following message indicates an error %2 in a box include %3">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5472,10 +5472,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5483,10 +5483,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,21 +9795,25 @@
 
 
 <h1 id="sbie1414">SBIE1414<a class="headerlink" href="#sbie1414" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1414 The following message indicates an error %2 in a box include %3</p>
-<p><strong>Severity:</strong> Warning (Windows event log and popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie encountered an error while reading a portable box file through <a href="ImportBox.html">ImportBox</a>. <code>%3</code> is the file path and <code>%2</code> is the hexadecimal status. Despite the wording, the driver can issue this warning without a subsequent, more specific message.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Check that the file is readable, has a name such as <code>Work.ini</code> and contains just one section, <code>[Work]</code>, with valid settings. An extra section also triggers this warning, but in that case the driver can retain the first section. Do not assume that the entire import failed.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Check nearby messages for details. A mismatched section name has its own warning, <a href="SBIE1415.html">SBIE1415</a>, as does a duplicate name, <a href="SBIE1416.html">SBIE1416</a>. For a directory scan failure, see <a href="SBIE1413.html">SBIE1413</a>.</p>
+<p><strong>消息：</strong> SBIE1414 以下消息表示沙盒包含项 %3 中发生错误 %2</p>
+<p><strong>严重性</strong>：警告（Windows 事件日志和弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 在通过 <a href="ImportBox.html">ImportBox</a> 读取便携沙盒文件时遇到错误。<code>%3</code> 是文件路径，<code>%2</code> 是十六进制状态码。尽管措辞如此，驱动程序可能在发出此警告后不再给出更具体的后续消息。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>请检查该文件是否可读、名称是否形如 <code>Work.ini</code>，并且只包含一个节 <code>[Work]</code>，其中的设置有效。多余的节也会触发此警告，但在那种情况下驱动程序可以保留第一个节。不要假定整个导入已经失败。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请检查邻近的消息以了解详情。节名称不匹配有专门的警告 <a href="SBIE1415.html">SBIE1415</a>，名称重复也有专门的警告 <a href="SBIE1416.html">SBIE1416</a>。目录扫描失败请参见 <a href="SBIE1413.html">SBIE1413</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L343-L344">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows event logging</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L343-L344">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L56-L101">Windows 事件日志记录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L974-L1118">File validation, parsing and warning selection</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">import dispatch</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L974-L1118">文件验证、解析与警告选择</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/conf.c#L1127-L1158">导入分派</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9819,9 +9823,6 @@
 
 
 
-
-  
-  
 
 
 

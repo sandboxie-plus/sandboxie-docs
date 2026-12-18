@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1305 Blocked sandboxed image from being loaded - %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -4660,10 +4660,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -4671,10 +4671,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,21 +9795,25 @@
 
 
 <h1 id="sbie1305">SBIE1305<a class="headerlink" href="#sbie1305" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1305 Blocked sandboxed image from being loaded - %2</p>
-<p><strong>Severity:</strong> Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>A sandboxed process running an executable from outside the sandbox tried to load executable code from inside it. With <a href="../ProtectHostImages/">ProtectHostImages</a> active, the driver blocked the mapping. <code>%2</code> shows the image path relative to the sandbox file root. It is not the name of the requesting application.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The driver excludes mappings it identifies as part of process creation from this check. <a href="../NotifyImageLoadDenied/">NotifyImageLoadDenied</a> controls the notice and defaults to enabled. Turning it off does not allow the image to load.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If an application fails to start, check whether it installed an updated DLL inside the sandbox while its executable still runs from the host. Verify the file's origin before changing any protection settings.</p>
+<p><strong>消息：</strong> SBIE1305 阻止加载沙盒内的映像 - %2</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>一个运行着沙盒外可执行文件的沙盒化进程，尝试加载沙盒内的可执行代码。启用 <a href="../ProtectHostImages/">保护主机镜像</a> 后，驱动程序阻止了该映射。<code>%2</code> 显示相对于沙盒文件根的映像路径，而不是发起请求的应用程序名称。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>驱动程序会将识别为进程创建组成部分的映射排除在此检查之外。<a href="../NotifyImageLoadDenied/">NotifyImageLoadDenied</a> 控制此通知，默认启用。关闭它并不会允许该映像加载。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果某个应用程序无法启动，请检查它是否在可执行文件仍从宿主运行时，在沙盒内安装了更新后的 DLL。在更改任何保护设置之前，请先核实该文件的来源。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L213-L214">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L213-L214">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L812-L820">Protection setting</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L675-L706">executable mapping check</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L812-L820">保护设置</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L675-L706">可执行映像映射检查</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9819,9 +9823,6 @@
 
 
 
-
-  
-  
 
 
 

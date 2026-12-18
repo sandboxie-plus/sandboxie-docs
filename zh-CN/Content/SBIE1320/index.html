@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1320 To allow print spooler to write outside the sandbox for this process, please double-click on this message line">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5052,10 +5052,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5063,10 +5063,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9795,27 +9795,31 @@
 
 
 <h1 id="sbie1320">SBIE1320<a class="headerlink" href="#sbie1320" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1320 To allow print spooler to write outside the sandbox for this process, please double-click on this message line</p>
-<p><strong>Severity:</strong> Warning (Classic dialog)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie Control (Classic) adds this warning after <a href="../SBIE1319/">SBIE1319</a> when it displays a blocked print-to-file request. It copies the original message details. This is a local prompt, not a second driver event.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Double-clicking the line asks the driver to allow spooler writes for the process ID in the original details. This changes the running process's exemption, not the saved <a href="../AllowSpoolerPrintToFile/">AllowSpoolerPrintToFile</a> setting. It does not retry the blocked write or limit permission to that one file.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Sandboxie Plus presents its own question for a running process instead of requiring a double-click on <code>SBIE1320</code>. Approve only if you trust the application and intended to write outside the sandbox. If you approve, retry the print job and check the output.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p><strong>消息：</strong> SBIE1320 若要允许后台打印程序为此进程在沙盒外写入，请双击此消息行</p>
+<p><strong>严重性</strong>：警告（Classic 对话框）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>当 Sandboxie Control（Classic）显示被阻止的打印到文件请求时，它会在 <a href="../SBIE1319/">SBIE1319</a> 之后添加此警告。它会复制原始消息的详细信息。这是本地提示，而不是第二个驱动程序事件。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>双击该行会请求驱动程序为原始详细信息中的进程 ID 允许后台打印程序写入。这会更改正在运行的进程的例外，而不是已保存的 <a href="../AllowSpoolerPrintToFile/">允许后台打印程序打印到文件</a> 设置。它不会重试被阻止的写入，也不会把权限限制在该单个文件上。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>Sandboxie Plus 会针对运行中的进程显示自己的询问，而不需要双击 <code>SBIE1320</code>。仅当你信任该应用程序并且确实打算在沙盒外写入时才批准。如果批准，请重试打印作业并检查输出。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L273-L274">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L273-L274">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L299-L339">Classic message queue</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L299-L339">Classic 消息队列</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L714-L742">Double-click handler</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/api.c#L1159-L1168">driver exemption</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L432-L454">spooler check</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/control/MessageDialog.cpp#L714-L742">双击处理程序</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/api.c#L1159-L1168">驱动程序例外</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/file_flt.c#L432-L454">后台打印程序检查</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/Windows/PopUpWindow.cpp#L311-L325">Plus prompt</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/Windows/PopUpWindow.cpp#L533-L540">approval handler</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/Windows/PopUpWindow.cpp#L311-L325">Plus 提示</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/SandboxiePlus/SandMan/Windows/PopUpWindow.cpp#L533-L540">批准处理程序</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -9825,9 +9829,6 @@
 
 
 
-
-  
-  
 
 
 

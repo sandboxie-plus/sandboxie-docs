@@ -4469,6 +4469,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SBIE1241
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -4485,6 +4503,47 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        诊断阶段
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        故障排除
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -9739,10 +9798,82 @@
 <p><strong>消息：</strong> SBIE1241 无法挂载注册表配置单元：<em>[xxxxxxxx / yy]</em></p>
 <p><strong>记录位置：</strong> <a href="../PopupMessageLog/">弹出消息日志</a>。</p>
 <p><strong>解释：</strong></p>
-<p>当沙盒化程序启动时，Sandboxie 可能需要为该沙盒准备沙盒化注册表。Sandboxie 会将 <a href="http://en.wikipedia.org/wiki/Windows_Registry#Hives">注册表配置单元文件</a> 加载到系统中。此错误消息表明发生了问题，并且注册表配置单元文件未被加载。</p>
-<p>如果 yy 为 11，则 <a href="../KeyRootPath/">注册表根路径</a> 设置可能配置不当，导致多个沙盒使用相同的注册表位置（或注册表项）。</p>
-<p>如果 yy 为 22，则注册表配置单元文件可能已损坏，或者包含注册表配置单元文件（及其关联沙盒）的驱动器可能已满。</p>
-<p>如果 yy 为 33，则 <a href="../FileRootPath/">文件根路径</a> 设置可能配置不当，导致多个沙盒使用相同的注册表配置单元文件。</p>
+<p>当沙盒化程序启动时，Sandboxie 可能需要为该沙盒准备沙盒化注册表。<a href="http://en.wikipedia.org/wiki/Windows_Registry#Hives">注册表配置单元文件</a> <code>RegHive</code> 位于解析后的沙盒文件根之下（其配置与回退行为参见 <a href="../FileRootPath/">文件根路径</a>）。它被挂载到由 <a href="../KeyRootPath/">注册表根路径</a> 确定的注册表目标位置。已挂载的配置单元可由后续沙盒化进程共享和复用；新进程不一定再次加载该配置单元。</p>
+<p>SBIE1241 报告的是配置单元初始化、挂载关联验证或相关安全处理期间发生的失败。这不一定意味着配置单元从未被加载。配置单元挂载与 <a href="../RegistryVirtualization/">注册表虚拟化</a> 所述的逻辑注册表视图是两回事。<sup id="fnref:mount"><a class="footnote-ref" href="#fn:mount">1</a></sup></p>
+<p>在消息中，<code>xxxxxxxx</code> 是十六进制 NTSTATUS 值，<code>yy</code> 是十六进制诊断阶段编号。显示的 <code>11</code> 表示 <code>0x11</code>，而不是十进制的 11。前导零仅用于格式填充。请将两个字段结合起来解读：NTSTATUS 不是十进制 Win32 错误码，也不能自动等同于 <code>GetLastError()</code>。阶段编号标识失败点，而不是按时间顺序排列的步骤。<sup id="fnref:format"><a class="footnote-ref" href="#fn:format">2</a></sup></p>
+<p>这些诊断来自 Sandboxie Classic 与 Sandboxie Plus 共用的驱动程序。上面的弹出消息日志链接描述的是 Classic 界面；Sandboxie Plus 的 SandMan 通过其消息与通知处理机制呈现同一类诊断信息。</p>
+<div id="diagnostic-stages"></div>
+
+<h2 id="_1">诊断阶段<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x11</code></td>
+<td>现有挂载关联使用相同的注册表目标位置，但指向不同的配置单元文件路径，且仍有活动引用。报告 <code>STATUS_CANNOT_LOAD_REGISTRY_FILE</code>（<code>C0000218</code>）。</td>
+</tr>
+<tr>
+<td><code>0x22</code></td>
+<td>常规的本机配置单元加载操作 <code>ZwLoadKey</code> 失败。保留其返回的 NTSTATUS。</td>
+</tr>
+<tr>
+<td><code>0x23</code></td>
+<td>备用的系统线程挂载工作流失败。在目标位置打开失败后，某些与应用包关联的进程可能选择该流程。失败可能发生在加载之前或加载期间，也可能发生在加载之后打开或保护已挂载的注册表项期间。</td>
+</tr>
+<tr>
+<td><code>0x33</code></td>
+<td>注册表目标位置已存在，但验证其配置单元关联失败。包括打开或查询系统配置单元列表、分配查询存储，或检测到不同的后备配置单元文件路径。不匹配时报告 <code>STATUS_OBJECT_NAME_COLLISION</code>；其他检查失败保留各自的状态码。</td>
+</tr>
+<tr>
+<td><code>0x41</code></td>
+<td>在常规配置单元加载之前打开进程令牌失败。保留本机 NTSTATUS。</td>
+</tr>
+<tr>
+<td><code>0x42</code></td>
+<td>检索原始令牌默认自由访问控制列表（DACL）失败。报告通用的 <code>STATUS_UNSUCCESSFUL</code>（<code>C0000001</code>），不一定是底层查询错误。</td>
+</tr>
+<tr>
+<td><code>0x43</code></td>
+<td>应用临时令牌默认 DACL 失败。保留本机 NTSTATUS；此时尚未尝试常规配置单元加载。</td>
+</tr>
+<tr>
+<td><code>0x44</code></td>
+<td>在尝试本机加载之后恢复原始令牌默认 DACL 失败。即使加载成功，也保留恢复操作的状态码。</td>
+</tr>
+</tbody>
+</table>
+<p>阶段 <code>0x23</code> 与 <code>0x44</code> 可能在本机加载成功之后发生。对于加载成功后的 <code>0x44</code>，此时已经尝试过服务通知，但这不能确认通知已送达或服务已成功处理。不要假定初始化失败就会回滚已成功的加载。<sup id="fnref2:mount"><a class="footnote-ref" href="#fn:mount">1</a></sup></p>
+<p>并非每次配置单元初始化失败都会发出 SBIE1241。更早的路径或存储准备、内存分配，或挂载记录与注册表根长度检查都可能单独失败。进程初始化期间配置单元挂载失败还可能产生带有初始化子代码 <code>A3</code> 的 <code>SBIE1231</code>；这与 SBIE1241 的阶段不同。<sup id="fnref:startup"><a class="footnote-ref" href="#fn:startup">3</a></sup></p>
+<div id="troubleshooting"></div>
+
+<h2 id="_2">故障排除<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请保存完整的消息，包括完整的 NTSTATUS 与阶段、受影响的沙盒名称、应用程序/进程上下文，以及附近的 Sandboxie 消息。日志消息并不总能直接指出发起操作的应用程序或沙盒。</p>
+<ul>
+<li>对于阶段 <code>0x11</code> 和 <code>0x33</code>，请检查生效的 <code>KeyRootPath</code> 与 <code>FileRootPath</code>、两条路径的近期更改，以及其他进程是否仍在使用受影响的沙盒或挂载关联。检查沙盒之间是否存在重叠的目标位置。关联冲突涉及同一个注册表目标位置和不同的配置单元文件路径，不一定意味着设置语法无效。</li>
+<li>对于阶段 <code>0x22</code> 和 <code>0x23</code>，请结合实际加载与存储环境解读 NTSTATUS。配置单元数据损坏或无效、驱动器已满仍可能是原因，但路径/可访问性问题、存储不可用以及其他本机失败也有可能。在适用时，请考虑由映像支撑或由 RAM 支撑的存储所需的前置条件。</li>
+<li>对于阶段 <code>0x41</code> 至 <code>0x44</code>，请保留相关的令牌或安全诊断信息。<a href="../SBIE1222/">SBIE1222</a> 可能提供额外的令牌查询上下文；<code>SBIE1231</code> 涉及进程初始化，而 <a href="../SBIE2208/">SBIE2208</a> 涉及配置单元卸载。这些是彼此独立的诊断，不能相互替代。</li>
+</ul>
+<p>在调查共享挂载状态时，停止受影响的进程可能有帮助，但仅重启某个应用程序不一定能清除活动的关联。重新加载配置并不保证立即重新挂载活动的配置单元。</p>
+<p>不要将删除、重命名或重置 <code>RegHive</code> 作为默认修复方法。在进行任何可能修改或删除沙盒数据的操作之前，请安排适当的备份与保存措施。避免盲目更改注册表 ACL、取得所有权、禁用安全限制，或把重新安装当作通用补救办法。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:mount">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/0863e12a68b7d7d452be1d90eb4f1960aaba6751/Sandboxie/core/drv/key.c#L629-L1255">当前配置单元挂载实现</a>.&#160;<a class="footnote-backref" href="#fnref:mount" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:mount" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:format">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/0863e12a68b7d7d452be1d90eb4f1960aaba6751/Sandboxie/core/drv/log.c#L229-L275">状态格式化</a>.&#160;<a class="footnote-backref" href="#fnref:format" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:startup">
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/0863e12a68b7d7d452be1d90eb4f1960aaba6751/Sandboxie/core/drv/process.c#L1697-L1752">进程初始化失败处理</a>.&#160;<a class="footnote-backref" href="#fnref:startup" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 
 
 
