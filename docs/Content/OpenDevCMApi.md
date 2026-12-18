@@ -7,8 +7,8 @@
 OpenDevCMApi=y
 ```
 
-!!! warning
-    Enabling this setting can allow an elevated sandboxed process to make host hardware-configuration changes that persist after the sandbox is deleted. It does not grant unrestricted access to all hardware, bypass Windows access checks, or disable other Sandboxie resource restrictions.
+> [!WARNING]
+> Enabling this setting can allow an elevated sandboxed process to make host hardware-configuration changes that persist after the sandbox is deleted. It does not grant unrestricted access to all hardware, bypass Windows access checks, or disable other Sandboxie resource restrictions.
 
 ## What is filtered
 
