@@ -9730,10 +9730,8 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>USB refreshes replace the designated sandbox's direct <code>ForceFolder</code> list with the currently qualifying USB mount points. Do not use that direct list for unrelated persistent manual rules, and do not manually maintain USB drive letters there while automatic USB management is enabled. This replacement concerns the box's direct list; it does not imply that inherited or template configuration is rewritten.</p>
-</div>
-<blockquote>
 <p>Disabling <code>ForceUsbDrives</code> or losing the required active certificate stops automatic maintenance but does not remove previously generated direct entries. Changing <code>UsbSandbox</code> makes subsequent refreshes maintain the new box, but generated direct entries in the former box are not cleaned automatically. Review and remove stale direct <code>ForceFolder</code> entries manually when disabling the feature or changing its designated sandbox.</p>
-</blockquote>
+</div>
 <p>The resulting rules affect programs launched from the forced locations according to normal <code>ForceFolder</code> behavior. They do not redirect every read or write performed by an otherwise unsandboxed host program.</p>
 <h2 id="excluding-volumes">Excluding volumes<a class="headerlink" href="#excluding-volumes" title="Permanent link"></a></h2>
 <p>Use <a href="../Content/DisabledForceVolume.html"><code>DisabledForceVolume</code></a> to omit volumes by filesystem serial rather than drive letter. This setting is independent of the target sandbox's file layout.</p>

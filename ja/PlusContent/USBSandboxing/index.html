@@ -9741,10 +9741,8 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>USB の更新は、指定されたサンドボックスの直接 <code>ForceFolder</code> リストを、現在適格な USB マウント ポイントで置き換えます。無関係な永続的な手動ルールにその直接リストを使用しないでください。また、自動 USB 管理が有効な間は、そこに USB ドライブ文字を手動で維持しないでください。この置き換えはボックスの直接リストに関するものであり、継承された構成またはテンプレート構成が書き換えられることを意味するものではありません。</p>
-</div>
-<blockquote>
 <p><code>ForceUsbDrives</code> を無効にしたり、必要な有効な証明書を失ったりすると、自動メンテナンスは停止しますが、以前に生成された直接エントリは削除されません。<code>UsbSandbox</code> を変更すると、以降の更新で新しいボックスが維持されますが、以前のボックスで生成された直接エントリは自動的にクリーンアップされません。機能を無効にしたり、指定されたサンドボックスを変更したりするときは、古い直接 <code>ForceFolder</code> エントリを手動で確認して削除してください。</p>
-</blockquote>
+</div>
 <p>結果として得られるルールは、通常の <code>ForceFolder</code> 動作に従って、強制された場所から起動されたプログラムに影響します。それ以外はサンドボックス化されていないホスト プログラムによって実行されるすべての読み取りまたは書き込みをリダイレクトするものではありません。</p>
 <h2 id="excluding-volumes">ボリュームの除外<a class="headerlink" href="#excluding-volumes" title="Permanent link"></a></h2>
 <p><code>DisabledForceVolume</code> は、特定のボリュームを自動 USB サンドボックス化から除外する繰り返し可能なグローバル設定です。</p>
