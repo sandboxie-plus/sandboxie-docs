@@ -20,7 +20,7 @@ For each qualifying volume that is not excluded, SandMan collects its current mo
 
 > [!WARNING]
 > USB refreshes replace the designated sandbox's direct `ForceFolder` list with the currently qualifying USB mount points. Do not use that direct list for unrelated persistent manual rules, and do not manually maintain USB drive letters there while automatic USB management is enabled. This replacement concerns the box's direct list; it does not imply that inherited or template configuration is rewritten.
-
+>
 > Disabling `ForceUsbDrives` or losing the required active certificate stops automatic maintenance but does not remove previously generated direct entries. Changing `UsbSandbox` makes subsequent refreshes maintain the new box, but generated direct entries in the former box are not cleaned automatically. Review and remove stale direct `ForceFolder` entries manually when disabling the feature or changing its designated sandbox.
 
 The resulting rules affect programs launched from the forced locations according to normal `ForceFolder` behavior. They do not redirect every read or write performed by an otherwise unsandboxed host program.
