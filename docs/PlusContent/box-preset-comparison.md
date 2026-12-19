@@ -1,3 +1,5 @@
+# Box Preset Comparison
+
 Sandboxie Plus offers six base box types and an optional encrypted/confidential combination.
 
 A sandbox typically isolates your host system from processes running within the box, it prevents them from making permanent changes to other programs and data in your computer. The level of isolation impacts your [security](../PlusContent/security-mode.md) as well as the [compatibility](../PlusContent/compartment-mode.md) with applications.
