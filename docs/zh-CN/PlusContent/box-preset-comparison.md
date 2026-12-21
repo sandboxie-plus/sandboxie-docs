@@ -1,3 +1,5 @@
+# 沙盒预设对比
+
 Sandboxie Plus 提供六种基础沙盒类型，并可选择组合启用加密与保密功能。
 
 沙盒通常用于将主机系统与在沙盒内运行的进程隔离，防止这些进程对计算机中的其他程序和数据进行永久更改。隔离级别会影响您的 [安全性](../PlusContent/security-mode.md) 以及与应用程序的 [兼容性](../PlusContent/compartment-mode.md)。
