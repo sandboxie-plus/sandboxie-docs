@@ -378,6 +378,8 @@
 
 [File Migration Settings](FileMigrationSettings.md)
 
+[File Recovery](../PlusContent/FileRecovery.md)
+
 [File Recovery Architecture](RecoveryArchitecture.md)
 
 [File Root Path](FileRootPath.md)
@@ -1388,6 +1390,8 @@
 [Translations](../PlusContent/translations.md)
 
 [Tray Icon Menu](TrayIconMenu.md)
+
+[Triggers](../PlusContent/Triggers.md)
 
 ### U
 
