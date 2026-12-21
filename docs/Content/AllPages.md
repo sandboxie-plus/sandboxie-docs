@@ -730,6 +730,8 @@
 
 [Process Number Limit](ProcessNumberLimit.md)
 
+[Process Restrictions](../PlusContent/ProcessRestrictions.md)
+
 [Process Speed Settings](ProcessSpeedSettings.md)
 
 [Program Forcing Controls](ProgramForcingControls.md)
@@ -1276,6 +1278,16 @@
 [Service Programs](ServicePrograms.md)
 
 [Set Compartment Mode](SetCompartmentMode.md)
+
+[Setup Wizard](../PlusContent/setup-wizard.md)
+
+[Setup Wizard: Shell Integration](../PlusContent/setup-shell-integration.md)
+
+[Setup Wizard: Update Settings](../PlusContent/setup-update-settings.md)
+
+[Setup Wizard: User Interface](../PlusContent/setup-user-interface.md)
+
+[Shared Templates](../PlusContent/shared-templates.md)
 
 [Shell Folders](ShellFolders.md)
 

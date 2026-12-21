@@ -23,6 +23,7 @@ Use these guides to explore Sandboxie's configuration, isolation mechanisms, and
 
 Information about the Sandboxie [Service Programs](ServicePrograms.md).
 
+- [Process Restrictions](../PlusContent/ProcessRestrictions.md)
 - [Network Access](NetworkAccess.md)
 - [RPC Compatibility](RpcCompatibility.md)
 - [System Endpoints](SystemEndpoints.md)

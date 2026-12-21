@@ -40,6 +40,8 @@ WFP also tracks [BlockLocalLoop](../Content/BlockLocalLoop.md) independently. A 
 
 ## SandMan
 
+Use [Process Restrictions](ProcessRestrictions.md) to choose which programs can use the network. Use **Network Firewall** to restrict where they can connect. An Allow rule in the firewall does not lift a blanket process block.
+
 The rule editor is at **Sandbox Options > Network Options > Network Firewall**. It provides Program, Action, Protocol, IP/Address, and Port fields. Its protocol test selector includes `Any`, `TCP`, `UDP`, and `ICMP`. The test controls evaluate which configured rule wins for a candidate program and endpoint; they do not perform network I/O.
 
 ![SandMan Network Firewall rule editor](../Media/WFP_Rule_Editor.png)
