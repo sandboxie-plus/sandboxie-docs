@@ -1921,6 +1921,8 @@
       
         
       
+        
+      
     
     
     
@@ -1976,6 +1978,34 @@
     
   
     DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ProcessRestrictions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Restrictions
   
 
     
@@ -10053,6 +10083,7 @@
 <p>SandMan's Internet Access choice can offer <strong>Allow access</strong>, <strong>Block using Windows Filtering Platform</strong>, and <strong>Block by denying access to Network devices</strong> when WFP is available. Device blocking uses resource/device access restrictions. It is separate from WFP callouts and from <code>NetworkAccess</code> rule selection; enabling WFP does not remove those other restrictions.</p>
 <p>WFP also tracks <a href="../Content/BlockLocalLoop.html">BlockLocalLoop</a> independently. A loopback block can deny loopback traffic even if an ordinary <code>NetworkAccess</code> Allow rule would otherwise match.</p>
 <h2 id="sandman">SandMan<a class="headerlink" href="#sandman" title="Permanent link"></a></h2>
+<p>Use <a href="ProcessRestrictions.html">Process Restrictions</a> to choose which programs can use the network. Use <strong>Network Firewall</strong> to restrict where they can connect. An Allow rule in the firewall does not lift a blanket process block.</p>
 <p>The rule editor is at <strong>Sandbox Options &gt; Network Options &gt; Network Firewall</strong>. It provides Program, Action, Protocol, IP/Address, and Port fields. Its protocol test selector includes <code>Any</code>, <code>TCP</code>, <code>UDP</code>, and <code>ICMP</code>. The test controls evaluate which configured rule wins for a candidate program and endpoint; they do not perform network I/O.</p>
 <p><img alt="SandMan Network Firewall rule editor" src="../Media/WFP_Rule_Editor.png" /></p>
 <h2 id="applying-changes-and-failures">Applying changes and failures<a class="headerlink" href="#applying-changes-and-failures" title="Permanent link"></a></h2>
