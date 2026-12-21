@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="DisableComProxy disables Sandboxie&#x27;s COM proxy path for sandboxed programs. Introduced in 0.9.7 / 5.52.1.">
+        <meta name="description" content="DisableComProxy 用于为沙盒化程序禁用 Sandboxie 的 COM 代理路径。该设置于 0.9.7 / 5.52.1 引入。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Disable COM Proxy - Sandboxie 文档</title>
+        <title>禁用 COM 代理 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#disable-com-proxy" class="md-skip">
+        <a href="#com" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Disable COM Proxy
+              禁用 COM 代理
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,21 +9867,25 @@
   
 
 
-<h1 id="disable-com-proxy">Disable COM Proxy<a class="headerlink" href="#disable-com-proxy" title="Permanent link"></a></h1>
+<h1 id="com">禁用 COM 代理<a class="headerlink" href="#com" title="Permanent link"></a></h1>
 <div id="disablecomproxy"></div>
 
-<p><code>DisableComProxy</code> disables Sandboxie's COM proxy path for sandboxed programs. Introduced in 0.9.7 / 5.52.1.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>DisableComProxy</code> 用于为沙盒化程序禁用 Sandboxie 的 COM 代理路径。该设置于 0.9.7 / 5.52.1 引入。</p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DisableComProxy</span><span class="o">=</span><span class="s">(y|n)</span>
 </span></code></pre></div>
-<p>The box-wide default is <code>n</code>. This allows normal proxy handling where applicable. Open-COM mode can already skip that handling independently.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>沙盒级默认值为 <code>n</code>，即在适用时允许常规代理处理。开放 COM 模式本身也可以独立跳过该代理路径。</p>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableComProxy</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>Sandboxie skips the proxy path for affected COM activations. Applications relying on the proxy may fail to create objects. The OLE initialization path also skips the drag-and-drop hooks used by <a href="../UseDragDropHack/"><code>UseDragDropHack</code></a>. Restart sandboxed programs to reinitialize COM handling.</p>
-<p>This option does not add IPC access rules or grant Windows permissions. It is not a general way to allow or deny COM.</p>
-<p>See <a href="../RpcCompatibility/">RPC Compatibility</a>.</p>
+<p>启用后，Sandboxie 会对受影响的 COM 激活跳过代理路径，依赖该代理的应用程序可能会无法创建对象。OLE 初始化路径也会同时跳过 <a href="../UseDragDropHack/"><code>UseDragDropHack</code></a> 使用的拖放钩子。修改后请重启沙盒化程序，以重新初始化 COM 处理。</p>
+<p>该选项不会添加 IPC 访问规则或授予 Windows 权限，也不是通用的 COM 允许/拒绝开关。</p>
+<p>另请参阅<a href="../RpcCompatibility/">RPC 兼容性</a>。</p>
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="StartCommand ran a command through Start.exe when a sandbox started. Introduced in 0.9.5 / 5.51.5, it was an automatic startup entry, not a Run Command menu item.1">
+        <meta name="description" content="StartCommand 曾在沙盒启动时通过 Start.exe 运行指定命令。它于 0.9.5 / 5.51.5 引入，属于自动启动项，而非运行命令菜单项。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Start Command - Sandboxie 文档</title>
+        <title>启动命令 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#start-command" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Start Command
+              启动命令
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,27 +9867,33 @@
   
 
 
-<h1 id="start-command">Start Command<a class="headerlink" href="#start-command" title="Permanent link"></a></h1>
-<p><code>StartCommand</code> ran a command through Start.exe when a sandbox started. Introduced in 0.9.5 / 5.51.5, it was an automatic startup entry, not a <a href="../RunCommand/">Run Command</a> menu item.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">StartCommand</span><span class="o">=</span><span class="s">&lt;command&gt;</span>
+<h1 id="_1">启动命令<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="startcommand"></div>
+
+<p><code>StartCommand</code> 曾在沙盒启动时通过 <code>Start.exe</code> 运行指定命令。它于 0.9.5 / 5.51.5 引入，属于自动启动项，而非<a href="../RunCommand/">运行命令</a>菜单项。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">StartCommand</span><span class="o">=</span><span class="s">&lt;命令&gt;</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This is historical syntax. Current versions do not read this setting.</p>
+<p>这是历史语法，当前版本不再读取该设置。</p>
 </div>
-<h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
+<div id="version-history"></div>
+
+<h2 id="_3">版本历史<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><strong>Superseded</strong> in 1.0.10 / 5.55.10 by the enhanced <a href="../StartProgram/">Start Program</a> setting. The release notes give <code>StartProgram=%SbieHome%\Start.exe ...</code> as the migration pattern. Replace the ellipsis with the intended Start.exe arguments.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li><strong>已取代</strong>：自 1.0.10 / 5.55.10 起由增强后的<a href="../StartProgram/">启动程序</a>（<code>StartProgram</code>）设置取代。发布说明给出的迁移写法为 <code>StartProgram=%SbieHome%\Start.exe ...</code>，将省略号替换为原本要传给 <code>Start.exe</code> 的参数即可。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L3589">Sandboxie upstream source</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L3589">Sandboxie 上游源码</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L3098-L3099">Startup migration</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/CHANGELOG.md#L3098-L3099">启动项迁移说明</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

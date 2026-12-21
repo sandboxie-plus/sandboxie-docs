@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="DisableMitigationClearing is a global Sandboxie setting, available since Sandboxie Plus 1.19.2 / Classic 5.74.2, that prevents the driver from clearing selected process-mitigation fields while starting a sandboxed process.">
+        <meta name="description" content="DisableMitigationClearing 是一项全局 Sandboxie 设置（自 Sandboxie Plus 1.19.2 / Classic 5.74.2 起提供），用于阻止驱动程序在启动沙盒化进程时清除选定的进程缓解措施字段。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Disable Mitigation Clearing - Sandboxie 文档</title>
+        <title>禁用缓解措施清除 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#disable-mitigation-clearing" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Disable Mitigation Clearing
+              禁用缓解措施清除
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,41 +9867,51 @@
   
 
 
-<h1 id="disable-mitigation-clearing">Disable Mitigation Clearing<a class="headerlink" href="#disable-mitigation-clearing" title="Permanent link"></a></h1>
-<p><code>DisableMitigationClearing</code> is a global Sandboxie setting, available since Sandboxie Plus 1.19.2 / Classic 5.74.2, that prevents the driver from clearing selected process-mitigation fields while starting a sandboxed process.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">禁用缓解措施清除<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="disablemitigationclearing"></div>
+
+<p><code>DisableMitigationClearing</code> 是一项全局 Sandboxie 设置（自 Sandboxie Plus 1.19.2 / Classic 5.74.2 起提供），用于阻止驱动程序在启动沙盒化进程时清除选定的进程缓解措施字段。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">DisableMitigationClearing</span><span class="o">=</span><span class="s">y|n</span>
 </span></code></pre></div>
-<p>The default is <code>n</code>, which preserves Sandboxie's normal mitigation-clearing behavior. Set it to <code>y</code> to leave dynamic-code, Control Flow Guard (CFG), and signature-level mitigation settings unchanged at process creation.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>默认值为 <code>n</code>，即保持 Sandboxie 常规的缓解措施清除行为。将其设为 <code>y</code> 可在进程创建时保留动态代码、控制流防护（CFG）和签名级别等缓解措施设置不变。</p>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DisableMitigationClearing</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>This setting is read by the driver when a sandboxed process is created. Restart affected processes after changing it.</p>
-<p>It is an administrative fallback for systems where Sandboxie's existing offset-based mitigation clearing is unsuitable or must not be performed, such as when dynamic driver offset data is stale or deliberately disabled. It does not disable primary-token replacement or any other Sandboxie isolation mechanism.</p>
+<p>驱动程序会在创建沙盒化进程时读取该设置。更改后请重启受影响的进程。</p>
+<p>这是一项面向管理员的回退选项，适用于不适合或不应执行现有基于偏移量的缓解措施清除逻辑的系统（例如动态驱动偏移数据过时或被刻意禁用时）。该设置不会禁用主令牌替换或其他任何 Sandboxie 隔离机制。</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Leaving process mitigations unchanged can alter application behavior and may expose differences in security policy. Use this setting only for compatibility or diagnostic reasons and test the affected software.</p>
+<p>保留进程缓解措施不变可能会改变应用程序行为，并暴露安全策略差异。请仅出于兼容性或诊断目的使用此设置，并对受影响的软件进行测试。</p>
 </div>
-<h2 id="effect">Effect<a class="headerlink" href="#effect" title="Permanent link"></a></h2>
-<p>With <code>DisableMitigationClearing=n</code>:</p>
+<div id="effect"></div>
+
+<h2 id="_4">效果<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>当 <code>DisableMitigationClearing=n</code> 时：</p>
 <ul>
-<li>the driver may clear dynamic-code restrictions, CFG state, and signature-level checks for a sandboxed process;</li>
-<li>Sandboxie's existing primary-token replacement and box isolation continue to apply.</li>
+<li>驱动程序可能会清除沙盒化进程的动态代码限制、CFG 状态和签名级别检查；</li>
+<li>Sandboxie 现有的主令牌替换与沙盒隔离继续生效。</li>
 </ul>
-<p>With <code>DisableMitigationClearing=y</code>:</p>
+<p>当 <code>DisableMitigationClearing=y</code> 时：</p>
 <ul>
-<li>the driver does not use the mitigation-field offsets to clear dynamic-code, CFG, or signature-level state;</li>
-<li>it does not call <code>ProcessMitigationPolicy</code> to turn off dynamic-code policy;</li>
-<li>it still replaces the primary token and performs the remaining process initialization required for sandboxing.</li>
+<li>驱动程序不会使用缓解字段偏移量来清除动态代码、CFG 或签名级别状态；</li>
+<li>不会调用 <code>ProcessMitigationPolicy</code> 来关闭动态代码策略；</li>
+<li>仍会替换主令牌，并执行沙盒运行所需的其余进程初始化步骤。</li>
 </ul>
-<p>The setting affects only the mitigation-clearing fallback. It does not enable Windows protections that are absent and does not promise identical mitigation behavior across Windows builds or architectures.</p>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<p>该设置仅影响缓解措施清除这一回退路径，不会启用系统原本不存在的 Windows 保护，也不保证在不同 Windows 版本或架构间产生完全一致的缓解行为。</p>
+<div id="related-configuration"></div>
+
+<h2 id="_5">相关配置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
-<li><a href="TokenMagic.html">Token Magic</a></li>
-<li><a href="IsolationMechanism.html">Isolation Mechanism</a></li>
+<li><a href="TokenMagic.html">令牌与系统调用内部实现</a></li>
+<li><a href="IsolationMechanism.html">隔离机制</a></li>
 </ul>
 
 

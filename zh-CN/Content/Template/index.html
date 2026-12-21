@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Template selects a named set of configuration entries for a sandbox or for [GlobalSettings].">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Template - Sandboxie 文档</title>
+        <title>模板 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#template" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Template
+              模板
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,13 +9867,19 @@
   
 
 
-<h1 id="template">Template<a class="headerlink" href="#template" title="Permanent link"></a></h1>
-<p><code>Template</code> selects a named set of configuration entries for a sandbox or for <code>[GlobalSettings]</code>.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">Template</span><span class="o">=</span><span class="s">&lt;name&gt;</span>
+<h1 id="_1">模板<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="template"></div>
+
+<p><code>Template</code> 用于为沙盒或 <code>[GlobalSettings]</code> 选择一组命名的配置条目。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">Template</span><span class="o">=</span><span class="s">&lt;名称&gt;</span>
 </span></code></pre></div>
-<p>Use the part of the section name after <code>Template_</code>, not the display title. Repeat the setting for additional templates. An absent selection does not disable templates supplied through <code>[DefaultTemplates]</code> or inherited global settings.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>请填写节名中 <code>Template_</code> 之后的部分，而不是显示标题。重复该设置可启用多个模板。未显式选择并不会禁用由 <code>[DefaultTemplates]</code> 或全局继承提供的模板。</p>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[Template_Local_ExampleSoft]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">Tmpl.Title</span><span class="o">=</span><span class="s">ExampleSoft</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">Tmpl.Class</span><span class="o">=</span><span class="s">Local</span>
@@ -9883,22 +9889,19 @@
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="na">Template</span><span class="o">=</span><span class="s">Local_ExampleSoft</span>
 </span></code></pre></div>
-<p>This adds the window and IPC rules from <code>[Template_Local_ExampleSoft]</code> to DefaultBox's effective configuration. For global selection use:</p>
+<p>上述配置会将 <code>[Template_Local_ExampleSoft]</code> 中的窗口和 IPC 规则加入 <code>DefaultBox</code> 的生效配置。如需全局启用，可写为：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">Template</span><span class="o">=</span><span class="s">Local_ExampleSoft</span>
 </span></code></pre></div>
-<p>This contributes rules to global configuration instead of writing them into each box. Template metadata beginning with <code>Tmpl.</code> is not merged. Direct and inherited entries can coexist; the consuming setting decides which wins. <a href="../TemplateReject/"><code>TemplateReject</code></a> is not a way to undo this selection.</p>
-<p>SandMan lists templates under <strong>Sandbox Options &gt; App Templates</strong>. Restart affected sandboxed processes to pick up settings cached at initialization.</p>
-<p>See <a href="../TemplateArchitecture/">Template Architecture</a>.</p>
+<p>这会将规则合并到全局配置中，而无需逐个写入每个沙盒。以 <code>Tmpl.</code> 开头的模板元数据不会被合并。直接条目与继承条目可以共存，最终优先级由消费该配置的设置决定。<a href="../TemplateReject/"><code>TemplateReject</code></a> 并非用于撤销此处选择的方式。</p>
+<p>SandMan 在 <strong>沙盒选项 &gt; 应用模板</strong> 下显示模板列表。更改后请重启受影响的沙盒进程，以加载初始化阶段缓存的设置。</p>
+<p>另请参阅<a href="../TemplateArchitecture/">模板架构</a>。</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

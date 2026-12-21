@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Select the sandbox that Start.exe initially uses when no other box is specified. SandMan also reads this global setting when it needs a default selection.1">
+        <meta name="description" content="选择在未指定其他沙盒时 Start.exe 初始使用的沙盒。SandMan 在需要默认选择时也会读取该全局设置。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Default Box - Sandboxie 文档</title>
+        <title>默认沙盒 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#default-box" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Default Box
+              默认沙盒
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,22 +9867,28 @@
   
 
 
-<h1 id="default-box">Default Box<a class="headerlink" href="#default-box" title="Permanent link"></a></h1>
-<p>Select the sandbox that Start.exe initially uses when no other box is specified. SandMan also reads this global setting when it needs a default selection.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DefaultBox</span><span class="o">=</span><span class="s">&lt;sandbox name&gt;</span>
+<h1 id="_1">默认沙盒<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="defaultbox"></div>
+
+<p>选择在未指定其他沙盒时 <code>Start.exe</code> 初始使用的沙盒。SandMan 在需要默认选择时也会读取该全局设置。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DefaultBox</span><span class="o">=</span><span class="s">&lt;沙盒名称&gt;</span>
 </span></code></pre></div>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[GlobalSettings]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DefaultBox</span><span class="o">=</span><span class="s">BrowserBox</span>
 </span></code></pre></div>
-<p>Use the real name of an existing sandbox, not its <a href="BoxAlias.html">alias</a>. Start.exe falls back to the name <code>DefaultBox</code> when the entry is missing or empty. An explicit box selection can override this starting choice. This entry does not create a sandbox or force applications into it.</p>
-<p>The section <code>[DefaultBox]</code> in configuration examples names one particular sandbox. Changing this global entry does not rename that section or move its settings.</p>
+<p>请填写现有沙盒的真实名称，而非其<a href="BoxAlias.html">别名</a>。当该条目缺失或为空时，<code>Start.exe</code> 会回退为名称 <code>DefaultBox</code>。显式指定沙盒可以覆盖此初始选择。该条目本身不会创建沙盒，也不会强制应用程序在其中运行。</p>
+<p>配置示例中的 <code>[DefaultBox]</code> 节仅指代某一个具体沙盒；修改该全局条目并不会重命名该配置节或移动其中的设置。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/start/start.cpp#L2784-L2788">Sandboxie upstream source</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/apps/start/start.cpp#L2784-L2788">Sandboxie 上游源码</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

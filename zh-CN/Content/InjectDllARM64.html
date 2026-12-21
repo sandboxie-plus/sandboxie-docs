@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Load an additional DLL during startup of an eligible sandboxed native ARM64 process. The SbieDll build selects this list, not the operating system alone.1">
+        <meta name="description" content="在符合条件的沙盒化原生 ARM64 进程启动时加载额外的 DLL。实际选用哪份列表取决于所加载的 SbieDll 构建版本，而非仅取决于操作系统架构。1">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Inject DLL ARM64 - Sandboxie 文档</title>
+        <title>注入 Dll ARM64 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#inject-dll-arm64" class="md-skip">
+        <a href="#dll-arm64" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Inject DLL ARM64
+              注入 Dll ARM64
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,26 +9867,32 @@
   
 
 
-<h1 id="inject-dll-arm64">Inject DLL ARM64<a class="headerlink" href="#inject-dll-arm64" title="Permanent link"></a></h1>
-<p>Load an additional DLL during startup of an eligible sandboxed native ARM64 process. The SbieDll build selects this list, not the operating system alone.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">InjectDllARM64</span><span class="o">=</span><span class="s">&lt;DLL path&gt;</span>
+<h1 id="dll-arm64">注入 Dll ARM64<a class="headerlink" href="#dll-arm64" title="Permanent link"></a></h1>
+<div id="injectdllarm64"></div>
+
+<p>在符合条件的沙盒化原生 ARM64 进程启动时加载额外的 DLL。实际选用哪份列表取决于所加载的 SbieDll 构建版本，而非仅取决于操作系统架构。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">InjectDllARM64</span><span class="o">=</span><span class="s">&lt;DLL 路径&gt;</span>
 </span></code></pre></div>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">InjectDllARM64</span><span class="o">=</span><span class="s">C:\Tools\SampleArm64.dll</span>
 </span></code></pre></div>
-<p>Use a trusted native ARM64 DLL compatible with the process. Repeat the entry for additional libraries. Without an applicable entry, this list adds no DLL. A sandbox, enabled template or global setting can supply entries.</p>
-<p>The loader reads paths without variable expansion. It skips values containing <code>..</code> or lacking a <code>.dll</code> extension. A leading backslash requests a path relative to the Sandboxie installation directory. Use a full path for a library elsewhere.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>See <a href="InjectDll.html">Inject DLL</a> for load timing, callbacks and path limitations. Emulated x86 uses that setting, while the ARM64EC-specific build for x64 applications uses <a href="InjectDll64.html">Inject DLL 64</a>. The lists are not fallbacks for one another. <a href="HostInjection.html">Host injection</a> is a different mechanism.</p>
+<p>请使用与目标进程兼容的可信原生 ARM64 DLL。重复添加条目可加载多个库；若无适用条目，则不会额外加载 DLL。沙盒自身、已启用的模板或全局设置均可提供条目。</p>
+<p>加载器读取路径时不进行变量展开，并会跳过包含 <code>..</code> 或缺少 <code>.dll</code> 扩展名的值。以反斜杠开头表示相对于 Sandboxie 安装目录的路径；位于其他位置的库请填写完整路径。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>加载时机、回调及路径限制详见<a href="InjectDll.html">注入 Dll</a>。模拟运行的 x86 进程使用 <code>InjectDll</code>，面向 x64 应用的 ARM64EC 专用构建使用<a href="InjectDll64.html">注入 Dll64</a>；这些列表互不作为彼此的回退。<a href="HostInjection.html">宿主注入</a>属于另一种独立机制。</p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ldr_init.c#L34-L60">Sandboxie upstream source</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ldr_init.c#L34-L60">Sandboxie 上游源码</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ldr_init.c#L208-L245">DLL path handling</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ldr_init.c#L208-L245">DLL 路径处理</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

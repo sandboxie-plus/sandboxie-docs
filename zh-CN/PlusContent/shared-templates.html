@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Use a shared template in the New Box Wizard to give several sandboxes the same starting settings. Choose Use as a template if later edits should affect all linked sandboxes. Choose Append to the configuration if each sandbox should keep its own copy.">
+        <meta name="description" content="在新建沙盒向导中使用共享模板，可以为多个沙盒提供相同的初始配置。如果希望后续修改同步影响所有关联沙盒，请选择 作为模板使用；如果希望每个沙盒各自保留独立副本，请选择 追加到配置中。">
       
       
       
@@ -33,7 +33,7 @@
     
     
       
-        <title>Shared Templates - Sandboxie 文档</title>
+        <title>共享模板 - Sandboxie 文档</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#shared-templates" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Shared Templates
+              共享模板
             
           </span>
         </div>
@@ -1096,7 +1096,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1124,7 +1124,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1152,7 +1152,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1180,7 +1180,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1561,7 +1561,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3053,7 +3053,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -3071,7 +3071,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -3097,10 +3097,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#choose-a-template" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Choose a template
+        选择模板
       
     </span>
   </a>
@@ -3108,10 +3108,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#control-which-defaults-survive" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Control which defaults survive
+        控制保留哪些默认项
       
     </span>
   </a>
@@ -3119,10 +3119,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#example-replace-the-default-recovery-folders" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example: replace the default recovery folders
+        示例：替换默认恢复文件夹
       
     </span>
   </a>
@@ -9955,81 +9955,87 @@
   
 
 
-<h1 id="shared-templates">Shared Templates<a class="headerlink" href="#shared-templates" title="Permanent link"></a></h1>
-<p>Use a shared template in the New Box Wizard to give several sandboxes the same starting settings. Choose <strong>Use as a template</strong> if later edits should affect all linked sandboxes. Choose <strong>Append to the configuration</strong> if each sandbox should keep its own copy.</p>
-<h2 id="choose-a-template">Choose a template<a class="headerlink" href="#choose-a-template" title="Permanent link"></a></h2>
-<p>Select <strong>Configure advanced options</strong> in the New Box Wizard. On the advanced options page, choose a <strong>Shared template mode</strong>, then use <strong>Shared template selection</strong> to pick one of ten slots.</p>
+<h1 id="_1">共享模板<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p>在新建沙盒向导中使用共享模板，可以为多个沙盒提供相同的初始配置。如果希望后续修改同步影响所有关联沙盒，请选择 <strong>作为模板使用</strong>；如果希望每个沙盒各自保留独立副本，请选择 <strong>追加到配置中</strong>。</p>
+<div id="choose-a-template"></div>
+
+<h2 id="_2">选择模板<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在新建沙盒向导中勾选 <strong>高级选项</strong>。进入高级选项页面后，先选择 <strong>共享模板模式</strong>，再通过 <strong>共享模板选择</strong> 从 10 个槽位中选定一项。</p>
 <table>
 <thead>
 <tr>
-<th>Mode</th>
-<th>What happens when you create the sandbox</th>
+<th>模式</th>
+<th>创建沙盒时的行为</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Disabled</td>
-<td>The wizard ignores the shared template, including its removal instructions.</td>
+<td>禁用</td>
+<td>向导忽略共享模板，包括其中的默认项移除指令。</td>
 </tr>
 <tr>
-<td>Use as a template</td>
-<td>After removing any requested defaults, the wizard adds a <a href="../Content/Template.html">Template</a> entry that links the sandbox to the shared template.</td>
+<td>作为模板使用</td>
+<td>在按需移除默认项后，向导会添加一条 <a href="../Content/Template.html">Template</a> 项，将沙盒关联到该共享模板。</td>
 </tr>
 <tr>
-<td>Append to the configuration</td>
-<td>After removing any requested defaults, the wizard copies eligible settings into the sandbox. Later edits to the shared template do not update the copy.</td>
+<td>追加到配置中</td>
+<td>在按需移除默认项后，向导会将符合条件的设置复制到该沙盒中。后续对共享模板的修改不会同步更新这份副本。</td>
 </tr>
 <tr>
-<td>Remove defaults if set</td>
-<td>The wizard processes the removal instructions without linking or copying the template.</td>
+<td>如果设置了默认值，则删除</td>
+<td>向导仅处理模板中的移除指令，不关联也不复制该模板。</td>
 </tr>
 </tbody>
 </table>
-<p>The first slot uses <code>[Template_Local_SharedTemplate]</code>. The other slots use <code>[Template_Local_SharedTemplate_1]</code> through <code>[Template_Local_SharedTemplate_9]</code>. The list shows the template's <code>Tmpl.Title</code> when available. Hover over a slot to check its section name.</p>
-<p>If the selected slot is empty, creating a sandbox with an enabled mode creates a local template with all four wizard instructions turned off. In <strong>Sandbox Options</strong>, open <strong>App Templates</strong> and double-click the shared template to edit it. Uncheck a linked template to detach it. This does not undo settings already copied into the sandbox.</p>
-<h2 id="control-which-defaults-survive">Control which defaults survive<a class="headerlink" href="#control-which-defaults-survive" title="Permanent link"></a></h2>
-<p>The wizard processes these instructions before it links or copies the template. Edit the generated lines in place, changing only <code>n</code> to <code>y</code>. Keep the capitalization, spacing and surrounding lines intact.</p>
+<p>第一个槽位对应 <code>[Template_Local_SharedTemplate]</code>，其余槽位依次对应 <code>[Template_Local_SharedTemplate_1]</code> 至 <code>[Template_Local_SharedTemplate_9]</code>。列表会在可用时显示模板的 <code>Tmpl.Title</code>；将鼠标悬停在槽位上可查看其实际节名。</p>
+<p>如果所选槽位为空，在启用上述任一模式时创建沙盒会自动生成一个本地模板，其中的四条向导指令默认均关闭。可在 <strong>沙盒选项</strong> 中打开 <strong>应用模板</strong>，双击该共享模板进行编辑；取消勾选已关联的模板即可解除关联，但这不会撤销此前已复制到沙盒中的设置。</p>
+<div id="control-which-defaults-survive"></div>
+
+<h2 id="_3">控制保留哪些默认项<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>向导会在关联或复制模板之前先处理以下指令。请就地编辑生成的行，仅将 <code>n</code> 改为 <code>y</code>，保持大小写、空格及周围行不变。</p>
 <table>
 <thead>
 <tr>
-<th>Instruction</th>
-<th>Effect when enabled</th>
+<th>指令</th>
+<th>启用后的效果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>#RemoveDefaultRecovers=y</code></td>
-<td>Removes the initial <code>RecoverFolder</code> entries.</td>
+<td>移除初始的 <code>RecoverFolder</code> 条目。</td>
 </tr>
 <tr>
 <td><code>#RemoveDefaultTemplates=y</code></td>
-<td>Removes the initial <code>Template</code> entries.</td>
+<td>移除初始的 <code>Template</code> 条目。</td>
 </tr>
 <tr>
 <td><code>#RemoveDefaultAll=y</code></td>
-<td>Removes both sets of entries and other initial sandbox values except <code>Enabled</code> and <code>ConfigLevel</code>. This can also remove an alias entered earlier in the wizard.</td>
+<td>移除上述两组条目，以及除 <code>Enabled</code> 和 <code>ConfigLevel</code> 之外的其他初始沙盒值；这也可能移除向导前几步输入的别名。</td>
 </tr>
 <tr>
 <td><code>#DisableWizardSettings=y</code></td>
-<td>Skips the wizard settings normally applied after the template, even in <strong>Remove defaults if set</strong> mode.</td>
+<td>跳过向导在应用模板之后通常会写入的各项设置，即便处于 <strong>如果设置了默认值，则删除</strong> 模式也会跳过。</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>With <code>#DisableWizardSettings=y</code>, the wizard can skip your selected sandbox preset, storage location, network restrictions, automatic deletion and protection options. Check the resulting configuration before running applications. The summary shows your choices, not necessarily the effective settings.</p>
+<p>启用 <code>#DisableWizardSettings=y</code> 后，向导可能会跳过您选择的沙盒预设、存储位置、网络限制、自动删除与保护选项。运行应用程序前请先检查最终生成的配置；向导摘要页显示的是您的选择，未必等同于实际生效的设置。</p>
 </div>
-<p>Normally, the wizard applies its remaining choices last. These can restore removed values or replace copied settings. Changing a wizard instruction later does not repeat the creation steps for existing sandboxes.</p>
-<h2 id="example-replace-the-default-recovery-folders">Example: replace the default recovery folders<a class="headerlink" href="#example-replace-the-default-recovery-folders" title="Permanent link"></a></h2>
-<p>In the first slot, edit the existing removal instruction and add a recovery folder. The relevant part of the template could look like this:</p>
+<p>通常情况下，向导会在最后应用其余所选选项，这些选项可能会重新恢复被移除的值，或覆盖已复制的设置。日后修改向导指令不会对已创建的沙盒重新执行创建步骤。</p>
+<div id="example-replace-the-default-recovery-folders"></div>
+
+<h2 id="_4">示例：替换默认恢复文件夹<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>在第一个槽位中编辑现有的移除指令，并添加一条恢复文件夹。模板的相关部分如下所示：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">#RemoveDefaultRecovers=y</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">RecoverFolder</span><span class="o">=</span><span class="s">C:\Work\Exports</span>
 </span></code></pre></div>
-<p>Create a sandbox with <strong>Use as a template</strong>. Its configuration should contain this link rather than a local copy of the folder:</p>
+<p>选择 <strong>作为模板使用</strong> 创建沙盒后，沙盒配置中会出现如下关联项，而非恢复文件夹的本地副本：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="na">Template</span><span class="o">=</span><span class="s">Local_SharedTemplate</span>
 </span></code></pre></div>
-<p>With <strong>Append to the configuration</strong>, look for the <code>RecoverFolder</code> entry in the sandbox itself instead. Append mode skips <code>Enabled</code>, keys starting with <code>Tmpl.</code> or <code>#</code>, and keys ending in <code>Disabled</code>. It replaces values for yes/no settings and for <code>BorderColor</code>, <code>BoxIcon</code>, <code>ConfigLevel</code> and <code>CopyLimitKb</code>, and appends other entries.</p>
-<p>Some inherited values may not appear in the sandbox's own options. See <a href="../Content/TemplateArchitecture.html">Template Architecture</a> for how Sandboxie combines settings.</p>
+<p>如果选择 <strong>追加到配置中</strong>，则应在沙盒自身的配置中查找 <code>RecoverFolder</code> 条目。追加模式会跳过 <code>Enabled</code>、以 <code>Tmpl.</code> 或 <code>#</code> 开头的键以及以 <code>Disabled</code> 结尾的键；对于是非型设置以及 <code>BorderColor</code>、<code>BoxIcon</code>、<code>ConfigLevel</code> 和 <code>CopyLimitKb</code> 会替换原值，其余条目则直接追加。</p>
+<p>部分继承自模板的值可能不会直接显示在沙盒自身的选项页中。关于 Sandboxie 合并配置的机制，请参阅<a href="../Content/TemplateArchitecture.html">模板架构</a>。</p>
 
 
 

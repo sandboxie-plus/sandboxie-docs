@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="FakeServiceParent is a per-box or process-specific Sandboxie setting, available since Sandboxie Plus 1.19.2 / Classic 5.74.2, that reports the host services.exe process as the parent of a sandboxed service process.">
+        <meta name="description" content="FakeServiceParent 是一项按沙盒或按进程生效的 Sandboxie 设置（自 Sandboxie Plus 1.19.2 / Classic 5.74.2 起提供），用于将沙盒内服务进程的父进程报告为宿主的 services.exe。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Fake Service Parent - Sandboxie 文档</title>
+        <title>伪装服务父进程 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#fake-service-parent" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Fake Service Parent
+              伪装服务父进程
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,44 +9867,54 @@
   
 
 
-<h1 id="fake-service-parent">Fake Service Parent<a class="headerlink" href="#fake-service-parent" title="Permanent link"></a></h1>
-<p><code>FakeServiceParent</code> is a per-box or process-specific Sandboxie setting, available since Sandboxie Plus 1.19.2 / Classic 5.74.2, that reports the host <code>services.exe</code> process as the parent of a sandboxed service process.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">[&lt;process&gt;,]y|n</span>
+<h1 id="_1">伪装服务父进程<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<div id="fakeserviceparent"></div>
+
+<p><code>FakeServiceParent</code> 是一项按沙盒或按进程生效的 Sandboxie 设置（自 Sandboxie Plus 1.19.2 / Classic 5.74.2 起提供），用于将沙盒内服务进程的父进程报告为宿主的 <code>services.exe</code>。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">[&lt;进程名&gt;,]y|n</span>
 </span></code></pre></div>
-<p>Omitting <code>&lt;process&gt;</code> applies the setting to the matching sandboxed service processes in the box:</p>
+<p>省略 <code>&lt;进程名&gt;</code> 时，该设置应用于沙盒内所有符合条件的沙盒化服务进程：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p>The process name is optional and selects the executable to which the rule applies. Set the value to <code>n</code> to report the actual launcher parent instead:</p>
+<p>可选的进程名用于限定该规则生效的可执行文件。将值设为 <code>n</code> 可改为报告真实的启动器父进程：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">service.exe,n</span>
 </span></code></pre></div>
-<p>The default is <code>y</code> for processes started through a boxed Windows service path.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>对于通过沙盒化 Windows 服务路径启动的进程，默认值为 <code>y</code>。</p>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="na">FakeServiceParent</span><span class="o">=</span><span class="s">myservice.exe,n</span>
 </span></code></pre></div>
-<p>The first entry enables the compatibility behavior by default for boxed services. The second entry disables it only for <code>myservice.exe</code>, so that process reports its actual launcher parent instead.</p>
-<p>Restart the affected sandboxed service after changing the setting. SandMan or the driver does not need to be restarted.</p>
-<h2 id="effect">Effect<a class="headerlink" href="#effect" title="Permanent link"></a></h2>
-<p>Some service runtimes verify that their parent process is <code>services.exe</code> to determine whether they were launched by the Service Control Manager. A sandboxed service can otherwise report a launcher process that does not match that runtime check and fail to enter service mode.</p>
-<p>When enabled and an executable is identified as a boxed service process, Sandboxie supplies the host <code>services.exe</code> PID as the inherited parent PID in supported process and process-list queries.</p>
-<p>This behavior is only an identity compatibility report. It does not:</p>
+<p>第一条规则为沙盒内服务默认启用该兼容性行为；第二条规则仅为 <code>myservice.exe</code> 禁用它，使其报告实际的启动器父进程。</p>
+<p>更改设置后请重启受影响的沙盒化服务，无需重启 SandMan 或驱动程序。</p>
+<div id="effect"></div>
+
+<h2 id="_4">效果<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>部分服务运行时会检查自身父进程是否为 <code>services.exe</code>，以此判断是否由服务控制管理器（SCM）启动。若不启用此兼容报告，沙盒化服务看到的可能是其他启动器进程，从而无法正常进入服务模式。</p>
+<p>启用后，当可执行文件被识别为沙盒化服务进程时，Sandboxie 会在受支持的进程及进程列表查询中，将宿主 <code>services.exe</code> 的 PID 作为其继承父进程 PID 返回。</p>
+<p>该行为仅提供进程身份兼容性报告，不会：</p>
 <ul>
-<li>move a host service into the sandbox;</li>
-<li>start or adopt an existing host service;</li>
-<li>change the sandboxed process token or isolation state;</li>
-<li>make every service runtime that performs this check succeed;</li>
-<li>report a host process as <code>services.exe</code> outside the relevant boxed-service path.</li>
+<li>将宿主服务移入沙盒；</li>
+<li>启动或接管现有的宿主服务；</li>
+<li>改变沙盒化进程的令牌或隔离状态；</li>
+<li>保证所有执行此类检查的服务运行时都能成功启动；</li>
+<li>在相关沙盒化服务路径之外将宿主进程报告为 <code>services.exe</code>。</li>
 </ul>
-<p>Set <code>FakeServiceParent=n</code> when an application or diagnostic should see the real launcher parent. Process-specific entries are useful if only particular service executables need the compatibility report.</p>
-<h2 id="related-configuration">Related configuration<a class="headerlink" href="#related-configuration" title="Permanent link"></a></h2>
+<p>当应用程序或诊断工具需要看到真实启动器父进程时，请设置 <code>FakeServiceParent=n</code>。如果只有特定服务可执行文件需要该兼容报告，可使用按进程的条目精确控制。</p>
+<div id="related-configuration"></div>
+
+<h2 id="_5">相关配置<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
 <ul>
-<li><a href="SandboxedServices.html">Sandboxed Services</a></li>
+<li><a href="SandboxedServices.html">沙盒化服务</a></li>
 <li><a href="SandboxieIni.html">Sandboxie Ini</a></li>
-<li><a href="SandboxedServices.html#runserviceassystem">Run Service As System</a></li>
+<li><a href="SandboxedServices.html#runserviceassystem">以系统身份运行服务</a></li>
 </ul>
 
 

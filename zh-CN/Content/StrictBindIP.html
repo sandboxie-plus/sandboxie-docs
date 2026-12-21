@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="StrictBindIP controls whether supported Winsock operations can continue unbound when BindAdapter or BindAdapterIP cannot supply a usable address. Introduced in 1.16.7 / 5.71.7.">
+        <meta name="description" content="StrictBindIP 控制在 BindAdapter 或 BindAdapterIP 无法提供可用地址时，受支持的 Winsock 操作是否允许以未绑定状态继续执行。该设置于 1.16.7 / 5.71.7 引入。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Strict Bind IP - Sandboxie 文档</title>
+        <title>严格绑定 IP - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#strict-bind-ip" class="md-skip">
+        <a href="#ip" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Strict Bind IP
+              严格绑定 IP
             
           </span>
         </div>
@@ -1092,7 +1092,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard
+    设置向导
   
 
     
@@ -1120,7 +1120,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: User Interface
+    设置向导：用户界面
   
 
     
@@ -1148,7 +1148,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Shell Integration
+    设置向导：系统集成
   
 
     
@@ -1176,7 +1176,7 @@
   <span class="md-ellipsis">
     
   
-    Setup Wizard: Update Settings
+    设置向导：更新设置
   
 
     
@@ -1557,7 +1557,7 @@
   <span class="md-ellipsis">
     
   
-    Box preset comparison
+    沙盒预设对比
   
 
     
@@ -3036,7 +3036,7 @@
   <span class="md-ellipsis">
     
   
-    Shared Templates
+    共享模板
   
 
     
@@ -9867,25 +9867,29 @@
   
 
 
-<h1 id="strict-bind-ip">Strict Bind IP<a class="headerlink" href="#strict-bind-ip" title="Permanent link"></a></h1>
+<h1 id="ip">严格绑定 IP<a class="headerlink" href="#ip" title="Permanent link"></a></h1>
 <div id="strictbindip"></div>
 
-<p><code>StrictBindIP</code> controls whether supported Winsock operations can continue unbound when <a href="BindAdapter.html"><code>BindAdapter</code></a> or <a href="BindAdapterIP.html"><code>BindAdapterIP</code></a> cannot supply a usable address. Introduced in 1.16.7 / 5.71.7.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">[&lt;program&gt;,](y|n)</span>
+<p><code>StrictBindIP</code> 控制在 <a href="BindAdapter.html"><code>BindAdapter</code></a> 或 <a href="BindAdapterIP.html"><code>BindAdapterIP</code></a> 无法提供可用地址时，受支持的 Winsock 操作是否允许以未绑定状态继续执行。该设置于 1.16.7 / 5.71.7 引入。</p>
+<div id="syntax"></div>
+
+<h2 id="_1">语法<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">[&lt;程序&gt;,](y|n)</span>
 </span></code></pre></div>
-<p>The default is <code>y</code>. The switch only matters once binding is configured. A missing address family or a wildcard address (<code>0.0.0.0</code> or <code>::</code>) does not supply a usable binding in strict mode.</p>
-<p>With the default <code>y</code> value, supported intercepted Winsock operations normally fail when the selected binding is unavailable or when the operation uses an address family for which no binding is configured. A common observable error is <code>WSAEADDRNOTAVAIL</code>, although applications should not rely on one error value for every socket path.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>默认值为 <code>y</code>。只有在配置了网络绑定后，该开关才会生效。在严格模式下，缺少对应地址族或使用通配地址（<code>0.0.0.0</code> 或 <code>::</code>）均不视为有效绑定。</p>
+<p>使用默认值 <code>y</code> 时，当所选绑定不可用或操作使用的地址族未配置绑定，受支持的被拦截 Winsock 操作通常会失败。常见可观测错误为 <code>WSAEADDRNOTAVAIL</code>，但应用程序不应假定所有套接字路径都只返回这一错误码。</p>
+<div id="usage"></div>
+
+<h2 id="_2">用法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">StrictBindIP</span><span class="o">=</span><span class="s">browser.exe,n</span>
 </span></code></pre></div>
-<p>The box keeps strict binding except for <code>browser.exe</code>. With <code>StrictBindIP=n</code>, a normal intercepted path that cannot use the configured address may continue unbound, allowing Windows to choose another local address and route. This may send traffic through a different interface, so the compatibility fallback should be enabled only when that behavior is acceptable.</p>
-<p>Connection and datagram paths such as <code>connect</code>, <code>WSAConnect</code>, <code>ConnectEx</code>, <code>sendto</code>, <code>WSASendTo</code>, <code>recvfrom</code>, and <code>WSARecvFrom</code> are among the operations handled by the binding code. Explicit application calls to <code>bind</code> and other socket paths are not all handled identically. Treat <em>StrictBindIP</em> as compatibility behavior within the user-mode interception layer, not as an absolute network policy.</p>
-<p>Sandboxie Plus does not currently provide a dedicated <em>StrictBindIP</em> checkbox. Configure it in <code>Sandboxie.ini</code> when a non-default value is required.</p>
-<p>Sandboxie queries this option during intercepted operations. Restart affected programs when changing the underlying binding rules.</p>
-<p>See <a href="BindAdapter.html">Bind Adapter</a>.</p>
+<p>上述配置为沙盒保持严格绑定，仅对 <code>browser.exe</code> 例外。设置 <code>StrictBindIP=n</code> 后，无法使用所配置地址的常规被拦截路径可能会以未绑定状态继续执行，由 Windows 选择其他本地地址和路由。这可能会导致流量经由其他网络接口发出，因此仅应在可接受该行为时启用此兼容性回退。</p>
+<p>绑定逻辑涵盖 <code>connect</code>、<code>WSAConnect</code>、<code>ConnectEx</code>、<code>sendto</code>、<code>WSASendTo</code>、<code>recvfrom</code> 和 <code>WSARecvFrom</code> 等连接与数据报路径；应用程序显式调用 <code>bind</code> 以及其他套接字路径的处理方式并不完全一致。请将 <em>StrictBindIP</em> 视为用户态拦截层中的兼容性行为，而非绝对的网络策略。</p>
+<p>Sandboxie Plus 目前未提供专门的 <em>StrictBindIP</em> 复选框。如需非默认值，请在 <code>Sandboxie.ini</code> 中手动配置。</p>
+<p>Sandboxie 会在被拦截操作执行时查询该选项；修改底层绑定规则后请重启受影响的程序。</p>
+<p>另请参阅<a href="BindAdapter.html">绑定适配器</a>。</p>
 
 
 
