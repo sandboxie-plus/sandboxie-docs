@@ -240,6 +240,8 @@
 
 [DebugTrace](DebugTrace.md)
 
+[默认沙盒](DefaultBox.md)
+
 [默认文件夹](DefaultFolder.md)
 
 [DelayLoadDll](DelayLoadDll.md)
@@ -266,6 +268,8 @@
 
 [DisableCHPE](DisableCHPE.md)
 
+[禁用 COM 代理](DisableComProxy.md)
+
 [禁用自定义标题优化](DisableCustomTitleOpt.md)
 
 [禁用文件过滤器](DisableFileFilter.md)
@@ -273,6 +277,8 @@
 [禁用强制规则](DisableForceRules.md)
 
 [禁用键过滤](DisableKeyFilter.md)
+
+[禁用缓解措施清除](DisableMitigationClearing.md)
 
 [禁用对象过滤器](DisableObjectFilter.md)
 
@@ -352,6 +358,8 @@
 [FakeAppContainerToken](FakeAppContainerToken.md)
 
 [伪造进程缓解策略](FakeProcessMitigations.md)
+
+[伪装服务父进程](FakeServiceParent.md)
 
 [常见问题-电子邮件](FAQEmail.md)
 
@@ -486,12 +494,18 @@
 
 [注入 Dll64](InjectDll64.md)
 
+[注入 Dll ARM64](InjectDllARM64.md)
+
 [Internet Explorer 使用技巧](InternetExplorerTips.md)
 
 [IPC 根目录](IpcRootPath.md)
 
 
 [IpcTrace](IpcTrace.md)
+
+~~[Is Block Capture](IsBlockCapture.md)~~（已更名为 BlockScreenCapture）
+
+~~[Is Protect Screen](IsProtectScreen.md)~~（已更名为 CoverBoxedWindows）
 
 [Is Shadow](IsShadow.md)
 
@@ -1184,6 +1198,8 @@
 
 [特殊图像分类](SpecialImage.md)
 
+~~[启动命令](StartCommand.md)~~（已由 StartProgram 取代）
+
 [启动命令行](StartCommandLine.md)
 
 [启动程序](StartProgram.md)
@@ -1193,6 +1209,8 @@
 [启动服务](StartService.md)
 
 [启动系统沙盒](StartSystemBox.md)
+
+[严格绑定 IP](StrictBindIP.md)
 
 [剥离 SYSTEM 权限](StripSystemPrivileges.md)
 
@@ -1215,6 +1233,8 @@
 ### T
 
 [技术细节](TechnicalAspects.md)
+
+[模板](Template.md)
 
 [模板架构](TemplateArchitecture.md)
 
