@@ -6286,10 +6286,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -6297,10 +6297,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -6308,10 +6308,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -6319,10 +6319,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,24 +10267,32 @@
 
 
 <h1 id="sbie2180">SBIE2180<a class="headerlink" href="#sbie2180" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2180 LowLevel.dll error %2</p>
-<p><strong>Severity</strong>: Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p><code>LowLevel.dll</code> reports an internal startup diagnostic as <code>0x</code> followed by eight hexadecimal digits. It is not a Windows error number to look up directly.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>During injection setup, failure to locate a required function such as <code>LdrLoadDll</code> or <code>LdrGetProcedureAddress</code> logs a value combining the lookup stage and error, then stops that setup path. Another branch, enabled by the internal <code>hook_dbg</code> flag, reports a browser hook it could not resolve and continues with the original system call address.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Keep the full value, application name, architecture and Windows build. Note whether the program started. This message alone does not identify a missing <code>SbieDll.dll</code>.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2180 LowLevel.dll 错误 %2</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p><code>LowLevel.dll</code> 会将内部启动诊断报告为 <code>0x</code> 后跟八位十六进制数字。它不是可以直接查找的 Windows 错误号。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>在注入设置期间，如果未能找到所需函数（例如 <code>LdrLoadDll</code> 或 <code>LdrGetProcedureAddress</code>），就会记录一个组合了查找阶段和错误的值，然后停止该设置路径。另一条由内部 <code>hook_dbg</code> 标志启用的分支会报告某个无法解析的浏览器钩子，并继续使用原始系统调用地址。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请保留完整数值、应用程序名称、体系结构和 Windows 构建号，并留意程序是否已启动。仅凭此消息无法确定是缺少 <code>SbieDll.dll</code>。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SBIE2181/">SBIE2181</a></li>
 <li><a href="../SBIE2335/">SBIE2335</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L421-L422">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L421-L422">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/low/init.c#L207-L222">init.c:207-222</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/low/inject.c#L282-L331">inject.c:282-331</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/low/inject.c#L347-L365">inject.c:347-365</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/low/init.c#L391-L422">init.c:391-422</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

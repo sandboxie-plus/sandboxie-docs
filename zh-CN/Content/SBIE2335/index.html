@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2335 Initialization failed for process %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -8582,10 +8582,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -8593,10 +8593,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -8604,10 +8604,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -8615,10 +8615,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,33 +10267,41 @@
 
 
 <h1 id="sbie2335">SBIE2335<a class="headerlink" href="#sbie2335" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2335 Initialization failed for process %2</p>
-<p><strong>Severity</strong>: Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The Sandboxie service could not finish initialising a process. <code>%2</code> contains the process name and <code>[stage / error]</code>. The stage is hexadecimal. The decimal number is the Windows last-error value read during cleanup, not necessarily the result of the operation that failed.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>Examples of service stages:</p>
+<p><strong>消息：</strong> SBIE2335 进程 %2 初始化失败</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 服务无法完成对某个进程的初始化。<code>%2</code> 包含进程名称和 <code>[stage / error]</code>。阶段为十六进制。十进制数字是清理期间读取的 Windows 最后错误值，不一定是失败操作本身的结果。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>服务阶段示例：</p>
 <ul>
-<li><code>11</code>: opening the process or querying its sandbox information.</li>
-<li><code>12</code>, <code>13</code>, <code>14</code>: obtaining path lengths, allocating buffers or reading the sandbox paths, respectively.</li>
-<li><code>88</code>: GUI server initialisation failed.</li>
-<li><code>99</code>: the driver did not accept the completion notification.</li>
-<li><code>AA</code>: the service could not acquire the sandbox root.</li>
+<li><code>11</code>：打开进程或查询其沙盒信息。</li>
+<li><code>12</code>、<code>13</code>、<code>14</code>：分别对应获取路径长度、分配缓冲区或读取沙盒路径。</li>
+<li><code>88</code>：GUI 服务器初始化失败。</li>
+<li><code>99</code>：驱动程序未接受完成通知。</li>
+<li><code>AA</code>：服务无法获取沙盒根。</li>
 </ul>
-<p>The low-level injector can also return a stage. On ARM64 the service reports two specific architecture failures as SBIE2338 instead.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Keep the process name and both numbers. For stage <code>88</code>, look for a nearby SBIE2336. For <code>AA</code>, check for messages about the same sandbox's storage or mount.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p>底层注入器也可能返回阶段值。在 ARM64 上，服务会将两种特定的体系结构故障改为报告 SBIE2338。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请保留进程名称和两个数字。对于阶段 <code>88</code>，请查找附近是否有 SBIE2336。对于 <code>AA</code>，请检查是否有关于同一沙盒存储或挂载的消息。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SBIE2336/">SBIE2336</a></li>
 <li><a href="../SBIE2338/">SBIE2338</a></li>
 <li><a href="../SBIE2181/">SBIE2181</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L784-L785">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L784-L785">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistInject.cpp#L70-L101">DriverAssistInject.cpp:70-101</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistInject.cpp#L133-L209">DriverAssistInject.cpp:133-209</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -10306,9 +10314,6 @@
 
 
 
-
-  
-  
 
 
 

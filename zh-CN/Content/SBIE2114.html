@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2114 File is too large to copy into sandbox, denying access - %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -6230,10 +6230,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -6241,10 +6241,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -6252,10 +6252,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -6263,10 +6263,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,28 +10267,36 @@
 
 
 <h1 id="sbie2114">SBIE2114<a class="headerlink" href="#sbie2114" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2114 File is too large to copy into sandbox, denying access - %2</p>
-<p><strong>Severity</strong>: Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Despite the wording, this notification means that a path rule selected <code>DontCopy</code> with <code>CopyBlockDenyWrite</code> enabled. Sandboxie checks these rules <strong>before</strong> the file size limit. <code>%2</code> gives the file name, sandbox and size in bytes as <code>name [box / size]</code>.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>For initial migration, Sandboxie returns <code>STATUS_ACCESS_DENIED</code> rather than retrying the host file with less access. This does not prohibit every read of that file. During a <code>CopyNewer</code> refresh, the message describes the migration decision, not the final result of opening the existing copy.</p>
-<p><code>NotifyNoCopy</code> enables this notification and defaults to off. <code>CopyLimitSilent</code> controls the separate size-limit message, not this one.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If the application needs to edit its own copy, review the matching <code>DontCopy</code> rule. Turning off deny-write selects the reduced-access retry, not a writable copy.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2114 文件太大，无法复制到沙盒中，拒绝访问 - %2</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>尽管措辞如此，此通知表示某条路径规则选择了 <code>DontCopy</code> 且启用了 <code>CopyBlockDenyWrite</code>。Sandboxie 会在文件大小限制<strong>之前</strong>检查这些规则。<code>%2</code> 给出文件名、沙盒和以字节为单位的大小，格式为 <code>name [box / size]</code>。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>对于初始迁移，Sandboxie 会返回 <code>STATUS_ACCESS_DENIED</code>，而不会以更小的访问权限重试主机文件。这并不禁止对该文件的每一次读取。在 <code>CopyNewer</code> 刷新期间，该消息描述的是迁移决定，而不是打开现有副本的最终结果。</p>
+<p><code>NotifyNoCopy</code> 启用此通知，默认关闭。<code>CopyLimitSilent</code> 控制单独的大小限制消息，而不是这条消息。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果应用程序需要编辑自己的副本，请检查匹配的 <code>DontCopy</code> 规则。关闭拒绝写入选择的是以缩减后的访问权限重试，而不是获得可写副本。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="DontCopy.html">DontCopy</a></li>
-<li><a href="CopyBlockDenyWrite.html">CopyBlockDenyWrite</a></li>
+<li><a href="DontCopy.html">不要复制</a></li>
+<li><a href="CopyBlockDenyWrite.html">不复制时拒绝写入</a></li>
 <li><a href="SBIE2115.html">SBIE2115</a></li>
-<li><a href="NotifyNoCopy.html">NotifyNoCopy</a></li>
+<li><a href="NotifyNoCopy.html">不复制通知</a></li>
 <li><a href="SBIE2102.html">SBIE2102</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L413-L414">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L413-L414">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file_copy.c#L74-L83">file_copy.c:74-83</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file_copy.c#L256-L373">file_copy.c:256-373</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file_copy.c#L687-L703">file_copy.c:687-703</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file_copy.c#L201-L226">file_copy.c:201-226</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file.c#L4125-L4132">file.c:4125-4132</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/file.c#L4333-L4357">file.c:4333-4357</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -10301,9 +10309,6 @@
 
 
 
-
-  
-  
 
 
 

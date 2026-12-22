@@ -8638,10 +8638,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -8649,10 +8649,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -8660,10 +8660,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -8671,10 +8671,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,29 +10267,37 @@
 
 
 <h1 id="sbie2337">SBIE2337<a class="headerlink" href="#sbie2337" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2337 Failed to start program:  %2</p>
-<p><strong>Severity</strong>: Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The service encountered a problem handling a request to run a sandboxed program. <code>%2</code> is <code>[stage / error]</code>, with a hexadecimal stage and a decimal error. It does not identify the executable.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><strong>消息：</strong> SBIE2337 无法启动程序：%2</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>服务在处理运行沙盒化程序的请求时遇到问题。<code>%2</code> 为 <code>[stage / error]</code>，其中阶段为十六进制，错误为十进制。它并不标识可执行文件。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <ul>
-<li><code>11</code>: the service did not obtain all three request strings (command, directory and environment).</li>
-<li><code>22</code>: opening the caller process failed.</li>
-<li><code>33</code>: the service could not obtain the primary token.</li>
-<li><code>44</code>: the start operation failed. The service suppresses this message for <code>ERROR_COUNTER_TIMEOUT</code> at this stage.</li>
-<li><code>55</code>: process creation succeeded but the service failed during verification, handle duplication or thread resumption. It then requests termination of the new process.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li><code>11</code>：服务未能获取全部三个请求字符串（命令、目录和环境）。</li>
+<li><code>22</code>：打开调用方进程失败。</li>
+<li><code>33</code>：服务无法获取主令牌。</li>
+<li><code>44</code>：启动操作失败。在此阶段遇到 <code>ERROR_COUNTER_TIMEOUT</code> 时，服务会抑制此消息。</li>
+<li><code>55</code>：进程创建成功，但服务在验证、句柄复制或线程恢复期间失败。随后它会请求终止新进程。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
 </ul>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Keep the complete pair and identify the launcher and requested program. For stage <code>44</code>, look for a more specific initialisation message at the same time.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请保留完整的阶段/错误对，并确定启动器和请求的程序。对于阶段 <code>44</code>，请同时查找更具体的初始化消息。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="../SBIE2335/">SBIE2335</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L796-L797">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L796-L797">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/ProcessServer.cpp#L515-L546">ProcessServer.cpp:515-546</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/ProcessServer.cpp#L663-L753">ProcessServer.cpp:663-753</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/ProcessServer.cpp#L1451-L1509">ProcessServer.cpp:1451-1509</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

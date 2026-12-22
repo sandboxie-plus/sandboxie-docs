@@ -8610,10 +8610,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -8621,10 +8621,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -8632,10 +8632,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -8643,10 +8643,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,24 +10267,32 @@
 
 
 <h1 id="sbie2336">SBIE2336<a class="headerlink" href="#sbie2336" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2336 Error in GUI server:  %2</p>
-<p><strong>Severity</strong>: Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The service reports a problem with GUI initialisation or communication with a helper. <code>%2</code> contains <code>[stage / status]</code>, both in hexadecimal. Despite the title, the user server also uses this message.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>During GUI initialisation, <code>22</code> means the session helper could not start, <code>33</code> means the retry after starting it failed, <code>44</code> indicates another initial send failure and <code>55</code> concerns job membership verification. Depending on the branch, the second field can be a native status or a Windows last-error value.</p>
-<p>Both servers use <code>81</code> for reading a queue request and <code>82</code> for posting a reply. These paths exclude <code>STATUS_END_OF_FILE</code>, so the number alone does not identify which server reported the error.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Record both fields and whether the program started. A related SBIE2335 with stage <code>88</code> points to GUI initialisation for that process.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2336 GUI 服务器错误：%2</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>服务报告 GUI 初始化或与辅助组件通信时发生问题。<code>%2</code> 包含 <code>[stage / status]</code>，两者均为十六进制。尽管标题如此，用户服务器也会使用此消息。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>在 GUI 初始化期间，<code>22</code> 表示会话辅助程序无法启动，<code>33</code> 表示启动后的重试失败，<code>44</code> 表示另一次发送失败，<code>55</code> 与作业成员资格验证有关。取决于具体分支，第二个字段可能是原生状态码或 Windows 最后错误值。</p>
+<p>两个服务器都使用 <code>81</code> 表示读取队列请求，使用 <code>82</code> 表示回复投递。这些路径排除了 <code>STATUS_END_OF_FILE</code>，因此仅凭该编号无法确定是哪个服务器报告了错误。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请记录两个字段以及程序是否已启动。带有阶段 <code>88</code> 的相关 SBIE2335 指向该进程的 GUI 初始化。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="SBIE2335.html">SBIE2335</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L792-L793">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L792-L793">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/GuiServer.cpp#L203-L259">GuiServer.cpp:203-259</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/GuiServer.cpp#L532-L535">GuiServer.cpp:532-535</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/GuiServer.cpp#L847-L853">GuiServer.cpp:847-853</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/GuiServer.cpp#L917-L928">GuiServer.cpp:917-928</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/UserServer.cpp#L380-L383">UserServer.cpp:380-383</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/UserServer.cpp#L569-L575">UserServer.cpp:569-575</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/UserServer.cpp#L619-L628">UserServer.cpp:619-628</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistInject.cpp#L141-L152">DriverAssistInject.cpp:141-152</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

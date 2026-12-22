@@ -9226,10 +9226,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -9237,10 +9237,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9248,10 +9248,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -9259,10 +9259,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,33 +10267,41 @@
 
 
 <h1 id="sbie9234">SBIE9234<a class="headerlink" href="#sbie9234" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE9234 Service startup error %2</p>
-<p><strong>Severity</strong>: Error (Windows Event Log)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The Sandboxie service reports an initialisation error through the <strong>Windows Event Log</strong>, not the normal Sandboxie popup path. When the service has an event log handle, it calls <code>ReportEvent</code> with error severity. <code>%2</code> has the form <code>level XXXX status=XXXXXXXX error=N</code>.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The level identifies a step, not another SBIE message. <code>status</code> and <code>error</code> show the <strong>same value</strong> in hexadecimal and decimal. Depending on the step, it can be a Windows error, a native status or an internal helper result.</p>
-<p>Examples of levels:</p>
+<p><strong>消息：</strong> SBIE9234 服务启动错误 %2</p>
+<p><strong>严重性</strong>：错误（Windows 事件日志）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 服务通过 <strong>Windows 事件日志</strong>报告初始化错误，而不是走正常的 Sandboxie 弹窗路径。当服务拥有事件日志句柄时，它会以错误严重性调用 <code>ReportEvent</code>。<code>%2</code> 的形式为 <code>level XXXX status=XXXXXXXX error=N</code>。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>该级别标识某个步骤，而不是另一条 SBIE 消息。<code>status</code> 和 <code>error</code> 分别以十六进制和十进制显示<strong>同一个值</strong>。取决于具体步骤，它可能是 Windows 错误、原生状态码或内部辅助结果。</p>
+<p>级别示例：</p>
 <ul>
-<li><code>9209</code>, <code>9210</code>, <code>9211</code>: file server memory allocation.</li>
-<li><code>9241</code>: low-level injection helper setup.</li>
-<li><code>9252</code> and <code>9254</code>: port creation in the pipe server and driver support component, respectively.</li>
-<li><code>9253</code>: worker thread creation in either component.</li>
-<li><code>9361</code>: registering the service port with the driver.</li>
-<li><code>9156</code>: requesting GUI initialisation from the driver.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li><code>9209</code>、<code>9210</code>、<code>9211</code>：文件服务器内存分配。</li>
+<li><code>9241</code>：底层注入辅助程序设置。</li>
+<li><code>9252</code> 和 <code>9254</code>：分别在管道服务器和驱动程序支持组件中创建端口。</li>
+<li><code>9253</code>：在这两个组件之一中创建工作线程。</li>
+<li><code>9361</code>：向驱动程序注册服务端口。</li>
+<li><code>9156</code>：向驱动程序请求 GUI 初始化。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
 </ul>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>In Windows Event Viewer, copy the full event, including its timestamp, source, level and both representations of the detail. Check surrounding service and driver events. Do not search for the level as a separate message number.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在 Windows 事件查看器中，复制完整的事件，包括其时间戳、来源、级别以及详细信息字段的两种表示形式。检查周围的服务和驱动程序事件。不要把级别当作单独的消息编号去搜索。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../SBIEMessages/">Sandboxie Messages</a></li>
+<li><a href="../SBIEMessages/">SBIE 消息</a></li>
 <li><a href="../SBIE2335/">SBIE2335</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L832-L833">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L832-L833">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/main.cpp#L218-L223">main.cpp:218-223</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/main.cpp#L320-L341">main.cpp:320-341</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/fileserver.cpp#L104-L133">fileserver.cpp:104-133</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistInject.cpp#L36-L44">DriverAssistInject.cpp:36-44</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/PipeServer.cpp#L268-L294">PipeServer.cpp:268-294</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssist.cpp#L151-L186">DriverAssist.cpp:151-186</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistStart.cpp#L292-L320">DriverAssistStart.cpp:292-320</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

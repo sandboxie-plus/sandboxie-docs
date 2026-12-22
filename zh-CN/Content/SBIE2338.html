@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2338 Encountered unsupported architecture in process:  %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -8666,10 +8666,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -8677,10 +8677,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -8688,10 +8688,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -8699,10 +8699,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10267,29 +10267,37 @@
 
 
 <h1 id="sbie2338">SBIE2338<a class="headerlink" href="#sbie2338" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2338 Encountered unsupported architecture in process:  %2</p>
-<p><strong>Severity</strong>: Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie's ARM64 injection path could not initialise the named process. <code>%2</code> contains the process name and one of two labels:<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><strong>消息：</strong> SBIE2338 进程中遇到不支持的体系结构：%2</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 的 ARM64 注入路径无法初始化该进程。<code>%2</code> 包含进程名称以及以下两个标签之一：<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <ul>
-<li><code>ARM32</code>: the target is a 32-bit ARM program, which this injector does not support. This is different from 32-bit x86.</li>
-<li><code>CHPE</code>: the injector did not find the ordinary <code>SysWOW64\ntdll.dll</code> it expected for the x86 target. The label does not prove that it found a CHPE replacement.</li>
+<li><code>ARM32</code>：目标为 32 位 ARM 程序，此注入器不支持。它与 32 位 x86 不同。</li>
+<li><code>CHPE</code>：注入器未找到 x86 目标所预期的普通 <code>SysWOW64\ntdll.dll</code>。该标签并不证明它找到了 CHPE 替代项。</li>
 </ul>
-<p>The service reports the injection failure to the driver, which marks the matching process for termination. This is not a warning that the program started with limited support.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Check which executable actually failed, including any child process. For ARM32, look for a supported build of the application. For CHPE, review the Windows on ARM compatibility guidance before changing any system-wide setting.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p>服务将注入失败报告给驱动程序，驱动程序会将该进程标记为终止。这并不是在警告程序以有限支持启动了。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请确认实际失败的是哪个可执行文件，包括任何子进程。对于 ARM32，请查找该应用程序受支持的构建版本。对于 CHPE，在更改任何系统级设置之前，请先查阅 Windows on ARM 兼容性指南。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="Arm64ChpeCompatibility.html">Arm64ChpeCompatibility</a></li>
+<li><a href="Arm64ChpeCompatibility.html">ARM64 与 CHPE 兼容性</a></li>
 <li><a href="DisableCHPE.html">DisableCHPE</a></li>
 <li><a href="SBIE2335.html">SBIE2335</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L800-L801">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L800-L801">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/lowlevel_inject.c#L800-L820">lowlevel_inject.c:800-820</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/lowlevel_inject.c#L851-L881">lowlevel_inject.c:851-881</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/svc/DriverAssistInject.cpp#L190-L208">DriverAssistInject.cpp:190-208</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_low.c#L255-L263">process_low.c:255-263</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -10302,9 +10310,6 @@
 
 
 
-
-  
-  
 
 
 
