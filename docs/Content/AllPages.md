@@ -376,6 +376,8 @@
 
 [Feature Comparison](FeatureComparison.md)
 
+[File Browser](../PlusContent/FileBrowser.md)
+
 [File Menu](FileMenu.md)
 
 [File Migration Settings](FileMigrationSettings.md)
@@ -437,6 +439,8 @@
 [Getting Started Part Three](GettingStartedPartThree.md)
 
 [Getting Started Part Two](GettingStartedPartTwo.md)
+
+[Getting Started with Sandboxie Plus](../PlusContent/GettingStartedPlus.md)
 
 [Global Settings](../PlusContent/GlobalSettings.md)
 
@@ -838,7 +842,11 @@
 
 [Sandboxie All Group](SandboxieAllGroup.md)
 
+[Sandbox Management](../PlusContent/SandboxManagement.md)
+
 [Sandbox Menu](SandboxMenu.md)
+
+[Sandbox Options](../PlusContent/SandboxOptions.md)
 
 [Sandbox Roots and Volume Layout](SandboxRootsVolumeLayout.md)
 
@@ -874,6 +882,7 @@
 
 [Sandboxie Updater](../PlusContent/Updates.md)
 
+[SandMan Main Window](../PlusContent/SandMan.md)
 
 [SandMan Triggers](SandManTriggers.md)
 
@@ -1227,9 +1236,9 @@
 
 [SBIE2360](SBIE2360.md)
 
-[SBIE3207](SBIE3207.md)
+~~[SBIE3207](SBIE3207.md)~~ (obsolete)
 
-[SBIE3208](SBIE3208.md)
+~~[SBIE3208](SBIE3208.md)~~ (obsolete)
 
 [SBIE3209](SBIE3209.md)
 
@@ -1338,6 +1347,8 @@
 [System Endpoints](SystemEndpoints.md)
 
 [System Event Log](SystemEventLog.md)
+
+[System Tray Menu](../PlusContent/SystemTray.md)
 
 ### T
 

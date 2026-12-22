@@ -1,15 +1,11 @@
 # System Event Log
 
-The System Event Log is a Windows component that collects informational and error messages issued by Windows itself and other third-party software. Sandboxie issues some messages to the System Event Log. The messages are listed with a Source value of SbieDrv. To access the log and view messages, use the Event Viewer tool:
+Open **Event Viewer > Windows Logs > System** in Windows. Look for entries at the time of the problem, including events from **SbieDrv**. Record the event source, time and full message. If Sandboxie could not start, check for [SBIE9234](SBIE9234.md) as well as the error shown by the launcher.
 
-Windows Start Menu > Control Panel > Administrative Tools > Event Viewer
+In Sandboxie Plus, select **View > Advanced View**, then use the **Sbie Messages** tab to compare [manager messages](PopupMessageLog.md) with the Windows events.
 
-For more information about the System Event Log, see [Event Viewer in Wikipedia](https://en.wikipedia.org/wiki/Event_Viewer).
-
-If any Sandboxie messages are issued due to an error which prevents successful initialization, [Sandboxie Control](SandboxieControl.md) will display a flashing exclamation mark icon. Right-click the flashing icon and select _Show Errors_ to view any related messages.
+In [Sandboxie Control](SandboxieControl.md), a flashing exclamation mark can indicate an initialization error. Right-click that icon and choose **Show Errors**. This is a Classic command.
 
 [Log Message Events](LogMessageEvents.md) can forward eligible popup messages to this log. The service skips [SBIE1399](SBIE1399.md), [SBIE2198](SBIE2198.md) and [SBIE2199](SBIE2199.md) before both event logging and [file logging](MessagesFromSandboxie.md#log-messages-to-a-file).
-
-For a service startup failure reported directly to Windows, see [SBIE9234](SBIE9234.md).
 
 See also: [SBIE Messages](SBIEMessages.md).

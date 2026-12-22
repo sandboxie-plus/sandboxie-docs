@@ -1,19 +1,33 @@
 # Force Disable Seconds
 
-_ForceDisableSeconds_ is a global setting in [Sandboxie Ini](SandboxieIni.md). It specifies the time, in seconds, that the [Disable Forced Programs](FileMenu.md#disable-forced-programs) mode will stay in effect.
+`ForceDisableSeconds` sets how long Sandboxie pauses forced-program and forced-folder rules. It is a global setting in [Sandboxie.ini](SandboxieIni.md). It does not pause programs that are already running.
 
-Usage:
-```
-   .
-   .
-   .
-   [GlobalSettings]
-   ForceDisableSeconds=25
-   ForceDisableSeconds=0
+## Syntax
+
+```ini
+ForceDisableSeconds=<seconds>
 ```
 
-The default value for this setting is 10 seconds. Setting the value to zero effectively disables the _Disable Forced Programs_ feature itself. See also: [ForceDisableAdminOnly](ForceDisableAdminOnly.md).
+A positive number specifies the pause duration. If the setting is absent, the driver uses **10 seconds**. An explicit `ForceDisableSeconds=0` prevents the pause from taking effect while that value remains configured.
 
-The _Disable Forced Programs_ mode is engaged through [Sandboxie Control](SandboxieControl.md), which can also configure the number of seconds. Use the [FileMenu > Disable Forced Programs](FileMenu.md#disable-forced-programs) command, or the same command from the [Tray Icon Menu](TrayIconMenu.md).
+## Configuration
 
-When active, the _Disable Forced Programs_ mode causes Sandboxie to issue message [SBIE1301](SBIE1301.md) whenever a forced program is started.
+In Sandboxie Plus, choose **Options > Pause Forcing Programs**. In Vintage View, use **File > Pause Forcing Programs**.
+
+- The dialog initially suggests the configured duration, or **60 seconds** if no value is set. This is a suggested value, not the driver's default.
+- Confirming a positive duration saves it as the global setting and requests a pause.
+- Entering **0** in the dialog requests a pause without changing the saved duration. It does **not** write `ForceDisableSeconds=0`.
+- The [System Tray Menu](../PlusContent/SystemTray.md) requests a pause without asking for a new duration.
+
+In [Sandboxie Control](SandboxieControl.md), use [File > Disable Forced Programs](FileMenu.md#disable-forced-programs) or the [Tray Icon Menu](TrayIconMenu.md).
+
+## Usage
+
+```ini
+[GlobalSettings]
+ForceDisableSeconds=25
+```
+
+This sets the pause duration to 25 seconds. Saving the value does not start a pause.
+
+During a pause, a program that would normally be forced into a sandbox may start outside it. Sandboxie can report [SBIE1301](SBIE1301.md) for such a launch. See [ForceDisableAdminOnly](ForceDisableAdminOnly.md) to restrict who can request a pause.

@@ -21,6 +21,8 @@ Select **Add 'Run Sandboxed' to the explorer context menu** under **Windows Shel
 
 Under **System Tray**, make sure the tray icon is visible and set **On main window close** to **Close to Tray**. Select **Apply**, then close the main window and reopen it from the tray. **Minimize to tray** controls the minimize button separately.
 
+See [System Tray Menu](SystemTray.md) to pin sandboxes, filter the list or change the icon's click behavior.
+
 ## Add a command for all sandboxes
 
 Under **Run Menu**, select **Add program**, choose the program and check its name and command line. Select **Apply**, then open a sandbox's Run menu to check the entry. To undo the change, select the entry in the global editor and choose **Remove**, then apply again. For an entry specific to one sandbox, use the [RunCommand](../Content/RunCommand.md) instructions instead.

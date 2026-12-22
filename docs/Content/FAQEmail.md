@@ -4,44 +4,46 @@ Questions and answers regarding the use of Sandboxie with email software. For a 
 
 ### Q. Why should I use Sandboxie to run my email software?
 
-A. Email software, as any other Internet-facing application, processes data that cannot be completely trusted, as it was received from the Internet. That data -- which is your email -- might contain viruses, and small bits of software designed to exploit vulnerabilities in your email software. By launching your email software under the supervision of Sandboxie, you can confine it to its sandbox, along with any potential viruses and exploits. See [Email Protection](EmailProtection.md) for more information.
+A. A mail reader processes attachments and other content from outside your computer. A sandbox can separate its local changes from other applications. Decide first which messages and settings must persist when you empty the sandbox.
 
 ### Q. Will Sandboxie identify and delete viruses in my email?
 
-A. No. Sandboxie leaves this task to your anti-virus and anti-malware software. The job of Sandboxie is to provide the first line of defense and prevent a virus from infecting your computer, and potentially even your anti-virus software.
+A. No. Sandboxie does not scan your inbox or remove individual threats. See [FAQ Virus](FAQVirus.md) for the difference between isolation and detection.
 
 ### Q. Message SBIE2212 appears when I run my email software in Sandboxie, does this indicate an error?
 
-A. No. As a safety measure, Sandboxie refuses to launch your email software under its supervision, until it is properly configured. For more information, see the reference page for message [SBIE2212](SBIE2212.md). To learn how to configure support for your email software, see the next question in this FAQ.
+A. [SBIE2212](SBIE2212.md) indicates that Sandboxie did not find the expected support for the mail reader. It does not establish that your mail server or password is wrong.
 
 ### Q. How do I configure Sandboxie for use with my email software?
 
-A. Open [Sandbox Settings > Applications > Email Reader](ApplicationsSettings.md#email-reader) and select the email software that you use. If your mailbox data files are not in the default location, see [Sandbox Settings > Applications > Folders](ApplicationsSettings.md#folders). Then, you should also test the configuration; see [Test Email Configuration](TestEmailConfiguration.md).
+A. In Sandboxie Plus, review [application compatibility templates](../PlusContent/SoftwareCompatibility.md) for your client. Check whether the template applies to the profile you actually use. In Classic, see [Applications > Email Reader](ApplicationsSettings.md#email-reader) and [Folders](ApplicationsSettings.md#folders). Before relying on either setup, [test the configuration](TestEmailConfiguration.md) with a separate profile.
 
 ### Q. How do I run my email software under Sandboxie?
 
-A. You can use the _Run Email Reader_ command from the [Sandbox Menu](SandboxMenu.md) or [Tray Icon Menu](TrayIconMenu.md) of [Sandboxie Control](SandboxieControl.md). You can also right-click _Run Sandboxed_ on the executable icon for your email software.
+A. In SandMan, right-click the sandbox and choose **Run > Standard Applications > Default eMail Client**. In Vintage View, choose **Run > Run eMail Reader**. If Windows cannot find the [default mail client](SBIE3209.md), select the executable using **Run > Run Program** (**Run > Run Any Program** in Vintage View). Verify that the process appears under the intended sandbox.
+
+In [Sandboxie Control](SandboxieControl.md), use **Run Email Reader** from the [Sandbox Menu](SandboxMenu.md) or [Tray Icon Menu](TrayIconMenu.md).
 
 ### Q. How can I force my email software to always run under Sandboxie?
 
-A. When the software is already running under Sandboxie, go to [Program Settings](ProgramSettings.md#page-1), Page 1, and select the checkbox to _Force program to run in this sandbox_. You can also use [Sandbox Settings > Program Start > Forced Programs](ProgramStartSettings.md#forced-programs) to accomplish the same.
+A. In Sandboxie Plus, use [Force Program](ForceProcess.md) for the mail executable. Verify the rule with a fresh launch after closing existing instances. In Classic, see [Sandbox Settings > Program Start > Forced Programs](ProgramStartSettings.md#forced-programs).
 
 ### Q. My email software is periodically updated (automatically or manually). Will the updates become permanent?
 
-A. No. The updates will be installed in the sandbox and will disappear when the sandbox is [deleted](DeleteSandbox.md). To properly update your software, launch it outside the supervision of Sandboxie, then initiate the update process. If it is already set as a forced program (see previous question), use the [Disable Forced Programs](FileMenu.md#disable-forced-programs) command before starting your email software.
+A. Updates stored only in the sandbox disappear when you clear its contents. Updates to a shared profile or an installation outside the sandbox are different. Check which copy you are updating before relying on an update.
 
 ### Q. Should I create a separate, dedicated sandbox just for email, or can I use the same sandbox for email and web browsing?
 
-A. This depends primarily on your habits. If you want the convenience of opening your email software by clicking an email link (_mailto_) in your browser, then you have to use (and configure) the same sandbox for both web browsing and email reading. On the other hand, some people prefer to isolate the two unrelated activities into separate sandboxes. There is no strict answer, and both approaches work well.
+A. A dedicated sandbox lets you keep or clear the mail client’s data independently of the browser. If you use the same sandbox for both, review the shared access rules and automatic deletion settings.
 
 ### Q. I want to launch my web browser in a sandbox, but not my email software. When I click an email link (_mailto_), the web browser tries to launch my email software in the sandbox. What should I do?
 
-A. You can avoid this issue by right-clicking the email link instead of left (normal) clicking it. The right-click menu will let you **copy** the email address. Then switch to your email software and **paste** the email address. If the pasted email address begins with a **mailto:** prefix, then make sure to **delete** that prefix, including the colon (:).
+A. Copy the address and paste it into a new message in the mail client you intended to use. This also avoids relying on which instance handles a `mailto:` link.
 
 ### Q. I want to launch my email software in a different sandbox than my web browser. When I click an email link (_mailto_), the web browser tries to open my email software in the wrong sandbox. What should I do?
 
-A. See the answer to the previous question.
+A. Start the mail reader in the intended sandbox, verify the process in SandMan, then paste the address into a new message there.
 
 ### Q. I have a web mail account and I read my email via my web browser, do I need to configure anything?
 
-A. No, because in this case, none of your emails are stored in your computer.
+A. Webmail uses the browser rather than a separate desktop mail client. Server-side messages, browser cookies and downloaded attachments are different kinds of data. Use [File Recovery](../PlusContent/FileRecovery.md) for attachments you want to keep outside the sandbox.

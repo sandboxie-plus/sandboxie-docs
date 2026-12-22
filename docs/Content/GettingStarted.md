@@ -1,5 +1,7 @@
 # Getting Started
 
+This tutorial uses Sandboxie Control (Classic). If you use SandMan, follow [Getting Started with Sandboxie Plus](../PlusContent/GettingStartedPlus.md).
+
 ### Part One: Introduction
 
 Sandboxie runs your applications in an isolated abstraction area called a sandbox. Under the supervision of Sandboxie, an application operates normally and at full speed, but can't effect permanent changes to your computer. Instead, the changes are effected only in the sandbox.

@@ -1,6 +1,5 @@
 # Frequently Asked Questions
 
-
 ### Overview
 
 *   [What is Sandboxie and how is it different than other solutions?](#what-is-sandboxie-and-how-is-it-different-than-other-solutions)
@@ -40,7 +39,7 @@ Think of your PC as a piece of paper. Every program you run writes on the paper.
 
 Traditional privacy and anti-malware software try to locate and erase any writings they think you wouldn't want on the paper. Most of the times they get it right. But first the makers of these solutions must teach the solution what to look for on the paper, and also how to erase it safely.
 
-On the other hand, the Sandboxie sandbox works like a transparency layer placed over the paper. Programs write on the transparency layer and to them it looks like the real paper. When you delete the sandbox, it's like removing the transparency layer, the unchanged, real paper is revealed.
+Think of redirected writes as marks on a transparent sheet laid over the paper. Clearing sandbox contents removes the sheet. It does not erase marks made directly on the paper, such as a file saved through a direct-access rule.
 
 ![](../Media/PaperAnimation.gif)
 
@@ -52,11 +51,11 @@ Thanks to _esalkin_ for the paper metaphor. Thanks to _warwagon_ for the graphic
 
 ### How safe would I be, by using Sandboxie?
 
-You would be quite safe using Sandboxie. It should be noted that, from time to time, people are able to find some vulnerability in Sandboxie, an open hole through which malicious software can still infiltrate the system.
+Sandboxie can separate changes made by an application from your host files. The result depends on the rules you choose. For example, an application with direct write access to a host folder can change the files there.
 
-This is very rare and is quickly resolved by closing the hole that is the attack vector.
+Deleting sandbox contents does not undo changes made outside the sandbox or recall information already sent over a network.
 
-Thus it's a good idea to have more traditional anti-malware software. This is the subject of the following question.
+See [FAQ Virus](FAQVirus.md) for how to interpret an alert and what cleanup can and cannot do.
 
 **Back to [Table of Contents](#overview)**
 
@@ -64,11 +63,7 @@ Thus it's a good idea to have more traditional anti-malware software. This is th
 
 ### Do I need other solutions if I use Sandboxie?
 
-Sandboxie may be your first line of defense, but it should certainly be complemented by the more traditional anti-virus and anti-malware solutions. These solutions can let you know if your system does become infected in any way.
-
-Typically, those other solutions employ various forms of pattern matching to discover malicious software and other threats. Sandboxie, on the other hand, quite simply does not trust any software code enough to let it out of the sandbox.
-
-The combination of the two approaches should keep malicious software -- which is serving the interest of other unknown parties -- out of your computer.
+Sandboxing and malware detection serve different purposes. An application can appear to work normally inside a sandbox without being safe to run outside it. See [FAQ Virus](FAQVirus.md).
 
 **Back to [Table of Contents](#overview)**
 
@@ -96,7 +91,9 @@ And in addition, you can even _install_ some applications into the sandbox.
 
 ### What are the requirements to run Sandboxie?
 
-Sandboxie works on
+Check the [release notes and downloads](https://github.com/sandboxie-plus/Sandboxie/releases) for the Windows version and architecture supported by the build you intend to install. The lists below include older releases and are not a compatibility guarantee for a current build.
+
+Windows versions covered by earlier and current releases:
 
 *   Windows XP SP3 (Up until Sandboxie 5.22 and solely in [v5.40](https://github.com/sandboxie-plus/Sandboxie/releases/tag/v5.40))
 *   Windows Vista SP2 (Up until Sandboxie 5.22)
@@ -105,9 +102,7 @@ Sandboxie works on
 *   Windows 10 32/64 ([Modern Apps not supported](https://github.com/sandboxie-plus/Sandboxie/issues/19))
 *   Windows 11 64 ([Modern Apps not supported](https://github.com/sandboxie-plus/Sandboxie/issues/19))
 
-See [the download page](https://github.com/sandboxie-plus/Sandboxie/releases).
-
-Supported Web Browsers (32 & 64 bit supported)
+Examples of browsers used with different releases:
 
 *   Internet Explorer 8, 9, 10 & 11
 *   Microsoft Edge (Chromium)
@@ -133,7 +128,7 @@ You can run Sandboxie in a VM Environment (VMWare, VirtualBox, Apple BootCamp, e
 
 There are no particular hardware requirements to run Sandboxie. However, we do no test on touchscreen devices (many users have successfully installed Sandboxie on Surface pro and similar devices).
 
-Sandboxie needs only a small amount of memory and should have a very small impact on performance.
+Resource use depends on the programs running in the sandbox and the files they create or modify.
 
 **Back to [Table of Contents](#overview)**
 
@@ -141,17 +136,15 @@ Sandboxie needs only a small amount of memory and should have a very small impac
 
 ### How does Sandboxie protect me, technically?
 
-Sandboxie extends the operating system (OS) with sandboxing capabilities by blending into it. Applications can never access hardware such as disk storage directly, they have to ask the OS to do it for them. Since Sandboxie integrates into the OS, it can do what it does without risk of being circumvented.
+Sandboxie applies rules to operations that applications request from Windows. Depending on the resource and rule, Sandboxie can redirect a change into the sandbox, allow access to the original resource or deny the request.
 
 The following classes of system objects are supervised by Sandboxie: Files, Disk Devices, Registry Keys, Process and Thread objects, Driver objects, and objects used for Inter-process communication: Named Pipes and Mailbox Objects, Events, Mutexes (Mutants in NT speak), Semaphores, Sections and LPC Ports. For some more information on this, see [Sandbox Hierarchy](SandboxHierarchy.md).
 
 Sandboxie also takes measures to prevent programs executing inside the sandbox from hijacking non-sandboxed programs and using them as a vehicle to operate outside the sandbox. For the same reason, Sandboxie doesn't allow a sandboxed process from reading the memory of unsandboxed processes and it provides a feature to hide selected host processes from sandboxed processes. For more information about this, see [#59](https://github.com/sandboxie-plus/Sandboxie/issues/59#issuecomment-653756014) and [0.3 / 5.42 notes](https://github.com/sandboxie-plus/Sandboxie/blob/master/CHANGELOG.md#added-35).
 
-Sandboxie also prevents programs executing inside the sandbox from loading drivers directly. It also prevents programs from asking a central system component, known as the Service Control Manager, to load drivers on their behalf. In this way, drivers, and more importantly, rootkits, cannot be installed by a sandboxed program.
+A program that needs to install a driver or integrate with a system service may not work normally in a sandbox.
 
-It should be noted, however, that Sandboxie does not typically prevent the exfiltration of user data by processes running under its supervision without advanced configuration, as the default file and registry access scheme is Allow Read to anything except when the user specified a particular path to be closed. However, by careful configuration of the [ClosedFilePath](ClosedFilePath.md) and [ClosedKeyPath](ClosedKeyPath.md) settings, you can achieve this goal as well.
-
-If you want to follow the future development on this, see [New privacy enhanced File/Registry access scheme, White list/Template Mode, plans and discussion](https://github.com/sandboxie-plus/Sandboxie/issues/890).
+Separating writes does not necessarily prevent reads. Review [file access](ClosedFilePath.md), [registry access](ClosedKeyPath.md) and [network restrictions](../PlusContent/ProcessRestrictions.md) separately.
 
 **Back to [Table of Contents](#technical)**
 
@@ -159,13 +152,11 @@ If you want to follow the future development on this, see [New privacy enhanced 
 
 ### Will Sandboxie protect me from malicious key-loggers?
 
-Yes, to some extent. First of all, your system (outside the sandbox) must not have been already compromised by an installed key-logger. Sandboxie can not protect against key-loggers that are already running outside the sandbox.
-
-You may want to consider always browsing sandboxed, so you don't accidentally get any key-loggers into your system.
+Do not assume that typing in a sandboxed window makes the input private. Sandboxie cannot contain a keylogger that is already running outside the sandbox.
 
 It is very difficult to reliably detect a key-logger. For a lengthy explanation, see [Detecting Key Loggers](DetectingKeyLoggers.md). So the most important tool Sandboxie offers you for protection against key-loggers, is to delete the sandbox.
 
-When you stop all sandboxed activity (in all sandboxes), then proceed to delete the sandbox you're about to use, you can be fairly certain that all key-loggers are dead.
+Clearing a sandbox cannot undo the disclosure of information that has already been captured or sent.
 
 **Back to [Table of Contents](#technical)**
 
@@ -191,7 +182,7 @@ It becomes apparent that, like most other things, each tool has its advantages a
 
 ### Why am I getting some Messages from Sandbox Driver?
 
-Not all messages are errors, some simply inform you of an event that has occurred. For more information, see [SBIE Messages](SBIEMessages.md) and [Log Messages To A File](MessagesFromSandboxie.md#log-messages-to-a-file).
+Not every message is an error. In SandMan, switch to **View > Advanced View** and check **Sbie Messages**. Record the full message number and details, then look it up in [SBIE Messages](SBIEMessages.md). See also [Popup Message Log](PopupMessageLog.md) and [Log Messages To A File](MessagesFromSandboxie.md#log-messages-to-a-file).
 
 **Back to [Table of Contents](#technical)**
 
@@ -215,7 +206,7 @@ See [Service Programs](ServicePrograms.md).
 
 ### How can I use Sandboxie to protect myself from viruses in email?
 
-See full article: [Email Protection](EmailProtection.md).
+See [FAQ Email](FAQEmail.md) and [Test Email Configuration](TestEmailConfiguration.md) before using a desktop mail client with a live mailbox.
 
 **Back to [Table of Contents](#technical)**
 
@@ -223,14 +214,12 @@ See full article: [Email Protection](EmailProtection.md).
 
 ### How to configure Sandboxie for only an occasional use?
 
-By default Sandboxie is configured to load and start automatically. To have Sandboxie load only when you need it, make the following changes.
+If you only want to stop the manager from opening when you sign in, change its startup preference:
 
-*   In [Sandboxie Control](SandboxieControl.md), open the _Configure -> Shell Integration_ window, and clear the checkbox _When Windows starts_ to stop Sandboxie Control from starting.
-*   In Sandboxie Plus, see the [Sandboxie-Plus Migration Guide](PlusMigrationGuide.md#shell-integration).
-*   Open the Windows Services configuration window: _Start menu -> Control Panel -> Administrative Tools -> Services_. Then locate the Sandboxie Service. Double click to bring up its properties window. Set its _Startup type_ to _Manual_ rather than automatic.
-*   The driver component of Sandboxie is started by the Sandboxie Service. Therefore, setting the service to start manually, indirectly also sets the driver to start manually.
+- **Sandboxie Plus:** Under **Options > Global Settings > Shell Integration > Windows Shell**, clear **Start UI with Windows**. See [Shell Integration](../PlusContent/ShellIntegration.md).
+- **Sandboxie Classic:** In [Sandboxie Control](SandboxieControl.md), open **Configure > Windows Shell Integration** and clear **When Windows starts**.
 
-Starting Sandboxie Control will also start the service. (But note that Administrative rights are required to start a service.)
+This changes the manager’s startup behavior, not the Windows service startup type. You do not need to change the service just to keep the manager from appearing at sign-in.
 
 **Back to [Table of Contents](#technical)**
 
@@ -238,7 +227,7 @@ Starting Sandboxie Control will also start the service. (But note that Administr
 
 ### How do I make Quick Recovery show my saved favorites and downloads?
 
-You may not see all your folders in Quick Recovery, as only a few are configured by default in the initial installation. See also [Quick Recovery](QuickRecovery.md).
+In SandMan, open **Sandbox Options > File Options > File Recovery** and check the folders listed under **Quick Recovery**. Add the folder where the browser saves downloads. A browser bookmark stored in a profile database is not necessarily a separate file in Favorites. See [Quick Recovery](QuickRecovery.md).
 
 **Back to [Table of Contents](#problems)**
 
@@ -246,11 +235,9 @@ You may not see all your folders in Quick Recovery, as only a few are configured
 
 ### I saved a downloaded file, a document or an email inside the sandbox, how do I get it out?
 
-If you read [What is Sandboxie](#what-is-sandboxie-and-how-is-it-different-than-other-solutions) then you know Sandboxie is like a transparency layer placed over the paper. (The paper is your computer.) When you save files (downloads, documents, emails, or anything else) through a sandboxed program, these files go into the transparency layer that is the sandbox.
+Right-click the sandbox in SandMan, choose **Recover Files** and select the document. Choose **Original location** or **Browse for location**, then **Recover**. Verify the file outside the sandbox before clearing its contents.
 
-You can use Quick Recovery to get these files out. Unless configured otherwise, Quick Recovery looks in your _Documents_, _Favorites_, _Desktop_ and _Downloads_ folders. If you save the files to either of these folders, then you can use Quick Recovery to easily get them out.
-
-Another approach is configuring one or more folders as an [OpenFilePath](OpenFilePath.md). Saving files into such folders bypasses the sandbox mechanism, and goes directly to the real folders. Setting this is more complicated, but may also prove useful, in some cases.
+If the file is missing, try **Show All Files** and review the [File Recovery](../PlusContent/FileRecovery.md) settings. For mail stored in a mailbox database, see [FAQ Email](FAQEmail.md) rather than assuming an individual message is a standalone file.
 
 **Back to [Table of Contents](#problems)**
 
@@ -258,13 +245,9 @@ Another approach is configuring one or more folders as an [OpenFilePath](OpenFil
 
 ### Why does the wrong program start when I run my default Web browser sandboxed?
 
-This happens for some people.
+Check the default browser for web links in Windows. If launching the browser directly works but the default browser command does not, compare the application chosen for web links with the one chosen for HTML files.
 
-In Windows 7, open Control Panel in Icon view and select Default Programs > Set your default programs. You can then select the browser you want as default.
-
-In Windows 8/8.1, point to (but do not click) the lower-right or top-right corner of the screen, and then click the Settings icon. In the lower-right corner, click Change PC Settings > Search and apps > Defaults. You can then select the browser you want as default.
-
-If using Windows 10/11, ensure that your default Web Browser for Windows is set correctly (click on the Start menu, type "default apps" and Choose your default apps).
+To choose a browser explicitly in SandMan, right-click the sandbox, select **Run > Run Program** (**Run > Run Any Program** in Vintage View) and browse to the browser executable. See also [SBIE3208](SBIE3208.md) for the historical launcher message.
 
 **Back to [Table of Contents](#problems)**
 

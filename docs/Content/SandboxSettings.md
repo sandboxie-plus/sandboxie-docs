@@ -1,5 +1,7 @@
 # Sandbox Settings
 
+For Sandboxie Plus, see [Sandbox Options](../PlusContent/SandboxOptions.md), including how to find pages in different SandMan layouts.
+
 The Sandbox Settings window in [Sandboxie Control](SandboxieControl.md) displays and changes the configuration and options associated with a single sandbox. The Sandbox Settings window can be accessed in two ways:
 
 *   From the menu bar: Access the [Sandbox Menu](SandboxMenu.md), select one of the sandboxes listed, then select the _Sandbox Settings_ command:

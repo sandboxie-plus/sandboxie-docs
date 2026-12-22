@@ -2,6 +2,12 @@
 
 ## Tips Specific to Firefox
 
+In **Sandboxie Plus**, review [application templates](../PlusContent/SoftwareCompatibility.md) for Firefox. Use [Force Program](ForceProcess.md) if you want new launches to enter a particular sandbox. Check the running process in [SandMan](../PlusContent/SandMan.md) before testing a profile change.
+
+For persistent bookmarks or cookies, review which profile data the selected template shares. A change written directly to the host profile can survive deletion of the sandbox. Back up the profile before changing the rules.
+
+**Sandboxie Classic:** The following screenshot and option names describe the older Sandboxie Control interface. The database examples reflect older Firefox versions, not a checklist for a current profile.
+
 [Sandboxie Control](SandboxieControl.md) > [Sandbox Settings](SandboxSettings.md) > [Applications > Web Browser > Firefox](ApplicationsSettings.md#firefox)
 
 ![](../Media/WebBrowserSettings2.png)
@@ -18,9 +24,9 @@ This setting tells Sandboxie to automatically supervise any instance of Firefox 
 
 **Updating Firefox and its Add-ons**
 
-In the default configuration, any updates to Firefox or its add-ons will happen only within the sandbox. When the sandbox is deleted, all such updates will be deleted as well. To avoid this problem, you should run Firefox outside the sandbox when you recognize that any updates are available. Let the normal Firefox finish updating, including any necessary restarts of Firefox. Finally, exit Firefox and restart it under Sandboxie.
+Updates stored only in the sandbox are lost when its contents are cleared. Check the installation and profile you are updating; browser files and add-on settings may be stored in different places.
 
-If Firefox is forced to always run under Sandboxie (as discussed above), use the [Disable Forced Programs](FileMenu.md#disable-forced-programs) command to disable forced sandboxing for a duration of several minutes. Then follow the procedure in the preceding paragraph. Finally, use the _Disable Forced Programs_ command again to resume forced sandboxing.
+SandMan calls the temporary override [Pause Forcing Programs](ForceDisableSeconds.md). Classic calls it [Disable Forced Programs](FileMenu.md#disable-forced-programs). This affects new launches, not an already running Firefox process.
 
 * * *
 
@@ -28,16 +34,9 @@ If Firefox is forced to always run under Sandboxie (as discussed above), use the
 
 *   Setting: Allow direct access to Firefox bookmarks and history database
 
-This setting allows Firefox running under Sandboxie to store bookmarks outside the sandbox, so they can persist even after the sandbox is deleted. When this option is not set, bookmarks are stored only in the sandbox, and will be deleted when the sandbox is deleted.
+With direct access, changes to the shared bookmarks database can persist outside the sandbox. Older Firefox profiles used `places.sqlite` for both bookmarks and browsing history.
 
-Please note that, starting with Firefox 3, the same file (called _places.sqlite_) stores both bookmarks and the history of visited sites. Therefore this setting will cause Firefox to also store the history of visited outside the sandbox.
-
-~~One approach to this is to install the [PlainOldFavorites](https://www.iosart.com/firefox/plainoldfavorites) add-on, which lets Firefox create and manage Internet Explorer-style Favorites in addition to Mozilla-style bookmarks. Then consult the discussion on favorites in [Internet Explorer Tips](InternetExplorerTips.md#favorites).~~
-
-**Bottom line:**
-
-~~*   If you don't mind the extra add-on, install PlainOldFavorites to enhance Firefox with Internet Explorer-style favorites, then read the recommendations for handling favorites in [Internet Explorer Tips](InternetExplorerTips.md).~~
-*   If you are happy with Firefox bookmarks, then select this setting.
+If you want to retain bookmarks but not browsing history, first check whether your profile stores them together. Sharing the database can share both.
 
 * * *
 
@@ -45,14 +44,7 @@ Please note that, starting with Firefox 3, the same file (called _places.sqlite_
 
 *   Setting: Allow direct access to Firefox cookies
 
-This setting allows Firefox running under Sandboxie to store cookies outside the sandbox (in a file called _cookies.sqlite_), so they can persist even after the sandbox is deleted. When this option is not set, cookies are stored only in the sandbox, and will be deleted when the sandbox is deleted.
-
-An alternative approach is to this setting is to visit your favorite sites once with a normal Firefox, to get these sites to remember you in their cookies. Then switch to a Firefox under Sandboxie, so any new cookies are kept the sandbox until you delete the sandbox.
-
-**Bottom line:**
-
-*   If you regularly delete cookies, and plan to start regularly using Sandboxie, then you can keep this setting unselected, and you will not have to keep regularly deleting cookies.
-*   If you need web sites that you visit in a sandboxed Firefox to remember you, then select this setting.
+Sharing the cookie database lets changes persist in the host profile. If cookies are stored only in the sandbox, clearing its contents also removes those sandboxed changes. Check the profile rules before relying on either behavior.
 
 * * *
 
@@ -60,9 +52,7 @@ An alternative approach is to this setting is to visit your favorite sites once 
 
 *   Setting: Allow direct access to Firefox phishing database
 
-This setting allows Firefox running under Sandboxie to update and maintain the database of phishing web sites (a file called _urlclassifier*.sqlite_). When this option is not set, then whenever the sandbox is deleted, Firefox might have to spend time to copy the phishing database (potentially a very large file) into the sandbox, and then download updates to the database. The setting is enabled by default.
-
-**Bottom line:** Keep the setting selected.
+Older versions of Firefox used local phishing database files such as `urlclassifier*.sqlite`. This template was intended to avoid repeatedly copying or downloading that data. The file name and the template default should not be assumed for newer versions.
 
 * * *
 
@@ -70,13 +60,13 @@ This setting allows Firefox running under Sandboxie to update and maintain the d
 
 *   Setting: Allow direct access to entire Firefox profile folder
 
-This setting allows Firefox running under Sandboxie to have access to any data file within the entire Firefox profile. This setting includes any other Firefox data file mentioned above, and overrides all other "direct access" setting discussed earlier.
-
-**Bottom line:** Do not select this setting.
+Sharing the entire profile gives the sandboxed browser access to more than bookmarks or cookies. If you only want one type of data to persist, check whether a narrower template is available.
 
 * * *
 
 ## General Tips
+
+For Sandboxie Plus, see [General Tips](GeneralTips.md) for automatic cleanup and visual indicators. The screenshots below show Sandboxie Control (Classic).
 
 **Automatic Delete Sandbox**
 
@@ -86,7 +76,7 @@ This setting allows Firefox running under Sandboxie to have access to any data f
 
 *   Setting: Automatically delete contents of sandbox
 
-This setting tells Sandboxie to delete the sandbox whenever all programs in the sandbox stop running.
+This option requests automatic deletion of the sandbox contents after its programs stop. It is not the same as removing the sandbox definition.
 
 * * *
 

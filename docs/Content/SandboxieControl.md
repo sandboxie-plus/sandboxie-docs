@@ -1,5 +1,7 @@
 # Sandboxie Control
 
+For Sandboxie Plus, see the [SandMan main window](../PlusContent/SandMan.md), including the equivalent commands in Vintage View.
+
 ### Overview
 
 Sandboxie Control is the graphical front end to Sandboxie Classic, and can control most aspects of Sandboxie. These are some of the things that you can do with it:

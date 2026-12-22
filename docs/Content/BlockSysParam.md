@@ -1,24 +1,16 @@
 # Block Sys Param
 
-**BlockSysParam feature was removed in SBIE version 4.+ and up. It is no longer available.**
+`BlockSysParam` was removed in the Sandboxie 4.x era. It controlled whether a sandboxed program could change Windows system parameters such as the desktop wallpaper. There is no current Sandboxie Plus or Classic control for this setting.
 
+## Syntax
 
-_BlockSysParam_ was a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It specified whether Sandboxie should allow sandboxed programs to change various system parameters.
+> [!NOTE]
+> This is historical syntax for interpreting older [Sandboxie.ini](SandboxieIni.md) files. It is not an active configuration option.
 
-Usage:
-
-```
-   .
-   .
-   .
-   [DefaultBox]
-   BlockSysParam=n
+```ini
+BlockSysParam=(y|n)
 ```
 
-Specifying _n_ indicates that a sandboxed program should be permitted to issue requests to change various system parameters, such as the desktop wallpaper.
+Older releases could record a blocked [SystemParametersInfo](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa) request in the [Resource Access Monitor](ResourceAccessMonitor.md). In an entry such as `SystemParametersInfo:nnnnnnnn`, the hexadecimal number identified the requested action.
 
-For an extensive discussion about the system parameters that can be changed, please consult the discussion on the [SystemParametersInfo API](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-systemparametersinfoa) on the Microsoft MSDN web site.
-
-**Technical Note:** When Sandboxie blocks a request to change a system parameter, this is logged in the [Resource Access Monitor](ResourceAccessMonitor.md) as operation _(SystemParametersInfo:nnnnnnnn)_ where _nnnnnnnn_ is a hexadecimal value corresponding to the _uiAction_ parameter passed to the SystemParametersInfo API.
-
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Restrictions > Low-Level Access](RestrictionsSettings.md#low-level-access-removed)
+Historical [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Restrictions > Low-Level Access](RestrictionsSettings.md#low-level-access-removed).

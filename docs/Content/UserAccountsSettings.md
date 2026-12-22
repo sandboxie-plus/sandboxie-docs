@@ -1,5 +1,17 @@
 # User Accounts Settings
 
+Use the account list to restrict a sandbox to particular Windows users or groups. This controls who can use the sandbox, not the privileges of programs inside it.
+
+## Sandboxie Plus
+
+1. Right-click the sandbox in SandMan and choose **Sandbox Options > Advanced Options > Users**. If **Advanced Options** is hidden, switch to **Advanced View** or hold **Ctrl** while opening the dialog.
+2. Choose **Add User** and select a Windows account or group. Repeat for other accounts that should have access.
+3. Review the list and choose **Apply**. To remove an entry, select it and choose **Remove**.
+
+An empty list means all users are allowed. Removing the last entry does not disable the sandbox. See [Enabled](Enabled.md) for the stored values.
+
+## Sandboxie Classic
+
 [Sandboxie Control](SandboxieControl.md) > [Sandbox Settings](SandboxSettings.md) > User Accounts:
 
 ![](../Media/UserAccountsSettings.png)

@@ -1,5 +1,7 @@
 # Sandbox Menu
 
+For Sandboxie Plus, see [Sandbox Management](../PlusContent/SandboxManagement.md). The menu below belongs to Sandboxie Control (Classic).
+
 [Sandboxie Control](SandboxieControl.md) > Sandbox Menu
 
 ![](../Media/SandboxMenu.png)
@@ -13,7 +15,7 @@ One or more sub-menus appear for each sandbox defined. The default configuration
 *   The _Run Sandboxed_ sub-sub-menu is used to start programs under the supervision of Sandboxie:
 *   The _Web Browser_ command starts the system (default) Web browser.<br>
     (Note: If the wrong program starts, see [Frequently Asked Questions](FrequentlyAskedQuestions.md#why-does-the-wrong-program-start-when-i-run-my-default-web-browser-sandboxed) to fix this.)
-*   The _Email Reader_ command starts the system (default) email reader
+*   The _Run Email Reader_ command starts the system (default) email reader
 *   The _Any Program_ command displays the Run Any Program dialog box which is similar to the standard Windows _Run..._ dialog box. It can be used to start programs, open documents, and browse folders, all under the supervision of Sandboxie.
 *   The _From Start Menu_ command displays the Sandboxie Start menu, similar to the standard Windows Start menu. It can be used to start programs and other shortcuts that appear in the start menu and on the desktop. Note that if any programs were installed into the sandbox, the Sandboxie Start menu will include the shortcuts created during the installation.
 *   The _Windows Explorer_ command starts a sandboxed instance of the Windows Explorer. It can be used to navigate folders and start programs, all under the supervision of Sandboxie.

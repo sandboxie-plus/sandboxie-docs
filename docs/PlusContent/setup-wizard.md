@@ -1,6 +1,6 @@
 # Setup Wizard
 
-Use the Setup Wizard to choose how Sandboxie-Plus looks, how it integrates with Windows and which updates it checks for. These choices configure Sandboxie-Plus itself. To create a sandbox, use the New Box Wizard instead.
+Use the Setup Wizard to choose how Sandboxie-Plus looks, how it integrates with Windows and which updates it checks for. These choices configure Sandboxie-Plus itself. To create a sandbox, follow [Getting Started with Sandboxie Plus](GettingStartedPlus.md).
 
 ## Open the wizard
 

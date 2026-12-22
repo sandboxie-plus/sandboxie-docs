@@ -1,5 +1,7 @@
 # Help Topics
 
+For Sandboxie Plus, start with [Getting Started with Sandboxie Plus](../PlusContent/GettingStartedPlus.md) or look up a command in the [SandMan main window](../PlusContent/SandMan.md) guide.
+
 #### Tutorial: [Getting Started](GettingStarted.md) with Sandboxie
 
 #### General [Usage Tips](UsageTips.md) for using Sandboxie

@@ -1,5 +1,7 @@
 # Files And Folders View
 
+For Sandboxie Plus, see [File Browser](../PlusContent/FileBrowser.md). The instructions below describe Sandboxie Control (Classic).
+
 [Sandboxie Control](SandboxieControl.md) > [View Menu](ViewMenu.md) > [Files and Folders](ViewMenu.md#files-and-folders)
 
 ![](../Media/FileViewFavIcon.png)

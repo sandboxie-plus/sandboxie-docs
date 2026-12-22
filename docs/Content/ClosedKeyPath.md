@@ -22,6 +22,6 @@ The value specified for _ClosedKeyPath_ can include wildcards, although for regi
 
 **Note:** Unlike the ordinary eligibility restriction on [OpenKeyPath](OpenKeyPath.md), Closed rules can apply even when the executable resides inside the sandbox. When [`AlwaysCloseForBoxed`](AlwaysCloseForBoxed.md) is active, a negated program selector does not provide its usual exemption to an executable inside the sandbox; this qualifies the example above.
 
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > Registry Access > Blocked Access](ResourceAccessSettings.md#registry-access-blocked-access)
+In Sandboxie Plus, open **Sandbox Options > Resource Access > Registry**, choose **Add Reg Key** and set the **Access** column to **Closed**.
 
-Related Sandboxie Plus setting: Sandbox Options > Resource Access > Registry > Add Reg Key > Access column > Closed
+Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > Registry Access > Blocked Access](ResourceAccessSettings.md#registry-access-blocked-access)

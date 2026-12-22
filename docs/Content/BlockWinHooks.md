@@ -1,25 +1,16 @@
 # Block Win Hooks
 
-**BlockWinHooks feature was removed in SBIE version 4.+ and up. It is no longer available.**
+`BlockWinHooks` was removed in the Sandboxie 4.x era. It controlled how Sandboxie handled requests to install system-wide Windows hooks. There is no current Sandboxie Plus or Classic control for this setting.
 
-_BlockWinHooks_ was a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It specified whether Sandboxie should allow sandboxed programs to install system-global hooks.
+## Syntax
 
-Usage:
+> [!NOTE]
+> This is historical syntax for interpreting older [Sandboxie.ini](SandboxieIni.md) files. It is not an active configuration option.
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   BlockWinHooks=n
+```ini
+BlockWinHooks=(y|n)
 ```
 
-One application may attach to other applications in the system by employing a mechanism called windows hooks. This mechanism associates a component of the requesting application (called a DLL file) with all other applications.
+The historical default limited the hook to applications in the same sandbox as the requesting program. This description explains the old setting, not a guarantee about the current implementation.
 
-By default, Sandboxie denies a request to install a global hook, and will instead convert the hook into an application-specific hook, and install this converted hook only into applications running in the same sandbox as the requesting application.
-
-In effect, this restricts the effect of global hooks to a specific sandbox, and increases the protection provided by Sandboxie while still allowing applications that rely on global hooks to execute correctly.
-
-Specifying _BlockWinHooks=n_ disables this protection, and allows a sandboxed application to install global hooks into all running applications, both inside and outside the sandbox.
-
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Restrictions > Low-Level Access](RestrictionsSettings.md#low-level-access-removed)
+Historical [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Restrictions > Low-Level Access](RestrictionsSettings.md#low-level-access-removed).

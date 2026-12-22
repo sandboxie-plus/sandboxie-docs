@@ -66,7 +66,7 @@ Leader or linger cleanup can indirectly lead to an `OnBoxTerminate` event by mak
 
 ## Sandboxie Plus interface
 
-Open **Sandbox Options > Program Control > Stop Behaviour**.
+Open **Sandbox Options > Program Control > Stop Behaviour**. If the program pages are separate, open **Sandbox Options > Stop Behaviour** directly.
 
 In Sandboxie Plus 1.19.2 and later:
 

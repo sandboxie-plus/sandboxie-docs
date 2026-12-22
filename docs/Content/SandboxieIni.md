@@ -1,82 +1,75 @@
 # Sandboxie Ini
 
-Some aspects of the operation of Sandboxie can be altered or fine-tuned through the use of a human-readable textual configuration file called Sandboxie.ini. This section describes the structure and contents of the file.
+`Sandboxie.ini` stores sandbox definitions, rules and shared configuration. For most changes in Sandboxie Plus, right-click a sandbox and choose [Sandbox Options](../PlusContent/SandboxOptions.md), or open [Global Settings](../PlusContent/GlobalSettings.md) for settings that apply more broadly.
 
-As a general rule, manual editing of the configuration file is discouraged. You are advised to use [Sandboxie Control](SandboxieControl.md) to make configuration changes. See [Sandbox Settings](SandboxSettings.md).
+## Choose the right file
+
+- **Sandboxie.ini** contains sandbox rules, global settings, local templates and per-user sections.
+- **Sandboxie-Plus.ini** stores SandMan preferences such as the selected view. In Advanced View, **Options > Edit Sandboxie-Plus.ini** opens this separate file.
+- **Templates.ini** supplies predefined templates. For custom rules shared by several sandboxes, see [Template Architecture](TemplateArchitecture.md).
+
+## Edit and reload
+
+1. In SandMan, choose **Options > Edit Sandboxie.ini**. In Vintage View, choose **Configure > Edit Sandboxie.ini**.
+2. Keep a backup before editing. Find the section for the sandbox or global setting you intend to change. Preserve the file's encoding and check whether the setting accepts multiple entries.
+3. Save the file. After editing it externally, choose **Options > Reload configuration** or, in Vintage View, **Configure > Reload configuration**.
+4. Reopen the relevant settings page and check the value. Reloading the configuration does not restart running programs. Some changes apply only to newly started processes.
+
+If a change is rejected, check [Configuration Protection](ConfigurationProtection.md). In [Sandboxie Control](SandboxieControl.md), use [Sandbox Settings](SandboxSettings.md) for one sandbox and [Configure > Reload Configuration](ConfigureMenu.md#reload-configuration) after external edits.
 
 ## Location
 
 The driver first tries a custom path configured by its registry `IniPath` value, if present. If that file cannot be opened, it tries `Sandboxie.ini` in the Sandboxie installation directory. If that file is not found, it tries the Windows directory (usually `C:\Windows`). Other installation-directory errors do not necessarily trigger the Windows-directory fallback.
 
-When [Sandboxie Control](SandboxieControl.md) updates the configuration, it rewrites the Sandboxie.ini file in the folder from which the configuration was last read. Thus, if the file is manually moved, Sandboxie configuration must be manually [reloaded](ConfigureMenu.md#reload-configuration). (Restarting the computer would have the same effect.)
-
 The internal [INI Location](IniLocation.md) query reports the location selected by the driver; it is not itself a configuration setting.
 
 ## Structure
 
-Configuration settings in the file are split into groups, or sections. A section begins with a line that specifies its name enclosed within square brackets. For example: [SomeSectionName]. The section continues to the end of the file, or until another section begins. There are three types of sections:
+A section starts with a name in square brackets and ends at the next section or the end of the file. Lines beginning with `#` are comments. The following example has a global section, two sandboxes and one user section:
 
-* The Global Settings section contains settings global to Sandboxie. These apply in one way or another to all sandboxes and all user accounts. There can be only one Global Settings section, typically at the top of the configuration file.
-* One Sandbox Settings section for each sandbox known to Sandboxie. A valid sandbox name is a string of letters and digits, and has a maximum length of 32 characters. The Sandbox Settings section should contain the setting [Enabled](Enabled.md)=y.
-* One User Settings section for each user account. These settings record the state of [Sandboxie Control](SandboxieControl.md) for a particular user account, and include such information as the size of the window. These settings are not documented here, but see a brief discussion below.
+```ini
+[GlobalSettings]
+FileRootPath=C:\Sandbox\%USER%\%SANDBOX%
 
-A simple Sandboxie.ini file may look like this.
+[DefaultBox]
+Enabled=y
 
-```
-   # Sample Sandboxie Configuration File
-   [GlobalSettings]
-   FileRootPath=C:\Sandbox\%USER%\%SANDBOX%
-   # Settings for sandbox DefaultBox
-   [DefaultBox]
-   Enabled=y
-   # Settings for sandbox InstallBox
-   [InstallBox]
-   Enabled=y
-   FileRootPath=D:\Sandbox\Install
-   # Sandboxie Control settings for some user
-   [UserSettings_054A02CE]
-   SbieCtrl_UserName=tzuk
+[InstallBox]
+Enabled=y
+FileRootPath=D:\Sandbox\Install
+
+[UserSettings_054A02CE]
+SbieCtrl_UserName=tzuk
 ```
 
-The example shows four sections: The global section (GlobalSettings), two sandbox sections (DefaultBox and InstallBox), and one user account section (UserSettings_054A02CE).
+In this example, `DefaultBox` uses the global [FileRootPath](FileRootPath.md). The value in `[InstallBox]` changes the storage path for that sandbox only. The user section name is illustrative, not a name to copy into another installation.
 
-Lines that begin with a hash sign (#) are comments. These lines are skipped.
-
-**Note:** During its operation, [Sandboxie Control](SandboxieControl.md) regularly rewrites the Sandboxie.ini file, and this rewrite loses all comments. However, unrecognized settings are not lost during the rewrite, so one workaround is to write comments in the form Comment=text.
-
-The configuration file can contain up to 30,000 lines of text. Each line can be up to 1000 characters long.
-
-The file is UNICODE-encoded, which means each character is composed of two bytes. Many text file editors, including the system Notepad, handle this encoding properly.
+A file can also contain local template sections such as `[Template_Local_ExampleSoft]`. Defining a template and enabling it for a sandbox are separate steps.
 
 ## Settings
 
-Use the [All Pages index](AllPages.md) to find individual settings and their documented scope.
+Use the [All Pages index](AllPages.md) to find a setting's scope, syntax and examples.
 
 ### Global Settings:
 
-* Settings apply to the general operation of Sandboxie, not to any particular sandbox.
-* Global settings must be placed in the GlobalSettings section, and cannot be overridden by also including them in a sandbox section.
-* Sandbox settings may appear in the GlobalSettings section, and can be overridden by also including them in a sandbox section.
+Place global-only settings in `[GlobalSettings]`. Putting a global-only key in a sandbox section does not make it a per-sandbox option. Some sandbox settings can also be placed in `[GlobalSettings]` to provide a shared default.
 
 ### Sandbox Settings:
 
-* Settings apply to a particular sandbox when specified in the associated sandbox section.
-* Settings apply to all sandboxes when specified in the [GlobalSettings] section.
-* Settings in the sandbox section override corresponding settings from [GlobalSettings].
+Each sandbox has its own section, such as `[DefaultBox]`. The [Enabled](Enabled.md) setting determines who can use it. A local value can replace a shared default, as in the example above. For repeatable rules, entries from more than one source may apply together. Check the individual setting before assuming that a local entry replaces the entire list.
 
-In the example above, the sandbox setting [FileRootPath](FileRootPath.md) appears in [GlobalSettings] and applies to all sandboxes, but note that it is overridden in section [InstallBox].
-
-* Sandbox settings can be applied to a specific program. See [Program Name Prefix](ProgramNamePrefix.md).
-* Some sandbox settings are [Yes Or No Settings](YesOrNoSettings.md).
-* Sandbox settings may specify [Expandable Variables](ExpandableVariables.md) that Sandboxie recognizes.
+- Use a [Program Name Prefix](ProgramNamePrefix.md) only with settings that accept program selectors.
+- See [Yes Or No Settings](YesOrNoSettings.md) for switches.
+- See [Expandable Variables](ExpandableVariables.md) for placeholders such as `%SANDBOX%`.
 
 ### User Settings
 
-* Settings record the state of [Sandboxie Control](SandboxieControl.md), for instance the position of the window.
-* Each user account is directed to a different [UserSettings_XXXXXXXX] section.
-* When a new [UserSettings_XXXXXXXX] is created, default values are taken from the [UserSettings_Default] section, if it exists.
-* If the section [UserSettings_Portable] exists, all user accounts are directed to use this section.
+Per-user sections can store Sandboxie Control preferences and values that SandMan also uses, such as [hidden popup messages](SbieCtrl_HideMessage.md). They are not a substitute for `Sandboxie-Plus.ini`.
+
+- Normally each account uses a distinct `[UserSettings_XXXXXXXX]` section.
+- A new user section can take defaults from `[UserSettings_Default]`.
+- If `[UserSettings_Portable]` exists, accounts share that section.
 
 ## Automation
 
-Sandboxie includes a command-line utility to query or update the Sandboxie.ini configuration file. The utility is suitable for direct command-line interaction as well as invocation from a script or a program. The utility can be found as SbieIni.exe in the Sandboxie installation directory. For further details, see [Create a sandbox by command line](https://github.com/sandboxie-plus/Sandboxie/issues/278#issuecomment-856207910) and [SbieIni.exe usage](https://sandboxie-website-archive.github.io/www.sandboxie.com/old-forums/viewtopica6bca6bc.html#p126947) section.
+Use [SbieIni.exe](SbieIniCommandLine.md) to query or update configuration from a command prompt or script. See also the [command-line sandbox creation example](https://github.com/sandboxie-plus/Sandboxie/issues/278#issuecomment-856207910) and the [archived SbieIni.exe discussion](https://sandboxie-website-archive.github.io/www.sandboxie.com/old-forums/viewtopica6bca6bc.html#p126947).

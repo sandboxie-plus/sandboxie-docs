@@ -1,28 +1,33 @@
 # Block Port
 
-**This feature was removed since v0.9.0 / 5.51.0. If you have custom BlockPort entries in your [Sandboxie Ini](SandboxieIni.md), they will need to be updated by hand to the new format, so for example `BlockPort=137,138,139,445` becomes `NetworkAccess=*,Block;Port=137,138,139,445` (currently included in the _Templates.ini_ file under the `[Template_BlockPorts]` section).**
+`BlockPort` was removed in 0.9.0 / 5.51.0. If an older [Sandboxie.ini](SandboxieIni.md) contains custom entries, replace them with [NetworkAccess](NetworkAccess.md) rules. Changing the setting name alone does not convert the rule.
 
-_BlockPort_ was a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It specified IP port numbers to block for outgoing communications.
+## Syntax
 
-Usage:
+> [!NOTE]
+> These examples show the retired format, not rules to add to a current sandbox.
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   BlockPort=137-139,445
-   BlockPort=*,80,8080
+```ini
+BlockPort=137-139,445
+BlockPort=*,80,8080
 ```
 
-The port numbers listed above are associated with the SMB/CIFS network file sharing subsystem.
+The first example blocked the listed ports, including the range from 137 through 139. The second blocked all ports **except** 80 and 8080. Treating those two numbers as a block list would reverse the intent of the old rule.
 
-The primary purpose of this setting is to block outgoing communications on SMB/CIFS ports, in order to prevent a rogue sandboxed program from accessing files through the SMB/CIFS subsystem, rather than by issuing direct requests to the local system.
+## Migrate a port list
 
-The setting can be specified repeatedly over multiple lines and the effects will accumulate. Port ranges may be specified as shown in the first example. The second example shows negated use: Block all ports except those specified following the asterisk (star) character.
+For example, this historical entry listed ports associated with Windows file sharing:
 
-This setting is not configurable through Sandboxie Control, except to enable or disable a pre-defined list of default blocked ports:
+```ini
+BlockPort=137,138,139,445
+```
 
-[Sandbox Settings > Applications > Miscellaneous](ApplicationsSettings.md#misc) > Default list of blocked TCP/IP ports
+The corresponding rule in the `[Template_BlockPorts]` section of `Templates.ini` is:
 
-Note that this setting will prevent programs such as [smbclient](http://www.samba.org/samba/docs/man/manpages-3/smbclient.1) from properly running under Sandboxie. In case this is required, the setting can be turned off.
+```ini
+NetworkAccess=*,Block;Port=137,138,139,445
+```
+
+Here the leading `*` selects all programs. It does not mean "all ports except" as it did in the second historical example. Check whether the sandbox already uses the template before adding a duplicate rule.
+
+In Sandboxie Plus, see [Network Firewall](../PlusContent/WFPSupport.md) for configuring network rules. Older versions of Sandboxie Control exposed a predefined list under [Sandbox Settings > Applications > Miscellaneous](ApplicationsSettings.md#misc).

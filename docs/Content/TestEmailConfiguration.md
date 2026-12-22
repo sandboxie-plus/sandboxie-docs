@@ -1,23 +1,21 @@
 # Test Email Configuration
 
-### Test and Confirm Configuration
+This test checks whether one locally saved draft is visible outside the sandbox. It does not establish that every folder, attachment, account or future message will persist.
 
-Sandboxie offers quick configuration for most email programs. Please see [Sandbox Settings > Applications > Email Reader](ApplicationsSettings.md#email-reader) for more information.
+## Test and Confirm Configuration
 
-After completing the email configuration, you may want to test it to make sure that new emails will not be lost when you delete the sandbox. To do that, follow these steps:
+Use a separate test profile with no real mail. Back up existing profile data before changing any sharing rules. Do not delete a working sandbox or change its network restrictions for this test.
 
-*   Disable Internet access in the sandbox. This is a precaution measure, to make sure that your sandboxed email program cannot retrieve new mail messages before you confirm the configuration is correct:<br>
-    Open [Sandbox Settings > Restrictions > Internet Access](RestrictionsSettings.md#internet-access), then click _Block All Programs_, and finally click _OK_.
-*   Run your email program _sandboxed_ under Sandboxie. (You can use the _Run Email Reader_ command from the [Tray Icon Menu](TrayIconMenu.md) of [Sandboxie Control](SandboxieControl.md).)
-*   Compose a test draft message to yourself. Don't send it.
-*   Quit your email program. If your email program suggests to send the test message, disregard the suggestion.
-*   Delete the sandbox. (See [Delete Sandbox](DeleteSandbox.md).)
-*   Run your email program normally, that is, _outside the supervision_ of Sandboxie.
-*   Confirm that you can use the normal (unsandboxed) instance of the mail program to see and edit the test message you created.
+1. Create a [test sandbox](../PlusContent/GettingStartedPlus.md) with the mail settings you want to check. Keep automatic deletion off so you can inspect the results. Close all running instances of the mail client.
+2. In SandMan, right-click the test sandbox and select **Run > Standard Applications > Default eMail Client**. In Vintage View, use **Run > Run eMail Reader**. In [Sandboxie Control](SandboxieControl.md), use **Run Email Reader** from the [Tray Icon Menu](TrayIconMenu.md).
+3. Verify that the client is running in the test sandbox and using the test profile. Use an offline, local drafts folder. If the client only offers a synchronized mailbox, this test cannot distinguish a local write from server synchronization.
+4. Save a draft with a unique subject. Do not send it. Close the client completely.
+5. Open the same test profile outside the sandbox. Confirm that a forcing rule has not put the new instance back in a sandbox. Check the same local drafts folder before reconnecting or synchronizing.
 
-If the email message that you created in a sandboxed instance of your email program is also accessible in the normal (unsandboxed) instance, even after the sandbox has been deleted, then the configuration is correct.
+## Interpret the result
 
-*   When done, re-enable Internet access in the sandbox:<br>
-    Open [Sandbox Settings > Restrictions > Internet Access](RestrictionsSettings.md#internet-access), then click _Remove_ (to remove the restriction), and finally click _OK_.
+- **Draft visible:** The unsandboxed client can read that draft. Check that this is the intended sharing behavior. Direct changes to a shared mail store can survive sandbox cleanup.
+- **Draft missing:** Keep the test sandbox. Recheck the selected profile, folder and application template. A draft visible only inside the sandbox can be lost when the sandbox is emptied.
+- **Draft appeared after synchronization:** The result does not tell you whether the local mail store is shared.
 
-For more information, see [Email Protection](EmailProtection.md) and [FAQ Email](FAQEmail.md).
+For Sandboxie Plus, review [Software Compatibility](../PlusContent/SoftwareCompatibility.md). For Classic, see [Applications > Email Reader](ApplicationsSettings.md#email-reader). See also [Email Protection](EmailProtection.md) and [FAQ Email](FAQEmail.md).

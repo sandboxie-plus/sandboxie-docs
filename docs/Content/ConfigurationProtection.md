@@ -1,26 +1,25 @@
 # Configuration Protection
 
-Initially, anyone using [Sandboxie Control](SandboxieControl.md) or the [Sandman](PlusMigrationGuide.md) UI can change any aspect of the Sandboxie configuration, which is stored in the [Sandboxie Ini](SandboxieIni.md) configuration file. Additionally, anyone with access to the configuration text file can also manipulate the configuration and reload it into Sandboxie.
+Use configuration protection to control who can change [Sandboxie.ini](SandboxieIni.md). This is separate from deciding [who may run programs in a sandbox](Enabled.md).
 
-It is possible to activate protection of [Sandboxie Ini](SandboxieIni.md) configuration file from unauthorized changes. Sandboxie offers four modes of protection:
+## Sandboxie Plus
 
-* Only Administrator user accounts can make changes (See also: [EditAdminOnly](EditAdminOnly.md).)
-* Password must be entered in order to make changes (See also: [EditPassword](EditPassword.md).)
-* Only Administrator user accounts can use Pause Forcing Programs command (See also: [ForceDisableAdminOnly](ForceDisableAdminOnly.md).)
-* Clear password when main window becomes hidden (See also: ForgetPassword.)
+In [SandMan](../PlusContent/SandMan.md), open **Options > Global Settings > Advanced Config > Sandboxie.ini** and find **Config protection**. In Vintage View, start with **Configure > Global Settings**.
 
-All modes can be active at the same time.
+- [EditAdminOnly](EditAdminOnly.md) restricts configuration changes to administrators.
+- [EditPassword](EditPassword.md) requires a password to make changes.
+- [ForceDisableAdminOnly](ForceDisableAdminOnly.md) restricts use of **Pause Forcing Programs** to administrators. This controls a command, not editing of the file.
+- **Clear password when main window becomes hidden** clears the remembered password, not the configured password. See [ForgetPassword](ForgetPassword.md).
 
-The protection applies to the **Global Settings**, **Sandbox Settings** and **Template Settings** sections of the [Sandboxie Ini](SandboxieIni.md) configuration file. It does not apply to any **User Settings** sections, which store per-user preferences.
+These choices can be combined. Configuration editing restrictions cover global, sandbox and template sections in `Sandboxie.ini`, not per-user preference sections.
 
-To activate the protection in [Sandboxie Control](SandboxieControl.md), use the [Configure menu > Lock Configuration](ConfigureMenu.md#lock-configuration) command.
+> [!IMPORTANT]
+> These controls do not protect separate configuration files for portable boxes. This distinction concerns where the box configuration is stored, not whether you launched SandMan in portable mode.
 
-To activate the protection in [Sandman](PlusMigrationGuide.md), use the Options menu > Global Settings > Advanced Config > Sandboxie.ini > Config protection section.
+## Sandboxie Classic
 
-* * *
+In [Sandboxie Control](SandboxieControl.md), use [Configure > Lock Configuration](ConfigureMenu.md#lock-configuration).
 
-To prevent circumvention of the protection, please consider the following points:
+## File access
 
-**Placement of the configuration file:** The [Sandboxie Ini](SandboxieIni.md#location) page describes the current search order, including the driver's custom `IniPath` if configured. Protect the selected configuration and consider locations that could take precedence over it; changing which file is loaded can change the protections in effect.
-
-**Access to the configuration file:** Adjust the permissions on the [Sandboxie Ini](SandboxieIni.md) configuration file to allow write access only to the SYSTEM account. Any other user account must still be able to read the configuration, so read access should be allowed to the user group **Authenticated Users** or **Everyone**.
+Configuration protection in the manager does not replace Windows file permissions. Check which [configuration file](SandboxieIni.md#location) is active and who can modify it. Changing which file is loaded can also change the protections in effect.
