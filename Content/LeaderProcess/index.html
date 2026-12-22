@@ -10177,7 +10177,7 @@
 <p>Configured leaders must first have been observed running. After one or more configured leaders have been present, Sandboxie requests termination of the remaining sandboxed processes when none of the configured leader images remains. With the example above, <code>browser.exe</code> exiting does not trigger cleanup while <code>viewer.exe</code> is still running.</p>
 <p>Leader-triggered cleanup bypasses the linger-specific window exemption, leniency exemptions, and recent-process grace check. It does not take effect merely because a leader name is configured before any matching process has been observed.</p>
 <p>The list is loaded when SandboxieRpcSs initializes inside the sandbox. Restart or recreate the affected sandbox process tree after changing it for predictable behavior.</p>
-<p>In Sandboxie Plus 1.19.2 and later, open <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour</strong>, then select <strong>Add Program &gt; Leader Program</strong>. In older versions with the split layout, use <strong>Stop Behaviour &gt; Leader Programs</strong>.</p>
+<p>In Sandboxie Plus 1.19.2 and later, open <strong>Sandbox Options &gt; Program Control &gt; Stop Behaviour</strong> or, if the program pages are separate, <strong>Sandbox Options &gt; Stop Behaviour</strong>. Select <strong>Add Program &gt; Leader Program</strong>. In older versions with the split layout, use <strong>Stop Behaviour &gt; Leader Programs</strong>.</p>
 <p>Sandboxie Control Classic exposes the historical <a href="../ProgramStopSettings/#leader-programs">Sandbox Settings &gt; Program Stop &gt; Leader Programs</a> page.</p>
 <p>See <a href="../ProgramStopSettings/">Program Stop Settings</a> for the complete lifecycle overview.</p>
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="SbieCtrl_HideMessage is a user setting in Sandboxie Ini. It specifies which of the SBIE Messages should be hidden from popping up.">
+        <meta name="description" content="SbieCtrl_HideMessage hides selected SBIE message popups. It does not prevent the underlying event or disable message generation. Despite its name, SandMan also reads this setting.">
       
       
       
@@ -10168,18 +10168,22 @@
 
 
 <h1 id="sbiectrl_hidemessage">SbieCtrl_HideMessage<a class="headerlink" href="#sbiectrl_hidemessage" title="Permanent link"></a></h1>
-<p>SbieCtrl_HideMessage is a user setting in <a href="SandboxieIni.html">Sandboxie Ini</a>. It specifies which of the <a href="SBIEMessages.html">SBIE Messages</a> should be hidden from popping up.</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[UserSettings_054A02CE]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">1101</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">   </span><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">1102,Example Message</span>
+<p><code>SbieCtrl_HideMessage</code> hides selected <a href="SBIEMessages.html">SBIE message</a> popups. It does not prevent the underlying event or disable message generation. Despite its name, SandMan also reads this setting.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">&lt;number&gt;[,&lt;detail-pattern&gt;]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">*</span>
 </span></code></pre></div>
-<p>The first parameter is mandatory and specifies the ID number of the <em>SBIE Messages</em> to be hidden.</p>
-<p>The second parameter is optional. If specified in Sandboxie Plus, only messages that match the text will be hidden, otherwise all occurrences of the message will be hidden.</p>
-<p>Related Sandboxie Plus setting: Global Settings &gt; General Config &gt; Notifications &gt; SBIE Messages</p>
-<p>Related <a href="SandboxieControl.html">Sandboxie Control</a> setting: <a href="MessagesFromSandboxie.html">Messages From Sandboxie</a> pop-up window</p>
+<p>SandMan reads entries from both the global and current user's sections of <a href="SandboxieIni.html">Sandboxie.ini</a>. A number alone hides popups for that message regardless of detail. A single <code>*</code> in place of the number hides all message popups handled by this filter.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p><strong>Sandboxie Plus:</strong> Open <strong>Global Settings &gt; General Config &gt; Notifications &gt; SBIE Messages</strong> and choose <strong>Add Entry</strong>. The list edits the current user's entries. Removing a user entry does not remove a matching global rule.</p>
+<p><strong>Sandboxie Classic:</strong> See the <a href="MessagesFromSandboxie.html">Messages From Sandboxie</a> window in <a href="SandboxieControl.html">Sandboxie Control</a>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[UserSettings_054A02CE]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">1101</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">SbieCtrl_HideMessage</span><span class="o">=</span><span class="s">1102,Example Message</span>
+</span></code></pre></div>
+<p>The section name is an example. The first entry hides all popups for message 1101. The second hides message 1102 only when its detail begins with <code>Example Message</code>.</p>
+<p>SandMan matches the pattern against the beginning of the message detail, not the complete formatted message. Matching is case-sensitive. Use <code>*</code> for zero or more characters and <code>?</code> for one character. For example, <code>*Example</code> also matches a detail containing <code>Example</code> after other text.</p>
 
 
 

@@ -2183,6 +2183,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#if-a-file-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If a file is missing
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10258,15 +10269,22 @@
 <h1 id="file-recovery">File Recovery<a class="headerlink" href="#file-recovery" title="Permanent link"></a></h1>
 <p>In Sandboxie Plus, open <strong>Sandbox Options &gt; File Options &gt; File Recovery</strong> to choose where SandMan looks for files and when it offers to recover them. Adding a folder does not save files to the host automatically.</p>
 <h2 id="choose-where-to-look">Choose where to look<a class="headerlink" href="#choose-where-to-look" title="Permanent link"></a></h2>
-<p>Under <strong>Quick Recovery</strong>, add the <a href="../../Content/RecoverFolder/">folders</a> where your sandboxed programs save files. For example, add <strong>Downloads</strong> if you want to recover browser downloads. SandMan also checks subfolders.</p>
+<p>Under <strong>Quick Recovery</strong>, choose <strong>Add Folder</strong> to add the <a href="../../Content/RecoverFolder/">folders</a> where your sandboxed programs save files. For example, add <strong>Downloads</strong> if you want to recover browser downloads. SandMan also checks subfolders.</p>
 <h2 id="choose-when-to-recover-files">Choose when to recover files<a class="headerlink" href="#choose-when-to-recover-files" title="Permanent link"></a></h2>
 <ul>
-<li><strong>Quick Recovery:</strong> Open the recovery window when you are ready to review saved files. This works even if Immediate Recovery is off.</li>
-<li><strong>Immediate Recovery:</strong> Enable the <a href="../../Content/AutoRecover/">recovery prompt</a> to receive offers as programs save eligible files in the configured folders. <a href="../../Content/AutoRecoverIgnore/">Exclude folders or file extensions</a> to avoid prompts for temporary files.</li>
+<li><strong><a href="../../Content/QuickRecovery/">Quick Recovery</a>:</strong> Right-click the sandbox and choose <strong>Recover Files</strong> when you are ready to review saved files. This works even if Immediate Recovery is off.</li>
+<li><strong><a href="../../Content/ImmediateRecovery/">Immediate Recovery</a>:</strong> Enable the <a href="../../Content/AutoRecover/">recovery prompt</a> to receive offers as programs save eligible files in the configured folders. <a href="../../Content/AutoRecoverIgnore/">Exclude folders or file extensions</a> to avoid prompts for temporary files.</li>
 </ul>
-<p>If a file is missing from Quick Recovery, check whether Immediate Recovery is set to <a href="../../Content/UseAutoRecoverIgnoreForQuick/">apply the same exclusions to Quick Recovery</a>.</p>
+<p>Restart affected sandboxed programs after changing the folders, prompts or exclusions so that automatic detection uses the new settings.</p>
 <h2 id="recover-a-file">Recover a file<a class="headerlink" href="#recover-a-file" title="Permanent link"></a></h2>
-<p>Select the file and choose its original location or another folder on the host. SandMan moves the file out of the sandbox. Before deleting the sandbox contents, check that the file is in the destination you chose.</p>
+<ol>
+<li>Select the files in the recovery window.</li>
+<li>Under <strong>Recover target</strong>, choose <strong>Original location</strong> or <strong>Browse for location</strong>. For files on a network share, select a local folder.</li>
+<li>Click <strong>Recover</strong>. Check any overwrite prompt carefully. SandMan moves the selected files out of the sandbox rather than keeping a second copy inside it.</li>
+<li>Check the destination before deleting the sandbox contents.</li>
+</ol>
+<h2 id="if-a-file-is-missing">If a file is missing<a class="headerlink" href="#if-a-file-is-missing" title="Permanent link"></a></h2>
+<p>Choose <strong>Refresh</strong> to rescan. If the file was saved outside the configured folders, select <strong>Show All Files</strong>. If the file is in a configured folder, check whether Immediate Recovery is set to <a href="../../Content/UseAutoRecoverIgnoreForQuick/">apply the same exclusions to Quick Recovery</a>.</p>
 <p>See <a href="../../Content/RecoveryArchitecture/">File Recovery Architecture</a> for details on detection, scanning and recovery.</p>
 
 

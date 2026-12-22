@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="DropAdminRights is a sandbox setting in Sandboxie Ini. It specifies whether Sandboxie will strip Administrator rights from programs running in this sandbox.">
+        <meta name="description" content="DropAdminRights=y prevents programs in this sandbox from using rights granted by membership in the Administrators and Power Users groups. A program that needs those rights may fail to install or change settings. If your account already lacks those rights, you may notice little difference.">
       
       
       
@@ -10168,18 +10168,19 @@
 
 
 <h1 id="drop-admin-rights">Drop Admin Rights<a class="headerlink" href="#drop-admin-rights" title="Permanent link"></a></h1>
-<p><em>DropAdminRights</em> is a sandbox setting in <a href="SandboxieIni.html">Sandboxie Ini</a>. It specifies whether Sandboxie will strip Administrator rights from programs running in this sandbox.</p>
-<p>Usage:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">DropAdminRights</span><span class="o">=</span><span class="s">y</span>
+<p><code>DropAdminRights=y</code> prevents programs in this sandbox from using rights granted by membership in the Administrators and Power Users groups. A program that needs those rights may fail to install or change settings. If your account already lacks those rights, you may notice little difference.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">DropAdminRights</span><span class="o">=</span><span class="s">(y|n)</span>
 </span></code></pre></div>
-<p>The setting in this page causes Sandboxie to strip administrative rights from programs running in this sandbox.</p>
-<p>Specifically, the security credentials used to start the sandboxed program will not include membership in the Administrators and Power Users groups.</p>
-<p>Note that this has little effect if you are already running under a non-Administrator user account.</p>
-<p>Related <a href="SandboxieControl.html">Sandboxie Control</a> setting: <a href="RestrictionsSettings.html#drop-rights">Sandbox Settings &gt; Restrictions &gt; Drop Rights</a></p>
+<p>Setting <code>n</code> does not grant administrator rights to a standard user.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p><strong>Sandboxie Plus:</strong> Open <strong>Sandbox Options &gt; Security Options &gt; Security Hardening</strong> and select <strong>Drop rights from Administrators and Power Users groups</strong>. Enabling all security enhancements selects this option and prevents you from clearing it independently. The control is also unavailable when SandMan itself is running as administrator.</p>
+<p><strong>Sandboxie Classic:</strong> In <a href="SandboxieControl.html">Sandboxie Control</a>, open <a href="RestrictionsSettings.html#drop-rights">Sandbox Settings &gt; Restrictions &gt; Drop Rights</a>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>To drop these rights in <code>DefaultBox</code>, use this entry in <a href="SandboxieIni.html">Sandboxie.ini</a>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">DropAdminRights</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
 
 
 

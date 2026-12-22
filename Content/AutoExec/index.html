@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AutoExec is a sandbox setting in Sandboxie Ini. It specifies a list of commands that are executed every time the sandbox is initially populated.">
+        <meta name="description" content="AutoExec runs a command inside the sandbox during initial setup. Use it to prepare a new sandbox, not to run a command every time you start a program. Closing all programs and reopening the sandbox does not repeat initialization.">
       
       
       
@@ -10168,22 +10168,23 @@
 
 
 <h1 id="auto-exec">Auto Exec<a class="headerlink" href="#auto-exec" title="Permanent link"></a></h1>
-<p><em>AutoExec</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>. It specifies a list of commands that are executed every time the sandbox is initially populated.</p>
-<p>Examples:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">AutoExec</span><span class="o">=</span><span class="s">regedit /s c:\defaultbox.reg</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">   </span><span class="na">AutoExec</span><span class="o">=</span><span class="s">cmd /c del /f "%windir%\system32\someExploitableDLL.dll"</span>
+<p><code>AutoExec</code> runs a command inside the sandbox during initial setup. Use it to prepare a new sandbox, not to run a command every time you start a program. Closing all programs and reopening the sandbox does not repeat initialization.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AutoExec</span><span class="o">=</span><span class="s">&lt;command&gt;</span>
 </span></code></pre></div>
-<p>The first example shows using <em>AutoExec</em> to populate the sandboxed registry in some way. The second example shows using <em>AutoExec</em> to delete an undesirable DLL file. In both cases the customization takes place only within the sandbox.</p>
-<p>Multiple <em>AutoExec</em> settings may be specified for a single sandbox. The commands listed are executed one by one. The commands (whether one or any number of them) are executed <em>once</em> in the life-time of a particular sandbox. To get Sandboxie to execute these commands again, the sandbox must be deleted.</p>
-<p>This is true even if the command execution fails -- it will not be executed again, unless the sandbox is deleted.</p>
-<p>At this time, there is no corresponding <a href="../SandboxieControl/">Sandboxie Control</a> configuration for this setting.</p>
-<p><strong>Technical Details</strong></p>
-<p>Each <em>AutoExec</em> command, as it is executed by Sandboxie, is recorded in the registry of that sandbox, in the key <em>HKEY_CURRENT_USER\Software\SandboxieAutoExec</em>.</p>
-<p>The command will not be executed if it was already recorded in the sandboxed registry. Thus, deleting the sandbox clears all recorded <em>AutoExec</em> commands, so they are executed again the next time any sandboxed program starts in that sandbox. But it is also possible to get them to execute again, by manually deleting the command from that sandboxed registry key.</p>
+<p>Add one entry per command in <a href="../SandboxieIni/">Sandboxie.ini</a>. Sandboxie processes the entries in sequence.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p>In Sandboxie Plus, open <strong>Sandbox Options &gt; Advanced Options &gt; Triggers</strong> and select <strong>On Box Init &gt; Run Command</strong>. The list shows <strong>On Init</strong>. This is different from <strong>On Start</strong>. See <a href="../../PlusContent/Triggers/">Triggers</a> to compare events.</p>
+<p>If <strong>Advanced Options</strong> is hidden, switch to <strong>Advanced View</strong> or hold <strong>Ctrl</strong> while opening <strong>Sandbox Options</strong>.</p>
+<p><a href="../SandboxieControl/">Sandboxie Control</a> has no corresponding configuration control.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AutoExec</span><span class="o">=</span><span class="s">regedit /s C:\DefaultBox.reg</span>
+</span></code></pre></div>
+<p>This example imports an existing registry file during initialization of <code>DefaultBox</code>.</p>
+<h2 id="why-a-command-does-not-repeat">Why a command does not repeat<a class="headerlink" href="#why-a-command-does-not-repeat" title="Permanent link"></a></h2>
+<p>Sandboxie records each command under <code>HKEY_CURRENT_USER\Software\SandboxAutoExec</code> in the sandboxed registry <strong>before</strong> launching it. A failed command is not automatically retried. Adding a command to an already initialized sandbox does not itself restart initialization.</p>
+<p>Clearing the sandbox contents, including its registry, removes this state. The next start initializes the sandbox again. Recover any files you need before clearing the contents.</p>
 
 
 

@@ -10394,7 +10394,7 @@
 </ul>
 <p>The current SandMan description says that groups defined for the box overwrite groups defined in templates. That wording does not reflect the current runtime matchers, which inspect all applicable same-named definitions. Avoid reusing a group name across configuration sources when an accidental combined membership would be unclear.</p>
 <h2 id="managing-groups-in-sandman">Managing groups in SandMan<a class="headerlink" href="#managing-groups-in-sandman" title="Permanent link"></a></h2>
-<p>Open <strong>Sandbox Options &gt; Program Groups</strong>. The page provides:</p>
+<p>Open <strong>Sandbox Options &gt; Program Control &gt; Grouping</strong>. If the program pages are separate, open <strong>Sandbox Options &gt; Program Groups</strong> instead. The page provides:</p>
 <ul>
 <li><strong>Add Group</strong>;</li>
 <li><strong>Add Program</strong>;</li>
@@ -10434,7 +10434,7 @@
 <h2 id="applying-changes">Applying changes<a class="headerlink" href="#applying-changes" title="Permanent link"></a></h2>
 <p>Saving a <code>ProcessGroup</code> change updates the configuration, but when new membership becomes observable depends on the setting that references the group. Dynamically evaluated checks can use the updated definition on subsequent operations, while consumers that build or cache effective rules during process initialization may require the affected sandboxed processes to be restarted. A SandMan, service, or driver restart is not normally required solely to change a process group.</p>
 <h2 id="sandboxie-plus-and-classic">Sandboxie Plus and Classic<a class="headerlink" href="#sandboxie-plus-and-classic" title="Permanent link"></a></h2>
-<p><code>ProcessGroup</code> is a shared runtime configuration mechanism, not a Sandboxie Plus-only feature. SandMan provides the current <strong>Program Groups</strong> page, and Sandboxie Control Classic also contains program-group configuration and selection support. Their interfaces are not identical, but compatible INI definitions are consumed by the shared runtime.</p>
+<p><code>ProcessGroup</code> is a shared runtime configuration mechanism, not a Sandboxie Plus-only feature. SandMan provides the <strong>Grouping</strong> or <strong>Program Groups</strong> page, and Sandboxie Control Classic also contains program-group configuration and selection support. Their interfaces are not identical, but compatible INI definitions are consumed by the shared runtime.</p>
 <h2 id="version-history">Version history<a class="headerlink" href="#version-history" title="Permanent link"></a></h2>
 <p>The current settings metadata does not record an <code>AddedVersion</code> for <code>ProcessGroup</code>, so no exact introduction version is established here. Program-group handling predates Sandboxie Plus 0.4.3 / Classic 5.43.7; that release fixed parsing in the SandMan UI rather than introducing the runtime setting. Later SandMan releases also fixed additional program-group UI issues.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link"></a></h2>

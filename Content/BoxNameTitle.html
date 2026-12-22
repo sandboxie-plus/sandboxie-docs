@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="BoxNameTitle is a sandbox setting in Sandboxie Ini. It controls whether Sandboxie displays the name of the sandbox in the title bar of a window that belongs to a sandboxed application.">
+        <meta name="description" content="BoxNameTitle controls how Sandboxie marks the window titles of sandboxed programs. Including the sandbox name helps distinguish windows of the same application running in different sandboxes.">
       
       
       
@@ -10168,20 +10168,46 @@
 
 
 <h1 id="box-name-title">Box Name Title<a class="headerlink" href="#box-name-title" title="Permanent link"></a></h1>
-<p><em>BoxNameTitle</em> is a sandbox setting in <a href="SandboxieIni.html">Sandboxie Ini</a>. It controls whether Sandboxie displays the name of the sandbox in the title bar of a window that belongs to a sandboxed application.</p>
-<p>Usage:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">BoxNameTitle</span><span class="o">=</span><span class="s">y</span>
+<p><code>BoxNameTitle</code> controls how Sandboxie marks the window titles of sandboxed programs. Including the sandbox name helps distinguish windows of the same application running in different sandboxes.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">BoxNameTitle</span><span class="o">=</span><span class="s">(y|n|-)</span>
 </span></code></pre></div>
-<p>By default, Sandboxie only displays the sandboxed [#] indicator in the title bar of a window that belongs to a sandboxed application. For example:</p>
-<p>[#] Sandboxie - Front Page - Windows Internet Explorer [#]</p>
-<p>Specifying <em>BoxNameTitle=y</em> places the sandbox name in the title bar:</p>
-<p>[#] [DefaultBox] Sandboxie - Front Page - Windows Internet Explorer [#]</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p>In Sandboxie Plus, open <strong>Sandbox Options &gt; General Options &gt; Box Options</strong> and find <strong>Sandbox Indicator in title</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>SandMan choice</th>
+<th>Value</th>
+<th>Example title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Don't alter the window title</td>
+<td><code>-</code></td>
+<td><code>Document</code></td>
+</tr>
+<tr>
+<td>Display [#] indicator only</td>
+<td><code>n</code></td>
+<td><code>[#] Document [#]</code></td>
+</tr>
+<tr>
+<td>Display box name in title</td>
+<td><code>y</code></td>
+<td><code>[#] [DefaultBox] Document [#]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Selecting the indicator-only option in SandMan clears the sandbox's explicit value instead of writing <code>n</code>. An inherited setting can therefore affect the result.</p>
+<p>In <a href="SandboxieControl.html">Sandboxie Control</a>, see <a href="AppearanceSettings.html">Sandbox Settings &gt; Appearance</a>.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>To display the sandbox name, add this entry to <a href="SandboxieIni.html">Sandboxie.ini</a>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">BoxNameTitle</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
 <p>Sandboxie may skip title modification for windows detected as using custom or client-drawn title bars to avoid excessive DWM repaint activity and high CPU usage. See <a href="DisableCustomTitleOpt.html">Disable Custom Title Optimization</a> for the per-program opt-out.</p>
-<p>Related <a href="SandboxieControl.html">Sandboxie Control</a> setting: <a href="AppearanceSettings.html">Sandbox Settings &gt; Appearance</a></p>
 
 
 

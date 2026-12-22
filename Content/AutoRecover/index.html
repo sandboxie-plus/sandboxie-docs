@@ -10168,16 +10168,18 @@
 
 
 <h1 id="auto-recover">Auto Recover<a class="headerlink" href="#auto-recover" title="Permanent link"></a></h1>
-<p><em>AutoRecover</em> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>. With <em>AutoRecover=y</em>, SbieDll initializes process-side <a href="../ImmediateRecovery/">Immediate Recovery</a> detection using the effective <a href="../RecoverFolder/">RecoverFolder</a> and <a href="../AutoRecoverIgnore/">AutoRecoverIgnore</a> entries. It reports eligible files to the recovery UI; it does not itself move files to the host.</p>
-<p>When no effective value is present, the detector's runtime fallback is disabled. Classic new-box defaults explicitly enable it, and the current SandMan new-box wizard offers it enabled by default. <a href="../QuickRecovery/">Quick Recovery</a> remains available when <em>AutoRecover=n</em> because its SandMan scan is separate. Restart affected sandboxed processes after changing automatic detection settings.</p>
-<p>Usage:</p>
-<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">   </span><span class="na">.</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">   </span><span class="k">[DefaultBox]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">   </span><span class="na">AutoRecover</span><span class="o">=</span><span class="s">y</span>
+<p><code>AutoRecover</code> is a sandbox setting in <a href="../SandboxieIni/">Sandboxie Ini</a>. With <code>AutoRecover=y</code>, SbieDll initializes process-side <a href="../ImmediateRecovery/">Immediate Recovery</a> detection using the effective <a href="../RecoverFolder/">RecoverFolder</a> and <a href="../AutoRecoverIgnore/">AutoRecoverIgnore</a> entries. It reports eligible files to the recovery UI; it does not itself move files to the host.</p>
+<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AutoRecover</span><span class="o">=</span><span class="s">(y|n)</span>
 </span></code></pre></div>
-<p>Related <a href="../SandboxieControl/">Sandboxie Control</a> setting: <a href="../RecoverySettings/#immediate-recovery">Sandbox Settings &gt; Recovery &gt; Immediate Recovery</a></p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link"></a></h2>
+<p><strong>Sandboxie Plus:</strong> Open <strong>Sandbox Options &gt; File Options &gt; <a href="../../PlusContent/FileRecovery/">File Recovery</a></strong>. Under <strong>Immediate Recovery</strong>, enable the prompt to receive recovery offers. Clear it to stop automatic offers without disabling <a href="../QuickRecovery/">Quick Recovery</a>. Choose the monitored locations under <strong>Quick Recovery</strong> on the same page.</p>
+<p><strong>Sandboxie Classic:</strong> In <a href="../SandboxieControl/">Sandboxie Control</a>, open <a href="../RecoverySettings/#immediate-recovery">Sandbox Settings &gt; Recovery &gt; Immediate Recovery</a>.</p>
+<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link"></a></h2>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AutoRecover</span><span class="o">=</span><span class="s">y</span>
+</span></code></pre></div>
+<p>When no effective value is present, the detector's runtime fallback is disabled. Classic new-box defaults explicitly enable it, and the current SandMan new-box wizard offers it enabled by default. <a href="../QuickRecovery/">Quick Recovery</a> remains available when <code>AutoRecover=n</code> because its SandMan scan is separate. Restart affected sandboxed processes after changing automatic detection settings.</p>
 <p>See <a href="../RecoveryArchitecture/">File Recovery Architecture</a> for the complete workflow.</p>
 
 

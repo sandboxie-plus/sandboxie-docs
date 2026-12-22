@@ -10181,8 +10181,9 @@
 <p>The <em>ClosedIpcPath</em> setting is typically useful to block those resources that Sandboxie recognizes by default. In the example above, the AudioSrv resource is blocked. This resource provides access to audio hardware, in other words, it enables sandboxed programs to generate sound. By blocking it, the sandboxed program is essentially muted.</p>
 <p>This setting accepts wildcards. For more information on the use of wildcards in the <em>OpenXxxPath</em> and <em>ClosedXxxPath</em> settings, see <a href="OpenFilePath.html">OpenFilePath</a>.</p>
 <p><strong>Note:</strong> Unlike the corresponding <a href="OpenIpcPath.html">OpenIpcPath</a> setting, the <em>ClosedIpcPath</em> setting always applies to sandboxed programs, whether the program executable file resides within the sandbox or outside it.</p>
+<p>In Sandboxie Plus, use <strong>Sandbox Options &gt; Resource Access &gt; IPC &gt; Add IPC Path &gt; Access column &gt; Closed</strong>.</p>
+<p>SandMan also uses <code>ClosedIpcPath</code> for <strong>Sandbox Options &gt; Program Control &gt; Start Restrictions</strong>. In the separate layout, open <strong>Sandbox Options &gt; Start Restrictions</strong> directly. SandMan combines the <code>*</code> IPC rule with the <code>&lt;StartRunAccess&gt;</code> group or its negation. Use the Start Restrictions controls to manage this list rather than editing the generated rule separately.</p>
 <p>Related <a href="SandboxieControl.html">Sandboxie Control</a> setting: <a href="ResourceAccessSettings.html#ipc-access-blocked-access">Sandbox Settings &gt; Resource Access &gt; IPC Access &gt; Blocked Access</a></p>
-<p>Related Sandboxie Plus setting: Sandbox Options &gt; Resource Access &gt; IPC &gt; Add IPC Path &gt; Access column &gt; Closed</p>
 
 
 

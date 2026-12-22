@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This page retains the Sandboxie Control / Classic screenshot and workflow. Current Sandboxie Plus uses SandMan for recovery dialogs or notifications; see File Recovery Architecture.">
+        <meta name="description" content="Immediate Recovery offers to move eligible files out of the sandbox while you work. A prompt means a file is available for recovery, not that it has already been moved.">
       
       
       
@@ -10168,17 +10168,20 @@
 
 
 <h1 id="immediate-recovery">Immediate Recovery<a class="headerlink" href="#immediate-recovery" title="Permanent link"></a></h1>
-<p>This page retains the Sandboxie Control / Classic screenshot and workflow. Current Sandboxie Plus uses SandMan for recovery dialogs or notifications; see <a href="RecoveryArchitecture.html">File Recovery Architecture</a>.</p>
+<p>Immediate Recovery offers to move eligible files out of the sandbox while you work. A prompt means a file is available for recovery, not that it has already been moved.</p>
+<h2 id="sandboxie-plus">Sandboxie Plus<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<p>In SandMan, open <strong>Sandbox Options &gt; File Options &gt; File Recovery</strong>. Add the folders you save files in under <strong>Quick Recovery</strong>, then enable the <a href="AutoRecover.html">Immediate Recovery prompt</a>. Restart affected sandboxed programs after changing these settings.</p>
+<p>When the recovery window opens, select the files you want to keep, choose <strong>Original location</strong> or <strong>Browse for location</strong> under <strong>Recover target</strong>, and click <strong>Recover</strong>. If you prefer notifications, enable <strong>Show recoverable files as notifications</strong> under <strong>Global Settings &gt; General Config &gt; Notifications</strong>.</p>
+<p>If you dismissed a prompt, right-click the sandbox and choose <strong>Recover Files</strong> to look for the file with <a href="QuickRecovery.html">Quick Recovery</a>. If no prompt appeared, check the <a href="RecoverFolder.html">recovery folders</a> and <a href="AutoRecoverIgnore.html">exclusions</a>. Empty files do not trigger a prompt, and a file may be reported after a program finishes writing rather than at creation. See <a href="RecoveryArchitecture.html">File Recovery Architecture</a> for details.</p>
+<h2 id="sandboxie-classic">Sandboxie Classic<a class="headerlink" href="#sandboxie-classic" title="Permanent link"></a></h2>
 <p><img alt="" src="../Media/ImmediateRecoverFavIcon.png" /></p>
-<p>Immediate Recovery uses the configured <a href="RecoverFolder.html"><code>RecoverFolder</code></a> entries, but it is not the same scan as <a href="QuickRecovery.html">Quick Recovery</a>. With <a href="AutoRecover.html"><code>AutoRecover=y</code></a>, SbieDll detects eligible file activity in the sandboxed process and applies <a href="AutoRecoverIgnore.html"><code>AutoRecoverIgnore</code></a>. Quick Recovery separately scans and lists files when invoked.</p>
-<p>Quick Recovery is invoked by explicit request, or through the Classic deletion workflow, typically after sandboxed programs have finished running. By contrast, Immediate Recovery's <strong>detection</strong> runs in the sandboxed process. Presentation and the actual move out of the sandbox are handled by the host-side recovery UI. An eligible, non-empty file is reported after relevant file activity, not necessarily at the exact moment it is created.</p>
-<p>In the Classic workflow shown above, eligible files appear in the <em>Immediate Recovery</em> window, and further candidates can be collected while it remains open. The upper area shows eligible files, while the lower area lists destination folders. Current SandMan may instead present a notification, depending on its global notification preference; a temporarily suppressed prompt may not appear.</p>
+<p>In the Classic workflow shown above, eligible files appear in the <em>Immediate Recovery</em> window, and further candidates can be collected while it remains open. The upper area shows eligible files, while the lower area lists destination folders.</p>
 <p>To recover files, select one or more files in the upper area, then select a folder from the lower area, and click <em>Recover</em>. (Use the <em>CTRL</em> and <em>SHIFT</em> keys to select multiple files in the upper area).</p>
 <p>The lower area initially offers just the special destinations <em>Recover to Same Folder</em> and <em>Recover to Any Folder</em>. These work the same as described in <a href="QuickRecovery.html">Quick Recovery</a>. As you use the <em>Recover to Any Folder</em> command, more destinations will be recorded in the lower area for later use.</p>
 <ul>
 <li>You can disable this feature by clearing the checkbox <em>Store selected folders for later use</em> in the <em>Browse For Folder</em> dialog box that appears when you invoke the <em>Recover to Any Folder</em> command.</li>
 </ul>
-<p>In the Classic window, <em>Immediate Recovery</em> prompting can be temporarily disabled until all sandboxed activity stops by marking <em>Don't prompt again until all sandboxed programs stop</em>. SandMan has its own presentation preferences under <strong>Global Settings &gt; General Config &gt; Notifications</strong> and <strong>Recovery Options</strong>.</p>
+<p>In the Classic window, <em>Immediate Recovery</em> prompting can be temporarily disabled until all sandboxed activity stops by marking <em>Don't prompt again until all sandboxed programs stop</em>.</p>
 <hr />
 <p>Go to <a href="QuickRecovery.html">Quick Recovery</a>, <a href="SandboxieControl.html">Sandboxie Control</a>, <a href="HelpTopics.html">Help Topics</a>.</p>
 

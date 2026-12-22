@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The menu paths and screenshot below describe Sandboxie Control / Classic. In current Sandboxie Plus, SandMan configures recovery locations under Sandbox Options &gt; File Recovery &gt; Quick Recovery and opens a separate Quick Recovery window. The scan is independent of AutoRecover; see File Recovery Architecture.">
+        <meta name="description" content="Quick Recovery lets you choose which files to move out of a sandbox before you delete its contents. It works even when Immediate Recovery is off.">
       
       
       
@@ -10168,13 +10168,23 @@
 
 
 <h1 id="quick-recovery">Quick Recovery<a class="headerlink" href="#quick-recovery" title="Permanent link"></a></h1>
-<p>The menu paths and screenshot below describe Sandboxie Control / Classic. In current Sandboxie Plus, SandMan configures recovery locations under <strong>Sandbox Options &gt; File Recovery &gt; Quick Recovery</strong> and opens a separate Quick Recovery window. The scan is independent of <a href="AutoRecover.html"><code>AutoRecover</code></a>; see <a href="RecoveryArchitecture.html">File Recovery Architecture</a>.</p>
+<p>Quick Recovery lets you choose which files to move out of a sandbox before you delete its contents. It works even when <a href="ImmediateRecovery.html">Immediate Recovery</a> is off.</p>
+<h2 id="sandboxie-plus">Sandboxie Plus<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h2>
+<ol>
+<li>In SandMan, right-click the sandbox and choose <strong>Recover Files</strong>.</li>
+<li>Select the files you want to keep. Choose <strong>Refresh</strong> if a program has saved more files since you opened the window.</li>
+<li>Under <strong>Recover target</strong>, choose <strong>Original location</strong> to use the corresponding folder outside the sandbox, or <strong>Browse for location</strong> to choose another folder. For files on a network share, choose a local destination.</li>
+<li>Click <strong>Recover</strong>. If prompted, check the destination before replacing an existing file. Confirm that the files arrived before deleting the sandbox contents.</li>
+</ol>
+<p>If a file is missing, select <strong>Show All Files</strong> to look beyond the <a href="RecoverFolder.html">configured folders</a>. Use <strong>Add Folder</strong> to include a location in future scans. To change which files SandMan normally lists, see <a href="../PlusContent/FileRecovery.html">File Recovery</a>.</p>
+<p>If <a href="UseAutoRecoverIgnoreForQuick.html">Quick Recovery filtering</a> is enabled, <strong>Show Ignored</strong> reveals files hidden by <a href="AutoRecoverIgnore.html">exclusions</a>. This does not change <a href="AutoRecover.html">automatic detection</a>. See <a href="RecoveryArchitecture.html">File Recovery Architecture</a> for how scanning and detection differ.</p>
+<h2 id="sandboxie-classic">Sandboxie Classic<a class="headerlink" href="#sandboxie-classic" title="Permanent link"></a></h2>
 <p><a href="SandboxieControl.html">Sandboxie Control</a> &gt; <a href="SandboxMenu.html">Sandbox Menu</a> &gt; Quick Recovery</p>
 <p><a href="SandboxieControl.html">Sandboxie Control</a> &gt; <a href="TrayIconMenu.html">Tray Icon Menu</a> &gt; Quick Recovery</p>
 <p><img alt="" src="../Media/QuickRecoverSandbox.png" /></p>
 <p>Sandboxed programs create files and folders inside the sandbox. It may be desirable to move some of these created files out of the sandbox. For instance, a document file downloaded by a sandboxed browser is saved into the sandbox, but that file should be extracted and placed in the <em>Documents</em> folder outside the sandbox.</p>
 <p>The rudimentary approach is to use the regular, non-sandboxed Windows Explorer to navigate inside the folders that make up the sandbox. By using the <a href="SandboxMenu.html#sandbox-menu">Sandbox Menu &gt; Sandbox &gt; Explore Contents</a> command, you can open a folder window (unsandboxed) with a view into the sandbox. You can then navigate in the depth of the sandbox folder, and <em>cut</em> sandboxed files in order to <em>paste</em> them somewhere else.</p>
-<p>The Quick Recovery feature makes it easier to extract files (and even whole folders) that are created and saved by sandboxed programs. It scans configured literal recovery folders recursively and lists matching files (and folders). Wildcard <code>RecoverFolder</code> entries act as candidate filters rather than arbitrary scan roots. The window can also show all boxed files. Selected items can be recovered into the corresponding location outside the sandbox, or to another location.</p>
+<p>Quick Recovery lists files and folders in the configured recovery locations. You can move selected items to their corresponding locations outside the sandbox or choose a different destination.</p>
 <p>To invoke the Quick Recovery window, use the <a href="SandboxMenu.html#sandbox-menu">Sandbox Menu &gt; Sandbox &gt; Quick Recovery</a> command (or the corresponding command from the <a href="TrayIconMenu.html">Tray Icon Menu</a>). Quick Recovery also appears as part of the <a href="DeleteSandbox.html">Delete Sandbox</a> window.</p>
 <p><strong>The Quick Recovery Window</strong></p>
 <p>The central area which extends to the lower right corner of the window shows the quick-recoverable files and folders in a particular sandbox. Select a file or folder, and then click one of the two <em>Recover to</em> buttons on the left:</p>
@@ -10190,8 +10200,6 @@
 <li>You can use <a href="RecoverySettings.html#quick-recovery">Sandbox Settings &gt; Recovery &gt; Quick Recovery</a> to add and remove folders.</li>
 <li>When <a href="SandboxieControl.html">Sandboxie Control</a> is in <a href="FilesAndFoldersView.html">Files And Folders View</a> view, you can right-click a folder and select <em>Add Folder to Quick Recovery</em>.</li>
 </ul>
-<p>In SandMan, <a href="UseAutoRecoverIgnoreForQuick.html"><code>UseAutoRecoverIgnoreForQuick</code></a> can hide entries matching <a href="AutoRecoverIgnore.html"><code>AutoRecoverIgnore</code></a>. <strong>Show All Files</strong> and <strong>Show Ignored</strong> can expose otherwise hidden entries. This filtering does not require automatic recovery to be enabled.</p>
-<p>Current SandMan performs the selected recovery as a host-side move. It may ask before overwriting an existing destination and reports failures; it does not guarantee that every recovery succeeds. Reusable alternate destinations are user-interface preferences, not <code>RecoverFolder</code> box rules.</p>
 <hr />
 <p>Go to <a href="DeleteSandbox.html">Delete Sandbox</a>, <a href="ImmediateRecovery.html">Immediate Recovery</a>, <a href="SandboxieControl.html">Sandboxie Control</a>, <a href="HelpTopics.html">Help Topics</a>.</p>
 
