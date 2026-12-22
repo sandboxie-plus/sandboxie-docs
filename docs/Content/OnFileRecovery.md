@@ -59,7 +59,9 @@ This is a user-assisted check, not mandatory enforcement or a guarantee that a f
 
 ## SandMan interface
 
-Open **Sandbox Options > Advanced Options > Triggers** and add a checker for **On File Recovery**. SandMan accepts a command line and supports multiple entries.[^5]
+Open **Sandbox Options > Advanced Options > Triggers** and select **On File Recovery > Run File Checker**. The list shows **Run Command** for the checker. SandMan accepts a command line and supports multiple entries.[^5]
+
+If **Advanced Options** is hidden, switch to **Advanced View** or hold **Ctrl** while opening **Sandbox Options**.
 
 ## Related pages
 

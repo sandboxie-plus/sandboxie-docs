@@ -72,6 +72,8 @@ SandMan launches these commands in its own user and security context, without au
 
 Open **Sandbox Options > Advanced Options > Triggers** and use **On Delete Content > Run Command**. SandMan supports multiple command entries and saves them as `OnBoxDelete` settings.[^7]
 
+If **Advanced Options** is hidden, switch to **Advanced View** or hold **Ctrl** while opening **Sandbox Options**.
+
 ## Related pages
 
 - [SandMan Triggers](SandManTriggers.md): shared trigger configuration and other supported events.

@@ -1,27 +1,34 @@
 # Box Name Title
 
-_BoxNameTitle_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It controls whether Sandboxie displays the name of the sandbox in the title bar of a window that belongs to a sandboxed application.
+`BoxNameTitle` controls how Sandboxie marks the window titles of sandboxed programs. Including the sandbox name helps distinguish windows of the same application running in different sandboxes.
 
-Usage:
+## Syntax
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   BoxNameTitle=y
+```ini
+BoxNameTitle=(y|n|-)
 ```
 
-By default, Sandboxie only displays the sandboxed [#] indicator in the title bar of a window that belongs to a sandboxed application. For example:
+## Configuration
 
-[#] Sandboxie - Front Page - Windows Internet Explorer [#]
+In Sandboxie Plus, open **Sandbox Options > General Options > Box Options** and find **Sandbox Indicator in title**.
 
+| SandMan choice | Value | Example title |
+| --- | --- | --- |
+| Don't alter the window title | `-` | `Document` |
+| Display [#] indicator only | `n` | `[#] Document [#]` |
+| Display box name in title | `y` | `[#] [DefaultBox] Document [#]` |
 
-Specifying _BoxNameTitle=y_ places the sandbox name in the title bar:
+Selecting the indicator-only option in SandMan clears the sandbox's explicit value instead of writing `n`. An inherited setting can therefore affect the result.
 
-[#] [DefaultBox] Sandboxie - Front Page - Windows Internet Explorer [#]
+In [Sandboxie Control](SandboxieControl.md), see [Sandbox Settings > Appearance](AppearanceSettings.md).
+
+## Usage
+
+To display the sandbox name, add this entry to [Sandboxie.ini](SandboxieIni.md):
+
+```ini
+[DefaultBox]
+BoxNameTitle=y
+```
 
 Sandboxie may skip title modification for windows detected as using custom or client-drawn title bars to avoid excessive DWM repaint activity and high CPU usage. See [Disable Custom Title Optimization](DisableCustomTitleOpt.md) for the per-program opt-out.
-
-
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Appearance](AppearanceSettings.md)

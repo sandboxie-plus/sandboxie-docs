@@ -42,7 +42,7 @@ NotifyForceProcessEnabled=y
 
 A notification setting controls message generation only. It does not disable the underlying disk, network, process, launch, image-loading, or sandbox-protection rule. Likewise, `NotifyForceProcessDisabled` and `NotifyForceProcessEnabled` report decisions made by the force mechanism; they do not switch forcing on or off.
 
-After a component generates an SBIE message, SandMan or Sandboxie Control Classic decides how to present it. SandMan's general popup and message-log options are under **Global Settings > General Config > Notifications**. Suppressing a popup is different from disabling generation of the source message.
+After a component generates an SBIE message, SandMan or Sandboxie Control Classic decides how to present it. SandMan's general popup and message-log options are under **Global Settings > General Config > Notifications**. To hide a particular popup, use **SBIE Messages > Add Entry** on that page. [Hiding a popup](SbieCtrl_HideMessage.md) does not disable generation of the source message.
 
 ## Applying changes
 
@@ -79,13 +79,13 @@ Restarting the affected process tree remains the most predictable approach when 
 
 SandMan exposes the following controls:
 
-- **Sandbox Options > General Options > File Options > Disk/File access > Warn when an application opens a harddrive handle** controls `NotifyDirectDiskAccess`.
-- **Sandbox Options > Network Options > Internet Access > Issue message 1307 when a program is denied internet access** controls `NotifyInternetAccessDenied`.
+- Under **Sandbox Options > File Options**, select the **File Options** subtab. **Disk/File access > Warn when an application opens a harddrive handle** controls `NotifyDirectDiskAccess`.
+- **Sandbox Options > Network Options > Process Restrictions > Issue message 1307 when a program is denied internet access** controls `NotifyInternetAccessDenied`.
 - **Sandbox Options > General Options > Restrictions > Other restrictions > Issue message 2111 when a process access is denied** controls `NotifyProcessAccessDenied`.
-- **Sandbox Options > Program Control > Start Restrictions > Issue message 1308 when a program fails to start** controls `NotifyStartRunAccessDenied`.
+- **Sandbox Options > Program Control > Start Restrictions > Issue message 1308 when a program fails to start** controls `NotifyStartRunAccessDenied`. In the separate layout, open **Start Restrictions** directly under **Sandbox Options**.
 - **Sandbox Options > Security Options > Box Protection > Issue message 1318/1317 when a host process tries to access a sandboxed process/the box root** controls `NotifyBoxProtected`. Despite the label, it does not save `NotifyRootProtected`.
 - **Sandbox Options > Various Options > Dlls & Extensions > Image Protection > Issue message 1305 when a program tries to load a sandboxed dll** controls `NotifyImageLoadDenied`.
-- **Global Settings > Program Control > Program Alerts** provides **Issue message 1301 when forced processes has been disabled**, **Issue message 1321 when a process has been forced into a sandbox**, and the global **Issue message 1308 when a program fails to start** control.
+- **Global Settings > Program Control > Program Alerts** provides **Issue message 1301 when forced processes has been disabled**, **Issue message 1321 when a process has been forced into a sandbox**, and the global **Issue message 1308 when a program fails to start** control. The last option sets `AlertStartRunAccessDenied`, not `NotifyStartRunAccessDenied`.
 
 Sandboxie Control Classic provides Internet Access and Start/Run Access notification controls. No equivalent dedicated current Classic controls were found for `NotifyDirectDiskAccess`, `NotifyProcessAccessDenied`, `NotifyBoxProtected`, or `NotifyImageLoadDenied`; compatible INI settings remain available through the shared runtime. No dedicated SandMan controls were found for `NotifyRootProtected` or `NotifyMsiInstaller`.
 

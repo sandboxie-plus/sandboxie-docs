@@ -48,7 +48,9 @@ Commands inherit SandMan's user and security context. They are not automatically
 
 ## SandMan interface
 
-Open **Sandbox Options > Advanced Options > Triggers** and add a **Run Command** entry for **On Box Terminate**. Multiple entries are supported.[^7]
+Open **Sandbox Options > Advanced Options > Triggers** and add a **Run Command** entry for **On Box Terminate**. The list shows **On Terminate**. Multiple entries are supported.[^7]
+
+If **Advanced Options** is hidden, switch to **Advanced View** or hold **Ctrl** while opening **Sandbox Options**.
 
 ## Related pages
 

@@ -13,7 +13,7 @@ The message is not generated when the effective file-access rule blocks host acc
 
 This setting controls the notification only. It does not grant direct disk access or alter the policy that denied the request. Access-related settings such as [Allow Raw Disk Read](AllowRawDiskRead.md), [Open File Path](OpenFilePath.md), and [Open Pipe Path](OpenPipePath.md) are separate.
 
-In Sandboxie Plus, open **Sandbox Options > General Options > File Options**, find **Disk/File access**, and select **Warn when an application opens a harddrive handle**. Sandboxie Control Classic has no equivalent dedicated current control.
+In Sandboxie Plus, open **Sandbox Options > File Options**, select the **File Options** subtab, find **Disk/File access**, and select **Warn when an application opens a harddrive handle**. This control is unavailable when **Disable Security Isolation** is selected. Sandboxie Control Classic has no equivalent dedicated current control.
 
 The value is cached when the sandboxed process initializes. Restart affected sandboxed processes after changing it for predictable behavior.
 

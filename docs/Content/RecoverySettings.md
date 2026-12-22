@@ -1,6 +1,8 @@
 # Recovery Settings
 
-This page shows the Sandboxie Control / Classic recovery settings. For the current SandMan workflow and the distinction between automatic detection, Quick Recovery scanning, and host-side file moves, see [File Recovery Architecture](RecoveryArchitecture.md).
+In **Sandboxie Plus**, open **Sandbox Options > File Options > [File Recovery](../PlusContent/FileRecovery.md)**. Use **Quick Recovery** to add folders and **Immediate Recovery** to enable prompts or exclude files. To recover files now, right-click the sandbox in SandMan and choose **Recover Files**.
+
+The instructions below describe **Sandboxie Control (Classic)**. For the difference between scanning, prompting and moving files, see [File Recovery Architecture](RecoveryArchitecture.md).
 
 ### "Recovery" Settings Group
 

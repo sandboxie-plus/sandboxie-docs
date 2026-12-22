@@ -34,6 +34,8 @@ The third example (spanning four lines) disables Internet access within a sandbo
 
 **Note:** Unlike the corresponding OpenFilePath setting, the _ClosedFilePath_ settings always applies to sandboxed programs, whether the program executable file resides within the sandbox, or out of it.
 
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > File Access > Blocked Access](ResourceAccessSettings.md#file-access-blocked-access)
+In Sandboxie Plus, use **Sandbox Options > Resource Access > Files > Add File/Folder > Access column > Closed**.
 
-Related Sandboxie Plus setting: Sandbox Options > Resource Access > Files > Add File/Folder > Access column > Closed
+SandMan also uses `ClosedFilePath` for **Sandbox Options > Network Options > Process Restrictions > Block by denying access to Network devices**. This mode restricts access to `InternetAccessDevices`. Blocking through Windows Filtering Platform is a separate option.
+
+Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > File Access > Blocked Access](ResourceAccessSettings.md#file-access-blocked-access)

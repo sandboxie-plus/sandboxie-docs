@@ -10,6 +10,6 @@ _NeverDelete_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). With _Ne
    NeverDelete=y
 ```
 
-`NeverRemove` is separate: it guards the normal manual **Remove Sandbox** action, which removes the box definition. In SandMan, **Sandbox Options > File Options > Box Delete options > Protect this sandbox from deletion or emptying** is a tri-state control: checked saves both protections; partially checked saves `NeverRemove=y` without `NeverDelete`. The current automatic `AutoRemove` transition after cleanup does not consult `NeverRemove`. See [Sandbox Deletion and Removal Lifecycle](SandboxRemoval.md) for the path-specific limits and interaction.
+`NeverRemove` is separate: it guards the normal manual **Remove Sandbox** action, which removes the box definition. In SandMan, open **Sandbox Options > File Options** and select the **File Options** subtab. Under **Box Delete options**, **Protect this sandbox from deletion or emptying** is a tri-state control: checked saves both protections; partially checked saves `NeverRemove=y` without `NeverDelete`; clearing it removes both sandbox overrides. The current automatic `AutoRemove` transition after cleanup does not consult `NeverRemove`. See [Sandbox Deletion and Removal Lifecycle](SandboxRemoval.md) for the path-specific limits and interaction.
 
 Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Delete > Invocation](DeleteSettings.md#invocation)

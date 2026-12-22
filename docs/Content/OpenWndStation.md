@@ -59,6 +59,8 @@ The process may still belong to a Sandboxie Job Object. Omitting these limits do
 
 ## Sandbox Options
 
+If **Security Isolation** is hidden, switch to **Advanced View** or hold **Ctrl** while opening **Sandbox Options**.
+
 In SandMan, open **Sandbox Options > Security Options > Security Isolation > Desktop Isolation** and use:
 
 **Open Window Station (improves compatibility by reducing desktop isolation)**

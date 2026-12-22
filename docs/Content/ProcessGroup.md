@@ -82,7 +82,7 @@ The current SandMan description says that groups defined for the box overwrite g
 
 ## Managing groups in SandMan
 
-Open **Sandbox Options > Program Groups**. The page provides:
+Open **Sandbox Options > Program Control > Grouping**. If the program pages are separate, open **Sandbox Options > Program Groups** instead. The page provides:
 
 - **Add Group**;
 - **Add Program**;
@@ -118,7 +118,7 @@ Saving a `ProcessGroup` change updates the configuration, but when new membershi
 
 ## Sandboxie Plus and Classic
 
-`ProcessGroup` is a shared runtime configuration mechanism, not a Sandboxie Plus-only feature. SandMan provides the current **Program Groups** page, and Sandboxie Control Classic also contains program-group configuration and selection support. Their interfaces are not identical, but compatible INI definitions are consumed by the shared runtime.
+`ProcessGroup` is a shared runtime configuration mechanism, not a Sandboxie Plus-only feature. SandMan provides the **Grouping** or **Program Groups** page, and Sandboxie Control Classic also contains program-group configuration and selection support. Their interfaces are not identical, but compatible INI definitions are consumed by the shared runtime.
 
 ## Version history
 

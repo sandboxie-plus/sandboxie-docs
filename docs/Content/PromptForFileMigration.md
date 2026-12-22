@@ -18,7 +18,7 @@ For the initial migration-dependent open, [CopyBlockDenyWrite](CopyBlockDenyWrit
 
 SandMan offers **Remember for this process**. A remembered answer applies to later migration requests for that process, not just the same file. It is process-local UI state, not a permanent INI exception or a change to _CopyLimitKb_.
 
-Related Sandboxie Plus setting: Sandbox Options > General Options > File Migration > **Prompt user for large file migration**. Sandboxie Control Classic does not provide the equivalent interactive migration-prompt consumer.
+In Sandboxie Plus, open **Sandbox Options > File Options > File Migration**. Select **Copy file size limit** to enable **Prompt user for large file migration**. Sandboxie Control Classic does not provide the equivalent interactive migration-prompt consumer.
 
 ## Applying changes
 

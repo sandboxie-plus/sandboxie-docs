@@ -1,6 +1,19 @@
 # Quick Recovery
 
-The menu paths and screenshot below describe Sandboxie Control / Classic. In current Sandboxie Plus, SandMan configures recovery locations under **Sandbox Options > File Recovery > Quick Recovery** and opens a separate Quick Recovery window. The scan is independent of [`AutoRecover`](AutoRecover.md); see [File Recovery Architecture](RecoveryArchitecture.md).
+Quick Recovery lets you choose which files to move out of a sandbox before you delete its contents. It works even when [Immediate Recovery](ImmediateRecovery.md) is off.
+
+## Sandboxie Plus
+
+1. In SandMan, right-click the sandbox and choose **Recover Files**.
+2. Select the files you want to keep. Choose **Refresh** if a program has saved more files since you opened the window.
+3. Under **Recover target**, choose **Original location** to use the corresponding folder outside the sandbox, or **Browse for location** to choose another folder. For files on a network share, choose a local destination.
+4. Click **Recover**. If prompted, check the destination before replacing an existing file. Confirm that the files arrived before deleting the sandbox contents.
+
+If a file is missing, select **Show All Files** to look beyond the [configured folders](RecoverFolder.md). Use **Add Folder** to include a location in future scans. To change which files SandMan normally lists, see [File Recovery](../PlusContent/FileRecovery.md).
+
+If [Quick Recovery filtering](UseAutoRecoverIgnoreForQuick.md) is enabled, **Show Ignored** reveals files hidden by [exclusions](AutoRecoverIgnore.md). This does not change [automatic detection](AutoRecover.md). See [File Recovery Architecture](RecoveryArchitecture.md) for how scanning and detection differ.
+
+## Sandboxie Classic
 
 [Sandboxie Control](SandboxieControl.md) > [Sandbox Menu](SandboxMenu.md) > Quick Recovery
 
@@ -12,7 +25,7 @@ Sandboxed programs create files and folders inside the sandbox. It may be desira
 
 The rudimentary approach is to use the regular, non-sandboxed Windows Explorer to navigate inside the folders that make up the sandbox. By using the [Sandbox Menu > Sandbox > Explore Contents](SandboxMenu.md#sandbox-menu) command, you can open a folder window (unsandboxed) with a view into the sandbox. You can then navigate in the depth of the sandbox folder, and _cut_ sandboxed files in order to _paste_ them somewhere else.
 
-The Quick Recovery feature makes it easier to extract files (and even whole folders) that are created and saved by sandboxed programs. It scans configured literal recovery folders recursively and lists matching files (and folders). Wildcard `RecoverFolder` entries act as candidate filters rather than arbitrary scan roots. The window can also show all boxed files. Selected items can be recovered into the corresponding location outside the sandbox, or to another location.
+Quick Recovery lists files and folders in the configured recovery locations. You can move selected items to their corresponding locations outside the sandbox or choose a different destination.
 
 To invoke the Quick Recovery window, use the [Sandbox Menu > Sandbox > Quick Recovery](SandboxMenu.md#sandbox-menu) command (or the corresponding command from the [Tray Icon Menu](TrayIconMenu.md)). Quick Recovery also appears as part of the [Delete Sandbox](DeleteSandbox.md) window.
 
@@ -32,10 +45,6 @@ As noted, configured literal folders provide the normal Quick Recovery scan root
 *   You can add more folders using the _Add Folder_ button.
 *   You can use [Sandbox Settings > Recovery > Quick Recovery](RecoverySettings.md#quick-recovery) to add and remove folders.
 *   When [Sandboxie Control](SandboxieControl.md) is in [Files And Folders View](FilesAndFoldersView.md) view, you can right-click a folder and select _Add Folder to Quick Recovery_.
-
-In SandMan, [`UseAutoRecoverIgnoreForQuick`](UseAutoRecoverIgnoreForQuick.md) can hide entries matching [`AutoRecoverIgnore`](AutoRecoverIgnore.md). **Show All Files** and **Show Ignored** can expose otherwise hidden entries. This filtering does not require automatic recovery to be enabled.
-
-Current SandMan performs the selected recovery as a host-side move. It may ask before overwriting an existing destination and reports failures; it does not guarantee that every recovery succeeds. Reusable alternate destinations are user-interface preferences, not `RecoverFolder` box rules.
 
 * * *
 

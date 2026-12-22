@@ -1,21 +1,26 @@
 # Drop Admin Rights
 
-_DropAdminRights_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It specifies whether Sandboxie will strip Administrator rights from programs running in this sandbox.
+`DropAdminRights=y` prevents programs in this sandbox from using rights granted by membership in the Administrators and Power Users groups. A program that needs those rights may fail to install or change settings. If your account already lacks those rights, you may notice little difference.
 
-Usage:
+## Syntax
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   DropAdminRights=y
+```ini
+DropAdminRights=(y|n)
 ```
 
-The setting in this page causes Sandboxie to strip administrative rights from programs running in this sandbox.
+Setting `n` does not grant administrator rights to a standard user.
 
-Specifically, the security credentials used to start the sandboxed program will not include membership in the Administrators and Power Users groups.
+## Configuration
 
-Note that this has little effect if you are already running under a non-Administrator user account.
+**Sandboxie Plus:** Open **Sandbox Options > Security Options > Security Hardening** and select **Drop rights from Administrators and Power Users groups**. Enabling all security enhancements selects this option and prevents you from clearing it independently. The control is also unavailable when SandMan itself is running as administrator.
 
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Restrictions > Drop Rights](RestrictionsSettings.md#drop-rights)
+**Sandboxie Classic:** In [Sandboxie Control](SandboxieControl.md), open [Sandbox Settings > Restrictions > Drop Rights](RestrictionsSettings.md#drop-rights).
+
+## Usage
+
+To drop these rights in `DefaultBox`, use this entry in [Sandboxie.ini](SandboxieIni.md):
+
+```ini
+[DefaultBox]
+DropAdminRights=y
+```

@@ -22,6 +22,8 @@ This setting accepts wildcards. For more information on the use of wildcards in 
 
 **Note:** Unlike the corresponding [OpenIpcPath](OpenIpcPath.md) setting, the _ClosedIpcPath_ setting always applies to sandboxed programs, whether the program executable file resides within the sandbox or outside it.
 
-Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > IPC Access > Blocked Access](ResourceAccessSettings.md#ipc-access-blocked-access)
+In Sandboxie Plus, use **Sandbox Options > Resource Access > IPC > Add IPC Path > Access column > Closed**.
 
-Related Sandboxie Plus setting: Sandbox Options > Resource Access > IPC > Add IPC Path > Access column > Closed
+SandMan also uses `ClosedIpcPath` for **Sandbox Options > Program Control > Start Restrictions**. In the separate layout, open **Sandbox Options > Start Restrictions** directly. SandMan combines the `*` IPC rule with the `<StartRunAccess>` group or its negation. Use the Start Restrictions controls to manage this list rather than editing the generated rule separately.
+
+Related [Sandboxie Control](SandboxieControl.md) setting: [Sandbox Settings > Resource Access > IPC Access > Blocked Access](ResourceAccessSettings.md#ipc-access-blocked-access)

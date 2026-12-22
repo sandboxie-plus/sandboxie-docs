@@ -16,7 +16,7 @@ Leader-triggered cleanup bypasses the linger-specific window exemption, leniency
 
 The list is loaded when SandboxieRpcSs initializes inside the sandbox. Restart or recreate the affected sandbox process tree after changing it for predictable behavior.
 
-In Sandboxie Plus 1.19.2 and later, open **Sandbox Options > Program Control > Stop Behaviour**, then select **Add Program > Leader Program**. In older versions with the split layout, use **Stop Behaviour > Leader Programs**.
+In Sandboxie Plus 1.19.2 and later, open **Sandbox Options > Program Control > Stop Behaviour** or, if the program pages are separate, **Sandbox Options > Stop Behaviour**. Select **Add Program > Leader Program**. In older versions with the split layout, use **Stop Behaviour > Leader Programs**.
 
 Sandboxie Control Classic exposes the historical [Sandbox Settings > Program Stop > Leader Programs](ProgramStopSettings.md#leader-programs) page.
 

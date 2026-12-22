@@ -36,7 +36,7 @@ The settings metadata describes `UseAutoRecoverIgnoreForQuick` with an `n` defau
 
 ## Destinations and moving files
 
-**Recover to Same Folder** selects the corresponding location outside the sandbox; **Recover to Any Folder** lets the user choose another destination. SandMan keeps reusable destination history in a user setting (`SbieCtrl_RecoverTarget`) and its own last-target preference. These are not `RecoverFolder` box rules.
+In SandMan, **Original location** selects the corresponding location outside the sandbox and **Browse for location** lets you choose another destination. Sandboxie Control calls these actions **Recover to Same Folder** and **Recover to Any Folder**. SandMan keeps reusable destination history in a user setting (`SbieCtrl_RecoverTarget`) and its own last-target preference. These are not `RecoverFolder` box rules.
 
 SandMan prepares the destination and uses a host-side move (`QFile::rename`) for the selected sandbox file. If a target already exists, it asks before overwriting; approving overwrite can remove the existing target before the move. A failed move is reported and the unrecovered sandbox source remains. Recovery is not guaranteed to be atomic or to roll back a previously approved overwrite.
 
@@ -48,7 +48,7 @@ Automatic detection and its folder/ignore lists initialize in each sandboxed pro
 
 ## Classic and SandMan
 
-The older [Recovery Settings](RecoverySettings.md), [Quick Recovery](QuickRecovery.md), and [Immediate Recovery](ImmediateRecovery.md) pages retain useful Sandboxie Control / Classic workflows and screenshots. Current Sandboxie Plus controls are under **Sandbox Options > File Recovery**, with separate **Quick Recovery** and **Immediate Recovery** sections. SandMan's presentation preferences are in **Global Settings > General Config**: **Recovery Options** contains recovery-window preferences, and **Notifications** contains **Show recoverable files as notifications**.
+In Sandboxie Plus, open **Sandbox Options > File Options > [File Recovery](../PlusContent/FileRecovery.md)**. The **Quick Recovery** and **Immediate Recovery** sections share this page. For Sandboxie Control, see [Recovery Settings](RecoverySettings.md). SandMan's presentation preferences are in **Global Settings > General Config**: **Recovery Options** contains recovery-window preferences, and **Notifications** contains **Show recoverable files as notifications**.
 
 ## Version history
 

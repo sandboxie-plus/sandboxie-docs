@@ -1,28 +1,34 @@
 # Auto Exec
 
-_AutoExec_ is a sandbox setting in [Sandboxie Ini](SandboxieIni.md). It specifies a list of commands that are executed every time the sandbox is initially populated.
+`AutoExec` runs a command inside the sandbox during initial setup. Use it to prepare a new sandbox, not to run a command every time you start a program. Closing all programs and reopening the sandbox does not repeat initialization.
 
-Examples:
+## Syntax
 
-```
-   .
-   .
-   .
-   [DefaultBox]
-   AutoExec=regedit /s c:\defaultbox.reg
-   AutoExec=cmd /c del /f "%windir%\system32\someExploitableDLL.dll"
+```ini
+AutoExec=<command>
 ```
 
-The first example shows using _AutoExec_ to populate the sandboxed registry in some way. The second example shows using _AutoExec_ to delete an undesirable DLL file. In both cases the customization takes place only within the sandbox.
+Add one entry per command in [Sandboxie.ini](SandboxieIni.md). Sandboxie processes the entries in sequence.
 
-Multiple _AutoExec_ settings may be specified for a single sandbox. The commands listed are executed one by one. The commands (whether one or any number of them) are executed _once_ in the life-time of a particular sandbox. To get Sandboxie to execute these commands again, the sandbox must be deleted.
+## Configuration
 
-This is true even if the command execution fails -- it will not be executed again, unless the sandbox is deleted.
+In Sandboxie Plus, open **Sandbox Options > Advanced Options > Triggers** and select **On Box Init > Run Command**. The list shows **On Init**. This is different from **On Start**. See [Triggers](../PlusContent/Triggers.md) to compare events.
 
-At this time, there is no corresponding [Sandboxie Control](SandboxieControl.md) configuration for this setting.
+If **Advanced Options** is hidden, switch to **Advanced View** or hold **Ctrl** while opening **Sandbox Options**.
 
-**Technical Details**
+[Sandboxie Control](SandboxieControl.md) has no corresponding configuration control.
 
-Each _AutoExec_ command, as it is executed by Sandboxie, is recorded in the registry of that sandbox, in the key _HKEY_CURRENT_USER\Software\SandboxieAutoExec_.
+## Usage
 
-The command will not be executed if it was already recorded in the sandboxed registry. Thus, deleting the sandbox clears all recorded _AutoExec_ commands, so they are executed again the next time any sandboxed program starts in that sandbox. But it is also possible to get them to execute again, by manually deleting the command from that sandboxed registry key.
+```ini
+[DefaultBox]
+AutoExec=regedit /s C:\DefaultBox.reg
+```
+
+This example imports an existing registry file during initialization of `DefaultBox`.
+
+## Why a command does not repeat
+
+Sandboxie records each command under `HKEY_CURRENT_USER\Software\SandboxAutoExec` in the sandboxed registry **before** launching it. A failed command is not automatically retried. Adding a command to an already initialized sandbox does not itself restart initialization.
+
+Clearing the sandbox contents, including its registry, removes this state. The next start initializes the sandbox again. Recover any files you need before clearing the contents.
