@@ -37,6 +37,7 @@ For new pages/full rewrites only, load the relevant starter: [setting](assets/se
 
 ## Mandatory safeguards
 
+- For interface instructions, Classic references and contextual help, apply [General conventions]'s **Manager and offline help coverage** and [Source verification]'s GUI cross-check. A Classic mention alone is not a defect.
 - Verify technical claims being established or corrected against the selected implementation, not metadata alone.
 - Follow [Localization]'s English-source prerequisite and anchor repair rules when applicable.
 - Formatting requirements never justify invented syntax, versions, or behavior.

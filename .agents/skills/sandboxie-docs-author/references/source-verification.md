@@ -34,7 +34,11 @@ If implementation conflicts with documented intent, report the discrepancy and i
 
 **GUI cross-check:** Verify the navigation path, exact label, visibility gates, and both load and save behavior. Check whether selecting *or clearing* writes a value, writes its inverse, or deletes an override and reveals an inherited value. For an example of potentially inverted checkbox semantics, trace `RpcMgmtSetComTimeout` through SandMan's `OptionsAdvanced.cpp`, its configuration helpers, and the runtime consumer. Shared core support does not imply both UIs expose the option.
 
+Trace the displayed hierarchy beyond the Qt form: check runtime regrouping, renamed tabs, layout modes and advanced-page visibility. Describe alternate paths only when they affect finding the control. For contextual help, check the actual setting, row or popup target separately from the hover overview and window fallback. For messages, verify which component emits the message and which manager implements each suggested action.
+
 ## Which release supports the claim?
+
+Exclude local-only `AddedVersion=94.44.99` entries from released guides and coverage gaps. Check shipped behavior against the selected upstream release, not a local version bump. If release evidence is unavailable, flag the gap and omit unconfirmed additions.
 
 Separate first implementation, first release whose build **can use** the feature, first GUI exposure and later changes. An opt-in feature can be available without being enabled by default. Use catalog fields such as `AddedVersion`, `RemovedVersion`, `ReAddedVersion`, `RenamedVersion` and `SupersededBy` as search leads when present. Blank values and sentinels such as `0.0.0` are not release evidence.
 

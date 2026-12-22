@@ -16,6 +16,13 @@ Keep the page title (`# Heading`) as the first content block. A leading `<div id
 
 When changing a title or moving an anchor onto the H1, preserve every other published fragment, including the previous generated heading ID. Put any additional aliases immediately after the H1, separated from it by a blank line. Never repeat the same ID on the heading and an alias.
 
+## Manager and offline help coverage
+
+- Decide whether the task is shared, manager-specific, manual-only or historical. Distinguish Sandboxie Plus (SandMan) from Sandboxie Classic (Sandboxie Control). SandMan's Vintage layout is not Sandboxie Control. Keep literal identifiers such as `SbieCtrl_HideMessage`; their spelling does not establish applicability.
+- Keep one canonical setting page under `Content/`. Explain shared behavior once, then give verified Plus instructions before Classic instructions where both apply. Distinguish a shared engine feature from a manager control. Do not add empty edition sections or recast historical procedures as current advice.
+- When workflows differ substantially, preserve the Classic page and link to an existing Plus guide or extend it. Create a task-oriented `PlusContent/` counterpart only for an actual gap. Link back where useful and preserve published URLs and fragments.
+- Read the destination as someone arriving from F1, hover or search. Start with what the feature does and how to act in the relevant manager. Include the essential steps and outcome in text, without relying on the sidebar, network or optional media. Use relative links for deeper explanations.
+
 ## Writing style and punctuation
 
 Apply these rules to newly written or revised documentation, including headings, prose, tables, lists, callouts, captions, and comments.
