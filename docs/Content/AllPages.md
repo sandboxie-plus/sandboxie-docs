@@ -8,6 +8,8 @@
 
 [Add Tick Speed](AddTickSpeed.md)
 
+[Add-Ons Manager](../PlusContent/AddOnsManager.md)
+
 [Add Timer Speed](AddTimerSpeed.md)
 
 [Advanced Loader and SxS Compatibility](AdvancedLoaderCompatibility.md)
@@ -436,6 +438,8 @@
 
 [Getting Started Part Two](GettingStartedPartTwo.md)
 
+[Global Settings](../PlusContent/GlobalSettings.md)
+
 [Gui Trace](GuiTrace.md)
 
 ### H
@@ -842,6 +846,8 @@
 
 [Sandbox Settings](SandboxSettings.md)
 
+[Sandbox Storage Locations](../PlusContent/SandboxStorageLocations.md)
+
 [Sandboxed Services](SandboxedServices.md)
 
 [Sandboxie](Sandboxie.md)
@@ -865,6 +871,8 @@
 [Sandboxie Portable](../PlusContent/sandboxie-portable.md)
 
 [Sandboxie Trace](SandboxieTrace.md)
+
+[Sandboxie Updater](../PlusContent/Updates.md)
 
 
 [SandMan Triggers](SandManTriggers.md)
@@ -1293,9 +1301,13 @@
 
 [Shell Folders](ShellFolders.md)
 
+[Shell Integration](../PlusContent/ShellIntegration.md)
+
 [Show For Run In](ShowForRunIn.md)
 
 [Skip Hook](SkipHook.md)
+
+[Software Compatibility](../PlusContent/SoftwareCompatibility.md)
 
 [Software Updater](SoftwareUpdater.md)
 
@@ -1476,6 +1488,8 @@
 [Use Win32k Hooks](UseWin32kHooks.md)
 
 [User Accounts Settings](UserAccountsSettings.md)
+
+[User Interface](../PlusContent/UserInterface.md)
 
 ### V
 

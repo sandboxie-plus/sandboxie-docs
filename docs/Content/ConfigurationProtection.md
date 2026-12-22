@@ -15,7 +15,7 @@ The protection applies to the **Global Settings**, **Sandbox Settings** and **Te
 
 To activate the protection in [Sandboxie Control](SandboxieControl.md), use the [Configure menu > Lock Configuration](ConfigureMenu.md#lock-configuration) command.
 
-To activate the protection in [Sandman](PlusMigrationGuide.md), use the Options menu > Global Settings > Advanced Config > Sandboxie.ini Presets > Config Protection command.
+To activate the protection in [Sandman](PlusMigrationGuide.md), use the Options menu > Global Settings > Advanced Config > Sandboxie.ini > Config protection section.
 
 * * *
 

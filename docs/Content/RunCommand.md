@@ -48,7 +48,7 @@ The sandbox's **Run Menu** editor shows its own entries, not the complete effect
 
 For one sandbox, open **Sandbox Options > General Options > Run Menu**. The editor lists **Name** and **Command Line**, with controls to add a program or command, remove an entry, and move it up or down. **Add program** also offers **Browse for Program**.
 
-For entries available to all sandboxes, open **Options > Global Settings > General Config > Run Menu**. This is a separate editor for `[GlobalSettings]` entries.
+For entries available to all sandboxes, open **Options > Global Settings > Shell Integration > Run Menu**. This is a separate editor for `[GlobalSettings]` entries.
 
 You can also use a running sandboxed process's **Preset > Pin to Run Menu** action. SandMan records its executable and working directory in a box-local entry. A shortcut shown under the sandbox's **Run from Start Menu** submenu can likewise be pinned, preserving its command, arguments, icon, and working directory when available. That submenu represents the sandbox's Start Menu items, not the host Windows Start Menu.
 
