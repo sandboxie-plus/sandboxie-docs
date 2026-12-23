@@ -1,6 +1,6 @@
 # 设置向导
 
-使用设置向导可选择 Sandboxie-Plus 的界面样式、与 Windows 的集成方式以及需要检查的更新内容。这些选项仅配置 Sandboxie-Plus 自身；如需创建沙盒，请使用新建沙盒向导。
+使用设置向导可选择 Sandboxie-Plus 的界面样式、与 Windows 的集成方式以及需要检查的更新内容。这些选项仅配置 Sandboxie-Plus 自身；如需创建沙盒，请按照[Sandboxie Plus 入门指南](GettingStartedPlus.md)操作。
 
 <div id="open-the-wizard"></div>
 

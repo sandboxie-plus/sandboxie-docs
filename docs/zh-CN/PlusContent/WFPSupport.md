@@ -1,82 +1,64 @@
 # WFP（Windows 过滤平台）支持
 
-**Sandboxie Plus v0.9.3** 引入了一种独特的网络连接管理方法，不仅实现了基于 Windows 过滤平台（WFP）的 **内核模式**（使用驱动程序）“按沙盒”防火墙，还实现了基于规则的 **用户模式** 出站数据包过滤器。
+Sandboxie 可通过驱动程序中的 Windows 过滤平台（WFP）标注（callout）强制执行网络策略。未启用 WFP 时，SbieDll 的用户态 Winsock 挂钩也能在受支持的路径上应用相同的 [NetworkAccess 规则](../Content/NetworkAccess.md)。WFP 针对绕过用户态挂钩的代码提供了更强的强制隔离边界，而其他 Sandboxie 与 Windows 网络控制机制仍相互独立。
 
-<div id="enabling-wfp"></div>
+## 启用 WFP {#enabling-wfp}
 
-### WFP 实现
+[`NetworkEnableWFP`](../Content/NetworkEnableWFP.md) 是全局开关，默认关闭。启用该开关会注册驱动标注，但具体放行或拦截策略仍取决于各沙盒与程序配置。
 
-要启用 WFP 功能，请在配置文件 **[Sandboxie Ini](../Content/SandboxieIni.md)** 的 `[GlobalSettings]` 部分添加 `NetworkEnableWFP=y`，并 **重启计算机或重新加载驱动程序** 以使更改生效。WFP 过滤 **同时适用于入站和出站** 流量。
+## WFP 强制执行路径
 
-<div id="allownetworkaccess"></div>
+Sandboxie 在 WFP 的 `ALE_AUTH_CONNECT` 和 `ALE_AUTH_RECV_ACCEPT` 授权层同时注册 IPv4 与 IPv6 标注。对于受跟踪的沙盒进程，这分别提供了出站连接策略路径与入站接收/接受策略路径。下文所述的用户态过滤器主要覆盖出站规则路径，不应视作具备同等的入站覆盖范围。
 
-- 要全局启用阻止功能，请在 `[GlobalSettings]` 部分添加 `AllowNetworkAccess=n`。
-- 要为某个沙盒（如 DefaultBox）启用 WFP 阻止功能，请在 `[DefaultBox]` 部分添加 `AllowNetworkAccess=n`。
-- 要豁免某个沙盒（如 DefaultBox）的阻止功能，请在 `[DefaultBox]` 部分添加 `AllowNetworkAccess=y`。
-- 要允许某个沙盒（如 DefaultBox）中的特定程序访问网络，请在 `[DefaultBox]` 部分添加 `AllowNetworkAccess=program.exe,y`。
-- 要阻止某个沙盒（如 DefaultBox）中的特定程序访问网络，请在 `[DefaultBox]` 部分添加 `AllowNetworkAccess=program.exe,n`。
+WFP 进程状态包含全局互联网拦截、独立的回环（loopback）拦截以及该进程的 `NetworkAccess` 规则。共享规则解析器支持 `Any`、`TCP`、`UDP` 和 `ICMP`，WFP 会将流量协议传给该比较器。实际覆盖范围仍取决于 Windows 过滤层及流量类型，并不保证涵盖所有原始套接字或 ICMP/ICMPv6 路径。`Protocol=ICMPv6` 不是已定义的规则关键字。
 
-**WFP 实现的局限性：** WFP **仅** 过滤 TCP/UDP 协议。WFP 过滤规则可以通过基于 **"NetworkAccess=..."** 的规则层次结构（后文将详细描述），将通信限制为 **指定的 IP 地址或选定的端口号** 来实现。受限的沙盒进程仍然可以使用系统服务解析域名，但无法直接发送或接收数据包。
+## NetworkAccess 规则
 
-### 用户模式数据包过滤器实现
+`NetworkAccess` 向 WFP 与受支持的用户态路径所共用的规则引擎提供程序、地址、端口、协议以及 Allow/Block 规则。规则集中未命中任何规则的流量默认放行。如需通过该规则引擎实现默认拒绝，请先添加一条宽泛的 Block 规则，再添加相应的精细 Allow 规则。
 
-当未设置 **NetworkEnableWFP=y** 时，**Sandboxie Plus v0.9.3** 还在用户模式下添加了一个功能齐全的基于规则的数据包过滤器。此机制还取代了旧版本中原始的 **"BlockPort=..."** 功能。
+[Network Access](../Content/NetworkAccess.md) 页面详细说明了语法与精确比较顺序。`Block` 并非在所有情况下都压过 `Allow`，引擎会先比较程序与端点的具体程度。以下是一个由模板提供的规则示例：
 
-**用户模式过滤器的局限性：**
-如果未启用 WFP 支持，仍然可以设置和使用相同的规则，但这些规则将仅通过用户模式挂钩应用。与 WFP 实现不同，它们 **仅适用于出站连接**，并且由于用户模式挂钩可能会被恶意应用绕过或禁用，因此无法保证强制实施。
+```ini
+NetworkAccess=*,Block;Port=137,138,139,445
+```
 
-**注意事项：** 为了实现可靠的隔离，**强烈建议使用基于内核模式 WFP 的过滤**。
+该条规则是由 `BlockPorts` 模板提供的 `NetworkAccess` 规则，而非已移除的旧版 `BlockPort=` 设置。
 
-**两种过滤模式的原理：**
-在用户模式和内核模式（驱动程序）中实现网络功能的原理有两个方面。首先，这允许更轻松地调试规则处理代码（在用户模式下调试更简单），因为两种模式都使用相同的代码根据预设规则做出决策。
-其次，WFP 回调是全局的，即无论进程是否在沙盒中，系统上的任何进程都会触发这些回调。在非沙盒进程的情况下，它们不执行任何操作，并且使用哈希映射来识别需要采取行动的沙盒程序可以提供最佳性能。
+## AllowNetworkAccess {#allownetworkaccess}
 
-**结合 WFP 和用户模式过滤：**
-如果为给定进程设置了“阻止互联网访问”并启用了（用于 WFP 的）驱动程序，您可以为该沙盒选择应用哪种方法：使用 WFP 或阻止网络设备。尽管阻止网络设备端点的方法更为绝对，但已知这种方法会导致某些应用程序崩溃。
+[`AllowNetworkAccess`](../Content/AllowNetworkAccess.md) 默认值为 `y`。在 WFP 下，设为 `n` 会直接对该进程套用全局网络阻止，而不走常规 `NetworkAccess` 规则列表（除非进程获得运行时豁免）。普通的 Allow 规则无法解除此阻止。
 
-### WFP 和多个防火墙
+## 用户态过滤
 
-商业可用的防火墙通过安装过滤规则的 **提供程序** 来实现 Windows 过滤平台（WFP）。有些使用标准的 Windows 防火墙提供程序，而其他的则创建自己的提供程序。有些在用户模式级别使用 WFP（无驱动程序），而其他的则在内核模式下使用 WFP（基于自己的驱动程序）。如果同时安装并激活了多个防火墙，每个驱动程序都会在网络堆栈中它想要控制的位置安装自己的回调函数，然后内核会为所有驱动程序（提供程序）调用这些函数。这会导致每个防火墙设置的规则合并在一起。WFP 中的内置仲裁机制会决定哪些规则具有更高的优先级。有些防火墙建议关闭原生 Windows 防火墙以有效工作，而其他的则即使在 Windows 防火墙激活的情况下也能正常工作。找到自己喜欢的防火墙的用户通常非常不愿意更换。
+未由 WFP 接管过滤时，SbieDll 会加载相同的 `NetworkAccess` 规则，并通过拦截 Winsock 操作（包括主要的出站 TCP 连接与 UDP 发送路径）来应用规则。用户态机制可能被刻意绕过或摘除挂钩的代码规避，也不保证覆盖所有网络 API、原始数据包路径或 ICMP 操作。
 
-**Sandboxie Plus 是否与其他防火墙冲突？** 系统上安装的其他防火墙（包括 Windows 防火墙）与 Sandboxie Plus 不冲突，可以用于阻止程序（无论是否在沙盒中），但其规则通常是全局的，并且基于绝对的程序路径。另一方面，Sandboxie Plus 中的 WFP 实现提供了“按沙盒”规则的额外优势，这些规则仅影响给定沙盒内的进程（无需指定程序路径）。例如，Box1 可能允许 Program1 访问网络，而在 Box2 中，同一个 Program1 可能被阻止，或者即使被允许访问网络，也会有不同的网络访问规则。
+## WFP 与网络设备阻止
 
-### 在 Sandboxie Plus 中实现网络访问规则
+启用 WFP 后，SandMan 的网络访问选项会提供 **允许访问**、**阻止访问 - 使用 Windows 筛选平台 (WFP)** 和 **阻止访问 - 禁止访问网络设备** 三种选择。网络设备阻止依赖资源/设备访问限制，与 WFP 标注及 `NetworkAccess` 规则选择相互独立；启用 WFP 并不会移除此类设备限制。
 
-沙盒管理器界面为我们提供了一种编辑和测试网络规则的方法。右键单击一个沙盒，然后从下拉菜单中选择“沙盒选项”（或者直接双击一个沙盒）以打开沙盒选项用户界面。然后点击左侧面板中的“网络选项”，并选择“网络防火墙”选项卡。“测试规则”行出现在规则列表下方（规则列表可能已经填充，也可能为空）。您可以输入程序名称、端口号、IP 地址和协议，以查看哪些规则正在起作用，以及最终将应用哪条规则。阻止方式（使用 WFP 或拒绝访问网络设备）的选择在“进程限制”选项卡中进行。
+WFP 还会独立跟踪 [BlockLocalLoop](../Content/BlockLocalLoop.md)。即使某条普通 `NetworkAccess` Allow 规则本会匹配，回环阻止仍可拒绝本地回环流量。
 
-![](../Media/WFP_Rule_Editor.png)
+## SandMan 界面配置
 
-我们可以使用的 **属性**（附带一些语法示例）如下：
+请使用[程序限制](ProcessRestrictions.md)控制哪些程序能够访问网络，使用 **网络防火墙** 限制它们的连接目标。防火墙中的 Allow 规则不会解除全局程序阻止。
 
-- **操作** = `允许` | `阻止`（从“网络限制”选项卡中选择）
-- **程序** = `program.exe`
-- **端口** = `80,443,1000-2000`
-- **地址** = `111.222.333.444,0.0.0.0-255.255.255.255`
-- **协议** = `TCP` | `UDP`
+规则编辑器位于 **沙盒选项 > 网络选项 > 网络防火墙**，提供程序、操作、协议、IP/地址和端口字段，协议测试选择器包含 `Any`、`TCP`、`UDP` 和 `ICMP`。测试控件用于评估针对目标程序与端点最终生效的规则，不会发起实际网络 I/O。
 
-以下 **规则优先级** 方案确定规则层次结构：
+![SandMan 网络防火墙规则编辑器](../Media/WFP_Rule_Editor.png)
 
-1. 针对指定程序的规则优先于除给定程序外的所有程序的规则，而这些规则又优先于所有程序的规则。
-2. 包含端口号或 IP 地址的规则优先于不包含这些信息的规则：
+## 应用更改与失败处理
 
-    - 2a. 同时包含 IP 地址和端口号的规则优先于仅包含 IP 地址或仅包含端口号的规则。
-    - 2b. 包含单个 IP 地址的规则优先于包含 IP 地址范围且处于同一层次的规则。
+Sandboxie 可通过配置更新路径为已受跟踪的 WFP 进程重建 `NetworkAccess` 与 WFP 规则状态，因此并非所有规则修改都需要重启进程。修改 `NetworkEnableWFP` 本身会切换底层强制架构，建议重启受影响的沙盒应用程序以保证 SbieDll 侧模式一致；通常无需重启计算机。
 
-3. 阻止规则优先于允许规则。
-4. 不包含协议的规则意味着适用于所有协议。
+如果重建进程规则集时加载 WFP 规则失败，Sandboxie 可能会为该进程设置更严格的全局互联网阻止，而非默认放行；关键 WFP 初始化失败也可能导致进程无法正常启动或过滤。但这并不构成所有可能 WFP 故障场景下的绝对失败关闭（fail-closed）保证。
 
-    - 4a. 如果唯一的区别是是否包含协议，那么包含协议的规则优先于不包含协议的规则。
+## 与其他防火墙共存
 
-**一些示例：**
+Sandboxie 的 WFP 标注可与 Windows 防火墙及其他 WFP 程序共存。最终实际效果取决于系统中已安装的其他过滤器、各自所在的层与权重以及 Windows 过滤平台仲裁机制，因此无法保证与每一款第三方防火墙完全兼容。
 
-- `NetworkAccess=*,Block;Port=80,443` - 针对选定端口号的阻止规则<br>
-  `NetworkAccess=*,Block;Port=80,443;Protocol=TCP` - 针对所有 TCP 连接的阻止规则<br>
-  `NetworkAccess=*,Block;Port=80,443;Address=0.0.0.0-255.255.255.255` - 拒绝网络访问的阻止规则
+## 相关页面
 
-- `NetworkAccess=*,Allow;Port=80,443;Address=111.222.333.444` - 允许任何程序访问此 IP 地址<br>
-  `NetworkAccess=chrome.exe,Allow;Port=80,443` - 允许 chrome.exe 访问任何 IP 地址<br>
-  `NetworkAccess=chrome.exe,Allow;Port=80,443;Address=111.222.333.444` - 允许 chrome.exe 访问一个 IP 地址
-
-**阻止端口模板：**
-
-- `NetworkAccess=*,Block;Port=137,138,139,445` - 自版本 [1.3.4 / 5.58.4](https://github.com/sandboxie-plus/Sandboxie/commit/4420ba4448a797b7369917058c34e8a78c2ec9fc) 起默认启用
+- [网络访问](../Content/NetworkAccess.md)
+- [阻止本地回环](../Content/BlockLocalLoop.md)
+- [互联网访问提示](../Content/PromptForInternetAccess.md)
+- [代理支持](ProxySupport.md)

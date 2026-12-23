@@ -1,150 +1,163 @@
 # Sandboxie 跟踪
 
-### Sandboxie 经典版请参阅 [资源访问监视器](ResourceAccessMonitor.md)。
+Sandboxie 提供多种相互独立的跟踪机制，用于排查兼容性与隔离规则问题。这些机制的输出会汇集到按会话共享的监控缓冲区中，并可通过以下界面查看：
 
-### Sandboxie Plus 请参阅 [跟踪日志](../PlusContent/TraceLog.md)。
+* Sandboxie Plus 中的[跟踪日志](../PlusContent/TraceLog.md)；
+* Sandboxie Control（经典版）中的[资源访问监视器](ResourceAccessMonitor.md)。
 
----
+打开任一查看器都会激活监控消费者，但不会自动启用下文介绍的所有细粒度跟踪选项。部分基础资源活动无需额外设置即可观察到，而 `ApiTrace`、`HookTrace`、`DebugTrace` 和 `ErrorTrace` 等选项则会增加专项或更高体量的诊断记录。
 
-### 概述
+当没有活动的监控消费者时，系统不会维护共享监控缓冲区，其消息也不会保留供后续查看。但在查看器关闭期间，显式启用的跟踪选项仍可能在沙盒进程内安装挂钩或执行进程侧诊断工作。
 
-在某些情况下，程序可能无法在沙盒内正常运行，因为它需要访问默认受 Sandboxie 保护的某个系统资源，而对该资源的访问被拒绝。
+监控机制与[日志消息事件](LogMessageEvents.md)相互独立，后者负责将选定的 Sandboxie 消息发送到 Windows 事件日志。崩溃转储与进程启动暂停相关内容请参阅[崩溃与调试器诊断](CrashAndDebuggerDiagnostics.md)。
 
-注意：在这种情况下，沙盒化程序并不是在创建资源本身；相反，它期望该资源已经可用于访问和使用。
+## 资源访问跟踪 {#resource-access-tracing}
 
-跟踪显示访问尝试，使识别哪些正常运行所需的资源被阻止变得相对容易。
+资源跟踪设置有助于识别文件、注册表、IPC 及相关操作，从而定位沙盒内应用失败的原因。在支持过滤的驱动资源设置中，可使用以下常用值：
 
-### 启用跟踪
+| 值 | 含义 |
+| ----- | ------- |
+| `A` | 成功或被允许的操作 |
+| `D` | 失败或被拒绝的操作 |
+| `I` | 被忽略设备的操作（在支持的设置中有效） |
+| `*` | 宽泛跟踪 |
 
-跟踪可以通过不同的 [Sandboxie Ini](SandboxieIni.md) 设置激活：
+支持 `AD` 等组合，使用该过滤器的设置也接受 `ad` 等小写组合。各字母并非在所有跟踪选项中都统一实现。
 
-*   **FileTrace** 记录对文件、文件夹和文件系统卷的访问；
-*   **KeyTrace** 记录对注册表项（但不包括项内的值）的访问；
-*   **PipeTrace** 记录对用于进程间通信的命名管道和邮槽对象的访问；
-*   **IpcTrace** 记录对其他用于进程间通信的对象的访问，也记录一个进程对另一个进程的访问尝试；
-*   **GuiTrace** 记录窗口到窗口的通信；
-*   **ClsidTrace** 记录 COM 通信；
-*   **NetFwTrace** 跟踪防火墙组件的操作（自版本 0.9.0 / 5.51.0 起）；
-*   **LogAPI** 库用于获取额外跟踪输出（更多信息参见 [此主题](https://forum.xanasoft.com/threads/how-to-get-malawre-trace-in-sandboxie.143/)）。
+### FileTrace {#filetrace}
 
-每个设置接受一系列指定记录内容的字符。字符 _a_ 记录被允许的请求；字符 _d_ 记录被拒绝的请求。对于 **FileTrace** 和 **PipeTrace** 设置，字符 _i_ 记录因访问被 Sandboxie 忽略的设备（如 CD-ROM）而被允许的请求。
+[FileTrace](FileTrace.md) 跟踪文件、目录、卷与设备访问。
 
-设置 **PipeTrace**、**IpcTrace** 和 **GuiTrace** 与本页讨论更相关。**FileTrace** 和 **KeyTrace** 通常无法提供沙盒化程序为何出故障的洞察。
+### KeyTrace、PipeTrace 与 IpcTrace {#keytrace-pipetrace-and-ipctrace}
 
-因此，通常通过在 [Sandboxie Ini](SandboxieIni.md) 中做如下更改来启用跟踪：
+[KeyTrace](KeyTrace.md) 覆盖注册表，[PipeTrace](PipeTrace.md) 覆盖命名管道和邮槽，[IpcTrace](IpcTrace.md) 覆盖其他 IPC 对象与进程访问。只有 `IpcTrace` 同时会请求 RPC 诊断信息。
+
+### GuiTrace {#guitrace}
+
+[GuiTrace](GuiTrace.md) 是面向 Windows XP Win32k 挂钩路径的旧版 GUI 资源过滤器。
+
+### ClsidTrace {#clsidtrace}
+
+[ClsidTrace](ClsidTrace.md) 为沙盒进程增加详细的 COM 操作记录。
+
+### NetFwTrace {#netfwtrace}
+
+[NetFwTrace](NetFwTrace.md) 在沙盒程序中启用选定的 DLL 防火墙与 BindIP 诊断记录。
+
+## 排查被拒绝的资源 {#troubleshooting-a-denied-resource}
+
+单条被拒绝的跟踪记录本身并不代表该访问必须放行，许多拒绝操作都是预期且无害的。只有当某事件与程序故障存在合理因果关联时才应测试配置调整，并优先使用范围最窄的资源规则；开放宿主机资源可能会降低沙盒隔离强度。
+
+可按资源类型查找对应的配置项：
+
+| 跟踪资源 | 相关访问设置 |
+| -------------- | ----------------------- |
+| 文件、目录、卷与设备 | [开放文件路径](OpenFilePath.md)、[封闭文件路径](ClosedFilePath.md)、[只读文件路径](ReadFilePath.md) |
+| 注册表项 | [开放注册表路径](OpenKeyPath.md)、[封禁注册表项路径](ClosedKeyPath.md)、[只读注册表路径](ReadKeyPath.md) |
+| 命名管道与邮槽 | [开放管道路径](OpenPipePath.md) |
+| IPC 与进程间对象 | [开放 IPC 路径](OpenIpcPath.md)、[封禁 IPC 路径](ClosedIpcPath.md) |
+| GUI 与窗口访问 | [开放窗口类](OpenWinClass.md) |
+| COM 类 | [开放 Clsid](OpenClsid.md)、[封闭 Clsid 路径](ClosedClsid.md) |
+
+例如，如果在可复现故障发生的同时反复出现对 `\BaseNamedObjects\Xyzzy` 的 IPC 拒绝记录，且有明确理由测试放行该对象：
+
+```ini
+[DefaultBox]
+OpenIpcPath=\BaseNamedObjects\Xyzzy
 ```
-   [GlobalSettings]
-   IpcTrace=ad
-   PipeTrace=ad
-   GuiTrace=ad
-```
 
-然后使用 Sandboxie 重新加载配置：
-* **配置** 菜单 -> **重新加载配置**（Sandboxie 经典版）
-* **选项** 菜单 -> **重新加载 ini 文件**（Sandboxie Plus）
+实用的排查步骤如下：
 
-跟踪选项可以按沙盒设置，这样只有你需要的沙盒才会生成跟踪日志。
+1. 在启用跟踪日志的状态下复现问题。
+2. 定位故障附近出现的拒绝事件并识别其资源类型。
+3. 判断该具体事件是否能合理解释当前故障。
+4. 如确有可能，临时添加范围最窄的对应规则。
+5. 按需重新加载或应用配置，重启受影响的程序并重新测试。
+6. 对比行为变化；如果未能解决问题，请移除该临时规则。
 
-你还可以通过添加 ```TraceBufferPages=2560``` 调整缓冲区大小，它会扩大十倍。
+切勿将宽泛的 `Open*` 通配符作为通用排障手段；跟踪类别本身不能机械地决定必须添加某条访问规则。
 
-### 查看 **NetFwTrace**、**IpcTrace** 和 **PipeTrace** 的跟踪
+## API 调用跟踪 {#api-call-tracing}
 
-自版本 0.9.0 / 5.51.0 起，新增了选项 `NetFwTrace=*` 用于跟踪防火墙组件的操作。请注意，驱动程序只记录到内核调试输出，你可以用 [DbgView.exe](https://docs.microsoft.com/en-us/sysinternals/downloads/debugview) 查看。
+### ApiTrace {#apitrace}
 
-在 Windows Vista 及更高版本上，系统调试器日志的输出默认禁用。[这篇博客文章](https://web.archive.org/web/20080731211018/http://blogs.msdn.com:80/doronh/archive/2006/11/14/where-did-my-debug-output-go-in-vista.aspx) 和 [这个主题](https://web.archive.org/web/20230324011501/https://stackoverflow.com/questions/65015739/outputdebugstring-not-showing-message-in-debugview-windows-10-x64) 解释了如何启用它。
+[ApiTrace](ApiTrace.md) 记录所选沙盒进程通过 Sandboxie 常用 DLL 挂钩发起的调用。
 
-以下跟踪将以下列格式显示输出。（假设启用了 **IpcTrace** 和 **PipeTrace**。）
-```
-...
-(001404) SBIE (FA) 00120116.01.00000000 \Device\NamedPipe\ShimViewer
-...
-(001404) SBIE (IA) 001F0001 \ThemeApiPort
-...
-(001404) SBIE (PD) 00000040 001136
-(001404) SBIE (PA) 00020400 001136
-...
-(001404) SBIE (FA) 00000001.0F.FFFFFFFF \Device\Afd\Endpoint
-(001404) SBIE (FA) 00000001.0F.FFFFFFFF \Device\Afd
-...
-(001404) SBIE (ID) 001F0001 \RPC Control\protected_storage
-...
-```
-格式如下：
+### ApiTraceDll {#apitracedll}
 
-```(pid) SBIE (ca) (access) (resource)```
+启用 [ApiTrace](ApiTrace.md) 时，[ApiTraceDll](ApiTraceDll.md) 为所选模块中的指定导出函数添加仅用于跟踪的挂钩。
 
-- `pid` 标识尝试访问的进程；
-- `c` 表示资源的 Sandboxie 类别——稍后详细介绍；
-- `a` 表示访问是被允许（A）还是被拒绝（D）；
-- `access` 表示对对象请求的访问，通常不有趣也不重要；
-- `resource` 标识想要访问的资源；在进程到进程访问的情况下，其中 _ca_ 为 (PA) 或 (PD)，资源名称是被访问进程的进程 id。
+### ApiSkipTrace {#apiskiptrace}
 
-一些示例：
+[ApiSkipTrace](ApiSkipTrace.md) 用于从 [ApiTraceDll](ApiTraceDll.md) 请求的额外导出挂钩中排除特定函数名前缀。
 
-```(001404) SBIE (IA) 001F0001 \ThemeApiPort```
+## 系统调用与内部跟踪 {#syscall-and-internal-tracing}
 
-这里发出请求的进程是进程 id 1404，它被允许访问名为 _ThemeApiPort_ 的资源。资源类别是 I，因此这是一个进程间对象。访问被允许，因为默认情况下 Sandboxie 允许这一特定访问。
+### CallTrace {#calltrace}
 
-```(001404) SBIE (ID) 001F0001 \RPC Control\protected_storage```
+[CallTrace](CallTrace.md) 在驱动中记录被拦截的系统调用，不同于 [ApiTrace](ApiTrace.md) 生成的 DLL API 记录。
 
-这里对资源 _protected_storage_ 的访问被拒绝。默认情况下 Sandboxie 不允许此访问；不过 OpenProtectedStorage 设置会改变此行为。
+### CallTraceEx {#calltraceex}
 
-```(001404) SBIE (FA) 00000001.0F.FFFFFFFF \Device\Afd\Endpoint```
+[CallTraceEx](CallTraceEx.md) 请求进程插桩回调以进行高级系统调用诊断，与驱动侧的 [CallTrace](CallTrace.md) 相互独立。
 
-这里对资源 _Endpoint_ 的访问被允许。资源类别是 F，因此这是一个命名管道或邮槽资源。访问默认被允许，因为 _\Device\Afd_ 前缀命名了互联网访问所需的资源。
+### SbieTrace {#sbietrace}
 
-<a name="guitrace"></a>
+[SbieTrace](SbieTrace.md) 记录 SbieDll 与其他 Sandboxie 组件之间选定的交互过程。
 
-### 查看 **GuiTrace** 条目
+### DebugTrace {#debugtrace}
 
-启用 **GuiTrace** 时，跟踪还会产生如下条目：
-```
-...
-(001404) SBIE (GA) WinHook 0002 on tid=001484 pid=001960
-(001404) SBIE (GA) AccHook on tid=000000 pid=000000
-...
-(001404) SBIE (GD) PostMessage 01224 (04C8) to hwnd=00050060 pid=001324 DDEMLMom
-(001404) SBIE (GD) SendMessage 49376 (C0E0) to hwnd=00010014 pid=000804 #32769
-...
-(001404) SBIE (GD) SendInput
-(001404) SBIE (GA) SendInput
-```
-这些条目有几种格式。(GA) 或 (GD) 之后的第一个词标识条目的类型。
+[DebugTrace](DebugTrace.md) 在沙盒监控中捕获应用程序的调试输出字符串。
 
-当第一个词是 _WinHook_ 或 _AccHook_ 时，条目指示钩子的安装。对 (GA) 条目允许其安装，对 (GD) 条目拒绝其安装。_WinHook_ 是标准 Windows 钩子，后跟钩子类型（参见 [MSDN 中的 SetWindowsHookEx](https://www.google.com/search?hl=en&q=setwindowshookex+msdn)）。_AccHook_ 是辅助功能钩子（参见 [MSDN 中的 SetWinEventHook](https://www.google.com/search?hl=en&q=setwineventhook+msdn)）。
+### ErrorTrace {#errortrace}
 
-两个条目都标识钩子将被安装到的线程号（tid）和进程号（pid）。
+[ErrorTrace](ErrorTrace.md) 记录沙盒进程中非零的 Win32 最后错误码赋值。
 
-当第一个词是 _PostMessage_、_SendMessage_ 或 _ThrdMessage_ 时，条目显示被拒绝的窗口通信。随后的两个数字指示窗口消息号（十进制和十六进制）。条目还指示目标窗口的窗口句柄（hwnd）、拥有此窗口的进程号（pid），最后是该窗口的内部窗口类名。
+## DNS 跟踪 {#dns-tracing}
 
-### 分析跟踪
+[DnsTrace](DnsTrace.md) 记录被拦截的 Winsock 解析请求，但不会抓包，也不会启用 DNS 过滤。
 
-使用跟踪的目的通常是识别导致沙盒化程序无法正常运行的资源。
+## 堆栈跟踪 {#stack-traces}
 
-例如，考虑以下跟踪记录：
+[MonitorStackTrace](MonitorStackTrace.md) 在可用时附加堆栈地址。修改 **显示堆栈跟踪** 后，请停止并重新启动监控。
 
-```(001404) SBIE (ID) 001F0001 \BaseNamedObjects\Xyzzy```
+## 监控缓冲区大小 {#monitor-buffer-size}
 
-这显示对某个 _Xyzzy_ 资源的访问被拒绝。Sandboxie 不认识此资源，默认情况下它拒绝访问未知资源。
+[TraceBufferPages](TraceBufferPages.md) 以更多内存换取更大容量，在新建监控缓冲区时生效。
 
-如果沙盒化程序在此记录出现在跟踪中后不久开始出故障（它可能锁死、突然结束，或只是抱怨某事），那么有理由认为该程序期望此资源可访问。
+## 相关监控控制 {#related-monitor-controls}
 
-下一步是为该资源添加 [OpenIpcPath](OpenIpcPath.md) 设置：
+[DisableResourceMonitor](DisableResourceMonitor.md) 会抑制某个沙盒的大多数常规监控提交，但显式配置的驱动跟踪记录仍可能出现。
 
-```OpenIpcPath=\BaseNamedObjects\Xyzzy```
+`MonitorAdminOnly` 将启用共享监控的权限限制为管理员，且在监控控制检查中实质上全局生效。请参阅[仅管理员监控](MonitorAdminOnly.md)。
 
-此设置告诉 Sandboxie 不应阻止对 _Xyzzy_ 资源的访问。
+## SandMan 配置 {#sandman-configuration}
 
-然后重新加载 Sandboxie 配置，清除跟踪显示的旧内容，并重新启动沙盒化程序。如果程序现在运行得更好，_Xyzzy_ 确实是问题资源。
+可通过 **视图 > 启用跟踪日志** 打开实时查看器。单个沙盒的跟踪开关位于 **沙盒选项 > 高级选项 > 跟踪**，当前包含：
 
-但如果程序仍然失败，可以再次检查跟踪日志以查找更晚（或可能更早）的失败访问尝试。
+* 禁用资源访问监控；
+* 系统调用、文件、管道、注册表项、IPC、GUI、COM 类、网络防火墙与 DNS 跟踪；
+* 钩子、API、调试输出与错误跟踪。
 
-### 资源类别
+未设独立界面控件的高级选项包括 `ApiTraceDll`、`ApiSkipTrace`、`CallTraceEx`、`SbieTrace` 与 `TraceBufferPages`。`MonitorStackTrace` 由跟踪日志中的 **显示堆栈跟踪** 控制，而非位于按沙盒划分的跟踪复选框组内。
 
-跟踪记录显示对象的 Sandboxie 资源类别。这指示需要哪个 OpenXxxPath 设置来允许访问该对象。
+## 应用更改 {#applying-changes}
 
-*   当资源类别是 F（如 (FA) 或 (FD)）时，相关设置是 [开放文件路径](OpenFilePath.md) 和 [封闭文件路径](ClosedFilePath.md)。
-*   当资源类别是 K（如 (KA) 或 (KD)）时，相关设置是 [开放注册表路径](OpenKeyPath.md) 和 [封禁注册表项路径](ClosedKeyPath.md)。
-*   当资源类别是 I（如 (IA) 或 (ID)）时，相关设置是 [开放 IPC 路径](OpenIpcPath.md) 和 [封禁 IPC 路径](ClosedIpcPath.md)。
-*   当资源类别是 G（如 (GA) 或 (GD)）时，相关设置是 [开放窗口类](OpenWinClass.md)。
-*   对于 ClsidTrace 显示的 COM 对象，相关设置是 [开放 Clsid](OpenClsid.md)。
+许多跟踪设置由各个沙盒进程自行初始化或缓存，修改后需重启受影响的进程。影响共享监控缓冲区的选项（包括 `MonitorStackTrace` 和 `TraceBufferPages`）需要停止并重启监控，以便创建新的缓冲区。
+
+即使未打开查看器，显式启用的跟踪设置也可能安装挂钩或执行进程侧工作。开启监控时的实际开销取决于启用的诊断项和事件量。
+
+## 版本历史 {#version-history}
+
+* `ApiTrace`、`ApiTraceDll` 与 `ApiSkipTrace` 属于 1.13.0 / 5.68.0 引入的高级 API 跟踪功能。
+* `DnsTrace` 引入于 Sandboxie Plus 1.14.0 与 Sandboxie Classic 5.69.0。
+* 设置目录记载 `CallTraceEx` 自 1.14.3 起可用。
+* `HookTrace` 引入于 Sandboxie Plus 1.15.5 与 Sandboxie Classic 5.70.5。
+
+## 相关页面 {#related-pages}
+
+* [跟踪日志](../PlusContent/TraceLog.md)
+* [资源访问监视器](ResourceAccessMonitor.md)
+* [钩子跟踪](HookTrace.md)
+* [崩溃与调试器诊断](CrashAndDebuggerDiagnostics.md)
+* [Sandboxie Ini](SandboxieIni.md)
