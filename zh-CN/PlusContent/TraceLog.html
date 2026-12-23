@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="跟踪日志工具会显示在 Sandboxie Plus 监管下运行的程序所访问的任何系统资源的名称。该工具旨在方便识别那些应排除在沙盒化之外的系统资源，可与 Sandboxie 跟踪 选项配合使用。">
+        <meta name="description" content="跟踪日志显示沙盒内程序的资源访问及其他诊断记录，是 Sandboxie Plus 用于查看 Sandboxie 跟踪共享监控数据的界面工具。">
       
       
       
@@ -1060,7 +1060,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started with Sandboxie Plus
+    Sandboxie Plus 入门指南
   
 
     
@@ -1088,7 +1088,7 @@
   <span class="md-ellipsis">
     
   
-    SandMan Main Window
+    SandMan 主窗口
   
 
     
@@ -1116,7 +1116,7 @@
   <span class="md-ellipsis">
     
   
-    System Tray Menu
+    系统托盘菜单
   
 
     
@@ -1312,7 +1312,7 @@
   <span class="md-ellipsis">
     
   
-    Global Settings
+    全局设置
   
 
     
@@ -1340,7 +1340,7 @@
   <span class="md-ellipsis">
     
   
-    Shell Integration
+    系统集成
   
 
     
@@ -1368,7 +1368,7 @@
   <span class="md-ellipsis">
     
   
-    User Interface
+    用户界面
   
 
     
@@ -1396,7 +1396,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Storage Locations
+    沙盒存储位置
   
 
     
@@ -1424,7 +1424,7 @@
   <span class="md-ellipsis">
     
   
-    Software Compatibility
+    软件兼容性
   
 
     
@@ -1452,7 +1452,7 @@
   <span class="md-ellipsis">
     
   
-    Sandboxie Updater
+    沙盒更新器
   
 
     
@@ -1480,7 +1480,7 @@
   <span class="md-ellipsis">
     
   
-    Add-Ons Manager
+    加载项管理器
   
 
     
@@ -1718,7 +1718,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Management
+    沙盒管理
   
 
     
@@ -1746,7 +1746,7 @@
   <span class="md-ellipsis">
     
   
-    Sandbox Options
+    沙盒选项
   
 
     
@@ -1774,7 +1774,7 @@
   <span class="md-ellipsis">
     
   
-    File Browser
+    文件浏览器
   
 
     
@@ -1858,7 +1858,7 @@
   <span class="md-ellipsis">
     
   
-    Triggers
+    触发器
   
 
     
@@ -2274,7 +2274,7 @@
   <span class="md-ellipsis">
     
   
-    File Recovery
+    文件恢复
   
 
     
@@ -2451,7 +2451,7 @@
   <span class="md-ellipsis">
     
   
-    Process Restrictions
+    程序限制
   
 
     
@@ -3390,7 +3390,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        性能影响
+        使用独立的跟踪监测窗口
       
     </span>
   </a>
@@ -3401,7 +3401,40 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        其他改进
+        堆栈跟踪与进程信息
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        缓冲区大小
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        性能影响
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        版本历史
       
     </span>
   </a>
@@ -10436,29 +10469,46 @@
 
 
 <h1 id="sandboxie-plus">跟踪日志（适用于 Sandboxie Plus）<a class="headerlink" href="#sandboxie-plus" title="Permanent link"></a></h1>
-<p>跟踪日志工具会显示在 Sandboxie Plus 监管下运行的程序所访问的任何系统资源的名称。该工具旨在方便识别那些应排除在沙盒化之外的系统资源，可与 <a href="../Content/SandboxieTrace.html">Sandboxie 跟踪</a> 选项配合使用。</p>
-<p><strong>重要提示：</strong> 在开启新问题之前，请考虑使用跟踪日志。</p>
+<p>跟踪日志显示沙盒内程序的资源访问及其他诊断记录，是 Sandboxie Plus 用于查看 <a href="../Content/SandboxieTrace.html">Sandboxie 跟踪</a>共享监控数据的界面工具。</p>
+<p><strong>重要提示：</strong> 在提交新问题之前，请先考虑使用跟踪日志收集信息。</p>
 <p><img alt="" src="../Media/TraceLog.png" /></p>
-<h3 id="_1">使用跟踪日志<a class="headerlink" href="#_1" title="Permanent link"></a></h3>
-<ol>
-<li>打开 <strong>视图</strong> 菜单 -&gt; <strong>跟踪日志记录</strong>，启用 <strong>跟踪日志</strong> 选项卡。</li>
-<li>当跟踪日志选项卡激活后，它会立即开始收集并显示所有正在运行的沙盒程序的资源访问信息。</li>
-<li>此时，执行在 Sandboxie Plus 监管下会失败的任何特定任务。</li>
-<li>最后，右键单击收集到的数据，选择名为 <strong>复制面板</strong> 的条目。这会将收集到的数据复制到剪贴板。</li>
-<li>现在你可以将收集到的数据粘贴（Ctrl+V）到某个地方，以便进行分析。</li>
-<li>可选操作：可以使用键盘快捷键 CTRL+F 在跟踪日志选项卡中搜索特定条目。</li>
-</ol>
-<h3 id="_2">性能影响<a class="headerlink" href="#_2" title="Permanent link"></a></h3>
-<p>当跟踪日志处于非活动状态时，它不会使用任何系统资源，也不会对任何正在运行的程序产生性能影响。当处于活动状态时，跟踪日志会对沙盒程序产生轻微的性能损耗。</p>
-<h3 id="_3">其他改进<a class="headerlink" href="#_3" title="Permanent link"></a></h3>
+<h2 id="_1">使用跟踪日志<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>1. 在 <strong>高级视图</strong> 中，选择 <strong>视图 &gt; 启用跟踪日志</strong> 开始记录，然后切换到 <strong>跟踪日志</strong> 选项卡。在 <strong>简易视图</strong> 或 <strong>经典视图</strong> 中，请使用下文介绍的独立 <strong>跟踪监测</strong> 窗口。</p>
+<p>2. 确认沙盒程序访问资源时列表出现记录。仅切换到选项卡并不会启动记录。</p>
+<p>3. 此时执行在 Sandboxie Plus 监管下会失败的具体操作。</p>
+<p>4. 检查或筛选采集到的记录。右键点击并选择 <strong>复制此表</strong> 可复制数据，或选择 <strong>保存到文件</strong> 将其写入日志文件。</p>
+<p>5. 现在即可将数据粘贴（<code>Ctrl+V</code>）到所需位置以便进一步分析。</p>
+<p>6. 如需定位特定记录，可按 <code>Ctrl+F</code> 进行搜索。</p>
+<p>开启跟踪日志只会激活监控与显示管线，不会自动启用所有细粒度诊断选项（如 <code>ApiTrace</code>、<code>FileTrace</code>、<code>HookTrace</code>、<code>DebugTrace</code> 或 <code>ErrorTrace</code>）。请在 <strong>沙盒选项 &gt; 高级选项 &gt; 跟踪</strong> 或 <a href="../Content/SandboxieIni.html">Sandboxie.ini</a> 中单独配置这些选项。</p>
+<h2 id="_2">使用独立的跟踪监测窗口<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在 <strong>简易视图</strong> 中选择 <strong>视图 &gt; 启用跟踪日志</strong>，或在 <strong>经典视图</strong> 中选择 <strong>文件 &gt; 资源访问监控</strong>，两者都会启动跟踪并打开 <strong>Sandboxie-Plus - 跟踪监测</strong> 窗口。再次取消勾选同一菜单项即可停止记录，同时继续查看已收集的条目。</p>
+<p>如果在跟踪活动期间关闭该窗口，SandMan 会询问处理方式（三个选项都会关闭窗口）：</p>
+<ul>
+<li><strong>停止并清除</strong>：停止记录；若停止成功，同时清空已收集的条目。</li>
+<li><strong>停用并保留日志</strong>：停止记录并在 SandMan 中保留已收集条目。如需留存到磁盘，请在关闭前选择 <strong>保存到文件</strong>。</li>
+<li><strong>继续记录</strong>：关闭窗口的同时在后台继续记录，再次选择同一菜单项即可重新打开窗口。</li>
+</ul>
+<h2 id="_3">堆栈跟踪与进程信息<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p><strong>显示堆栈跟踪</strong> 对应 <code>MonitorStackTrace</code> 设置；单纯开启跟踪日志不会启用堆栈捕获。只有在该选项启用后新建的监控缓冲区才会随监控条目采集堆栈信息，随后 SandMan 会异步解析符号。</p>
+<p>更改 <strong>显示堆栈跟踪</strong> 后，请先停止再重新启动跟踪日志，以确保开关可靠生效。堆栈捕获与符号解析会增加诊断开销，符号下载也可能触发网络访问。</p>
+<p>内置跟踪日志处于活动状态时，SandMan 会临时开启 <strong>在视图中保留被终止的进程</strong>，并在停止跟踪后恢复用户原先保存的偏好。保留进程信息有助于 SandMan 处理进程命名与符号解析，但底层堆栈捕获并非由该选项启用。</p>
+<h2 id="_4">缓冲区大小<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
+<p>可使用 <code>TraceBufferPages</code> 申请更大的共享监控缓冲区，例如：</p>
+<div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">[GlobalSettings]</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">TraceBufferPages</span><span class="o">=</span><span class="s">2560</span>
+</span></code></pre></div>
+<p>该示例不对应固定的字节或 MiB 换算关系。修改后请停止并重启跟踪日志。有关当前行为及缓冲区溢出说明，请参阅 <a href="../Content/SandboxieTrace.html#monitor-buffer-size">Sandboxie 跟踪</a>。</p>
+<h2 id="_5">性能影响<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>关闭跟踪日志时，SandMan 不会维持活动监控缓冲区；但在查看器关闭期间，单独启用的跟踪设置仍可能在沙盒进程内安装挂钩或产生额外开销。开启跟踪时，实际性能影响取决于所启用的诊断项和事件量。</p>
+<h2 id="_6">版本历史<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
 <blockquote>
-<p><strong>Sandboxie Plus v0.7.0</strong> 增加了使用 <code>TraceBufferPages=2560</code> 调整缓冲区大小的功能。</p>
-<p><strong>Sandboxie Plus v0.8.0</strong> 增加了使用 <code>DisableResourceMonitor=y</code> 为选定沙盒禁用资源访问监控的功能。</p>
-<p><strong>Sandboxie Plus v0.9.8b</strong> 增加了将跟踪日志输出保存到新的 .log 文件的功能（通过软盘图标）。</p>
-<p><strong>Sandboxie Plus v0.9.8d</strong> 增加了一次选择多种访问类型的功能。</p>
-<p><strong>Sandboxie Plus v1.0.16</strong> 为资源访问跟踪添加了监控模式。</p>
-<p><strong>Sandboxie Plus v1.9.6</strong> 为所有跟踪消息添加了完整的堆栈跟踪。请注意，激活跟踪日志也会开启“保留终止程序”功能。这不是一个错误，而是一种新的预期行为。如果不这样做，跟踪日志中的堆栈跟踪将无法正常工作，因为它使用进程对象来缓存符号。</p>
-<p><strong>Sandboxie Plus v1.10.1</strong> 增加了自动滚动功能（在监控模式下默认启用）。</p>
+<p><strong>Sandboxie Plus v0.7.0</strong> 增加了通过 <code>TraceBufferPages</code> 调整监控缓冲区大小的功能。</p>
+<p><strong>Sandboxie Plus v0.8.0</strong> 增加了通过 <code>DisableResourceMonitor=y</code> 为选定沙盒禁用资源访问监控的功能。</p>
+<p><strong>Sandboxie Plus v0.9.8b</strong> 增加了将跟踪日志输出保存为 <code>.log</code> 文件的功能（通过软盘图标）。</p>
+<p><strong>Sandboxie Plus v0.9.8d</strong> 增加了同时筛选多种访问类型的功能。</p>
+<p><strong>Sandboxie Plus v1.0.16</strong> 为资源访问跟踪增加了监控模式。</p>
+<p><strong>Sandboxie Plus v1.9.6</strong> 为监控记录增加了可选堆栈信息；同时在内置跟踪日志活动期间临时启用 <strong>在视图中保留被终止的进程</strong>，以保留进程命名与符号处理所需信息。</p>
+<p><strong>Sandboxie Plus v1.10.1</strong> 增加了自动滚动功能（监控模式下默认启用）。</p>
 </blockquote>
 
 
