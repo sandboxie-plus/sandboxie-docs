@@ -1,3 +1,5 @@
+# 支持者证书
+
 支持者证书就像是一个许可证密钥，但它是为那些使用并支持开源软件的了不起的人们准备的。 :-)
 
 让 Sandboxie 与 Windows 的滚动更新保持同步，并与所有网页浏览器兼容，这是一项永无止境的工作。请考虑通过 [PayPal 捐赠](https://sandboxie-plus.com/go.php?to=donate) 来支持这项工作，或者购买 [Sandboxie Plus 支持者证书](https://sandboxie-plus.com/go.php?to=sbie-get-cert)，你也可以通过 [Patreon 订阅](https://sandboxie-plus.com/go.php?to=patreon) 提供持续支持。

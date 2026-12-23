@@ -8,6 +8,8 @@
 
 [加快滴答速度](AddTickSpeed.md)
 
+[加载项管理器](../PlusContent/AddOnsManager.md)
+
 [加快计时器速度](AddTimerSpeed.md)
 
 [高级加载器与 SxS 兼容性](AdvancedLoaderCompatibility.md)
@@ -367,9 +369,13 @@
 
 [功能对比](FeatureComparison.md)
 
+[文件浏览器](../PlusContent/FileBrowser.md)
+
 [文件菜单](FileMenu.md)
 
 [文件迁移设置](FileMigrationSettings.md)
+
+[文件恢复](../PlusContent/FileRecovery.md)
 
 [文件恢复架构](RecoveryArchitecture.md)
 
@@ -431,6 +437,10 @@
 [入门指南第三部分](GettingStartedPartThree.md)
 
 [入门指南第二部分](GettingStartedPartTwo.md)
+
+[Sandboxie Plus 入门指南](../PlusContent/GettingStartedPlus.md)
+
+[全局设置](../PlusContent/GlobalSettings.md)
 
 [GuiTrace](GuiTrace.md)
 
@@ -732,6 +742,8 @@
 
 [进程数限制](ProcessNumberLimit.md)
 
+[程序限制](../PlusContent/ProcessRestrictions.md)
+
 [进程速度设置](ProcessSpeedSettings.md)
 
 [程序强制控制](ProgramForcingControls.md)
@@ -831,13 +843,19 @@
 
 [沙盒层级](SandboxHierarchy.md)
 
+[沙盒管理](../PlusContent/SandboxManagement.md)
+
 [沙盒菜单](SandboxMenu.md)
+
+[沙盒选项](../PlusContent/SandboxOptions.md)
 
 [沙盒根与卷布局](SandboxRootsVolumeLayout.md)
 
 [沙盒服务](SandboxService.md)
 
 [沙盒设置](SandboxSettings.md)
+
+[沙盒存储位置](../PlusContent/SandboxStorageLocations.md)
 
 [沙盒化服务](SandboxedServices.md)
 
@@ -863,6 +881,10 @@
 [Sandboxie 便携版](../PlusContent/sandboxie-portable.md)
 
 [Sandboxie 跟踪](SandboxieTrace.md)
+
+[沙盒更新器](../PlusContent/Updates.md)
+
+[SandMan 主窗口](../PlusContent/SandMan.md)
 
 [SandMan 触发器](SandManTriggers.md)
 
@@ -1218,11 +1240,25 @@
 
 [设置隔间模式](SetCompartmentMode.md)
 
+[设置向导](../PlusContent/setup-wizard.md)
+
+[设置向导：系统集成](../PlusContent/setup-shell-integration.md)
+
+[设置向导：更新设置](../PlusContent/setup-update-settings.md)
+
+[设置向导：用户界面](../PlusContent/setup-user-interface.md)
+
+[共享模板](../PlusContent/shared-templates.md)
+
 [个人文件夹](ShellFolders.md)
+
+[系统集成](../PlusContent/ShellIntegration.md)
 
 [运行时显示在候选沙盒列表中](ShowForRunIn.md)
 
 [跳过钩子](SkipHook.md)
+
+[软件兼容性](../PlusContent/SoftwareCompatibility.md)
 
 [软件更新程序](SoftwareUpdater.md)
 
@@ -1253,6 +1289,8 @@
 [系统端点](SystemEndpoints.md)
 
 [系统事件日志](SystemEventLog.md)
+
+[系统托盘菜单](../PlusContent/SystemTray.md)
 
 [任务栏名称](TaskbarName.md)
 
@@ -1316,6 +1354,8 @@
 [翻译](../PlusContent/translations.md)
 
 [托盘图标菜单](TrayIconMenu.md)
+
+[触发器](../PlusContent/Triggers.md)
 
 ### U
 
@@ -1400,6 +1440,8 @@
 [UseWin32kHooks](UseWin32kHooks.md)
 
 [用户帐户设置](UserAccountsSettings.md)
+
+[用户界面](../PlusContent/UserInterface.md)
 
 ### V
 
