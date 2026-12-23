@@ -1,3 +1,5 @@
+# Supporter Certificate
+
 A supporter certificate is like a license key, but for awesome people using and supporting open source software. :-)
 
 Keeping Sandboxie up to date with the rolling releases of Windows and compatible with all web browsers is a never-ending endeavor. Please consider supporting this work with a <a href="https://sandboxie-plus.com/go.php?to=donate">PayPal donation</a> or by purchasing a [Sandboxie Plus Supporter Certificate](https://sandboxie-plus.com/go.php?to=sbie-get-cert), you can also provide continuous support with a [Patreon subscription](https://sandboxie-plus.com/go.php?to=patreon).
