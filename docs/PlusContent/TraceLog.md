@@ -8,19 +8,29 @@ The Trace Log displays resource access and other diagnostic records from sandbox
 
 ## Using the Trace Log
 
-1\. Enable the **Trace Log** tab through **View > Trace Logging**.
+1\. In **Advanced View**, choose **View > Trace Logging** to start recording, then select the **Trace Log** tab. In **Simple View** or **Vintage View**, use the separate **Trace Monitor** window described below.
 
-2\. When the Trace Log tab is activated, it immediately starts to collect and display resource access information from all sandboxed programs that are running.
+2\. Check that records appear as sandboxed programs access resources. Selecting the tab alone does not start recording.
 
 3\. At this point, perform any specific tasks that fail when done under the supervision of Sandboxie Plus.
 
-4\. Inspect or filter the collected records. Right-click and select **Copy Panel** to copy the data, or use the save action to write a log file.
+4\. Inspect or filter the collected records. Right-click and select **Copy Panel** to copy the data, or choose **Save to file** to write a log file.
 
 5\. You can now paste (Ctrl+V) the collected data somewhere and make it available for analysis.
 
 6\. Use Ctrl+F to search for specific entries when needed.
 
 Opening Trace Logging activates the monitor and display pipeline. It does not automatically enable every detailed setting, such as `ApiTrace`, `FileTrace`, `HookTrace`, `DebugTrace`, or `ErrorTrace`. Configure those options separately under **Sandbox Options > Advanced Options > Tracing** or in [Sandboxie Ini](../Content/SandboxieIni.md).
+
+## Using the separate Trace Monitor window
+
+In **Simple View**, choose **View > Trace Logging**. In **Vintage View**, choose **File > Resource Access Monitor**. Both commands start tracing and open **Sandboxie-Plus - Trace Monitor**. You can turn off the same menu command to stop recording while you inspect the entries.
+
+If you close the window while tracing is active, SandMan asks what to do. All three choices close the window.
+
+- **Stop and Clear** stops recording and clears the collected entries if recording stops successfully.
+- **Disable, Keep Logs** stops recording and keeps the collected entries in SandMan. Use **Save to file** before closing if you need a copy on disk.
+- **Keep Logging** continues recording with the window closed. Choose the same menu command again to reopen the window.
 
 ## Stack traces and process information
 

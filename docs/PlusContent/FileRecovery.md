@@ -20,6 +20,16 @@ Restart affected sandboxed programs after changing the folders, prompts or exclu
 3. Click **Recover**. Check any overwrite prompt carefully. SandMan moves the selected files out of the sandbox rather than keeping a second copy inside it.
 4. Check the destination before deleting the sandbox contents.
 
+## Recovery Log {#recovery-log}
+
+Use the **Recovery Log** to check where a recovered file went. In **Advanced View**, select the **Recovery Log** tab in the main window. In **Simple View** or **Vintage View**, choose **View > Recovery Log** to open a separate window. SandMan records recoveries even when the log is hidden.
+
+Each entry shows the **Time** of recovery, the source sandbox under **Box Name** and the destination under **File Path**. In the separate window, double-click an entry to select the recovered file in File Explorer.
+
+Select one or more entries and right-click. Choose **Copy Cell** to copy the current column for the selected entries, **Copy Row** to copy the selected rows or **Copy Panel** to copy the whole log. Use **Auto Scroll** to follow new entries.
+
+To clear all entries, right-click the log and choose **Cleanup Recovery Log**. This leaves the recovered files in place.
+
 ## If a file is missing
 
 Choose **Refresh** to rescan. If the file was saved outside the configured folders, select **Show All Files**. If the file is in a configured folder, check whether Immediate Recovery is set to [apply the same exclusions to Quick Recovery](../Content/UseAutoRecoverIgnoreForQuick.md).
