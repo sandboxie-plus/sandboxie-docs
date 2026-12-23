@@ -1814,6 +1814,171 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#file-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide what happens to sandbox files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#restrictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit printing and clipboard access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review access to Windows services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit administrative rights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the isolation mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review service privileges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-restrictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose which programs may start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolve overlapping access rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-other" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control network shares and ports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test a compatibility workaround
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dlls-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manage DLLs and extensions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose which processes programs can see
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit identifying information
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correct a template folder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accessibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use a screen reader
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#if-a-page-looks-different-or-is-missing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10481,6 +10646,40 @@
 </tr>
 </tbody>
 </table>
+<h2 id="file-options">Decide what happens to sandbox files<a class="headerlink" href="#file-options" title="Permanent link"></a></h2>
+<p>In <strong>File Options</strong>, check <strong>Box Delete options</strong> before enabling <a href="../../Content/AutoDelete/">automatic deletion</a>. Recover files you want to keep before closing the last sandboxed process. To keep changes between sessions, leave automatic deletion off.</p>
+<p>Use <strong>File Migration</strong> to control copying existing files into the sandbox and <strong>File Recovery</strong> to choose which files to offer for copying out.</p>
+<h2 id="restrictions">Limit printing and clipboard access<a class="headerlink" href="#restrictions" title="Permanent link"></a></h2>
+<p>Under <strong>General Options &gt; Restrictions</strong>, choose whether programs can use the print spooler or print to files outside the sandbox. If you select <strong>Block read access to the clipboard</strong>, test both copy and paste. The <a href="../../Content/OpenClipboard/">clipboard restriction</a> also affects writes and clearing the clipboard.</p>
+<h2 id="isolation">Review access to Windows services<a class="headerlink" href="#isolation" title="Permanent link"></a></h2>
+<p>Use <strong>General Options &gt; Isolation</strong> to review exceptions for <a href="../../Content/SystemEndpoints/">Windows security and proxy services</a> and <a href="../../Content/OpenDevCMApi/">device management</a>. Each exception relaxes a specific filter for the whole sandbox. If troubleshooting a compatibility problem, change only the relevant option and undo it if the problem persists.</p>
+<h2 id="security-hardening">Limit administrative rights<a class="headerlink" href="#security-hardening" title="Permanent link"></a></h2>
+<p>Under <strong>Security Hardening</strong>, select <strong>Drop rights from Administrators and Power Users groups</strong> to <a href="../../Content/DropAdminRights/">limit the rights available to programs</a>. An installer that needs those rights may fail. If the option is checked and unavailable, check whether <strong>Enable all security enhancements</strong> already selects it.</p>
+<h2 id="security-isolation">Check the isolation mode<a class="headerlink" href="#security-isolation" title="Permanent link"></a></h2>
+<p>Use <strong>Security Isolation</strong> to review process and desktop isolation. Selecting <strong>Disable Security Isolation</strong> switches to <a href="../../Content/NoSecurityIsolation/">Application Compartment mode</a>, which relaxes several protections for compatibility. If an application has a display problem, check the desktop options separately before changing the isolation mode for the entire sandbox.</p>
+<h2 id="advanced-security">Review service privileges<a class="headerlink" href="#advanced-security" title="Permanent link"></a></h2>
+<p>Under <strong>Advanced Security</strong>, check <strong>Do not start sandboxed services using a system token</strong> before troubleshooting a service that needs elevated rights. Clearing it can let <a href="../../Content/RunServicesAsSystem/">sandboxed services run as SYSTEM</a>. Check which other services run in the same sandbox before making that change.</p>
+<h2 id="start-restrictions">Choose which programs may start<a class="headerlink" href="#start-restrictions" title="Permanent link"></a></h2>
+<p>In <strong>Start Restrictions</strong>, choose whether the list names the only programs allowed to start or the programs to block. Select <strong>Add Program</strong> for each entry. If you allow only selected programs, include any helpers they need. SandMan warns that programs installed inside the sandbox cannot start in this mode.</p>
+<p>Select <strong>Issue message 1308 when a program fails to start</strong> to help identify blocked programs. Apply the rule and try starting the application again.</p>
+<h2 id="access-policies">Resolve overlapping access rules<a class="headerlink" href="#access-policies" title="Permanent link"></a></h2>
+<p>Under <strong>Resource Access &gt; Access Policies</strong>, check <strong>Privacy Mode</strong> if a program cannot read a host folder. Privacy Mode limits access to files and registry keys and enables <a href="../../Content/UseRuleSpecificity/">rule specificity</a>. When several rules match, check which programs they name before comparing their paths.</p>
+<h2 id="network-other">Control network shares and ports<a class="headerlink" href="#network-other" title="Permanent link"></a></h2>
+<p>Under <strong>Network Options &gt; Other Options</strong>, use <a href="../../Content/BlockNetworkFiles/">network file and folder blocking</a> to restrict access to shared folders. Review <strong>Port Blocking</strong> separately. For example, the DNS option blocks UDP port 53. To restrict a program's Internet access, use <a href="../ProcessRestrictions/">Process Restrictions</a>.</p>
+<h2 id="compatibility">Test a compatibility workaround<a class="headerlink" href="#compatibility" title="Permanent link"></a></h2>
+<p>Under <strong>Various Options &gt; Compatibility</strong>, change one option at a time and restart the affected program. For example, check <a href="../../Content/UseElectronDetection/">Electron and Chromium detection</a> if a program receives unexpected browser compatibility handling. Restore the previous choice if the change does not help.</p>
+<h2 id="dlls-extensions">Manage DLLs and extensions<a class="headerlink" href="#dlls-extensions" title="Permanent link"></a></h2>
+<p>After installing an extension through the <a href="../AddOnsManager/">Add-ons Manager</a>, open <strong>Dlls &amp; Extensions</strong> to enable it for this sandbox. Start a new instance of the program to try it.</p>
+<p>If a host-installed program cannot load a DLL from the sandbox, check <a href="../../Content/ProtectHostImages/">Image Protection</a>. Enable message 1305 to help identify denied loads.</p>
+<h2 id="processes">Choose which processes programs can see<a class="headerlink" href="#processes" title="Permanent link"></a></h2>
+<p>Under <strong>Advanced Options &gt; Processes</strong>, use <strong>Add Process</strong> to hide a particular host process from programs in this sandbox. Check the separate options for processes outside all sandboxes and <a href="../../Content/HideOtherBoxes/">processes in other sandboxes</a>. To undo a list entry, select it and choose <strong>Remove</strong>.</p>
+<h2 id="privacy">Limit identifying information<a class="headerlink" href="#privacy" title="Permanent link"></a></h2>
+<p>Use <strong>Advanced Options &gt; Privacy</strong> to choose which identifiers to hide, such as the <a href="../../Content/HideDiskSerialNumber/">disk serial number</a> or network adapter MAC address. If a program stops recognizing the device, restore the previous setting and restart the program. For access to personal files, check <strong>Resource Access &gt; Access Policies</strong> instead.</p>
+<h2 id="template-folders">Correct a template folder<a class="headerlink" href="#template-folders" title="Permanent link"></a></h2>
+<p>Open <strong>App Templates &gt; Template Folders</strong> when an application stores its files in a different location from the one its template expects. Enter the actual folder. If SandMan names a missing file, choose the folder containing that file.</p>
+<p>The override applies to <strong>all sandboxes for your Windows user</strong>. Clear the custom path and apply the change to return to the default.</p>
+<h2 id="accessibility">Use a screen reader<a class="headerlink" href="#accessibility" title="Permanent link"></a></h2>
+<p>Under <strong>App Templates &gt; Accessibility</strong>, select <strong>Screen Readers</strong> if your screen reader cannot interact with a sandboxed program. Select <strong>Apply</strong>, restart the program and check whether the reader can follow its controls. The template opens additional communication paths, so enable it only in sandboxes that need it.</p>
 <h2 id="if-a-page-looks-different-or-is-missing">If a page looks different or is missing<a class="headerlink" href="#if-a-page-looks-different-or-is-missing" title="Permanent link"></a></h2>
 <ul>
 <li><strong>Tree or tabs:</strong> The <a href="../UserInterface/">User Interface</a> settings let you choose a page tree or nested tabs. This changes how you navigate the dialog.</li>

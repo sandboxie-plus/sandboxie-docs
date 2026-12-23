@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="NT status codes may appear in some of the messages issued by Sandboxie. The table below lists common status codes which may help in understanding the specific cause of error.">
+        <meta name="description" content="Some Sandboxie messages include an eight-digit hexadecimal NTSTATUS code. Look up the code with or without the 0x prefix. For example, 0xC0000022 and C0000022 both mean access denied. The accompanying SBIE message identifies the operation that failed.">
       
       
       
@@ -10348,11 +10348,662 @@
 
 
 <h1 id="nt-status-codes">Nt Status Codes<a class="headerlink" href="#nt-status-codes" title="Permanent link"></a></h1>
-<p>NT status codes may appear in some of the messages issued by Sandboxie. The table below lists common status codes which may help in understanding the specific cause of error.</p>
-<p>Standard Windows NT Kernel Status Codes for Error Conditions:</p>
-<p><strong>C0000022</strong> Access denied to an object</p>
-<p><strong>C0000034</strong> Object not found</p>
-<p><strong>C000009A</strong> Insufficient system resources, typically indicates an out-of-memory condition</p>
+<p>Some Sandboxie messages include an eight-digit hexadecimal NTSTATUS code. Look up the code with or without the <code>0x</code> prefix. For example, <code>0xC0000022</code> and <code>C0000022</code> both mean access denied. The accompanying SBIE message identifies the operation that failed.</p>
+<p>Read the code in context. A search can finish with <code>STATUS_NO_MORE_FILES</code>, and a program can request a larger buffer after <code>STATUS_BUFFER_TOO_SMALL</code>. Neither result alone means the sandbox failed. The tables include internal results that Sandboxie checks or returns, even when they do not appear in the message log.</p>
+<p>During supporter certificate validation, SandMan interprets <code>C000000D</code>, <code>C0000079</code> and <code>C000A000</code> as an invalid signature. It uses <code>C0000024</code> for a certificate intended for a different product and <code>C0000485</code> for a certificate tied to a particular machine.</p>
+<h2 id="success-and-wait-results">Success and wait results<a class="headerlink" href="#success-and-wait-results" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>NTSTATUS</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00000000</code></td>
+<td><code>STATUS_SUCCESS</code> or <code>STATUS_WAIT_0</code></td>
+<td>The operation succeeded. For a wait, the first object was signaled.</td>
+</tr>
+<tr>
+<td><code>00000001</code></td>
+<td><code>STATUS_WAIT_1</code></td>
+<td>The second object in a wait was signaled.</td>
+</tr>
+<tr>
+<td><code>000000C0</code></td>
+<td><code>STATUS_USER_APC</code></td>
+<td>A user-mode callback interrupted the wait.</td>
+</tr>
+<tr>
+<td><code>00000102</code></td>
+<td><code>STATUS_TIMEOUT</code></td>
+<td>The wait timed out.</td>
+</tr>
+<tr>
+<td><code>00000103</code></td>
+<td><code>STATUS_PENDING</code></td>
+<td>The operation will complete asynchronously.</td>
+</tr>
+<tr>
+<td><code>00000105</code></td>
+<td><code>STATUS_MORE_ENTRIES</code></td>
+<td>More entries are available.</td>
+</tr>
+<tr>
+<td><code>00000106</code></td>
+<td><code>STATUS_NOT_ALL_ASSIGNED</code></td>
+<td>Some requested privileges or groups were absent from the token.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="informational-results">Informational results<a class="headerlink" href="#informational-results" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>NTSTATUS</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40000000</code></td>
+<td><code>STATUS_OBJECT_NAME_EXISTS</code></td>
+<td>An object with this name already exists. The caller may have opened it successfully.</td>
+</tr>
+<tr>
+<td><code>4000000E</code></td>
+<td><code>STATUS_IMAGE_MACHINE_TYPE_MISMATCH</code></td>
+<td>The image was built for a different processor architecture.</td>
+</tr>
+<tr>
+<td><code>40000029</code></td>
+<td><code>STATUS_MP_PROCESSOR_MISMATCH</code></td>
+<td>The processors are incompatible. Legacy Sandboxie code also returns this when it cannot identify active processors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>NTSTATUS</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>80000005</code></td>
+<td><code>STATUS_BUFFER_OVERFLOW</code></td>
+<td>Only part of the result fit in the buffer.</td>
+</tr>
+<tr>
+<td><code>80000006</code></td>
+<td><code>STATUS_NO_MORE_FILES</code></td>
+<td>The directory search reached the last file.</td>
+</tr>
+<tr>
+<td><code>8000000D</code></td>
+<td><code>STATUS_PARTIAL_COPY</code></td>
+<td>Only part of the requested memory could be copied.</td>
+</tr>
+<tr>
+<td><code>80000011</code></td>
+<td><code>STATUS_DEVICE_BUSY</code></td>
+<td>The device is busy.</td>
+</tr>
+<tr>
+<td><code>8000001A</code></td>
+<td><code>STATUS_NO_MORE_ENTRIES</code></td>
+<td>The enumeration has no more entries.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>NTSTATUS</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C0000001</code></td>
+<td><code>STATUS_UNSUCCESSFUL</code></td>
+<td>The operation failed without a more specific status.</td>
+</tr>
+<tr>
+<td><code>C0000002</code></td>
+<td><code>STATUS_NOT_IMPLEMENTED</code></td>
+<td>The requested function has no implementation.</td>
+</tr>
+<tr>
+<td><code>C0000003</code></td>
+<td><code>STATUS_INVALID_INFO_CLASS</code></td>
+<td>The requested information class is invalid for this operation.</td>
+</tr>
+<tr>
+<td><code>C0000004</code></td>
+<td><code>STATUS_INFO_LENGTH_MISMATCH</code></td>
+<td>The supplied buffer length does not match the requested information.</td>
+</tr>
+<tr>
+<td><code>C0000005</code></td>
+<td><code>STATUS_ACCESS_VIOLATION</code></td>
+<td>A program tried to read, write or execute memory it could not access.</td>
+</tr>
+<tr>
+<td><code>C0000008</code></td>
+<td><code>STATUS_INVALID_HANDLE</code></td>
+<td>The handle is invalid or already closed.</td>
+</tr>
+<tr>
+<td><code>C0000009</code></td>
+<td><code>STATUS_BAD_INITIAL_STACK</code></td>
+<td>The initial thread stack is invalid.</td>
+</tr>
+<tr>
+<td><code>C000000A</code></td>
+<td><code>STATUS_BAD_INITIAL_PC</code></td>
+<td>The initial instruction address is invalid. Sandboxie also uses this internally to continue normal processing of a registry request.</td>
+</tr>
+<tr>
+<td><code>C000000B</code></td>
+<td><code>STATUS_INVALID_CID</code></td>
+<td>The process or thread identifier is invalid.</td>
+</tr>
+<tr>
+<td><code>C000000D</code></td>
+<td><code>STATUS_INVALID_PARAMETER</code></td>
+<td>A parameter is invalid.</td>
+</tr>
+<tr>
+<td><code>C000000E</code></td>
+<td><code>STATUS_NO_SUCH_DEVICE</code></td>
+<td>The specified device does not exist.</td>
+</tr>
+<tr>
+<td><code>C000000F</code></td>
+<td><code>STATUS_NO_SUCH_FILE</code></td>
+<td>The file does not exist.</td>
+</tr>
+<tr>
+<td><code>C0000010</code></td>
+<td><code>STATUS_INVALID_DEVICE_REQUEST</code></td>
+<td>The device cannot handle this request.</td>
+</tr>
+<tr>
+<td><code>C0000011</code></td>
+<td><code>STATUS_END_OF_FILE</code></td>
+<td>A read reached the end of the file.</td>
+</tr>
+<tr>
+<td><code>C0000013</code></td>
+<td><code>STATUS_NO_MEDIA_IN_DEVICE</code></td>
+<td>The drive has no media.</td>
+</tr>
+<tr>
+<td><code>C0000017</code></td>
+<td><code>STATUS_NO_MEMORY</code></td>
+<td>Windows could not allocate the requested memory.</td>
+</tr>
+<tr>
+<td><code>C000001C</code></td>
+<td><code>STATUS_INVALID_SYSTEM_SERVICE</code></td>
+<td>The system service number is invalid.</td>
+</tr>
+<tr>
+<td><code>C0000020</code></td>
+<td><code>STATUS_INVALID_FILE_FOR_SECTION</code></td>
+<td>The file cannot back the requested memory section.</td>
+</tr>
+<tr>
+<td><code>C0000021</code></td>
+<td><code>STATUS_ALREADY_COMMITTED</code></td>
+<td>The requested memory is already committed.</td>
+</tr>
+<tr>
+<td><code>C0000022</code></td>
+<td><code>STATUS_ACCESS_DENIED</code></td>
+<td>Access was denied. Check the operation, object path, Windows permissions and applicable sandbox rules.</td>
+</tr>
+<tr>
+<td><code>C0000023</code></td>
+<td><code>STATUS_BUFFER_TOO_SMALL</code></td>
+<td>The buffer is too small for the requested result.</td>
+</tr>
+<tr>
+<td><code>C0000024</code></td>
+<td><code>STATUS_OBJECT_TYPE_MISMATCH</code></td>
+<td>The object has the wrong type for this operation.</td>
+</tr>
+<tr>
+<td><code>C000002F</code></td>
+<td><code>STATUS_PORT_MESSAGE_TOO_LONG</code></td>
+<td>The message exceeds the port's size limit.</td>
+</tr>
+<tr>
+<td><code>C0000033</code></td>
+<td><code>STATUS_OBJECT_NAME_INVALID</code></td>
+<td>The object name is invalid.</td>
+</tr>
+<tr>
+<td><code>C0000034</code></td>
+<td><code>STATUS_OBJECT_NAME_NOT_FOUND</code></td>
+<td>The named object was not found. Check the final name in the path.</td>
+</tr>
+<tr>
+<td><code>C0000035</code></td>
+<td><code>STATUS_OBJECT_NAME_COLLISION</code></td>
+<td>The caller tried to create an object whose name is already in use.</td>
+</tr>
+<tr>
+<td><code>C0000038</code></td>
+<td><code>STATUS_DEVICE_ALREADY_ATTACHED</code></td>
+<td>A device is already attached at the requested location.</td>
+</tr>
+<tr>
+<td><code>C0000039</code></td>
+<td><code>STATUS_OBJECT_PATH_INVALID</code></td>
+<td>The object path is invalid.</td>
+</tr>
+<tr>
+<td><code>C000003A</code></td>
+<td><code>STATUS_OBJECT_PATH_NOT_FOUND</code></td>
+<td>An intermediate part of the path could not be found.</td>
+</tr>
+<tr>
+<td><code>C000003B</code></td>
+<td><code>STATUS_OBJECT_PATH_SYNTAX_BAD</code></td>
+<td>The path uses invalid syntax.</td>
+</tr>
+<tr>
+<td><code>C0000043</code></td>
+<td><code>STATUS_SHARING_VIOLATION</code></td>
+<td>The requested access conflicts with how another handle opened the file.</td>
+</tr>
+<tr>
+<td><code>C0000044</code></td>
+<td><code>STATUS_QUOTA_EXCEEDED</code></td>
+<td>The operation would exceed a quota.</td>
+</tr>
+<tr>
+<td><code>C000004D</code></td>
+<td><code>STATUS_INCOMPATIBLE_FILE_MAP</code></td>
+<td>The requested file mapping conflicts with an existing mapping.</td>
+</tr>
+<tr>
+<td><code>C0000054</code></td>
+<td><code>STATUS_FILE_LOCK_CONFLICT</code></td>
+<td>A lock on part of the file prevents the operation.</td>
+</tr>
+<tr>
+<td><code>C0000056</code></td>
+<td><code>STATUS_DELETE_PENDING</code></td>
+<td>The file is marked for deletion and still has open handles.</td>
+</tr>
+<tr>
+<td><code>C0000058</code></td>
+<td><code>STATUS_UNKNOWN_REVISION</code></td>
+<td>The revision number is unknown.</td>
+</tr>
+<tr>
+<td><code>C0000059</code></td>
+<td><code>STATUS_REVISION_MISMATCH</code></td>
+<td>The expected and supplied revisions differ.</td>
+</tr>
+<tr>
+<td><code>C000005A</code></td>
+<td><code>STATUS_INVALID_OWNER</code></td>
+<td>The specified account cannot be assigned as owner.</td>
+</tr>
+<tr>
+<td><code>C000005B</code></td>
+<td><code>STATUS_INVALID_PRIMARY_GROUP</code></td>
+<td>The specified group cannot be assigned as the primary group.</td>
+</tr>
+<tr>
+<td><code>C000005C</code></td>
+<td><code>STATUS_NO_IMPERSONATION_TOKEN</code></td>
+<td>The operation requires a thread impersonation token.</td>
+</tr>
+<tr>
+<td><code>C0000061</code></td>
+<td><code>STATUS_PRIVILEGE_NOT_HELD</code></td>
+<td>The caller lacks a required privilege.</td>
+</tr>
+<tr>
+<td><code>C000006A</code></td>
+<td><code>STATUS_WRONG_PASSWORD</code></td>
+<td>The password is incorrect.</td>
+</tr>
+<tr>
+<td><code>C000006E</code></td>
+<td><code>STATUS_ACCOUNT_RESTRICTION</code></td>
+<td>An account restriction prevents logon.</td>
+</tr>
+<tr>
+<td><code>C0000079</code></td>
+<td><code>STATUS_INVALID_SECURITY_DESCR</code></td>
+<td>The security descriptor is invalid.</td>
+</tr>
+<tr>
+<td><code>C000007A</code></td>
+<td><code>STATUS_PROCEDURE_NOT_FOUND</code></td>
+<td>A required procedure could not be found.</td>
+</tr>
+<tr>
+<td><code>C000007B</code></td>
+<td><code>STATUS_INVALID_IMAGE_FORMAT</code></td>
+<td>The executable or DLL has an invalid format. Check the file and its architecture.</td>
+</tr>
+<tr>
+<td><code>C000007C</code></td>
+<td><code>STATUS_NO_TOKEN</code></td>
+<td>The thread has no access token of its own.</td>
+</tr>
+<tr>
+<td><code>C000007F</code></td>
+<td><code>STATUS_DISK_FULL</code></td>
+<td>The disk is full.</td>
+</tr>
+<tr>
+<td><code>C0000080</code></td>
+<td><code>STATUS_SERVER_DISABLED</code></td>
+<td>The server is disabled. Sandboxie also uses this when a service request cannot be made.</td>
+</tr>
+<tr>
+<td><code>C000008B</code></td>
+<td><code>STATUS_RESOURCE_NAME_NOT_FOUND</code></td>
+<td>The named resource is missing from the image.</td>
+</tr>
+<tr>
+<td><code>C000009A</code></td>
+<td><code>STATUS_INSUFFICIENT_RESOURCES</code></td>
+<td>Windows lacked a required system resource, such as memory.</td>
+</tr>
+<tr>
+<td><code>C00000A0</code></td>
+<td><code>STATUS_MEMORY_NOT_ALLOCATED</code></td>
+<td>The specified memory region has not been allocated.</td>
+</tr>
+<tr>
+<td><code>C00000A3</code></td>
+<td><code>STATUS_DEVICE_NOT_READY</code></td>
+<td>The device is not ready.</td>
+</tr>
+<tr>
+<td><code>C00000A5</code></td>
+<td><code>STATUS_BAD_IMPERSONATION_LEVEL</code></td>
+<td>The impersonation level is unsuitable for the operation.</td>
+</tr>
+<tr>
+<td><code>C00000A6</code></td>
+<td><code>STATUS_CANT_OPEN_ANONYMOUS</code></td>
+<td>An anonymous token cannot be opened.</td>
+</tr>
+<tr>
+<td><code>C00000A8</code></td>
+<td><code>STATUS_BAD_TOKEN_TYPE</code></td>
+<td>The operation requires a different type of access token.</td>
+</tr>
+<tr>
+<td><code>C00000AC</code></td>
+<td><code>STATUS_PIPE_NOT_AVAILABLE</code></td>
+<td>No instance of the named pipe is available.</td>
+</tr>
+<tr>
+<td><code>C00000B0</code></td>
+<td><code>STATUS_PIPE_DISCONNECTED</code></td>
+<td>The named pipe has been disconnected.</td>
+</tr>
+<tr>
+<td><code>C00000BA</code></td>
+<td><code>STATUS_FILE_IS_A_DIRECTORY</code></td>
+<td>The caller expected a file but found a directory.</td>
+</tr>
+<tr>
+<td><code>C00000BB</code></td>
+<td><code>STATUS_NOT_SUPPORTED</code></td>
+<td>The requested operation is unsupported.</td>
+</tr>
+<tr>
+<td><code>C00000C1</code></td>
+<td><code>STATUS_TOO_MANY_COMMANDS</code></td>
+<td>Too many commands are outstanding.</td>
+</tr>
+<tr>
+<td><code>C00000CE</code></td>
+<td><code>STATUS_TOO_MANY_SESSIONS</code></td>
+<td>The session limit has been reached.</td>
+</tr>
+<tr>
+<td><code>C00000D4</code></td>
+<td><code>STATUS_NOT_SAME_DEVICE</code></td>
+<td>The source and destination are on different devices.</td>
+</tr>
+<tr>
+<td><code>C00000E5</code></td>
+<td><code>STATUS_INTERNAL_ERROR</code></td>
+<td>An internal error occurred.</td>
+</tr>
+<tr>
+<td><code>C00000E9</code></td>
+<td><code>STATUS_UNEXPECTED_IO_ERROR</code></td>
+<td>An unexpected input or output error occurred.</td>
+</tr>
+<tr>
+<td><code>C00000EF</code></td>
+<td><code>STATUS_INVALID_PARAMETER_1</code></td>
+<td>The first parameter is invalid.</td>
+</tr>
+<tr>
+<td><code>C00000F0</code></td>
+<td><code>STATUS_INVALID_PARAMETER_2</code></td>
+<td>The second parameter is invalid.</td>
+</tr>
+<tr>
+<td><code>C00000F1</code></td>
+<td><code>STATUS_INVALID_PARAMETER_3</code></td>
+<td>The third parameter is invalid.</td>
+</tr>
+<tr>
+<td><code>C00000FF</code></td>
+<td><code>STATUS_BAD_FUNCTION_TABLE</code></td>
+<td>The function table used for exception handling is invalid.</td>
+</tr>
+<tr>
+<td><code>C0000100</code></td>
+<td><code>STATUS_VARIABLE_NOT_FOUND</code></td>
+<td>The environment variable was not found.</td>
+</tr>
+<tr>
+<td><code>C0000101</code></td>
+<td><code>STATUS_DIRECTORY_NOT_EMPTY</code></td>
+<td>The directory must be empty for this operation.</td>
+</tr>
+<tr>
+<td><code>C0000103</code></td>
+<td><code>STATUS_NOT_A_DIRECTORY</code></td>
+<td>A path component expected to be a directory is a file.</td>
+</tr>
+<tr>
+<td><code>C0000105</code></td>
+<td><code>STATUS_LOGON_SESSION_COLLISION</code></td>
+<td>The logon session identifier is already in use.</td>
+</tr>
+<tr>
+<td><code>C0000106</code></td>
+<td><code>STATUS_NAME_TOO_LONG</code></td>
+<td>The name exceeds the permitted length.</td>
+</tr>
+<tr>
+<td><code>C0000108</code></td>
+<td><code>STATUS_CONNECTION_IN_USE</code></td>
+<td>The connection is already in use.</td>
+</tr>
+<tr>
+<td><code>C000010A</code></td>
+<td><code>STATUS_PROCESS_IS_TERMINATING</code></td>
+<td>The process is shutting down.</td>
+</tr>
+<tr>
+<td><code>C000010E</code></td>
+<td><code>STATUS_IMAGE_ALREADY_LOADED</code></td>
+<td>The image is already loaded.</td>
+</tr>
+<tr>
+<td><code>C0000120</code></td>
+<td><code>STATUS_CANCELLED</code></td>
+<td>The operation was cancelled.</td>
+</tr>
+<tr>
+<td><code>C0000121</code></td>
+<td><code>STATUS_CANNOT_DELETE</code></td>
+<td>The file cannot be deleted.</td>
+</tr>
+<tr>
+<td><code>C000012A</code></td>
+<td><code>STATUS_THREAD_NOT_IN_PROCESS</code></td>
+<td>The thread does not belong to the specified process.</td>
+</tr>
+<tr>
+<td><code>C0000135</code></td>
+<td><code>STATUS_DLL_NOT_FOUND</code></td>
+<td>A required DLL could not be found.</td>
+</tr>
+<tr>
+<td><code>C0000136</code></td>
+<td><code>STATUS_OPEN_FAILED</code></td>
+<td>An attempt to open the object failed.</td>
+</tr>
+<tr>
+<td><code>C0000139</code></td>
+<td><code>STATUS_ENTRYPOINT_NOT_FOUND</code></td>
+<td>A required entry point is missing from a DLL.</td>
+</tr>
+<tr>
+<td><code>C0000141</code></td>
+<td><code>STATUS_INVALID_ADDRESS</code></td>
+<td>The specified address is invalid.</td>
+</tr>
+<tr>
+<td><code>C0000142</code></td>
+<td><code>STATUS_DLL_INIT_FAILED</code></td>
+<td>A DLL failed to initialize.</td>
+</tr>
+<tr>
+<td><code>C0000148</code></td>
+<td><code>STATUS_INVALID_LEVEL</code></td>
+<td>The requested operation is invalid at this level.</td>
+</tr>
+<tr>
+<td><code>C0000155</code></td>
+<td><code>STATUS_LOGON_NOT_GRANTED</code></td>
+<td>The requested logon was not granted.</td>
+</tr>
+<tr>
+<td><code>C000017C</code></td>
+<td><code>STATUS_KEY_DELETED</code></td>
+<td>The registry key has been marked for deletion.</td>
+</tr>
+<tr>
+<td><code>C0000181</code></td>
+<td><code>STATUS_CHILD_MUST_BE_VOLATILE</code></td>
+<td>A subkey of a volatile registry key must also be volatile.</td>
+</tr>
+<tr>
+<td><code>C0000193</code></td>
+<td><code>STATUS_ACCOUNT_EXPIRED</code></td>
+<td>The account has expired.</td>
+</tr>
+<tr>
+<td><code>C0000218</code></td>
+<td><code>STATUS_CANNOT_LOAD_REGISTRY_FILE</code></td>
+<td>Windows could not load a registry hive file.</td>
+</tr>
+<tr>
+<td><code>C0000225</code></td>
+<td><code>STATUS_NOT_FOUND</code></td>
+<td>The requested item was not found.</td>
+</tr>
+<tr>
+<td><code>C000022D</code></td>
+<td><code>STATUS_RETRY</code></td>
+<td>The operation should be retried.</td>
+</tr>
+<tr>
+<td><code>C0000240</code></td>
+<td><code>STATUS_REQUEST_ABORTED</code></td>
+<td>The request was aborted.</td>
+</tr>
+<tr>
+<td><code>C0000243</code></td>
+<td><code>STATUS_USER_MAPPED_FILE</code></td>
+<td>A process still has a mapped view of the file.</td>
+</tr>
+<tr>
+<td><code>C0000259</code></td>
+<td><code>STATUS_LICENSE_QUOTA_EXCEEDED</code></td>
+<td>A license limit has been reached.</td>
+</tr>
+<tr>
+<td><code>C0000280</code></td>
+<td><code>STATUS_REPARSE_POINT_NOT_RESOLVED</code></td>
+<td>Windows could not resolve a reparse point in the path.</td>
+</tr>
+<tr>
+<td><code>C00002A0</code></td>
+<td><code>STATUS_SERVER_SID_MISMATCH</code></td>
+<td>The server's security identifier differs from the expected one.</td>
+</tr>
+<tr>
+<td><code>C000046A</code></td>
+<td><code>STATUS_NOT_READ_FROM_COPY</code></td>
+<td>The read from the specified copy failed. Sandboxie's INI reader also returns this for a failed or incomplete file read.</td>
+</tr>
+<tr>
+<td><code>C0000474</code></td>
+<td><code>STATUS_INVALID_OFFSET_ALIGNMENT</code></td>
+<td>The offset does not meet the alignment requirement.</td>
+</tr>
+<tr>
+<td><code>C0000476</code></td>
+<td><code>STATUS_OPERATION_IN_PROGRESS</code></td>
+<td>The operation is already in progress.</td>
+</tr>
+<tr>
+<td><code>C0000485</code></td>
+<td><code>STATUS_FIRMWARE_IMAGE_INVALID</code></td>
+<td>The firmware image is invalid. During certificate validation, SandMan uses this code for a certificate tied to a particular machine.</td>
+</tr>
+<tr>
+<td><code>C0000503</code></td>
+<td><code>STATUS_CALLBACK_BYPASS</code></td>
+<td>A callback handled the operation and asked Windows to skip normal processing.</td>
+</tr>
+<tr>
+<td><code>C0000804</code></td>
+<td><code>STATUS_CONTENT_BLOCKED</code></td>
+<td>Content was blocked. During certificate validation, the certificate has been blocked.</td>
+</tr>
+<tr>
+<td><code>C0000904</code></td>
+<td><code>STATUS_FILE_TOO_LARGE</code></td>
+<td>The file exceeds the applicable size limit.</td>
+</tr>
+<tr>
+<td><code>C000A000</code></td>
+<td><code>STATUS_INVALID_SIGNATURE</code></td>
+<td>The signature is invalid.</td>
+</tr>
+</tbody>
+</table>
 
 
 

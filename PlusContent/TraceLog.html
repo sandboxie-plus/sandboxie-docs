@@ -3387,6 +3387,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-the-separate-trace-monitor-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the separate Trace Monitor window
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stack-traces-and-process-information" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10462,13 +10473,21 @@
 <p><strong>Important:</strong> Please consider to use the Trace Log before opening a new issue.</p>
 <p><img alt="" src="../Media/TraceLog.png" /></p>
 <h2 id="using-the-trace-log">Using the Trace Log<a class="headerlink" href="#using-the-trace-log" title="Permanent link"></a></h2>
-<p>1. Enable the <strong>Trace Log</strong> tab through <strong>View &gt; Trace Logging</strong>.</p>
-<p>2. When the Trace Log tab is activated, it immediately starts to collect and display resource access information from all sandboxed programs that are running.</p>
+<p>1. In <strong>Advanced View</strong>, choose <strong>View &gt; Trace Logging</strong> to start recording, then select the <strong>Trace Log</strong> tab. In <strong>Simple View</strong> or <strong>Vintage View</strong>, use the separate <strong>Trace Monitor</strong> window described below.</p>
+<p>2. Check that records appear as sandboxed programs access resources. Selecting the tab alone does not start recording.</p>
 <p>3. At this point, perform any specific tasks that fail when done under the supervision of Sandboxie Plus.</p>
-<p>4. Inspect or filter the collected records. Right-click and select <strong>Copy Panel</strong> to copy the data, or use the save action to write a log file.</p>
+<p>4. Inspect or filter the collected records. Right-click and select <strong>Copy Panel</strong> to copy the data, or choose <strong>Save to file</strong> to write a log file.</p>
 <p>5. You can now paste (Ctrl+V) the collected data somewhere and make it available for analysis.</p>
 <p>6. Use Ctrl+F to search for specific entries when needed.</p>
 <p>Opening Trace Logging activates the monitor and display pipeline. It does not automatically enable every detailed setting, such as <code>ApiTrace</code>, <code>FileTrace</code>, <code>HookTrace</code>, <code>DebugTrace</code>, or <code>ErrorTrace</code>. Configure those options separately under <strong>Sandbox Options &gt; Advanced Options &gt; Tracing</strong> or in <a href="../Content/SandboxieIni.html">Sandboxie Ini</a>.</p>
+<h2 id="using-the-separate-trace-monitor-window">Using the separate Trace Monitor window<a class="headerlink" href="#using-the-separate-trace-monitor-window" title="Permanent link"></a></h2>
+<p>In <strong>Simple View</strong>, choose <strong>View &gt; Trace Logging</strong>. In <strong>Vintage View</strong>, choose <strong>File &gt; Resource Access Monitor</strong>. Both commands start tracing and open <strong>Sandboxie-Plus - Trace Monitor</strong>. You can turn off the same menu command to stop recording while you inspect the entries.</p>
+<p>If you close the window while tracing is active, SandMan asks what to do. All three choices close the window.</p>
+<ul>
+<li><strong>Stop and Clear</strong> stops recording and clears the collected entries if recording stops successfully.</li>
+<li><strong>Disable, Keep Logs</strong> stops recording and keeps the collected entries in SandMan. Use <strong>Save to file</strong> before closing if you need a copy on disk.</li>
+<li><strong>Keep Logging</strong> continues recording with the window closed. Choose the same menu command again to reopen the window.</li>
+</ul>
 <h2 id="stack-traces-and-process-information">Stack traces and process information<a class="headerlink" href="#stack-traces-and-process-information" title="Permanent link"></a></h2>
 <p><strong>Show Stack Trace</strong> controls <code>MonitorStackTrace</code>; simply opening Trace Logging does not enable stack capture. Stack information is collected with monitor entries only after the option is active for a newly created monitor buffer. SandMan then resolves symbols asynchronously.</p>
 <p>After changing <strong>Show Stack Trace</strong>, stop Trace Logging and start it again for reliable activation or deactivation. Stack capture and symbol resolution add diagnostic cost, and symbol downloads can involve network access.</p>
