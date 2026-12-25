@@ -2617,6 +2617,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高级主题
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2633,6 +2651,91 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        隔离与虚拟化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        强制与跳出
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网络与服务
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        配置架构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        消息与内部机制
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2802,7 +2905,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Cross-Boundary Handle Duplication
+    允许跨边界句柄复制
   
 
     
@@ -2830,7 +2933,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Unnamed Section Duplication
+    允许未命名节复制
   
 
     
@@ -10454,15 +10557,53 @@
 
 
 <h1 id="_1">高级主题<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p>使用以下指南深入了解 Sandboxie 的配置、隔离机制与诊断工具。</p>
+<h2 id="_2">隔离与虚拟化<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <p><a href="../SandboxHierarchy/">沙盒层级</a> 讨论 Sandboxie 如何隔离程序。</p>
-<p>在 Sandboxie 下运行的程序的 <a href="../PrivacyConcerns/">隐私问题</a>。</p>
+<p>在 Sandboxie 下运行的程序的<a href="../PrivacyConcerns/">隐私问题</a>。</p>
+<ul>
+<li><a href="../AccessTokenIsolation/">访问令牌隔离</a></li>
+<li><a href="../AllowCrossBoundaryHandleDuplication/">允许跨边界句柄复制</a></li>
+<li><a href="../AllowUnnamedSectionDuplication/">允许未命名节复制</a></li>
+<li><a href="../FileVirtualization/">文件虚拟化与标识</a></li>
+<li><a href="../RegistryVirtualization/">注册表虚拟化</a></li>
+<li><a href="../SandboxRootsVolumeLayout/">沙盒根与卷布局</a></li>
+</ul>
+<h2 id="_3">强制与跳出<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../ProgramForcingControls/">程序强制控制</a></li>
+<li><a href="../BreakoutExecution/">跳出执行</a></li>
+<li><a href="../ProcessGroup/">进程组</a></li>
+</ul>
+<h2 id="_4">网络与服务<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <p>关于 Sandboxie <a href="../ServicePrograms/">服务程序</a> 的信息。</p>
+<ul>
+<li><a href="../../PlusContent/ProcessRestrictions/">程序限制</a></li>
+<li><a href="../NetworkAccess/">网络访问</a></li>
+<li><a href="../RpcCompatibility/">RPC 兼容性</a></li>
+<li><a href="../SystemEndpoints/">系统端点</a></li>
+<li><a href="../SandboxedServices/">沙盒化服务</a></li>
+</ul>
+<h2 id="_5">诊断<a class="headerlink" href="#_5" title="Permanent link"></a></h2>
+<p>配合 Sandboxie 经典版使用<a href="../ResourceAccessMonitor/">资源访问监视器（适用于 Sandboxie 经典版）</a>的说明。</p>
+<p>配合 Sandboxie Plus 使用<a href="../../PlusContent/TraceLog/">跟踪日志（适用于 Sandboxie Plus）</a>的说明。</p>
+<p>阅读<a href="../HowToUseWinDbg/">如何使用 WinDbg</a>来诊断 Sandboxie 的问题。</p>
+<ul>
+<li><a href="../CrashAndDebuggerDiagnostics/">崩溃与调试器诊断</a></li>
+<li><a href="../NotificationSettings/">通知设置</a></li>
+</ul>
+<h2 id="_6">配置架构<a class="headerlink" href="#_6" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../TemplateArchitecture/">模板架构</a>，包括<a href="../Template/">模板</a>与<a href="../TemplateReject/">拒绝模板</a></li>
+<li><a href="../AllPages/">所有页面</a>，包括各项配置设置</li>
+</ul>
+<h2 id="_7">消息与内部机制<a class="headerlink" href="#_7" title="Permanent link"></a></h2>
+<ul>
+<li><a href="../SBIEMessages/">SBIE 消息</a></li>
+<li><a href="../TechnicalAspects/">技术细节</a></li>
+</ul>
 <hr />
-<p>配合 Sandboxie 经典版使用 <a href="../ResourceAccessMonitor/">资源访问监视器（适用于 Sandboxie 经典版）</a> 的说明。</p>
-<p>配合 Sandboxie Plus 使用 <a href="../../PlusContent/TraceLog/">跟踪日志（适用于 Sandboxie Plus）</a> 的说明。</p>
-<p>阅读 <a href="../HowToUseWinDbg/">如何使用 WinDbg</a> 来诊断 Sandboxie 的问题。</p>
-<hr />
-<p>前往 <a href="../HelpTopics/">帮助主题</a>。</p>
+<p>前往<a href="../HelpTopics/">帮助主题</a>。</p>
 
 
 

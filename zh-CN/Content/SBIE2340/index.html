@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE2340 Blocked cross-boundary handle duplication (%2); it is disabled by default - set &#x27;AllowCrossBoundaryHandleDuplication=y&#x27; to re-enable it, then permit a specific peer with &#x27;OpenIpcPath=$:ProcessName.exe&#x27; (&#x27;ReadIpcPath=$:ProcessName.exe&#x27; for read-only) or &#x27;AllowUnnamedSectionDuplication=y&#x27;">
+        <meta name="description" content="消息： SBIE2340 已阻止跨边界句柄复制 (%2)；该功能默认禁用 - 可设置 &#x27;AllowCrossBoundaryHandleDuplication=y&#x27; 重新启用，然后通过 &#x27;OpenIpcPath=$:ProcessName.exe&#x27;（只读访问用 &#x27;ReadIpcPath=$:ProcessName.exe&#x27;）或 &#x27;AllowUnnamedSectionDuplication=y&#x27; 放行特定对端进程">
       
       
       
@@ -2792,7 +2792,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Cross-Boundary Handle Duplication
+    允许跨边界句柄复制
   
 
     
@@ -2820,7 +2820,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Unnamed Section Duplication
+    允许未命名节复制
   
 
     
@@ -8936,10 +8936,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#explanation" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Explanation
+        说明
       
     </span>
   </a>
@@ -8947,10 +8947,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested actions
+        建议操作
       
     </span>
   </a>
@@ -8958,10 +8958,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related settings
+        相关设置
       
     </span>
   </a>
@@ -10526,41 +10526,41 @@
 
 
 <h1 id="sbie2340">SBIE2340<a class="headerlink" href="#sbie2340" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> <code>SBIE2340 Blocked cross-boundary handle duplication (%2); it is disabled by default - set 'AllowCrossBoundaryHandleDuplication=y' to re-enable it, then permit a specific peer with 'OpenIpcPath=$:ProcessName.exe' ('ReadIpcPath=$:ProcessName.exe' for read-only) or 'AllowUnnamedSectionDuplication=y'</code></p>
-<p><strong>Severity:</strong> Error (popup).<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="explanation">Explanation<a class="headerlink" href="#explanation" title="Permanent link"></a></h2>
-<p>A sandboxed program's ordinary handle-duplication request failed with access denied, and Sandboxie's driver-assisted fallback also refused the operation. This diagnostic is present in the development code for the unreleased 1.20.0 / 5.75.0 versions.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p><code>%2</code> identifies the source and target processes and the reason category:<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p><strong>消息：</strong> <code>SBIE2340 已阻止跨边界句柄复制 (%2)；该功能默认禁用 - 可设置 'AllowCrossBoundaryHandleDuplication=y' 重新启用，然后通过 'OpenIpcPath=$:ProcessName.exe'（只读访问用 'ReadIpcPath=$:ProcessName.exe'）或 'AllowUnnamedSectionDuplication=y' 放行特定对端进程</code></p>
+<p><strong>严重性：</strong> 错误（弹窗）。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_1">说明<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>沙盒内程序的常规句柄复制请求因拒绝访问而失败，且 Sandboxie 的驱动辅助回退代理也拒绝了该操作。该诊断消息位于尚未发布的 1.20.0 / 5.75.0 开发版代码中。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><code>%2</code> 指明源进程、目标进程以及拒绝原因类别：<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <ul>
-<li><code>source=... target=... [disabled]</code>: the broker returned <code>STATUS_NOT_SUPPORTED</code> because <code>AllowCrossBoundaryHandleDuplication</code> is disabled. This is the default.</li>
-<li><code>source=... target=... [policy]</code>: the broker returned <code>STATUS_ACCESS_DENIED</code>. Possible causes include the unnamed-section IPC policy, a sandboxed peer, a peer above the caller's integrity ceiling, or an unsupported or named object. The category alone does not identify which check denied the operation.</li>
+<li><code>source=... target=... [disabled]</code>：由于 <code>AllowCrossBoundaryHandleDuplication</code> 处于禁用状态，代理返回 <code>STATUS_NOT_SUPPORTED</code>。这是默认行为。</li>
+<li><code>source=... target=... [policy]</code>：代理返回 <code>STATUS_ACCESS_DENIED</code>。可能原因包括未命名节 IPC 策略、沙盒内对端进程、高于调用方完整性上限的对端进程，或不受支持/具名对象。仅凭该类别无法区分具体触发了哪一项校验。</li>
 </ul>
-<p>Source and target describe the direction of the handle transfer. The unsandboxed peer can therefore appear in either field. The DLL suppresses repeated source/target/reason combinations using a bounded cache, so the number of messages does not count every failed attempt.<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<h2 id="suggested-actions">Suggested actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If the application works, no configuration change is needed. The broker is disabled by default because it widens the sandbox boundary.</p>
-<p>If a trusted application fails at the same time, record the full message and identify the unsandboxed peer before changing policy. For a required compatibility case, first review <a href="../AllowCrossBoundaryHandleDuplication/">AllowCrossBoundaryHandleDuplication</a>. With the broker enabled, an unnamed section can be permitted for a specific peer using an <code>OpenIpcPath=$:ProcessName.exe</code> rule, or a <code>ReadIpcPath</code> rule when only read access is requested. A matching Closed process rule still denies this section-policy route.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p><a href="../AllowUnnamedSectionDuplication/">AllowUnnamedSectionDuplication</a> is a broader exception that skips the section-specific checks, including Closed rules. It does not remove the broker's other safeguards. Neither setting guarantees that a <code>[policy]</code> failure will be resolved. Avoid enabling either merely to silence the message.</p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<p><code>source</code> 与 <code>target</code> 表示句柄传递的方向，因此沙盒外对端进程可能出现在任一字段中。DLL 使用有界缓存抑制重复的源/目标/原因组合，因此消息条数不代表全部失败次数。<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果应用程序运行正常，则无需更改配置。该代理默认禁用，因为启用它会放宽沙盒隔离边界。</p>
+<p>如果受信任的应用程序同时出现故障，请在修改策略前记录完整消息并确认沙盒外对端进程。确有兼容性需求时，请先查阅<a href="../AllowCrossBoundaryHandleDuplication/">允许跨边界句柄复制</a>。启用代理后，可通过 <code>OpenIpcPath=$:ProcessName.exe</code> 规则为特定对端进程放行未命名节（仅需只读访问时可用 <code>ReadIpcPath</code> 规则）。匹配的 Closed 进程规则仍会拒绝该节策略路径。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p><a href="../AllowUnnamedSectionDuplication/">允许未命名节复制</a>是一项更宽泛的例外，会跳过包括 Closed 规则在内的节专用校验，但不会移除代理的其他防护机制。这两项设置都不能保证解决所有 <code>[policy]</code> 拒绝，切勿仅为消除提示而启用。</p>
+<h2 id="_3">相关设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../AllowCrossBoundaryHandleDuplication/">Allow Cross-Boundary Handle Duplication</a></li>
-<li><a href="../AllowUnnamedSectionDuplication/">Allow Unnamed Section Duplication</a></li>
-<li><a href="../OpenIpcPath/">Open IPC Path</a></li>
-<li><a href="../ReadIpcPath/">Read IPC Path</a></li>
+<li><a href="../AllowCrossBoundaryHandleDuplication/">允许跨边界句柄复制</a></li>
+<li><a href="../AllowUnnamedSectionDuplication/">允许未命名节复制</a></li>
+<li><a href="../OpenIpcPath/">开放 IPC 路径</a></li>
+<li><a href="../ReadIpcPath/">只读 IPC 路径</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/msgs/Sbie-English-1033.txt#L4362-L4363">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/msgs/Sbie-English-1033.txt#L4362-L4363">英文消息目录</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/CHANGELOG.md#L8-L22">Development changelog</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/CHANGELOG.md#L8-L22">开发版更新日志</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/dll/secure.c#L827-L961">DLL fallback and diagnostic fields</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1308-L1450">driver checks</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1749-L1781">object-type checks</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/dll/secure.c#L827-L961">DLL 回退与诊断字段</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1308-L1450">驱动校验</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1749-L1781">对象类型校验</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1796-L1872">Section policy</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1796-L1872">节策略</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

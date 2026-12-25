@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AllowCrossBoundaryHandleDuplication enables Sandboxie&#x27;s driver-assisted fallback for duplicating certain unnamed object handles between a sandboxed program and an unsandboxed process. It is a box-wide setting in Sandboxie.ini, disabled by default in the development code for 1.20.0 / 5.75.0. These versions are unreleased at the documented source revision.1">
+        <meta name="description" content="AllowCrossBoundaryHandleDuplication 用于启用 Sandboxie 的驱动辅助回退代理，以在沙盒内程序与沙盒外进程之间复制特定的未命名对象句柄。该选项为 Sandboxie.ini 中的沙盒级设置，在 1.20.0 / 5.75.0 的开发版代码中默认禁用（在本文档对应源码版本时尚未正式发布）。1">
       
       
       
@@ -33,7 +33,7 @@
     
     
       
-        <title>Allow Cross-Boundary Handle Duplication - Sandboxie 文档</title>
+        <title>允许跨边界句柄复制 - Sandboxie 文档</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#allow-cross-boundary-handle-duplication" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Allow Cross-Boundary Handle Duplication
+              允许跨边界句柄复制
             
           </span>
         </div>
@@ -2803,7 +2803,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Cross-Boundary Handle Duplication
+    允许跨边界句柄复制
   
 
     
@@ -2821,7 +2821,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Cross-Boundary Handle Duplication
+    允许跨边界句柄复制
   
 
     
@@ -2847,10 +2847,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#syntax" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syntax
+        语法
       
     </span>
   </a>
@@ -2858,10 +2858,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Usage
+        用法
       
     </span>
   </a>
@@ -2869,10 +2869,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-settings" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related settings
+        相关设置
       
     </span>
   </a>
@@ -2902,7 +2902,7 @@
   <span class="md-ellipsis">
     
   
-    Allow Unnamed Section Duplication
+    允许未命名节复制
   
 
     
@@ -10525,47 +10525,47 @@
   
 
 
-<h1 id="allow-cross-boundary-handle-duplication">Allow Cross-Boundary Handle Duplication<a class="headerlink" href="#allow-cross-boundary-handle-duplication" title="Permanent link"></a></h1>
-<p><code>AllowCrossBoundaryHandleDuplication</code> enables Sandboxie's driver-assisted fallback for duplicating certain unnamed object handles between a sandboxed program and an unsandboxed process. It is a box-wide setting in <a href="../SandboxieIni/">Sandboxie.ini</a>, disabled by default in the development code for 1.20.0 / 5.75.0. These versions are unreleased at the documented source revision.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<h1 id="_1">允许跨边界句柄复制<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
+<p><code>AllowCrossBoundaryHandleDuplication</code> 用于启用 Sandboxie 的驱动辅助回退代理，以在沙盒内程序与沙盒外进程之间复制特定的未命名对象句柄。该选项为 <a href="../SandboxieIni/">Sandboxie.ini</a> 中的沙盒级设置，在 1.20.0 / 5.75.0 的开发版代码中默认禁用（在本文档对应源码版本时尚未正式发布）。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AllowCrossBoundaryHandleDuplication</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">AllowCrossBoundaryHandleDuplication</span><span class="o">=</span><span class="s">n</span>
 </span></code></pre></div>
-<p><code>y</code> enables the broker, subject to its remaining checks. <code>n</code>, the default when no effective value is configured, disables it. The value applies to the sandbox as a whole; this Boolean setting does not accept a program selector.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
-<p>Leave the setting disabled unless a trusted application requires this compatibility fallback. A blocked fallback can produce <a href="../SBIE2340/">SBIE2340</a>, which names the source and target processes and distinguishes a disabled broker from a policy denial. This setting controls the fallback reached after an ordinary handle-duplication attempt returns access denied; it does not disable every Windows handle-duplication operation.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
-<p>To enable the broker while permitting unnamed shared-memory sections only for a specific unsandboxed peer:</p>
+<p><code>y</code> 启用该代理（仍受其余校验规则约束）；未配置有效值时默认为 <code>n</code>（禁用）。该布尔设置作用于整个沙盒，不支持按程序名限定。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>除非受信任的应用程序确实依赖此兼容性回退，否则请保持禁用。被拦截的回退尝试会触发 <a href="../SBIE2340/">SBIE2340</a>，其中会指明源进程与目标进程，并区分代理被禁用还是策略拒绝。此设置仅控制常规句柄复制返回拒绝访问后进入的回退代理，不会禁用 Windows 所有的句柄复制操作。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>如需启用代理，但仅允许针对某个特定沙盒外对端进程复制未命名共享内存节：</p>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">AllowCrossBoundaryHandleDuplication</span><span class="o">=</span><span class="s">y</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">OpenIpcPath</span><span class="o">=</span><span class="s">$:TrustedPeer.exe</span>
 </span></code></pre></div>
-<p>With <a href="../AllowUnnamedSectionDuplication/">AllowUnnamedSectionDuplication</a> left at its default <code>n</code>, a matching <code>OpenIpcPath</code> process rule is required for section requests involving write or execute access. Requests that preserve the original handle's access or request maximum allowed access also need an Open rule. A read-only request can use <code>ReadIpcPath=$:TrustedPeer.exe</code> instead. A matching <code>ClosedIpcPath</code> process rule denies section duplication before Open and Read rules are considered.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>在 <a href="../AllowUnnamedSectionDuplication/">AllowUnnamedSectionDuplication</a> 保持默认 <code>n</code> 时，涉及写入或执行权限的节复制请求需要匹配的 <code>OpenIpcPath</code> 进程规则；保留原始句柄权限或请求最大允许权限的请求同样需要 Open 规则。只读请求则可改用 <code>ReadIpcPath=$:TrustedPeer.exe</code>。匹配的 <code>ClosedIpcPath</code> 进程规则会先于 Open 和 Read 规则拒绝节复制。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Enabling this broker widens the sandbox boundary. Shared sections can expose memory to the other process, and an <code>OpenIpcPath=$:...</code> rule also grants broader process access. Permit only a trusted peer when required; do not enable this setting merely to hide a diagnostic message.</p>
+<p>启用该代理会放宽沙盒隔离边界。共享内存节可能将内存暴露给另一进程，且 <code>OpenIpcPath=$:...</code> 规则同时会授予更宽泛的进程访问权限。仅在确有必要时针对受信任的对端进程放行，切勿仅为隐藏诊断消息而开启此设置。</p>
 </div>
-<p>The broker still rejects sandboxed peers, unsupported or named object types, and peers above the sandboxed caller's driver-recorded integrity ceiling. Enabling it does not grant unrestricted access or guarantee that the duplication succeeds. Unnamed synchronization objects use the broker's type and process checks without the additional section-specific IPC policy.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="related-settings">Related settings<a class="headerlink" href="#related-settings" title="Permanent link"></a></h2>
+<p>该代理仍会拒绝沙盒内对端进程、不受支持或具名的对象类型，以及高于调用方驱动记录完整性上限的对端进程。启用它并不意味着授予无限制访问，也不保证句柄复制必然成功。未命名同步对象仅走代理的类型与进程校验，不额外套用节专用 IPC 策略。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<h2 id="_4">相关设置<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <ul>
-<li><a href="../AllowUnnamedSectionDuplication/">Allow Unnamed Section Duplication</a></li>
-<li><a href="../OpenIpcPath/">Open IPC Path</a></li>
-<li><a href="../ReadIpcPath/">Read IPC Path</a></li>
+<li><a href="../AllowUnnamedSectionDuplication/">允许未命名节复制</a></li>
+<li><a href="../OpenIpcPath/">开放 IPC 路径</a></li>
+<li><a href="../ReadIpcPath/">只读 IPC 路径</a></li>
 <li><a href="../SBIE2340/">SBIE2340</a></li>
 </ul>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/CHANGELOG.md#L8-L22">Development changelog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/CHANGELOG.md#L8-L22">开发版更新日志</a>。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1308-L1450">Driver broker and its checks</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1749-L1781">allowed unnamed object types</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1308-L1450">驱动代理及其校验</a>、<a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1749-L1781">允许的未命名对象类型</a>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/dll/secure.c#L827-L961">DLL fallback and diagnostic</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/dll/secure.c#L827-L961">DLL 回退与诊断</a>。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1796-L1872">Section policy</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/9e07d91ed7/Sandboxie/core/drv/ipc.c#L1796-L1872">节策略</a>。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -10624,13 +10624,13 @@
         
         
           
-          <a href="../AllowUnnamedSectionDuplication/" class="md-footer__link md-footer__link--next" aria-label="下一页: Allow Unnamed Section Duplication">
+          <a href="../AllowUnnamedSectionDuplication/" class="md-footer__link md-footer__link--next" aria-label="下一页: 允许未命名节复制">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                Allow Unnamed Section Duplication
+                允许未命名节复制
               </div>
             </div>
             <div class="md-footer__button md-icon">
