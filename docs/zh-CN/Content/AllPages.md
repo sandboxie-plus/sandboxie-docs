@@ -44,6 +44,8 @@
 
 [允许覆盖任务栏](AllowCoverTaskbar.md)
 
+[允许跨边界句柄复制](AllowCrossBoundaryHandleDuplication.md)
+
 [允许强制系统身份](AllowForceSystem.md)
 
 [允许网络访问](AllowNetworkAccess.md)
@@ -51,6 +53,8 @@
 [允许原始磁盘读取](AllowRawDiskRead.md)
 
 [允许后台打印程序打印到文件](AllowSpoolerPrintToFile.md)
+
+[允许未命名节复制](AllowUnnamedSectionDuplication.md)
 
 [AlwaysShowReminder](AlwaysShowReminder.md)
 
@@ -1177,6 +1181,8 @@
 [SBIE2337](SBIE2337.md)
 
 [SBIE2338](SBIE2338.md)
+
+[SBIE2340](SBIE2340.md)
 
 [SBIE3207](SBIE3207.md)
 
