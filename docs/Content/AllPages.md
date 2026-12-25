@@ -44,6 +44,8 @@
 
 [Allow Cover Taskbar](AllowCoverTaskbar.md)
 
+[Allow Cross-Boundary Handle Duplication](AllowCrossBoundaryHandleDuplication.md)
+
 [Allow Force Immersive](AllowForceImmersive.md)
 
 [Allow Force System](AllowForceSystem.md)
@@ -53,6 +55,8 @@
 [Allow Raw Disk Read](AllowRawDiskRead.md)
 
 [Allow Spooler Print To File](AllowSpoolerPrintToFile.md)
+
+[Allow Unnamed Section Duplication](AllowUnnamedSectionDuplication.md)
 
 [Always Close For Boxed](AlwaysCloseForBoxed.md)
 
@@ -1233,6 +1237,8 @@
 [SBIE2337](SBIE2337.md)
 
 [SBIE2338](SBIE2338.md)
+
+[SBIE2340](SBIE2340.md)
 
 [SBIE2360](SBIE2360.md)
 

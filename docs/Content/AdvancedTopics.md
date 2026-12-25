@@ -9,6 +9,8 @@ Use these guides to explore Sandboxie's configuration, isolation mechanisms, and
 [Privacy Concerns](PrivacyConcerns.md) for programs running under Sandboxie.
 
 - [Access Token Isolation](AccessTokenIsolation.md)
+- [Allow Cross-Boundary Handle Duplication](AllowCrossBoundaryHandleDuplication.md)
+- [Allow Unnamed Section Duplication](AllowUnnamedSectionDuplication.md)
 - [File Virtualization and Identity](FileVirtualization.md)
 - [Registry Virtualization](RegistryVirtualization.md)
 - [Sandbox Roots and Volume Layout](SandboxRootsVolumeLayout.md)

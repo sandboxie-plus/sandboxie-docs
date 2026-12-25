@@ -185,6 +185,7 @@ Three IDs use the popup channel to carry data rather than display an error: [SBI
 [SBIE2336](SBIE2336.md)
 [SBIE2337](SBIE2337.md)
 [SBIE2338](SBIE2338.md)
+[SBIE2340](SBIE2340.md)
 [SBIE2360](SBIE2360.md)
 ~~[SBIE3207](SBIE3207.md)~~
 ~~[SBIE3208](SBIE3208.md)~~
