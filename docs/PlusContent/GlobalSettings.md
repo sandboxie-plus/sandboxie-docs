@@ -9,6 +9,7 @@ The window name does not mean that every option is a rule in the `[GlobalSetting
 | I want to... | Where to look |
 | --- | --- |
 | Change the manager language or show disk usage for each sandbox | **General Config > General Options** |
+| Set up the [offline documentation browser](OfflineDocumentation.md) | **General Config > Documentation** |
 | Control message popups and file migration notifications | **General Config > Notifications** |
 | Start the manager automatically, add Explorer commands or change the tray and Run menus | [Shell Integration](ShellIntegration.md) |
 | Change the theme, list appearance or layout of Sandbox Options | [User Interface](UserInterface.md) |
