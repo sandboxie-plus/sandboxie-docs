@@ -2,6 +2,8 @@
 
 Use the built-in browser in Sandboxie Manager to read help without an internet connection. Open **Options > [Global Settings](GlobalSettings.md) > General Config > Documentation** and choose **Built-in documentation browser**. Choose **Ask every time** instead if you want to decide between the browser and the website for each request.
 
+Use **Online documentation source** to choose **Sandboxie-Plus Website** or **GitHub Pages**. **Default** uses the website selected for your build. This choice applies to online help, links you copy from the browser, and online fallback. It leaves your offline language and packages unchanged. Pages and section links can differ between websites. SandMan does not switch websites if a page is missing.
+
 ## Check your documentation package
 
 Check the package list for the location of `docs.7z`. This required archive contains English pages and the page index. Place optional archives alongside it, then choose **Reload Documentation Packages**. You do not need to restart SandMan.
