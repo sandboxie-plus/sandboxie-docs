@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2195 To run Explorer.exe sandboxed, the access for COM infrastructure must not be Open.">
+        <meta name="description" content="消息： SBIE2195 要在沙盒内运行 Explorer.exe，COM 基础设施的访问权限不能处于开放状态。">
       
       
       
@@ -6754,10 +6754,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -6765,10 +6765,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -6776,10 +6776,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -6787,10 +6787,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10567,24 +10567,32 @@
 
 
 <h1 id="sbie2195">SBIE2195<a class="headerlink" href="#sbie2195" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2195 To run Explorer.exe sandboxed, the access for COM infrastructure must not be Open.</p>
-<p><strong>Severity</strong>: Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie detected open access to the COM infrastructure while starting a process classified as the Explorer shell. Despite the informational severity, Sandboxie logs the message and immediately exits that process.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The check tests whether the IPC rules open the RPC endpoint mapper (<code>\RPC Control\epmapper</code>). The exit applies to this Explorer instance, not the Windows desktop outside the sandbox.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Review the effective IPC rules for the affected process, including broad matches. Use a sandbox that keeps this endpoint sandboxed. Hiding the message will not let the process start.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2195 要在沙盒内运行 Explorer.exe，COM 基础设施的访问权限不能处于开放状态。</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>当启动被归类为 Explorer 外壳的进程时，Sandboxie 检测到 COM 基础设施处于开放访问状态。尽管严重性为信息级，Sandboxie 仍会记录该消息并立即退出该进程。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>该检查会测试 IPC 规则是否开放了 RPC 端点映射程序（<code>\RPC Control\epmapper</code>）。退出仅针对此 Explorer 实例，而非沙盒外的 Windows 桌面。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请检查受影响进程的有效 IPC 规则，包括宽泛匹配。请使用能让该端点保持在沙盒内的沙盒。隐藏此消息不会让该进程启动。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="OpenIpcPath.html">OpenIpcPath</a></li>
+<li><a href="OpenIpcPath.html">开放 IPC 路径</a></li>
 <li><a href="SBIE2196.html">SBIE2196</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L450-L451">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L450-L451">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/dllmain.c#L1010-L1035">dllmain.c:1010-1035</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ipc_start.c#L440-L453">ipc_start.c:440-453</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/ipc.c#L438">ipc.c:438</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

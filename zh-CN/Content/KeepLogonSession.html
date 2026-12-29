@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="KeepLogonSession preserves the logon SID group, not the entire Windows logon session.">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Keep Logon Session - Sandboxie 文档</title>
+        <title>保留登录会话 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#keep-logon-session" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Keep Logon Session
+              保留登录会话
             
           </span>
         </div>
@@ -10467,33 +10467,34 @@
   
 
 
-<h1 id="keep-logon-session">Keep Logon Session<a class="headerlink" href="#keep-logon-session" title="Permanent link"></a></h1>
+<h1 id="_1">保留登录会话<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <div id="keeplogonsession"></div>
 
-<p><code>KeepLogonSession</code> preserves the logon SID group, not the entire Windows logon session.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p><code>KeepLogonSession</code> 保留的是登录 SID 组，而不是整个 Windows 登录会话。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">KeepLogonSession</span><span class="o">=</span><span class="s">(y|n)</span>
 </span></code></pre></div>
-<p>The default is <code>KeepLogonSession=n</code>.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>默认值为 <code>KeepLogonSession=n</code>。</p>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">KeepLogonSession</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p><em>KeepLogonSession</em> is a box-wide Boolean setting and has no dedicated SandMan control. It does not support executable-qualified matching at runtime.</p>
-<p>Despite its name, this setting does not preserve every property of the original Windows logon session. Sandboxie normally restricts token groups during token construction. With <em>KeepLogonSession</em> enabled, Sandboxie preserves the token group marked with <code>SE_GROUP_LOGON_ID</code> instead of applying the normal disabling or deny-only treatment to that logon SID group.</p>
-<p>The implementation has not been shown to preserve or restore the token's <code>AuthenticationId</code>, <code>TokenOrigin</code>, <code>TokenSessionId</code>, LSA credentials, DPAPI state, SSPI context, or network credentials.</p>
-<p><a href="OpenWndStation.html">OpenWndStation</a> also preserves this group. The token user can still be changed by <a href="AnonymousLogon.html">AnonymousLogon</a> or <a href="SandboxieLogon.html">SandboxieLogon</a>.</p>
-<p>Restart the affected sandboxed processes. The setting does not rebuild existing primary tokens.</p>
-<p>See <a href="SandboxieLogon.html">Sandboxie Logon</a>.</p>
+<p><em>KeepLogonSession</em> 是一项作用于整个沙盒的布尔设置，没有专门的 SandMan 控件。运行时它不支持按可执行文件限定匹配。</p>
+<p>尽管名称如此，该设置并不保留原始 Windows 登录会话的每一项属性。Sandboxie 在令牌构造期间通常会限制令牌组。启用 <em>KeepLogonSession</em> 后，Sandboxie 会保留带 <code>SE_GROUP_LOGON_ID</code> 标记的令牌组，而不是对该登录 SID 组施加常规的禁用或仅拒绝处理。</p>
+<p>实现上并未显示它能保留或恢复令牌的 <code>AuthenticationId</code>、<code>TokenOrigin</code>、<code>TokenSessionId</code>、LSA 凭据、DPAPI 状态、SSPI 上下文或网络凭据。</p>
+<p><a href="OpenWndStation.html">开放 Window Station</a> 也会保留该组。令牌用户仍可能被 <a href="AnonymousLogon.html">匿名登录</a> 或 <a href="SandboxieLogon.html">沙盒安全标识符（SID）</a> 更改。</p>
+<p>请重启受影响的沙盒化进程。该设置不会重建已有的主令牌。</p>
+<p>参见 <a href="SandboxieLogon.html">沙盒安全标识符（SID）</a>。</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

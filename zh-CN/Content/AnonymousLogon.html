@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="AnonymousLogon uses the Windows anonymous SID for the sandbox token user when no sandbox-specific SID is supplied.">
+        <meta name="description" content="当未提供沙盒专属 SID 时，AnonymousLogon 会使用 Windows 的匿名 SID 作为沙盒令牌用户。">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Anonymous Logon - Sandboxie 文档</title>
+        <title>匿名登录 - Sandboxie 文档</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#anonymous-logon" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Anonymous Logon
+              匿名登录
             
           </span>
         </div>
@@ -10467,25 +10467,29 @@
   
 
 
-<h1 id="anonymous-logon">Anonymous Logon<a class="headerlink" href="#anonymous-logon" title="Permanent link"></a></h1>
+<h1 id="_1">匿名登录<a class="headerlink" href="#_1" title="Permanent link"></a></h1>
 <div id="anonymouslogon"></div>
 
-<p><code>AnonymousLogon</code> uses the Windows anonymous SID for the sandbox token user when no sandbox-specific SID is supplied.</p>
-<h2 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permanent link"></a></h2>
+<p>当未提供沙盒专属 SID 时，<code>AnonymousLogon</code> 会使用 Windows 的匿名 SID 作为沙盒令牌用户。</p>
+<div id="syntax"></div>
+
+<h2 id="_2">语法<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">AnonymousLogon</span><span class="o">=</span><span class="s">(y|n)</span>
 </span></code></pre></div>
-<p>The default is <code>AnonymousLogon=y</code>. With <code>AnonymousLogon=n</code>, the driver does not substitute the anonymous user. This does not turn off a configured box-specific SID.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link"></a></h2>
+<p>默认值为 <code>AnonymousLogon=y</code>。设为 <code>AnonymousLogon=n</code> 时，驱动程序不会替换匿名用户。这不会关闭已配置的沙盒专属 SID。</p>
+<div id="usage"></div>
+
+<h2 id="_3">用法<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <div class="language-ini highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[DefaultBox]</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="na">SandboxieLogon</span><span class="o">=</span><span class="s">n</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="na">AnonymousLogon</span><span class="o">=</span><span class="s">y</span>
 </span></code></pre></div>
-<p><em>AnonymousLogon</em> is a box-wide Boolean setting. There is no dedicated SandMan control for it, so it is an advanced manual configuration setting. It does not support executable-qualified matching at runtime.</p>
-<p>When the anonymous identity path is active and no sandbox-specific SID is used, Sandboxie substitutes the Windows <strong>ANONYMOUS LOGON</strong> SID (<code>S-1-5-7</code>) as the token user. On relevant current Windows paths, Sandboxie may also use the anonymous authentication LUID as part of token construction.</p>
-<p>Enabling <em>SandboxieLogon</em> causes the box-specific Sandboxie SID to be used in place of the normal anonymous user identity. These are therefore alternative roles in the normal token-construction path, rather than two independent user-identity substitutions applied one after the other.</p>
-<p><em>AnonymousLogon</em> changes the identity represented in the sandbox token. It does not by itself guarantee anonymous network authentication. SSPI, stored or explicitly supplied credentials, SMB, browsers, Windows Credential Manager, and other application or Windows authentication mechanisms can have behavior beyond this token-user substitution.</p>
-<p>Restart the affected sandboxed processes. The setting does not rebuild existing primary tokens.</p>
-<p>See <a href="SandboxieLogon.html">Sandboxie Logon</a>.</p>
+<p><em>AnonymousLogon</em> 是一项作用于整个沙盒的布尔设置。它没有专门的 SandMan 控件，属于高级手动配置项。运行时它不支持按可执行文件限定匹配。</p>
+<p>当匿名身份路径生效且未使用沙盒专属 SID 时，Sandboxie 会使用 Windows 的 <strong>ANONYMOUS LOGON</strong> SID（<code>S-1-5-7</code>）作为令牌用户。在相关的当前 Windows 路径上，Sandboxie 还可能把匿名身份验证 LUID 用于令牌构造。</p>
+<p>启用 <em>SandboxieLogon</em> 会使用沙盒专属的 Sandboxie SID 取代正常的匿名用户身份。因此在常规令牌构造路径中，二者是互为替代的角色，而不是先后叠加的两次独立用户身份替换。</p>
+<p><em>AnonymousLogon</em> 改变的是沙盒令牌中所代表的身份。它本身并不保证匿名网络身份验证。SSPI、已存储或显式提供的凭据、SMB、浏览器、Windows 凭据管理器，以及其它应用程序或 Windows 身份验证机制，都可能具有超出此次令牌用户替换之外的行为。</p>
+<p>请重启受影响的沙盒化进程。该设置不会重建已有的主令牌。</p>
+<p>参见 <a href="SandboxieLogon.html">沙盒安全标识符（SID）</a>。</p>
 
 
 

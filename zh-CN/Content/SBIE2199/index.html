@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: %0 (internal notification, no display text)1">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -6838,10 +6838,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#file-recovery-notification" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File recovery notification
+        文件恢复通知
       
     </span>
   </a>
@@ -6849,10 +6849,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#logging" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Logging
+        日志记录
       
     </span>
   </a>
@@ -10545,16 +10545,20 @@
 
 
 <h1 id="sbie2199">SBIE2199<a class="headerlink" href="#sbie2199" title="Permanent link"></a></h1>
-<p><strong>Message</strong>: <code>%0</code> (internal notification, no display text)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p><strong>Severity</strong>: Informational (popup channel)</p>
-<h2 id="file-recovery-notification">File recovery notification<a class="headerlink" href="#file-recovery-notification" title="Permanent link"></a></h2>
-<p>Sandboxie's DLL notifies the manager that a file is a candidate for recovery. In the normal delayed check, it waits at least a second and checks that the file is no longer in use. A forced check can bypass that wait. The record carries the sandbox name, original path and sandbox copy path.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The Plus API emits <code>FileToRecover</code>. SandMan checks the sandbox and recovery preferences before displaying a recovery window or prompt. This notification does <strong>not</strong> mean the file has already been copied to the host.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>Sandboxie Control Classic also uses this ID for Immediate Recovery. Its AutoPlay handler can send a separate record marked <code>*AUTOPLAY*</code> with a drive letter. That record describes a drive event, not a file to recover.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup><sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
-<p>See <a href="../RecoveryArchitecture/">File Recovery Architecture</a>.</p>
-<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link"></a></h2>
-<p>The service skips this notification before writing to either the Windows event log or its message log file. Enabling <a href="../LogMessageEvents/">Log Message Events</a> does not change that filtering.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
-<p>See <a href="../SBIEMessages/">SBIE Messages</a>.</p>
+<p><strong>消息</strong>：<code>%0</code>（内部通知，无显示文本）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><strong>严重性</strong>：信息（弹窗通道）</p>
+<div id="file-recovery-notification"></div>
+
+<h2 id="_1">文件恢复通知<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 的 DLL 会通知管理器某个文件是恢复候选。在正常的延迟检查中，它会至少等待一秒，并检查该文件是否已不再被使用。强制检查可以跳过这一等待。记录包含沙盒名称、原始路径和沙盒副本路径。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>Plus API 会发出 <code>FileToRecover</code>。SandMan 在显示恢复窗口或提示之前会检查沙盒和恢复首选项。该通知并<strong>不</strong>表示文件已经复制到宿主。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>Sandboxie Control Classic 也将此 ID 用于即时恢复。其 AutoPlay 处理程序可以发送带驱动器号、标记为 <code>*AUTOPLAY*</code> 的单独记录。该记录描述的是一次驱动器事件，而不是要恢复的文件。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup><sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<p>参见 <a href="../RecoveryArchitecture/">文件恢复架构</a>。</p>
+<div id="logging"></div>
+
+<h2 id="_2">日志记录<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>服务在写入 Windows 事件日志或其消息日志文件之前就会跳过此通知。启用 <a href="../LogMessageEvents/">日志消息事件</a> 不会改变这一过滤行为。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<p>参见 <a href="../SBIEMessages/">SBIE 消息</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
@@ -10587,9 +10591,6 @@
 
 
 
-
-  
-  
 
 
 

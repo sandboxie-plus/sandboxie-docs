@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2224 Sandboxed program has crashed: %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -7454,10 +7454,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -7465,10 +7465,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -7476,10 +7476,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -7487,10 +7487,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10567,28 +10567,36 @@
 
 
 <h1 id="sbie2224">SBIE2224<a class="headerlink" href="#sbie2224" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2224 Sandboxed program has crashed: %2</p>
-<p><strong>Severity</strong>: Warning (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>Sandboxie observed a crash or the start of Windows error reporting. The format of <code>%2</code> distinguishes two paths:<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><strong>消息：</strong> SBIE2224 沙盒化程序已崩溃：%2</p>
+<p><strong>严重性</strong>：警告（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>Sandboxie 观察到程序崩溃，或 Windows 错误报告已启动。<code>%2</code> 的格式区分两条路径：<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
 <ul>
-<li><code>program.exe (0xXXXXXXXX) [box]</code>: Sandboxie's exception filter logged the exception code before attempting to write a dump. The filter is installed through <code>EnableMiniDump</code>.</li>
-<li><code>program.exe [box]</code>: the process creation hook resumed <code>WerFault.exe</code> and reported the calling image and sandbox. It suppresses repeat reports in its duplicate-launch branch.</li>
+<li><code>program.exe (0xXXXXXXXX) [box]</code>：Sandboxie 的异常过滤器在尝试写入转储之前记录了异常代码。该过滤器通过 <code>EnableMiniDump</code> 安装。</li>
+<li><code>program.exe [box]</code>：进程创建钩子恢复了 <code>WerFault.exe</code>，并报告了调用映像和沙盒。它在重复启动分支中会抑制重复报告。</li>
 </ul>
-<p>Neither form confirms that a dump was written or identifies the faulty module.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Keep the exact exception code if present and note what the program was doing. If a dump is available, treat it as private because it can contain application data.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p>这两种形式都不能确认已写入转储，也不能指出出错的模块。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果存在确切的异常代码，请保留它，并记录程序当时正在执行的操作。如果获得了转储文件，请将其视为私密数据，因为它可能包含应用程序数据。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="EnableMiniDump.html">EnableMiniDump</a></li>
 <li><a href="MiniDumpFlags.html">MiniDumpFlags</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L564-L565">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L564-L565">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/dllmain.c#L629-L635">dllmain.c:629-635</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/dump.c#L93-L134">dump.c:93-134</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/dump.c#L208-L246">dump.c:208-246</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proc.c#L1859-L1882">proc.c:1859-1882</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -10601,9 +10609,6 @@
 
 
 
-
-  
-  
 
 
 

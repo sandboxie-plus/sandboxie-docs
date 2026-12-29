@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2226 Process failed to start due to missing elevation, to resolve add &quot;ApplyElevateCreateProcessFix=y&quot; to the ini section for this box %2">
+        <meta name="description" content="消息： SBIE2226 由于缺少提升权限，进程启动失败；要解决此问题，请在此沙盒的 ini 节中添加 &quot;ApplyElevateCreateProcessFix=y&quot; %2">
       
       
       
@@ -7510,10 +7510,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -7521,10 +7521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -7532,10 +7532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -7543,10 +7543,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10567,23 +10567,31 @@
 
 
 <h1 id="sbie2226">SBIE2226<a class="headerlink" href="#sbie2226" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2226 Process failed to start due to missing elevation, to resolve add "ApplyElevateCreateProcessFix=y" to the ini section for this box %2</p>
-<p><strong>Severity</strong>: Warning (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>This is an inactive elevation warning. The intended insertion was the calling program and sandbox, <code>image [box]</code>. The logging call in the process creation hook is commented out, so a launch can require elevation without producing SBIE2226.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The compatibility option itself is still checked. If creation fails with <code>ERROR_ELEVATION_REQUIRED</code> and <code>ApplyElevateCreateProcessFix</code> is enabled for the caller, Sandboxie tries a Run As request. That request can be cancelled.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Confirm the actual launch error and which program starts the child before considering the compatibility option. The catalog text is not a recommendation to enable elevation for every program.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2226 由于缺少提升权限，进程启动失败；要解决此问题，请在此沙盒的 ini 节中添加 "ApplyElevateCreateProcessFix=y" %2</p>
+<p><strong>严重性</strong>：警告（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>这是一条未启用的提升权限警告。原本要插入的内容是调用程序与沙盒，即 <code>image [box]</code>。进程创建钩子中的日志调用已被注释掉，因此某次启动可能需要提升权限，却不会产生 SBIE2226。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>兼容性选项本身仍会被检查。如果创建因 <code>ERROR_ELEVATION_REQUIRED</code> 失败，并且调用方启用了 <code>ApplyElevateCreateProcessFix</code>，Sandboxie 会尝试发起 Run As 请求。该请求可以被取消。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>在考虑该兼容性选项之前，请先确认实际的启动错误，以及是哪个程序启动了子进程。消息目录中的文本并不是建议为所有程序启用提升权限。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="ApplyElevateCreateProcessFix.html">ApplyElevateCreateProcessFix</a></li>
+<li><a href="ApplyElevateCreateProcessFix.html">应用 ElevateCreateProcess 修复</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L572-L573">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L572-L573">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proc.c#L1905-L1931">proc.c:1905-1931</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>

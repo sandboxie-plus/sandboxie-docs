@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: %0 (internal notification, no display text)1">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -6810,10 +6810,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#file-migration-progress" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        File migration progress
+        文件迁移进度
       
     </span>
   </a>
@@ -6821,10 +6821,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#logging" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Logging
+        日志记录
       
     </span>
   </a>
@@ -10545,15 +10545,19 @@
 
 
 <h1 id="sbie2198">SBIE2198<a class="headerlink" href="#sbie2198" title="Permanent link"></a></h1>
-<p><strong>Message</strong>: <code>%0</code> (internal notification, no display text)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<p><strong>Severity</strong>: Informational (popup channel)</p>
-<h2 id="file-migration-progress">File migration progress<a class="headerlink" href="#file-migration-progress" title="Permanent link"></a></h2>
-<p>While copying a file into the sandbox, Sandboxie's DLL sends the box name, the original path and the number of bytes <strong>remaining</strong>. The first update is due after about three seconds. Further updates are spaced about one second apart and depend on the copy loop making progress. A short copy may produce no notification.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>SandMan uses the record for its migration progress display when messages and migration progress are enabled. Sandboxie Control Classic ignores it. The absence of a progress display does not indicate a failed copy, and the notification is not a completion receipt.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
-<p>See <a href="FileMigrationSettings.html">File Migration Settings</a> for the rules that determine whether a file is copied.</p>
-<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link"></a></h2>
-<p>The service skips this notification before writing to either the Windows event log or its message log file. Enabling <a href="LogMessageEvents.html">Log Message Events</a> does not change that filtering.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
-<p>See <a href="SBIEMessages.html">SBIE Messages</a>.</p>
+<p><strong>消息</strong>：<code>%0</code>（内部通知，无显示文本）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><strong>严重性</strong>：信息（弹窗通道）</p>
+<div id="file-migration-progress"></div>
+
+<h2 id="_1">文件迁移进度<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>在将文件复制到沙盒的过程中，Sandboxie 的 DLL 会发送沙盒名称、原始路径以及<strong>剩余</strong>字节数。第一次更新大约在 3 秒后发出。后续更新间隔约 1 秒，并取决于复制循环是否取得进展。复制时间很短时可能不会产生通知。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>当消息和迁移进度均已启用时，SandMan 会使用该记录显示迁移进度。Sandboxie Control Classic 会忽略它。没有显示进度并不代表复制失败，该通知也不是完成回执。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>有关决定是否复制文件的规则，参见 <a href="FileMigrationSettings.html">文件迁移设置</a>。</p>
+<div id="logging"></div>
+
+<h2 id="_2">日志记录<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>服务在写入 Windows 事件日志或其消息日志文件之前就会跳过此通知。启用 <a href="LogMessageEvents.html">日志消息事件</a> 不会改变这一过滤行为。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>参见 <a href="SBIEMessages.html">SBIE 消息</a>。</p>
 <div class="footnote">
 <hr />
 <ol>
@@ -10580,9 +10584,6 @@
 
 
 
-
-  
-  
 
 
 

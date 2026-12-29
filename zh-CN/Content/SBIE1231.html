@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message: SBIE1231 Initialization failed for process %3 %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -5214,10 +5214,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -5225,10 +5225,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subcodes" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Subcodes
+        子代码
       
     </span>
   </a>
@@ -5236,10 +5236,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -10556,37 +10556,43 @@
 
 
 <h1 id="sbie1231">SBIE1231<a class="headerlink" href="#sbie1231" title="Permanent link"></a></h1>
-<p><strong>Message:</strong> SBIE1231 Initialization failed for process %3 %2</p>
-<p><strong>Severity:</strong> Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The driver could not complete a step in process startup. <code>%3</code> is the process name when available. Some paths supply <code>???</code> or no name. <code>%2</code> normally contains <code>[status / subcode]</code> in hexadecimal. The subcode identifies the step, so keep both numbers.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="subcodes">Subcodes<a class="headerlink" href="#subcodes" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE1231 进程 %3 %2 初始化失败</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>驱动程序无法完成进程启动中的某个步骤。<code>%3</code> 在可用时是进程名称。某些路径会提供 <code>???</code> 或没有名称。<code>%2</code> 通常包含十六进制的 <code>[status / subcode]</code>。子代码用于标识所在步骤，因此请同时保留两个数字。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="subcodes"></div>
+
+<h2 id="_2">子代码<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
 <ul>
-<li><code>11</code>: Missing image name or path. <code>33</code>: Process lookup failed.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
-<li><code>22</code>: Failure during setup for loading Sandboxie's low-level component, including communication with the service. <code>66</code>: Console initialisation failed.<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
-<li><code>44</code>: The driver could not allocate the process's thread lock. <code>55</code> belongs to an older 32-bit Windows XP/Server 2003 check and reports an access mask instead of a normal status.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
-<li><code>A1</code>, <code>A2</code>, <code>A3</code>: Creating the sandbox file path, creating its IPC path or mounting the registry hive, respectively.<sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
-<li><code>A4</code> through <code>AA</code>: Initialising file, registry, IPC, GUI or console handling, replacing the primary token, or initialising thread handling, respectively. <code>AB</code> identifies Windows Filtering Platform initialisation.<sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
+<li><code>11</code>：缺少映像名称或路径。<code>33</code>：进程查找失败。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></li>
+<li><code>22</code>：加载 Sandboxie 底层组件时的设置阶段失败，包括与服务通信失败。<code>66</code>：控制台初始化失败。<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup></li>
+<li><code>44</code>：驱动程序无法分配该进程的线程锁。<code>55</code> 属于较早的 32 位 Windows XP/Server 2003 检查，报告的是访问掩码而不是普通状态。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></li>
+<li><code>A1</code>、<code>A2</code>、<code>A3</code>：分别表示创建沙盒文件路径、创建其 IPC 路径或挂载注册表配置单元。<sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
+<li><code>A4</code> 到 <code>AA</code>：分别表示初始化文件、注册表、IPC、GUI 或控制台处理，替换主令牌，或初始化线程处理。<code>AB</code> 标识 Windows Filtering Platform 初始化。<sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup></li>
 </ul>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Look for preceding messages from the same launch. For example, <code>66</code> can precede <code>A8</code>: the first gives the console failure status, while the second reports the failed stage and process termination. Include the full sequence, application, sandbox and Windows build when reporting the problem.<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_3">建议操作<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
+<p>请查找同一次启动中更早出现的消息。例如，<code>66</code> 可能出现在 <code>A8</code> 之前：前者给出控制台失败状态，后者报告失败的阶段并终止进程。报告问题时，请附上完整序列、应用程序、沙盒以及 Windows 构建号。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup><sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L179-L180">English message catalog</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">driver message routing</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L179-L180">英文消息目录</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L210-L222">驱动程序消息路由</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L706-L790">Process lookup and image details</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L259-L275">status formatting</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L706-L790">进程查找与映像详情</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/log.c#L259-L275">状态格式化</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
 </li>
 <li id="fn:3">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_low.c#L138-L225">Service request</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_low.c#L419-L436">console failure</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_low.c#L138-L225">服务请求</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process_low.c#L419-L436">控制台失败</a>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
 </li>
 <li id="fn:4">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L281-L302">Thread lock</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L387-L431">legacy access check</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L281-L302">线程锁</a>; <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/thread.c#L387-L431">旧式访问检查</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
 </li>
 <li id="fn:5">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L1758-L1818">Initialisation stages and termination</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/drv/process.c#L1758-L1818">初始化阶段与终止</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
@@ -10596,9 +10602,6 @@
 
 
 
-
-  
-  
 
 
 

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2360 Failed to inject SOCKS5 proxy:  %2">
+        <meta name="description" content="Sandboxie Plus lets you run programs in isolated sandboxes on Windows, enhancing security and privacy by containing changes from the rest of the system.">
       
       
       
@@ -8994,10 +8994,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -9005,10 +9005,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -9016,10 +9016,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -9027,10 +9027,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10567,25 +10567,33 @@
 
 
 <h1 id="sbie2360">SBIE2360<a class="headerlink" href="#sbie2360" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2360 Failed to inject SOCKS5 proxy:  %2</p>
-<p><strong>Severity</strong>: Error (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>The sandboxed program's SOCKS5 proxy negotiation or connection request failed. Despite the word <em>inject</em>, this is a network diagnostic, not a failure to load Sandboxie's DLL.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>The text in <code>%2</code> distinguishes a protocol version mismatch, missing or rejected authentication, a credential that cannot be encoded within the 255-byte limit, or a failed connection request. Connection errors can include a destination and port, for example when the proxy refuses a connection or reports that a host is unreachable.</p>
-<p>Some send or receive failures also produce a general failure, while some handshake failures return without this message. A general failure alone does not establish that the server rejected the request.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>Check the proxy type, address, port and required authentication. For a destination-specific failure, check whether the proxy permits that destination. Redact private addresses and never include passwords in a report.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2360 注入 SOCKS5 代理失败：  %2</p>
+<p><strong>严重性</strong>：错误（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>沙盒化程序的 SOCKS5 代理协商或连接请求失败。尽管字面上有 <em>inject</em> 一词，这是一条网络诊断消息，而不是 Sandboxie 的 DLL 加载失败。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p><code>%2</code> 中的文本用于区分协议版本不匹配、缺少或被拒绝的身份验证、凭据无法在 255 字节限制内编码，或连接请求失败等情况。连接错误可能包含目标和端口，例如代理拒绝连接或报告主机不可达时。</p>
+<p>某些发送或接收失败也会产生一般失败，而某些握手失败会直接返回，不产生此消息。仅凭一般失败无法确定服务器拒绝了该请求。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>请检查代理类型、地址、端口以及所需的身份验证。对于特定目标的失败，请检查代理是否允许访问该目标。在报告中请隐去私有地址，切勿包含密码。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
 <li><a href="NetworkUseProxy.html">NetworkUseProxy</a></li>
 <li><a href="NetworkProxyResolveHostnames.html">NetworkProxyResolveHostnames</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L788-L789">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L788-L789">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proxy.c#L102-L206">proxy.c:102-206</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proxy.c#L217-L239">proxy.c:217-239</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proxy.c#L274-L296">proxy.c:274-296</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proxy.c#L355-L361">proxy.c:355-361</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
@@ -10598,9 +10606,6 @@
 
 
 
-
-  
-  
 
 
 

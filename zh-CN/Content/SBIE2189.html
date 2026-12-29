@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Message SBIE2189 %2 is likely a Chromium-based application, but the image type is not Chrome; it will likely fail.">
+        <meta name="description" content="消息： SBIE2189 %2 很可能是基于 Chromium 的应用程序，但映像类型不是 Chrome；它很可能会失败。">
       
       
       
@@ -6614,10 +6614,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#description" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Description
+        描述
       
     </span>
   </a>
@@ -6625,10 +6625,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#suggested-actions" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Suggested Actions
+        建议操作
       
     </span>
   </a>
@@ -6636,10 +6636,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#related-messages-and-settings" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Related Messages and Settings
+        相关消息与设置
       
     </span>
   </a>
@@ -6647,10 +6647,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementation-notes-and-footnotes" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Implementation Notes and Footnotes
+        实现说明与脚注
       
     </span>
   </a>
@@ -10567,23 +10567,31 @@
 
 
 <h1 id="sbie2189">SBIE2189<a class="headerlink" href="#sbie2189" title="Permanent link"></a></h1>
-<p><strong>Message</strong> SBIE2189 %2 is likely a Chromium-based application, but the image type is not Chrome; it will likely fail.</p>
-<p><strong>Severity</strong>: Informational (popup)<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
-<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link"></a></h2>
-<p>While creating a child process, Sandboxie found at least two distinct Chromium-style switches in the command line, for example <code>--type=</code> and <code>--gpu-preferences=</code>. The <strong>calling process</strong> has an unspecified Sandboxie image type. The name in <code>%2</code> comes from the <strong>requested application</strong> path, or is <code>unnamed</code> if the code cannot extract a name.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<p>This check requires both the application name and command line. It is skipped in compartment mode or with <code>OriginalToken</code> enabled. It is a heuristic, not a failed launch or an instruction to stop the child.<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
-<h2 id="suggested-actions">Suggested Actions<a class="headerlink" href="#suggested-actions" title="Permanent link"></a></h2>
-<p>If the program works, no action is needed. Otherwise, identify both the launcher and child when reporting the problem. The command-line check is separate from <code>UseElectronDetection</code>.</p>
-<h2 id="related-messages-and-settings">Related Messages and Settings<a class="headerlink" href="#related-messages-and-settings" title="Permanent link"></a></h2>
+<p><strong>消息：</strong> SBIE2189 %2 很可能是基于 Chromium 的应用程序，但映像类型不是 Chrome；它很可能会失败。</p>
+<p><strong>严重性</strong>：信息（弹窗）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div id="description"></div>
+
+<h2 id="_1">描述<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<p>在创建子进程时，Sandboxie 在命令行中发现至少两个不同的 Chromium 风格开关，例如 <code>--type=</code> 和 <code>--gpu-preferences=</code>。<strong>调用进程</strong>的 Sandboxie 映像类型未指定。<code>%2</code> 中的名称来自<strong>请求的应用程序</strong>路径；如果代码无法提取名称，则为 <code>unnamed</code>。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>此检查需要同时具备应用程序名称和命令行。在应用隔间模式下或启用 <code>OriginalToken</code> 时会跳过该检查。它是一项启发式判断，并不表示启动失败，也不是要求停止子进程。<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div id="suggested-actions"></div>
+
+<h2 id="_2">建议操作<a class="headerlink" href="#_2" title="Permanent link"></a></h2>
+<p>如果程序工作正常，则无需采取任何操作。否则，在报告问题时请同时指出启动器和子进程。该命令行检查与 <code>UseElectronDetection</code> 相互独立。</p>
+<div id="related-messages-and-settings"></div>
+
+<h2 id="_3">相关消息与设置<a class="headerlink" href="#_3" title="Permanent link"></a></h2>
 <ul>
-<li><a href="UseElectronDetection.html">UseElectronDetection</a></li>
+<li><a href="UseElectronDetection.html">使用 Electron 检测</a></li>
 </ul>
-<h2 id="implementation-notes-and-footnotes">Implementation Notes and Footnotes<a class="headerlink" href="#implementation-notes-and-footnotes" title="Permanent link"></a></h2>
+<div id="implementation-notes-and-footnotes"></div>
+
+<h2 id="_4">实现说明与脚注<a class="headerlink" href="#_4" title="Permanent link"></a></h2>
 <div class="footnote">
 <hr />
 <ol>
 <li id="fn:1">
-<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L429-L430">English message catalog</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/msgs/Sbie-English-1033.txt#L429-L430">英文消息目录</a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 <li id="fn:2">
 <p><a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proc.c#L1047-L1063">proc.c:1047-1063</a>, <a href="https://github.com/sandboxie-plus/Sandboxie/blob/ada37785cedd7541eea4fb790b4736e17e3aae13/Sandboxie/core/dll/proc.c#L1156-L1179">proc.c:1156-1179</a>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
