@@ -60,6 +60,8 @@
 
 [AlwaysUseWin32kHooks](AlwaysUseWin32kHooks.md)
 
+[匿名登录](AnonymousLogon.md)
+
 
 [ApiSkipTrace](ApiSkipTrace.md)
 
@@ -535,6 +537,8 @@
 
 [KeepBroadGroupsInAppContainerToken](KeepBroadGroupsInAppContainerToken.md)
 
+[保留登录会话](KeepLogonSession.md)
+
 [保持令牌完整性](KeepTokenIntegrity.md)
 
 [保留用户组](KeepUserGroup.md)
@@ -972,6 +976,8 @@
 
 [SBIE1224](SBIE1224.md)
 
+[SBIE1231](SBIE1231.md)
+
 [SBIE1241](SBIE1241.md)
 
 ~~[SBIE1242](SBIE1242.md)~~（自 0.9.0 / 5.51.0 版本起已弃用）
@@ -1070,11 +1076,23 @@
 
 [SBIE2181](SBIE2181.md)
 
+[SBIE2189](SBIE2189.md)
+
 [SBIE2191](SBIE2191.md)
 
 [SBIE2192](SBIE2192.md)
 
 ~~[SBIE2193](SBIE2193.md)~~（自 1.0.14 / 5.55.14 版本起已弃用）
+
+[SBIE2194](SBIE2194.md)
+
+[SBIE2195](SBIE2195.md)
+
+[SBIE2196](SBIE2196.md)
+
+[SBIE2198](SBIE2198.md)
+
+[SBIE2199](SBIE2199.md)
 
 [SBIE2201](SBIE2201.md)
 
@@ -1118,9 +1136,17 @@
 
 [SBIE2223](SBIE2223.md)
 
+[SBIE2224](SBIE2224.md)
+
 [SBIE2225](SBIE2225.md)
 
+[SBIE2226](SBIE2226.md)
+
+[SBIE2227](SBIE2227.md)
+
 [SBIE2301](SBIE2301.md)
+
+[SBIE2302](SBIE2302.md)
 
 [SBIE2303](SBIE2303.md)
 
@@ -1170,6 +1196,8 @@
 
 [SBIE2329](SBIE2329.md)
 
+[SBIE2330](SBIE2330.md)
+
 [SBIE2331](SBIE2331.md)
 
 [SBIE2332](SBIE2332.md)
@@ -1185,6 +1213,8 @@
 [SBIE2338](SBIE2338.md)
 
 [SBIE2340](SBIE2340.md)
+
+[SBIE2360](SBIE2360.md)
 
 [SBIE3207](SBIE3207.md)
 
