@@ -1,12 +1,16 @@
 # SBIE 消息
 
-Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [弹出消息日志](PopupMessageLog.md) 中。这并非完整列表。如需更多信息，请查看我们的 [GitHub 仓库](https://github.com/sandboxie-plus/Sandboxie)。
+Sandboxie 消息可能会发布到[系统事件日志](SystemEventLog.md)或[弹出消息日志](PopupMessageLog.md)中。这并非完整列表。如需更多信息，请查看我们的 [GitHub 仓库](https://github.com/sandboxie-plus/Sandboxie)。
 
 一些消息属于信息类，用于通知已发生的常见事件，或在某些情况下的特殊事件。其他消息则表示错误情况。
 
-若要查阅特定消息的文档，请使用右侧的导航框架。
+如需查找特定消息，请使用本页列表或站点导航中的 SBIE 消息章节。
 
-部分消息会显示包含 NT 状态代码的详细信息，在帮助页面中以 _ntstatus_ 表示。如需常见 NT 状态代码列表，请查阅 [Nt 状态代码](NtStatusCodes.md)。
+部分消息会显示包含 NT 状态代码的详细信息，在帮助页面中以 _ntstatus_ 表示。如需常见 NT 状态代码列表，请查阅 [NT 状态码](NtStatusCodes.md)。
+
+## 内部通知 {#internal-notifications}
+
+有三个编号使用弹窗通道传递数据而非显示错误：用于进程启动的 [SBIE1399](SBIE1399.md)、用于文件迁移进度的 [SBIE2198](SBIE2198.md)，以及用于恢复和 Classic 自动播放的 [SBIE2199](SBIE2199.md)。即使启用了[记录消息事件](LogMessageEvents.md)，服务也会将这些记录排除在事件日志和文件日志之外。
 
 ## 所有已记录的消息
 
@@ -35,6 +39,9 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE1202](SBIE1202.md)
 [SBIE1203](SBIE1203.md)
 [SBIE1204](SBIE1204.md)
+[SBIE1205](SBIE1205.md)
+[SBIE1206](SBIE1206.md)
+[SBIE1207](SBIE1207.md)
 [SBIE1211](SBIE1211.md)
 [SBIE1212](SBIE1212.md)
 [SBIE1213](SBIE1213.md)
@@ -44,11 +51,13 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE1222](SBIE1222.md)
 [SBIE1223](SBIE1223.md)
 [SBIE1224](SBIE1224.md)
+[SBIE1231](SBIE1231.md)
 [SBIE1241](SBIE1241.md)
 ~~[SBIE1242](SBIE1242.md)~~
 [SBIE1301](SBIE1301.md)
 ~~[SBIE1303](SBIE1303.md)~~
 ~~[SBIE1304](SBIE1304.md)~~
+[SBIE1305](SBIE1305.md)
 [SBIE1306](SBIE1306.md)
 [SBIE1307](SBIE1307.md)
 [SBIE1308](SBIE1308.md)
@@ -58,6 +67,13 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE1312](SBIE1312.md)
 ~~[SBIE1313](SBIE1313.md)~~
 [SBIE1314](SBIE1314.md)
+[SBIE1316](SBIE1316.md)
+[SBIE1317](SBIE1317.md)
+[SBIE1318](SBIE1318.md)
+[SBIE1319](SBIE1319.md)
+[SBIE1320](SBIE1320.md)
+[SBIE1321](SBIE1321.md)
+[SBIE1399](SBIE1399.md)
 [SBIE1401](SBIE1401.md)
 [SBIE1402](SBIE1402.md)
 [SBIE1403](SBIE1403.md)
@@ -69,13 +85,32 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE1410](SBIE1410.md)
 [SBIE1411](SBIE1411.md)
 [SBIE1412](SBIE1412.md)
+[SBIE1413](SBIE1413.md)
+[SBIE1414](SBIE1414.md)
+[SBIE1415](SBIE1415.md)
+[SBIE1416](SBIE1416.md)
+[SBIE2101](SBIE2101.md)
 [SBIE2102](SBIE2102.md)
 [SBIE2103](SBIE2103.md)
 [SBIE2104](SBIE2104.md)
 [SBIE2108](SBIE2108.md)
+[SBIE2111](SBIE2111.md)
+[SBIE2112](SBIE2112.md)
+[SBIE2113](SBIE2113.md)
+[SBIE2114](SBIE2114.md)
+[SBIE2115](SBIE2115.md)
+[SBIE2180](SBIE2180.md)
+[SBIE2181](SBIE2181.md)
+[SBIE2189](SBIE2189.md)
 [SBIE2191](SBIE2191.md)
 [SBIE2192](SBIE2192.md)
 ~~[SBIE2193](SBIE2193.md)~~
+[SBIE2194](SBIE2194.md)
+[SBIE2195](SBIE2195.md)
+[SBIE2196](SBIE2196.md)
+[SBIE2198](SBIE2198.md)
+[SBIE2199](SBIE2199.md)
+[SBIE2201](SBIE2201.md)
 [SBIE2202](SBIE2202.md)
 [SBIE2203](SBIE2203.md)
 [SBIE2204](SBIE2204.md)
@@ -96,6 +131,28 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE2221](SBIE2221.md)
 [SBIE2222](SBIE2222.md)
 [SBIE2223](SBIE2223.md)
+[SBIE2224](SBIE2224.md)
+[SBIE2225](SBIE2225.md)
+[SBIE2226](SBIE2226.md)
+[SBIE2227](SBIE2227.md)
+[SBIE2230](SBIE2230.md)
+[SBIE2231](SBIE2231.md)
+[SBIE2232](SBIE2232.md)
+[SBIE2233](SBIE2233.md)
+[SBIE2234](SBIE2234.md)
+[SBIE2235](SBIE2235.md)
+[SBIE2236](SBIE2236.md)
+[SBIE2237](SBIE2237.md)
+[SBIE2238](SBIE2238.md)
+[SBIE2239](SBIE2239.md)
+[SBIE2240](SBIE2240.md)
+[SBIE2241](SBIE2241.md)
+[SBIE2242](SBIE2242.md)
+[SBIE2243](SBIE2243.md)
+[SBIE2244](SBIE2244.md)
+[SBIE2246](SBIE2246.md)
+[SBIE2301](SBIE2301.md)
+[SBIE2302](SBIE2302.md)
 [SBIE2303](SBIE2303.md)
 [SBIE2304](SBIE2304.md)
 [SBIE2305](SBIE2305.md)
@@ -115,15 +172,27 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE2321](SBIE2321.md)
 [SBIE2322](SBIE2322.md)
 [SBIE2323](SBIE2323.md)
+[SBIE2325](SBIE2325.md)
 [SBIE2326](SBIE2326.md)
 [SBIE2327](SBIE2327.md)
+[SBIE2328](SBIE2328.md)
+[SBIE2329](SBIE2329.md)
+[SBIE2330](SBIE2330.md)
 [SBIE2331](SBIE2331.md)
 [SBIE2332](SBIE2332.md)
 [SBIE2334](SBIE2334.md)
+[SBIE2335](SBIE2335.md)
+[SBIE2336](SBIE2336.md)
+[SBIE2337](SBIE2337.md)
+[SBIE2338](SBIE2338.md)
 [SBIE2340](SBIE2340.md)
-[SBIE3207](SBIE3207.md)
-[SBIE3208](SBIE3208.md)
-[SBIE3209](SBIE3209.md)
+[SBIE2360](SBIE2360.md)
+~~[SBIE3207](SBIE3207.md)~~
+~~[SBIE3208](SBIE3208.md)~~
+[SBIE3209](SBIE3209.md)（邮件启动器对话框）
+[SBIE6004](SBIE6004.md)
+[SBIE6008](SBIE6008.md)
+[SBIE6009](SBIE6009.md)
 [SBIE9101](SBIE9101.md)
 [SBIE9153](SBIE9153.md)
 [SBIE9154](SBIE9154.md)
@@ -136,6 +205,7 @@ Sandboxie 消息可能会发布到 [系统事件日志](SystemEventLog.md) 或 [
 [SBIE9206](SBIE9206.md)
 [SBIE9207](SBIE9207.md)
 [SBIE9208](SBIE9208.md)
+[SBIE9234](SBIE9234.md)
 [SBIE9251](SBIE9251.md)
 [SBIE9252](SBIE9252.md)
 [SBIE9253](SBIE9253.md)

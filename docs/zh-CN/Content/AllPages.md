@@ -46,6 +46,8 @@
 
 [允许跨边界句柄复制](AllowCrossBoundaryHandleDuplication.md)
 
+[允许强制运行沉浸式应用](AllowForceImmersive.md)
+
 [允许强制系统身份](AllowForceSystem.md)
 
 [允许网络访问](AllowNetworkAccess.md)
@@ -55,6 +57,8 @@
 [允许后台打印程序打印到文件](AllowSpoolerPrintToFile.md)
 
 [允许未命名节复制](AllowUnnamedSectionDuplication.md)
+
+[始终对沙盒内程序封闭](AlwaysCloseForBoxed.md)
 
 [AlwaysShowReminder](AlwaysShowReminder.md)
 
@@ -145,15 +149,25 @@
 
 [边框排除任务栏](BorderExcludeTaskbar.md)
 
+[最大化时在窗口内绘制边框](BorderInsideMaximized.md)
+
 [边框标签字体](BorderLabelFont.md)
 
 [边框标签位置](BorderLabelPosition.md)
 
 [沙盒别名](BoxAlias.md)
 
+[已禁用的沙盒别名](BoxAliasDisabled.md)
+
+[沙盒别名显示模式](BoxAliasDisplayMode.md)
+
+[沙盒显示顺序](BoxDisplayOrder.md)
+
 [加密沙盒](../PlusContent/BoxEncryption.md)
 
 [沙盒分组](BoxGrouping.md)
+
+[沙盒图标](BoxIcon.md)
 
 [标题栏中的沙盒名称](BoxNameTitle.md)
 
@@ -218,6 +232,8 @@
 
 [不复制时拒绝写入](CopyBlockDenyWrite.md)
 
+[复制设备组](CopyDeviceGroups.md)
+
 
 [复制空的副本](CopyEmpty.md)
 
@@ -238,6 +254,8 @@
 [CPU 速率限制](CpuRateLimit.md)
 
 [自定义 Chromium 启动参数](CustomChromiumFlags.md)
+
+[自定义颜色](CustomColor.md)
 
 [自定义区域设置/语言 ID](CustomLCID.md)
 
@@ -316,6 +334,10 @@
 
 [不要复制](DontCopy.md)
 
+[不对沙盒内程序开放](DontOpenForBoxed.md)
+
+[双击动作](DblClickAction.md)
+
 [撤销管理员权限](DropAdminRights.md)
 
 [DropAppContainerToken](DropAppContainerToken.md)
@@ -323,6 +345,8 @@
 [丢弃子进程令牌](DropChildProcessToken.md)
 
 [降低 ConHost 完整性](DropConHostIntegrity.md)
+
+[动态映像检测](DynamicImageDetection.md)
 
 ### E
 
@@ -634,6 +658,8 @@
 
 [无系统调用钩子](NoSysCallHooks.md)
 
+[备注](Note.md)
+
 [无 UAC 代理](NoUACProxy.md)
 
 [不使用不可信令牌](NoUntrustedToken.md)
@@ -726,6 +752,8 @@
 ### P
 
 [纸张类比](PaperAnalogy.md)
+
+[固定到系统托盘](PinToTray.md)
 
 
 [PipeTrace](PipeTrace.md)
@@ -853,6 +881,8 @@
 
 [沙盒层级](SandboxHierarchy.md)
 
+[Sandboxie 公共组](SandboxieAllGroup.md)
+
 [沙盒管理](../PlusContent/SandboxManagement.md)
 
 [沙盒菜单](SandboxMenu.md)
@@ -957,6 +987,12 @@
 [SBIE1203](SBIE1203.md)
 
 [SBIE1204](SBIE1204.md)
+
+[SBIE1205](SBIE1205.md)
+
+[SBIE1206](SBIE1206.md)
+
+[SBIE1207](SBIE1207.md)
 
 [SBIE1211](SBIE1211.md)
 
@@ -1143,6 +1179,38 @@
 [SBIE2226](SBIE2226.md)
 
 [SBIE2227](SBIE2227.md)
+
+[SBIE2230](SBIE2230.md)
+
+[SBIE2231](SBIE2231.md)
+
+[SBIE2232](SBIE2232.md)
+
+[SBIE2233](SBIE2233.md)
+
+[SBIE2234](SBIE2234.md)
+
+[SBIE2235](SBIE2235.md)
+
+[SBIE2236](SBIE2236.md)
+
+[SBIE2237](SBIE2237.md)
+
+[SBIE2238](SBIE2238.md)
+
+[SBIE2239](SBIE2239.md)
+
+[SBIE2240](SBIE2240.md)
+
+[SBIE2241](SBIE2241.md)
+
+[SBIE2242](SBIE2242.md)
+
+[SBIE2243](SBIE2243.md)
+
+[SBIE2244](SBIE2244.md)
+
+[SBIE2246](SBIE2246.md)
 
 [SBIE2301](SBIE2301.md)
 
@@ -1423,11 +1491,15 @@
 
 [使用 Chrome 安全首选项变通方案](UseChromeSecurePreferencesHack.md)
 
+[使用创建令牌构造器](UseCreateToken.md)
+
 [使用拖放变通方案](UseDragDropHack.md)
 
 [使用驱动程序对象查找](UseDriverObjLookup.md)
 
 [使用 Electron 检测](UseElectronDetection.md)
+
+~~[使用 Electron 兼容绕过方案](UseElectronWorkaround.md)~~（已于 1.17.4 / 5.72.4 移除）
 
 [使用伪 Shell Dispatch](UseFakeShellDispatch.md)
 
@@ -1456,6 +1528,8 @@
 
 [使用规则特异性](UseRuleSpecificity.md)
 
+[使用沙盒桌面](UseSandboxDesktop.md)
+
 [使用 Sandboxie UAC](UseSandboxieUAC.md)
 
 [使用 SbieDesk Hack](UseSbieDeskHack.md)
@@ -1466,6 +1540,8 @@
 
 
 [使用 Shell 通知图标代理](UseShellNotifyIconProxy.md)
+
+~~[使用 Vivaldi 兼容绕过方案](UseVivaldiWorkaround.md)~~（已于 1.4.2 / 5.59.2 移除）
 
 [无驱动器号时使用卷 GUID](UseVolumeGuidWhenNoLetter.md)
 
