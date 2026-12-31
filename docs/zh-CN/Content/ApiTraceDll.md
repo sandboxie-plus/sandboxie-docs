@@ -1,3 +1,30 @@
-# ApiTraceDll
+# API 跟踪 DLL
 
-参见 [ApiTraceDll 的英文说明](https://sandboxie-plus.github.io/sandboxie-docs/Content/SandboxieTrace.html#apitracedll)。
+<div id="apitracedll"></div>
+
+启用 [ApiTrace](ApiTrace.md) 时，`ApiTraceDll` 为所选模块中的指定导出函数添加仅用于跟踪的挂钩。
+
+<div id="syntax"></div>
+
+## 语法
+
+```ini
+ApiTraceDll=<module name>
+```
+
+默认不选择任何额外模块。可重复此设置以添加更多 DLL。匹配使用模块的基本名称，不区分大小写，而不是完整路径。放不进 64 字符列表缓冲区的过长值会被跳过。
+
+<div id="usage"></div>
+
+## 用法
+
+```ini
+[DefaultBox]
+ApiTrace=program.exe,y
+ApiTraceDll=kernel32.dll
+ApiTraceDll=user32.dll
+```
+
+重启后，Sandboxie 会尝试为 `program.exe` 跟踪这些模块中的额外导出函数。并非每个导出函数都能被跟踪。[ApiSkipTrace](ApiSkipTrace.md) 可按前缀排除名称。
+
+另请参阅：[Sandboxie 跟踪](SandboxieTrace.md)。
