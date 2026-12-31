@@ -2,7 +2,7 @@
 
 <div id="netfwtrace"></div>
 
-`NetFwTrace` 在沙盒化程序中启用选定的 DLL 防火墙和 BindIP 诊断。它引入于 0.9.0 / 5.51.0。
+`NetFwTrace` 在沙盒化程序中启用特定的 DLL 层防火墙及 BindIP 诊断功能。它引入于 0.9.0 / 5.51.0。
 
 <div id="syntax"></div>
 
@@ -23,7 +23,7 @@ NetFwTrace=<nonempty value>
 NetFwTrace=*
 ```
 
-SandMan 为 **网络防火墙** 跟踪写入此值。DLL 可以记录带地址、端口和协议的网络规则决策，以及绑定套接字时关于地址选择的 `BindIP;` 消息。
+SandMan 的 **网络防火墙** 跟踪复选框会写入此值。DLL 可以记录带地址、端口和协议的网络规则决策，以及绑定套接字时关于地址选择的 `BindIP;` 消息。
 
 > [!NOTE]
 > 驱动会读取跟踪标志，但其 WFP 流量日志记录块处于禁用状态。这不是数据包捕获，也不是防火墙决策的完整日志。

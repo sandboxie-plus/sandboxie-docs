@@ -23,8 +23,8 @@ DnsTrace=<nonempty value>
 DnsTrace=y
 ```
 
-跟踪日志可以显示请求名称、IPv4 和 IPv6 结果、错误、完成情况，以及受 `NetworkDnsFilter` 影响的响应。
+跟踪日志可以显示查询名称、IPv4 和 IPv6 结果、错误、完成情况，以及受 `NetworkDnsFilter` 影响的响应。
 
-它不会跟踪每一个 DNS API，不会捕获 DNS 数据包，也不覆盖使用自有直接解析器的应用程序。查询的主机名和返回的地址可能出现在跟踪日志中，因此分享跟踪输出之前请先检查。`DnsTrace` 不会启用 `NetworkDnsFilter`。
+它不会跟踪每一个 DNS API，不会捕获 DNS 数据包，也不涵盖使用自身解析器直接进行 DNS 解析的应用程序。查询的主机名和返回的地址可能出现在跟踪日志中，因此分享跟踪输出之前请先检查。`DnsTrace` 不会启用 `NetworkDnsFilter`。
 
 另请参阅：[Sandboxie 跟踪](SandboxieTrace.md)。

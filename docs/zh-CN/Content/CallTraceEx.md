@@ -1,4 +1,4 @@
-# 调用跟踪扩展
+# 系统调用跟踪扩展
 
 <div id="calltraceex"></div>
 
@@ -23,6 +23,6 @@ CallTraceEx=<nonempty value>
 CallTraceEx=*
 ```
 
-启动时，DLL 会尝试安装回调。该实现拒绝早于 10041 的 Windows 版本、原生 x86 和 ARM64EC。32 位路径需要 WoW64。安装失败可能为 `ProcessInstrumentationCallback` 产生 SBIE2205。SandMan 中没有专门的复选框。
+启动时，DLL 会尝试安装回调。该实现不支持内部版本号低于 10041 的 Windows 系统、原生 x86 环境及 ARM64EC。32 位路径需要 WoW64。安装失败可能为 `ProcessInstrumentationCallback` 产生 SBIE2205。SandMan 中没有专门的复选框。
 
 另请参阅：[Sandboxie 跟踪](SandboxieTrace.md)。

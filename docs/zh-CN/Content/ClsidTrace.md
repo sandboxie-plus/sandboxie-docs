@@ -23,6 +23,6 @@ ClsidTrace=<nonempty value>
 ClsidTrace=*
 ```
 
-SandMan 为 **COM 类跟踪** 写入此值。它不会改变哪些 COM 类被允许。请重启受影响的进程，并在复现操作之前打开跟踪日志。
+SandMan 的 **COM 类跟踪** 复选框会写入此值。它不会改变 COM 类的访问许可。请重启受影响的进程，并在复现操作之前启用跟踪日志。
 
 另请参阅：[Sandboxie 跟踪](SandboxieTrace.md)。

@@ -2,7 +2,7 @@
 
 <div id="apitrace"></div>
 
-`ApiTrace` 记录所选沙盒化进程通过 Sandboxie 常用 DLL 挂钩发起的调用。它引入于 1.13.0 / 5.68.0。
+`ApiTrace` 记录所选沙盒化进程经过 Sandboxie 常规 DLL 挂钩的调用。它引入于 1.13.0 / 5.68.0。
 
 <div id="syntax"></div>
 
@@ -24,6 +24,6 @@ ApiTrace=<program>,(y|n)
 ApiTrace=program.exe,y
 ```
 
-跟踪日志会显示 `program.exe` 的 API 调用记录。这可能具有侵入性并产生大量输出。仅应在排查问题时启用，并在更改后重启受影响的进程。有关额外导出函数，请参阅 [ApiTraceDll](ApiTraceDll.md)；有关挂钩安装诊断，请参阅 [钩子跟踪](HookTrace.md)。
+跟踪日志会显示 `program.exe` 的 API 调用记录。此功能可能干扰程序的正常运行，并产生大量跟踪输出。仅应在排查问题时启用，并在更改后重启受影响的进程。有关额外导出函数，请参阅 [ApiTraceDll](ApiTraceDll.md)；有关挂钩安装诊断，请参阅 [Hook 跟踪](HookTrace.md)。
 
 另请参阅：[Sandboxie 跟踪](SandboxieTrace.md)。

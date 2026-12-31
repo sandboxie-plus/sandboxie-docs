@@ -2,7 +2,7 @@
 
 <div id="apiskiptrace"></div>
 
-`ApiSkipTrace` 用于从 [ApiTraceDll](ApiTraceDll.md) 请求的额外导出挂钩中排除特定函数名前缀。
+`ApiSkipTrace` 用于按函数名称前缀排除通过 [ApiTraceDll](ApiTraceDll.md) 添加的额外导出函数挂钩。
 
 <div id="syntax"></div>
 
@@ -12,7 +12,7 @@
 ApiSkipTrace=<function prefix>
 ```
 
-匹配区分大小写。可重复此设置以指定多个前缀。默认情况下，此列表不排除任何内容。放不进 64 字符列表缓冲区的过长条目会被跳过。
+匹配区分大小写。可重复此设置以指定多个前缀。默认情况下，此列表不排除任何内容。无法容纳于 64 字符列表缓冲区中的过长条目将被跳过。
 
 <div id="usage"></div>
 
